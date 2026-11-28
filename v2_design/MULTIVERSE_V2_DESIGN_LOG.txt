@@ -1907,3 +1907,825 @@ Argon's 249 and the planner's error C35 (250).
    unchanged: nothing leaves Bucket 3, and the two additions to Bucket 1 are a published model ingredient and v1's
    own derived table, both from outside the fence. v2's dial count is unchanged (σ_S = 5 kpc and k_fail are fixed
    inputs, not sampled), and CCBH keeps its four sampled parameters.
+
+------------------------------------------------------------------------------------------
+ENTRY 49 · 2026-11-06 · Gregory Mandarano (decisions); planner (Claude Opus 5.5) and Gemini 4 Argon (checks) ·
+THE EVIDENCE TEST'S POWER CHECK; THE ROTATION-CURVE FORM; TWO READINGS AND ONE RULE · NOTHING RUN
+------------------------------------------------------------------------------------------
+PURPOSE: The post-agreement rechecks of the Stage 4 rulebook (rounds 4 to 6, with cold readers; threads 289–309)
+found things that the rulebook can't settle alone, since it may not change the model or a pass line, and the spec
+wins wherever the two differ (rulebook R0.1). (1) Spec §6.7 makes a pillar that fails its power check
+EXPLORATORY, but spec §9.5 already shows that a ΛCDM-like Option 2 sits near the evidence test's sink line on
+ΛCDM-true data, so that check could switch off v2's main cosmological test by the geometry of a nested model alone.
+(2) Spec §4.2's gravity rule is the AQUAL field equation, whose exact solution takes the algebraic form
+g_tot = ν(g_N/a₀) g_N only in spherical symmetry, yet the rotation-curve tests use that form on disc galaxies.
+(3) Two rules in the rulebook read the spec or Entry 48 in a particular way, and one rule covers injection criteria
+after the lock; these should be on the record rather than in rulebook text alone. Worked out in threads 291–309
+(round 4 cold Opus, item 6 and PA33; round 5 cold Opus, items 6, 11, 17 and 29, and its open item (a); round 6 cold
+Opus, items 2, 3, 8, 9, 10 and 15; 292, 293, 295_ARGON, 298_ARGON, 299, 305, 309_ARGON). As of this entry no v2
+model output exists.
+APPROVAL: proposed (r19); §11(a) to (e), and (f) apart from what follows a Round 1 NOT COMPLETED, were approved by
+Gregory on 2026-11-24 (681), after their changes had been drafted. The consequence the third issue recorded for a
+Round 1 NOT COMPLETED, Round 2 not begun, was not what he had understood, and he rejected it the same day (682, 683);
+§11(f) is amended in the fourth issue, and he approved the amended consequence on 2026-11-24 (688); §11(g) records
+decisions he gave on 2026-11-25 (704), and §11(h) and (i) record changes that need none. §10(e) records a decision he
+gave on 2026-11-27 (747), and §10(f) one he gave the same day (750). §§1–2 are joint
+recommendations of
+the planner and Argon
+(298, 299), also recommended by
+the round 5 cold Opus reader; Gregory's standing approval of joint recommendations (243, reaffirmed 294) covers them,
+and both were put to him with their trade-offs in 299. §3 records readings already approved (G7, Gregory 294) or
+already applied in the rulebook. Revisions: r1 (300); r2 applied Argon's check (302): §5 adds Appendix B, whose entry
+range REV2 also updates; r3 applies round 6 (305, 309_ARGON): §1(c) also keeps (ii)'s recovery results from disarming
+it, §1(e) acts per test, §2 is reworded and its measurement widened, §3 says plainly which readings can't sink v2 and
+turns §3(b) into a stated rule, §4 adds two rulebook decisions, §5 adds §11's sources; r4 (316) points §6 to the
+two-clean-rounds rule and Rulebook Draft 17; r5 (329) adds §1(f), extending §1 to the a₀ cross-check on Gregory's
+decision (322; round 7 cold Opus, item 10; Argon agreed, 325_ARGON); r6 (331) syncs §§1(c), 1(e) and 2(c) with §1(f)
+and rulebook R4.4e (330_ARGON); r7 (338) applies round 8 (334, 335, 337_ARGON): §1(c) says how (ii)'s v2-true rate
+counts the compilations, §§1(f) and 4 say "headline", §3(a) discloses that the strict table can never return FAIL, §5
+names §2.5 and §6 points to Rulebook Draft 20; r8 (346) applies round 9 (340–346; 345_ARGON): §1(c) names the sink
+line's reference rival, §2(c)'s disclosure is mirrored in spec REV2 §4.2, §1(e)'s separate check of T-d1's parts and
+the per-compilation shares are carried into spec REV2 §6.7, §1(e) states that §6.7's 20 fakes per truth is a minimum,
+§5 lists §9.6 and says where §3(c) lives, and §6 points to Rulebook Draft 21; r9 (358) applies round 10 (349–357;
+355_ARGON, 357_ARGON): §1(c) states the basis of "about 3%", §3(a) discloses that a lenient TENSION never reaches
+T-d1, §5 lists that disclosure in spec REV2 §5.3, and §6 points to Rulebook Draft 22; r10 (363) applies round 11
+(358–363; 361_ARGON, 363_ARGON): §1(c) prints 0.00257, §1(e) states how the two one-sided tests meet §6.7's 20 fakes,
+§5 lists that in spec REV2 §6.7, §6 points to Rulebook Draft 23, and §7 names what this entry does change; r11 (382)
+applies round 12 (363–382; 370_ARGON, 377_ARGON): §1(c) says "falling short of 16 of 20", §2(c) states that the
+algebraic form overstates the boost in a Kuzmin disc's midplane, as spec REV2 §4.2 now does, and §6 points to
+Rulebook Draft 24 and its closing sequence; r12 (2026-11-17; planner Claude Fable 5.2) applies round 13 and what
+followed it (396–430, 636–639): §1(e) notes Entry 51; §5 names REV2 r12; §6 points to Rulebook Draft 25, whose
+closing sequence has no smoke test (Gregory 638); §7 states what r12 changes; and a new §8 records the correction of
+T-d1's ratio errors to the paper's version of record and the wording rule (Gregory 430); r13 (2026-11-19)
+adds §9, which corrects the attribution of the sound horizon's two constants and changes no number (652–654;
+the planner's whole-set recheck, W1; 653_ARGON; the GPT-6 Inspector on 653), and notes it in §§5 and 7; r14
+(2026-11-19) adds §10, three rules for Round 2, each Gregory's decision of 656, and notes it in §§5 and 7; r15
+(2026-11-19) adds §10(d), the repair and follow-up rule, Gregory's direction of 657, and notes it in §§5 and 7;
+r16 (2026-11-19) rewords one phrase of §10(d), "as a registered test survived" (658_ARGON, R9-N1).
+r17 (2026-11-19) applies round 14 (660–664): §9 records what the hashed e-print prints, checked by Argon
+(663_ARGON §5), and §6 points to Rulebook Draft 26. r18 (2026-11-19) completes §5, which r17 had left naming
+REV2 r12 (665_ARGON change 7); nothing else changes. r19 (2026-11-19) applies round 15 (671–673; 672_ARGON): §11 is
+added, recording the changes REV2 r13 and r14 make to revision 1's stamped text that no entry had recorded (round 15
+reader O, item 1), and §9's first paragraph no longer says the e-print is unchecked. r19's second issue (2026-11-19;
+674_ARGON CHG-6) corrects §11(a)'s share of the box to the spec's figure and to each model's box, names E² ≤ 0 there,
+and names the round 14 reader's evaluations in §11(e); nothing else changes. r19's third issue (2026-11-24) records
+Gregory's approval of §11 on the APPROVAL line; nothing else changes. r19's fourth issue (2026-11-24; Gregory, 682
+and 683) amends §11(f) and corrects the APPROVAL line: after a Round 1 NOT COMPLETED, Round 2 goes ahead for what can
+be predicted from what Round 1 produced. r19's fifth issue (2026-11-24) records Gregory's approval of the amended
+§11(f) on the APPROVAL line; nothing else changes. r19's sixth issue (2026-11-25; round 16 reader O, item 12;
+690_ARGON FIX-25) names in §11 two changes the spec header lists and §11 had not, and brings §6 up to round 16 and
+the removal of the restart cap (Gregory, 692). r19's seventh issue (2026-11-25; round 17; 701_ARGON FIX-04, FIX-06,
+FIX-08 and FIX-20; Gregory, 704) adds §11(g), the record of spec REV2 r14's fifth issue, and brings §6 up to round
+17. r19's eighth issue (2026-11-25; 705_ARGON D29-CHG-4; rulebook CH487) adds FIX-20 to the line above and "at the
+free-route median alone" to §11(g). r19's ninth issue (2026-11-25; round 18; 710_ARGON FIX-02, FIX-09, FIX-10, FIX-12
+and FIX-18) adds §11(h), the record of spec REV2 r14's seventh issue, names §11(g) and (h) on the APPROVAL line, and
+brings §6 up to round 18. r19's tenth issue (2026-11-26; 712_ARGON D30-CHG-3; rulebook CH508) restates §11(h)'s
+sentence on the generic tests. r19's eleventh issue (2026-11-26; round 19 reader G, item 7; 721_ARGON ORD-10;
+rulebook CH519, CH520) adds §11(i), the record of spec REV2 r14's eighth issue, names it on the APPROVAL line, and
+brings §6 up to round 19 and Rulebook Draft 31. r19's twelfth issue (2026-11-26; rulebook CH525) brings §6 up to
+round 20 and Rulebook Draft 32; nothing else changes. r19's thirteenth issue (2026-11-26; round 21 reader G, item 8;
+rulebook CH529) no longer names §6.7 in §11(i) among the sections that cite Madau & Fragos 2017 and brings §6 up to
+round 21 and Rulebook Draft 33; nothing else changes. r19's fourteenth issue (2026-11-27; rulebook CH534) brings §6
+up to round 22 and Rulebook Draft 34; nothing else changes. r19's fifteenth issue (2026-11-27; Gregory, 747;
+746_ARGON Q2; rulebook CH535) adds §10(e), which of F4's new CMB results is scored, the record of spec REV2 r14's
+twelfth issue, and names it on the APPROVAL line and in §§5 and 7; nothing else changes. r19's sixteenth issue
+(2026-11-27; Gregory, 749 and 750; rulebook CH536, CH537) adds §10(f), the unit F3 and F4 are scored in, the record
+of spec REV2 r14's thirteenth issue; makes §10(e) ask the covariance and the collaboration's own publication, as
+§10(f) and rulebook R12.2(a) do; names §10(f) on the APPROVAL line and in §§5 and 7; and brings §6 up to round 23,
+the end of the cold rounds and Rulebook Draft 35; nothing else changes.
+
+1. THE EVIDENCE TEST'S POWER CHECK (spec §6.7, §9.5; D8 (ii)).
+   (a) The problem. Under S6, Option 2 nests a ΛCDM-like corner (γ_u near its lower edge, dark energy near
+       constant). On data where ΛCDM is true, that corner fits as well as ΛCDM and pays only its prior-volume
+       Occam cost, which spec §9.5 puts at "ln B ≈ −4.5 to −5.0, at the sink line". So the share of ΛCDM-true fake
+       universes on which v2 returns FAIL (ln B ≤ −5.0) is expected near one half, by the geometry of the prior box
+       and the V4 cut, not because the data are noisy or the pipeline is broken. The share of v2-true fakes on which
+       v2 returns FAIL may also exceed 10% for the same reason, if the true v2 point differs little from ΛCDM
+       (spec §9.2).
+   (b) Why the spec's rule can't stand here. Round 1 can only sink v2 (spec §7.2). Under spec §6.7 as written, a
+       missed power check would make the evidence test EXPLORATORY, and an EXPLORATORY test can't sink v2: v2 would
+       then escape its main cosmological test however badly it fitted the real data. Redefining power as the share
+       with ln B ≤ −1 was considered and rejected (293 §3; 295_ARGON §2a): the deciding rule is ln B ≤ −5.0, the
+       sink line has no TENSION zone (spec §3.3, §6.1), and setting a success criterion by what lets a test pass is
+       the post-hoc pattern the registration guards against.
+   (c) Decision. For the evidence test (ii), both rates of the power check are measured on the registered
+       recipe and reported in full beside (ii): the FAIL share on ΛCDM-true fakes (the sink line's reference rival)
+       and on CPL-true fakes, and the FAIL share on v2-true fakes (a v2-true fake failing if either compilation
+       fails, with the
+       per-compilation shares too), each with the median and interquartile range of ln B per compilation. Neither
+       rate makes (ii) EXPLORATORY. The sink line ln B(v2 vs ΛCDM) ≤ −5.0 on either supernova compilation stays
+       deciding on the real data. (ii)'s parameter-recovery results (rulebook R8.4a, first evaluated after the lock)
+       are measured and reported beside it too, and they never make it EXPLORATORY either: §1(b)'s reason applies
+       to them equally, and a working pipeline would otherwise disarm (ii) by chance about 3% of the time
+       (1 − (1 − 0.00257)¹² ≈ 3.0%, counting 2 pipelines × 2 compilations × 3 named parameters as independent, each
+       falling short of 16 of 20 with probability 0.257%; round 6 cold Opus, item 3; round 10 cold Opus, note 20;
+       round 11 cold Opus, note 15).
+   (d) What this means, stated for the reader. A v2 that improves on ΛCDM only slightly has a real chance of being
+       sunk by (ii) even if that version is true, because its Occam cost sits at the line. That risk was registered
+       in spec §9.5 before this entry; this entry keeps it rather than letting the power check remove it. The
+       measured rates are published with the verdict.
+   (e) Unchanged: every deciding test's power check other than (ii)'s and (vii)'s (§1f), its thresholds and its
+       EXPLORATORY consequence (spec §6.7; rulebook R8.2). Each acts on its own test of spec §7.2's (i)–(vii) alone,
+       never on a "pillar", and T-d1's two parts are checked separately. §6.7's 20 fake universes per truth is a
+       minimum (rulebook R8.2 makes 50 where a rate has a threshold; round 9 cold Opus, note 29). For the one-sided
+       upper-bound tests (T-d1's κ̄ ratios and T-e), whose v2 predictions are not computed before the lock, the
+       false-sink rate is analytic and power is measured on at least 20 fakes drawn about the measured values
+       (rulebook R8.2; round 11 cold Opus, item 7). Since Entry 51, T-d1's κ̄ ratio part is EXPLORATORY by Gregory's
+       decision and has no power check; the sentence above then covers T-e alone, and §4's record of the Bullet
+       Cluster ratio's power rival is kept only as the source of the baryon-following ratios reported beside it.
+   (f) The a₀ cross-check (vii) (added in r5; Gregory 322). §1(b)'s reason applies to it too: its power at a
+       factor-2 rival needs σ_comb ≲ ln 2/3.84 ≈ 0.18, and σ_comb can be wider, partly because the SPARC fit's
+       errors are scaled by √S_train (§4; about 3.5), so the check could switch the test off. Its power-check rates
+       (false-sink rate and power at the headline factor 2 and the reported factor 5) are therefore measured on the
+       registered recipe and reported beside it, and never make it EXPLORATORY; its D10 lines stay deciding. A test
+       that stays deciding with low power can still sink v2 on a large mismatch; switched off, it could not.
+
+2. THE ROTATION-CURVE FORM (spec §4.2, §4.5; D8 (vi); Round 2's F2).
+   (a) The problem. Spec §4.2's gravity rule is the AQUAL field equation; "In spherical symmetry the exact solution
+       is g_tot = ν(g_N/a₀) g_N". The SPARC test fits rotation curves of disc galaxies with that algebraic form, and
+       no bound on its error for discs exists.
+   (b) Decision. For the rotation-curve tests (SPARC in Round 1, F2 in Round 2) the registered model is the
+       algebraic relation in the midplane, g_tot(r) = ν(g_N(r)/a₀) g_N(r), with g_N(r) = g_bar(r) + the cloud's
+       spherical pull G M_cloud r / (r² + R_core²)^(3/2) (spec §4.5), where g_bar comes from the tabulated velocity
+       components exactly as the RAR benchmark does. It is registered as the model for these tests; the full 3D
+       AQUAL field equation still governs the cluster and dwarf tests (T-d1, T-e).
+   (c) Disclosure. The algebraic form is AQUAL's exact solution in spherical symmetry. For discs it is an
+       approximation: for a Kuzmin disc the algebraic relation holds exactly off the disc plane (Brada & Milgrom
+       1995, MNRAS 276, 453, as cited in rulebook R4.4b), which doesn't cover the midplane where rotation curves are
+       measured; there the exact radial field is the limit of the off-plane solution, ν(|∇Φ_N|/a₀) |∂Φ_N/∂R| with
+       |∇Φ_N| > |∂Φ_N/∂R| as z → 0, so the algebraic form overstates the boost (round 12 cold Opus, item 2; rulebook
+       R4.4b tests it); no accuracy claim is made for exponential discs with a bulge and a spherical cloud. Before
+       the lock, its difference from the full AQUAL midplane field is measured on stated synthetic mass models from
+       one disc scale length out to 50 kpc, with the implied shift in ln a₀, and reported beside (vi), (vii), T-d1
+       and T-e, never deciding (rulebook R4.4e).
+   (d) Considered and not chosen: bounding the difference as a gate before the lock. If that bound failed, a full
+       3D AQUAL fit of 88 galaxies or this registration would be needed anyway, and the benchmark the test is
+       calibrated against (the RAR) is itself algebraic.
+
+3. TWO READINGS AND ONE RULE. Where the stamped text admits two readings, (a) and (c) adopt the one that can't sink
+   v2 (approved, Gregory 294); (b) is a rule, not a reading.
+   (a) Spec §5.3, T4b's outcomes (cold Opus round 5, item 11; rulebook R7.5d). §5.3 lists "INCONCLUSIVE if
+       N_class < 6; FAIL if N_gas ≥ k_fail; PASS if N_gas = 0 and N_class ≥ 6; TENSION otherwise". They are read
+       in that order, each applying only if the ones before it don't: thin data return INCONCLUSIVE before any
+       FAIL is considered, which keeps §5.3's statement that "An INCONCLUSIVE T4b clause never sinks v2" meaningful
+       for a table with few classified clusters. The repeated "N_class ≥ 6" in PASS also fits an unordered reading,
+       in which FAIL would apply when N_class < 6; the ordered reading removes that route to FAIL. It changes no
+       Bucket 1 outcome, since both tables have N_gas = 0 (Entry 48 §1(f)). k_fail's false-sink rate is that of the
+       clause as a whole (FAIL if either table returns FAIL). The strict table has at most two complete rows, so
+       N_class < 6 there in the real data and in every fake: under this reading it can never return FAIL, the clause
+       can sink v2 only through the lenient table, and k_fail is set by the lenient table's fakes (round 8 cold
+       Opus, item 13). Since the clause passes T-d1 only a FAIL or its strict headline, a lenient-table TENSION
+       never reaches T-d1's verdict (disclosed; round 10 cold Opus, note 22).
+   (b) Rule: injection criteria after the lock (round 5, item 17; round 6, items 3 and 8; rulebook R8.4a). §6.7's
+       "any pass rate below about 90% is rewritten" applies before the lock, to each criterion's pass rate on a
+       perfect pipeline. After the lock no criterion is rewritten. The only criteria first evaluated after the lock
+       are (ii)'s parameter-recovery counts, and under §1(c) they are reported beside (ii) and never disarm it.
+       REV1 attached no consequence to criteria after the lock, so this is a stated rule.
+   (c) Entry 48 §4, G7 (round 5, item 29; rulebook R9.3b; Gregory 294). "An unexplained split between the two
+       pipelines on a deciding test counts as FAIL" applies to a split in which one pipeline returns FAIL and the
+       other doesn't. A split between two non-FAIL outcomes never sinks v2 (spec §7.2: "A TENSION outcome never
+       sinks v2") and is reported as the less favourable, in the order PASS or AGREE, then INCONCLUSIVE, then
+       TENSION. Entry 48 §4's wording had no such restriction, so this narrows it (approved, Gregory 294).
+
+4. RULEBOOK DECISIONS RECORDED HERE FOR COMPLETENESS (rulebook only; no spec change): G3 is kept with a disclosure
+   that its FAIL line is effectively out of v2's reach on design data (Gregory 294); the SPARC likelihood and fakes
+   use errV × √S_train, S_train being the fixed-g† RAR's median χ²_red on the 88 training galaxies (v1: 12.102), so
+   the held-out set never informs a fit, with its effect on σ(ln a₀,fit) and the a₀ cross-check disclosed (295_ARGON,
+   299); the a₀ cross-check's power rival sits a factor 2 from the truth, the headline, with a factor 5 reported (295_ARGON,
+   299); after the shape check, Primary Multiverse Code compares the two pipelines' frozen grids and stamps one
+   option and one centroid point for both (rulebook R7.1a; 298, 299); R8.4(c)'s scatter factors are reported beside
+   the a₀ cross-check and never applied to its deciding σ_comb, so spec §4.4's formula stands as written (round 6,
+   item 4; 307, 309_ARGON); the Bullet Cluster ratio test's pre-lock power rival is the fixed baryon-only ratio from
+   Table 2's aperture masses, with the no-cloud AQUAL ratios computed only after the lock (round 6, item 5;
+   309_ARGON).
+
+5. THE SPEC REVISION. Spec revision 2 (MULTIVERSE_V2_SPEC_REV2.txt) applies §§1, 2, 3(a) and 3(b) to REV1. §3(c)
+   amends Entry 48 §4 and rulebook R9.3 only; no spec text carries that rule.
+   Neither the frozen spec nor REV1 is edited; both stay as stamped. REV2 changes only: §4.2 (the rotation-curve
+   form, §2), §5.3 (the order of T4b's outcomes, k_fail's scope and the disclosures on the strict table and a
+   lenient TENSION, §3a), §6.7 (the
+   evidence test's and the a₀ cross-check's rates with the per-compilation shares, T-d1's two parts checked
+   separately and 20 fakes per truth as a minimum, about the measured values for the one-sided upper-bound tests,
+   §1; injection criteria after the lock, §3b), the header, §0.1,
+   §0.4, §11's sources (Brada & Milgrom 1995) and design-record line, and Appendices B and C. REV2 also applies
+   Entry 50 (the shape-check grid, §§2.5, 2.7 and 9.6). It is frozen and stamped with Entries 49 and 50
+   (SPEC_FREEZE_v3: REV2 plus the design log through Entry 50). As of r12, REV2 (file
+   MULTIVERSE_V2_SPEC_REV2_r12.txt) also carries §8 below in its §5.3, §7.1 and Appendix C, Entry 50 r10's §2.6 and
+   Entry 51's changes, and SPEC_FREEZE_v3 is REV2 r12 plus the design log through Entry 51. As of r13, REV2
+   r12 (fifth issue) also carries §9 below in its §3.2. As of r14, REV2 r12 (sixth issue) carries §10 in its
+   §7.4, and as of r15 its seventh issue carries §10(d) there. As of r17 and r18, REV2 r13 carries round 14's repairs
+   and §9's e-print check. As of r19, REV2 r14 (file MULTIVERSE_V2_SPEC_REV2_r14.txt) carries round 15's as well, §11
+   below records both revisions' changes to revision 1's text, and SPEC_FREEZE_v3 is REV2 r14 plus the design log
+   through Entry 51. As of r19's fifteenth issue, REV2 r14's twelfth issue carries §10(e) in its §7.4, and as of its
+   sixteenth, REV2 r14's thirteenth issue carries §10(f) there.
+
+6. AUDIT. This entry, Entries 50 and 51, REV2's changes and the rulebook's drafts to Draft 34 r2 were read together
+   in the rulebook's closing sequence (R0.5 and R0.6 as set in Rulebook Draft 24 and kept in Draft 25:
+   rounds of general readers on one fixed brief, a maths read and an implementer read on every new text, a final
+   integration read, and a budget of four restarts, which Gregory removed on 2026-11-25, 692; Gregory, 312 and
+   374–382; the smoke test of Draft 24's R0.7 removed, Gregory 638), which began with round 7 under the earlier rule
+   of two consecutive clean rounds (rounds 7 to 23 not clean; Draft 25 was the first restart, Draft 26 the second,
+   Draft 27 the third, Draft 28 the fourth, Draft 29 the fifth, Draft 30 the sixth, Draft 31 the seventh, Draft 32
+   the eighth, Draft 33 the ninth and Draft 34 the tenth). Gregory ended the rounds after round 23 and withdrew the
+   final integration read (2026-11-27; 749, 750), before any of them is stamped: Rulebook Draft 35's R0.6 records
+   what was registered and what replaced it, and Draft 35's repairs of round 23's findings were checked by the two
+   planners on written cases and read by no fresh reader.
+
+7. UNCHANGED: Entries 1–48, apart from Entry 48 §3's EXPLORATORY consequence for (ii) and (vii) (§1), Entry 48 §4's
+   G7 (§3c), and Entries 32–33's test-level consequence as applied to T-d1 (§1e) (round 11 cold Opus, item 4). No
+   dial, prior or data rule changes. No pass line changed through r11; r12's §8(a) corrects the errors behind
+   T-d1's two lines, which tightens them, before any T-d1 computation. §1 changes what a power check and the recovery
+   check can do to two
+   tests; §2 registers the midplane approximation of the gravity rule that the rotation-curve tests use; §3 records
+   two readings, each the one that can't sink v2, and one rule for criteria after the lock. v2's dial count is
+   unchanged. r13's §9 corrects an attribution in Entry 46 §6 and changes no number, constant or rule. r14's
+   §10 changes Entry 40's Round 2 sentence, now spec §7.4, in the three ways it states; no Round 1 rule changes.
+   r15's §10(d) adds to Round 2 what is done when a comparison cannot run as registered; it removes no test and moves
+   no line. §10(e), added in r19's fifteenth issue, says which of F4's new CMB results is scored; it changes no fence
+   and no Round 1 rule. §10(f), added in r19's sixteenth issue, says in what unit F3 and F4 are scored; it changes no
+   fence, no line and no Round 1 rule. r19's §11 records REV2 r13's and r14's changes; of them, §11(a) narrows the
+   support of all
+   four models,
+   §11(c) fixes a deciding test's input at the reading that is kinder to v2 and says so, and §11(f) adds an outcome
+   that is neither survival nor a FAIL.
+
+8. ADDED IN r12 (2026-11-17), on Gregory's decision of 430 ("if everyone is in agreement, doctore, the dominus says
+   aye"), after independent recommendations from Argon (424_ARGON Part 1), the planner (423–425) and GPT-6 (428–429).
+   (a) T-d1's MEASURED RATIO ERRORS ARE THE VERSION OF RECORD'S. Spec §5.3 and Entry 44 cite Clowe et al. 2006, ApJL
+       648, L109, but their ratio errors, 14% (+16%/−14%) and 10% (+30%/−10%), are those of the arXiv preprint
+       (astro-ph/0608407). The journal's p. L111 prints 14% (+9%/−8%) for the main cluster and 10% (+12%/−10%) for
+       the subcluster (found by GPT-6, 423; confirmed by Argon's transcription, 424_ARGON Part 1). By the unchanged
+       2σ and 3σ rule the lines become: main, within 2σ at ≤ 0.32 and beyond 3σ at > 0.41; subcluster, ≤ 0.34 and
+       > 0.46 (they were 0.46 and 0.62; 0.70 and 1.00). The low side still cannot fail. The change tightens the
+       test against v2 and was made before any T-d1 computation and with no estimate of v2's ratios on record
+       (spec §9.4; Entry 44 §7; 424_ARGON Part 4 §0(b)). Entry 44 stays as stamped. The 2σ and 3σ lines are a
+       registered convention, not a likelihood-based significance. The journal PDF (615,819 B, SHA-256
+       53ccac9aaf0ec20fbc10234340747378c97a4abcdb4f647c2baf24352bffb26b) enters the Bucket 1 record beside the
+       e-print (spec REV2 r12 §7.1). Under these errors the baryon-following ratios of §4 lie 11.01σ and 14.21σ
+       above the measured ratios (6.19σ and 5.68σ under the preprint's): figures that describe that stipulated
+       rival, not an observation (425; 428 §6). Since Entry 51 the lines are reference lines for a reported ratio.
+   (b) WORDING. Whenever a registered sensitivity convention gives a different outcome on a deciding test, that
+       test's headline statement and the master verdict's say "convention-sensitive" in the same sentence, naming
+       the convention, whichever way the difference runs. A verdict is worded "sunk by the registered test" or
+       "survived the registered test", never "falsified", "the observations show v2 is wrong", "confirmed" or
+       "validated" (GPT-6, 429; rulebook R11.1).
+
+9. ADDED IN r13 (2026-11-19): THE SOUND HORIZON'S TWO CONSTANTS ARE v1's CODE'S. This corrects an attribution in
+   Entry 46 §6 and changes no number. Entry 46 §6 and spec §3.2 gave r_s(z), with ω_r = 1/24185 and ω_γ = 2.4728 ×
+   10⁻⁵, as "the early-universe form of Chen, Huang & Wang 2019 (Eqs. 2.1–2.6), the form their compressed vector was
+   derived with". The form is the paper's. The two constants are those of v1's primary code (cosmology.py,
+   sound_horizon_rs_chen; quoted in 144_ARGON lines 238–253 and 146_ARGON lines 39–48), whose own docstring credits
+   24185 to the paper. The paper's e-print prints 3/(4ω_γ) = 31500 (T_CMB/2.7 K)⁻⁴ and z_eq = 2.5 × 10⁴ ω_m
+   (T_CMB/2.7 K)⁻⁴ with T_CMB = 2.7255 K, that is 30337.58 and ω_r = 1/24077.44 (the first quoted from the e-print's
+   source in 246_ARGON; the second read on ar5iv by the planner and, independently, by the GPT-6 Inspector, and
+   checked against the hashed e-print below (r17); the journal's version of record was not opened). At the fiducial
+   point of
+   rulebook R4.1 the printed pair gives r_s(z*) = 144.367164 Mpc against 144.533001, 0.115% lower, which is 0.35 in
+   ℓ_A, or 3.8 of the prior's σ. At Planck 2018's TT,TE,EE+lowE means, in the evidence-fit convention, v1's
+   constants give ℓ_A = 301.561, the printed ω_r 301.900 and both printed coefficients 301.907, against the paper's
+   own 301.471 ± 0.090 (653_ARGON §4.2, matched by the planner's recomputation). How the paper's own table was
+   computed is not established here, so Entry 46's "the form their compressed vector was derived with" is withdrawn
+   as not shown. As proposed: the constants are kept, because v1's frozen reference results (rulebook gate 3.3b)
+   were made with them; the attribution is corrected in spec REV2 r12 (fifth issue) §3.2 and disclosed in rulebook
+   R4.1 and in the report (R11.2). All four models use the same constants; that does not make any posterior or
+   evidence difference independent of them, and no such claim is made. Found by the planner's whole-set recheck (W1,
+   652). Argon held a rulebook disclosure sufficient (653_ARGON); the GPT-6 Inspector asked for the spec's sentence
+   to be corrected (his letter on 653), and this section follows him. Entry 46 stays as stamped.
+   CHECKED AGAINST THE HASHED E-PRINT (r17; round 14's reader G contested leaving it unopened; 663_ARGON §5).
+   Argon opened the Bucket 1 file 1808.05724.tar.gz (5,832,773 bytes; SHA-256 9a01121d3a36ff2fd00b39023906e030
+   a4044b9581a5596b7c0e7b535ec4a110, the hash of spec §7.1) and read its source, distance-priors-2018.tex.
+   What it prints: line 102, 3/(4Ω_γh²) = 31500 (T_CMB/2.7K)⁻⁴ with T_CMB = 2.7255K; line 118,
+   Ω_r = Ω_m/(1 + z_eq) with z_eq = 2.5 × 10⁴ Ω_m h² (T_CMB/2.7K)⁻⁴, so the denominator is 1 + z_eq where the
+   paragraph above wrote z_eq (ω_r lower by 2.9 parts in 10⁴ at the fiducial ω_m; the figures above were
+   computed with z_eq alone and are left as computed); the number 24185 nowhere. How its table was made, as
+   far as the source says: "We get the chains of l_A and R from the public Planck chains [...] with Eqs. (1) and
+   (2), then marginalize over the parameters except for {R, l_A, Ω_b h², n_s}" (lines 125 to 130), with z_*
+   "given by the Planck 2018 chains" (line 99); and its appendix code for applying the priors computes
+   l_a = const_pi/CMBToTheta(CMB), CosmoMC's own acoustic-scale routine (line 440). What it does not show:
+   which computation of r_s produced the table's ℓ_A chain; no post-processing script is in the archive. So
+   the reading of the printed constants is confirmed, with the 1 + z_eq correction; v1's two constants are
+   inherited code constants that the paper does not print; and nothing here shows which constants the table
+   was made with. The comparison of 301.561 and 301.907 with 301.471 above stays as an observation at one
+   parameter vector: ℓ_A at mean parameters is not the mean of ℓ_A, and it is not offered as the reason the
+   constants are kept (the GPT-6 Inspector on 661). The reason is the one already given: gate 3.3b reproduces
+   v1's frozen reference results with them. No sensitivity run is registered.
+
+10. ADDED IN r14 (2026-11-19): THREE RULES FOR ROUND 2. Each is Gregory's decision (656: "I agree with consensus",
+    said to the GPT-6 Inspector with the instruction to tell the planner, on the three decisions put to him in 654;
+    Argon and the GPT-6 Inspector recommended each). Round 1 is untouched.
+    (a) What may be prepared before the prediction lock. Spec §7.4, from Entry 40, had v2's predictions "locked and
+        stamped before any fenced file is downloaded". Read to the letter that leaves no way to learn what a fenced
+        dataset reports, or to give an F2 prediction the galaxies' baryonic columns, which sit in the same files as
+        the rotation curves it is scored on. As of spec REV2 r12 (sixth issue) the lock comes before any fenced
+        measurement is opened to either pipeline or either planner. After the Round 1 verdict a dataset's files and
+        paper may be held where both pipelines are denied, for one purpose: the registered preparation of
+        results-free definition sheets, by readers who take no other part, and of value-stripped input templates
+        (rulebook R12.1, R12.2(a)). This says who may see what; it loosens nothing about the scored values. Found by
+        Argon (655_ARGON, R7-N1); the GPT-6 Inspector asked that the spec itself be corrected.
+    (b) F1 NOT SCORED. F1's score needs three definitions from the dataset's own published method (rulebook
+        R12.2(a), D1 to D3). If the published text does not fix one without a choice the rulebook does not make, or
+        the two independent results-free extracts differ on one in substance, or a results-free extract cannot be
+        made, F1 is reported NOT SCORED: no result for or against v2, never worded as a test survived or as an
+        exploratory measurement. F2, F3 and F4 are unaffected, and the rule does not reach them: a definition of
+        theirs that cannot be fixed stops that dataset and goes to Gregory. This turns spec §7.4's "scored on F1"
+        into "scored on F1 if", and is recorded as a change. Proposed by the planner (652), renamed and put to
+        Gregory on the GPT-6 Inspector's points (his letter on 653).
+    (c) The F3 and F4 headline. Both supernova compilations' Round 1 posteriors are locked and scored on F3 and F4;
+        v2's headline Δln S against ΛCDM on a dataset is the lower of the two, both are reported, and the headline
+        carries "convention-sensitive" where the two outcomes differ (rulebook R12.1, R12.2(a)). It is a reporting
+        convention, not a combined evidence. Found open by Argon (649_ARGON, F6); option 1 of the planner's 650.
+    Recorded beside these, rulebook only: the models and levels of rulebook R1.1, R0.5, R0.6 and R1.7, the same
+    decision.
+    (d) ADDED IN r15 (2026-11-19): REPAIR AND FOLLOW-UP. Gregory's direction (657), given when he read (b) with the
+        GPT-6 Inspector and asked what follows a NOT SCORED: "we report eerything every step of the way, then run
+        the [...] test that sucks, and then also run the better test and report both", and "it's about proving in
+        every [...] way possible whether or not the model works or not". (b) said what F1 is called when its
+        definitions cannot be copied and nothing of what is done next. Now: the registered record of a Round 2
+        comparison that cannot run as registered, or is found faulty, stands and is reported first, NOT SCORED
+        included. Its repair is then run. Every reading of a missing or disputed definition that a source supplies
+        is scored and none is picked; only where no source supplies one do the planners propose a definition, with
+        reasons that refer to no score, and Gregory decides it. Where the dataset's values have not yet been opened
+        to a pipeline or a planner, the repaired definitions and both pipelines' predictions are stamped before any
+        is: that follow-up is a prediction made without sight of the measurement, though after Round 1 and by people
+        whose training may hold the published result. Where a value had been seen, the follow-up is labelled so and
+        is not a prediction. Neither is ever worded as the registered test, as a registered test survived or as an
+        independent pre-registered prediction (an outcome word the scoring rule returns is printed with the
+        follow-up's label); one that goes against v2 is reported as prominently as one that goes for it; and
+        its cost is priced and authorised like any other (rulebook R12.4, R10.4). The two readers are given the
+        paper as published, with its appendices and any supplementary method text published with it, and a NOT
+        SCORED names the passages searched (rulebook R12.2(a)). The provision that a NOT SCORED does not bar a
+        later, separately identified and fully disclosed analysis is the GPT-6 Inspector's (657); the order of
+        stamping, the scoring of every reading and the commitment to run are the planner's additions, for Argon's
+        check. No gap in F1's published method has been found: under rulebook R2.4 that paper stays unopened until
+        the Round 1 verdict, and (b) and (d) are rules for a case that may not arise.
+    (e) ADDED IN r19's FIFTEENTH ISSUE (2026-11-27): WHICH CMB RELEASE F4 SCORES. Spec §7.1 fences, as part of F4,
+        "new CMB results such as the Simons Observatory's" made after the fence was stamped, and names no one
+        release. Read alone that leaves open which result is scored, and lets the choice fall after Round 1's
+        posteriors are known (round 22 reader F, item 4; found open by Argon, 746_ARGON Q2). Gregory's decision
+        (747, asked directly, with leaving it open as the alternative; Argon proposed it and the GPT-6 Inspector
+        recommended it): of F4's new CMB results the one scored is the Simons Observatory's first cosmology
+        results made after the fence was stamped (2026-10-31), the one experiment §7.1 names and the one CMB name
+        rulebook R1.6(b) searches for. The fence is unchanged: every new CMB result stays off limits before the
+        lock, and the others are not scored. If that release publishes no result in spec §3.2's compressed form with
+        its covariance, the collaboration's own from that release's data (§10(f)), it is NOT SCORED, no result for or
+        against v2, and no other release stands in for it (rulebook
+        R12.2(a)). As of spec REV2 r14's twelfth issue §7.4 says so. It is decided before the lock, with no
+        fenced file or paper opened, and Round 1 is untouched.
+    (f) ADDED IN r19's SIXTEENTH ISSUE (2026-11-27): THE UNIT F3 AND F4 ARE SCORED IN. Spec §7.1 gives F4 two
+        releases and rulebook R12.2(a) scores three kinds of measurement, and no file said whether these form one
+        score or several; the log of a mean of products is not a sum of logs, so the outcome word could turn on
+        a choice made after Round 1's posteriors were known (round 23 reader F, item 1; reader G, item 1; reader
+        O, item 2). Gregory's decision (750: "make it so", his own words under the GPT-6 Inspector's "A:
+        Separate scores", the question having been put to him in 749): F3 and F4 are scored one published table
+        at a time, a table being a data vector of one kind (BAO distance ratios, supernova distance moduli, the
+        compressed CMB vector) in one release, with the covariance published for it. Each table has its own
+        prediction lock, score on each supernova compilation's track, headline and outcome word, and is NOT
+        SCORED alone; none is combined with another, and no word is formed for F3, for F4 or for a release. A
+        table counts only as the releasing collaboration publishes it from that release's own data: one
+        compressed or combined by another party, or combining that release with another experiment's data, is
+        NOT SCORED, and a cumulative release, which holds its own experiment's earlier observations, is that
+        release's own data. Which tables a release carries is settled on its results-free definition sheet
+        before any lock for it (rulebook R12.1, R12.2(a)). As of spec REV2 r14's thirteenth issue §7.4 says so.
+        It is decided before the lock, with no fenced file or paper opened, and Round 1 is untouched.
+
+11. ADDED IN r19 (2026-11-19; round 15 reader O, item 1; 672_ARGON FIX-21; the GPT-6 Inspector on 672). CHANGES TO
+    REVISION 1's STAMPED TEXT THAT NO ENTRY HAD RECORDED. PROPOSED: Gregory's decision on this section is recorded
+    on the APPROVAL line when he gives it; none was given before these changes were drafted, and this section does
+    not say otherwise. Spec §0.2 requires that a discrepancy be corrected "by a new design-log entry and a numbered
+    spec revision, never silently". REV2 r13 (round 14's repairs) and REV2 r14 (round 15's) changed the passages
+    below with change-log tags in the rulebook and no entry. Each is listed with what it alters and, where two
+    readings existed, which is adopted and which way it leans.
+    (a) §§1.3, 2.10, 6.3, 7.3 (r13): a point with Ω_dm,0 ≤ 0 (Ω_c ≤ 0 in CCBH) is model undefined, ln L = −∞, in
+        all four models, the prior box and its normalisation unchanged. In revision 1 such a v2 point divided
+        V4's ratios by a negative number and passed V4 without meeting it. This removes support (1.81 × 10⁻⁵ of each
+        model's box, since (Ω_m, h, 100ω_b) is shared identically and independent of the other dials, spec §1.3) and
+        adds none; r13 §6.3 also states E² ≤ 0 at or before today (already in REV1 §2.6) beside Ω_dm,0 ≤ 0.
+    (b) §3.2 (r13): the supernova distance modulus is written with its two redshifts, μ = 5 log₁₀[(1 + z_HEL)
+        D_M(z_HD)] + 25. Revision 1 printed a one-redshift form, which by rulebook R0.1 governed over R7.2's
+        two-redshift form. The form adopted is the one v1's likelihood uses (436_ARGON) and gate 3.3b reproduces;
+        it is the same for every model and no leaning is claimed for it.
+    (c) §5.4 (r13): DF2's Plummer scale radius is a = R_e = 2.2 kpc. The published 2.2 kpc is a projected
+        half-light radius, and for a Plummer sphere that radius is the scale radius; the other reading, a = 1.69
+        kpc, treats 2.2 kpc as a three-dimensional half-mass radius. The reading adopted is the one that follows
+        from what the published number is. It is also the kinder of the two to v2: the stellar fraction inside
+        2.7 kpc falls from 0.610 to 0.466 (rulebook R7.6), so less baryonic mass sits inside the aperture
+        T-e uses (round 15 reader O, item 1). This entry is the record of both statements.
+    (d) §6.4 (r13): S5 is computed by reweighting, one method for a quantity reported beside the verdict.
+    (e) §§0.3, 2.1, 2.6, 2.7, 2.8, 5.3, 9.4 (r13): disclosures and statements with no pass line (the far-field figure
+        and round 14 reader's evaluations named; the size of the Ω_r,0 difference; the conditional tail bound; no
+        bracketed point on a grid
+        node; the neutrino pressure; the Method sentence naming Option B).
+    (f) §§2.6, 5.3, 7.2 (r14): the convergence test also requires the same node and a_turn within 10⁻⁸ on the
+    converging pass, and a solve returns the a_turn that pass used (with two clarifying prose figures added in §2.6,
+    as the spec header lists); the shear catalogue is closed to every session; and a deciding test whose registered
+    computation cannot be completed returns NOT COMPUTED, Round 1 then being NOT COMPLETED where no test returns FAIL:
+    neither a survival nor a sinking. Revision 1 had
+        no outcome for that case, and Draft 26 sent it to an amendment made after results existed. As first drafted
+        (r14; this entry's first three issues) Round 2 was then not begun and no fenced file opened, which gave a
+        test that could not be computed the same consequence for Round 2 as a test failed; Gregory rejected that on
+        2026-11-24 (682, 683). As amended (spec REV2 r14, second issue, §§7.2 and 7.4; rulebook R11.1, R12.1): Round
+        2 goes ahead for every fenced dataset whose registered prediction can be formed from what Round 1 did produce
+        in both pipelines, each outcome labelled as following a Round 1 not completed, and a dataset, track or rival
+        that needs a missing posterior is NOT SCORED and stays closed. Which way this leans: the outcome cannot make
+        v2 survive Round 1, and no test not computed is counted as passed; the amendment lets forward tests run that
+        would otherwise not have run, whose outcomes can go for v2 or against it; and it spends the unseen status of
+        the values it opens, so a later registration cannot claim them as unseen. Decision D6 stands (spec §7.2; Entry
+        46 §2): Round 1 still returns one verdict on v2 as a whole, and a sunk v2 opens no fenced file. (For
+        completeness against the spec header: r12's §0.6 attribution-key update is a non-normative note belonging to
+        no entry.)
+        (g) §§5.3, 6.4, 6.7 (r14, fifth issue; round 17; Gregory, 704): the closure of §5.3 extends from the shear
+        catalogue to every file of the local 2006 release folder, from here on, the earlier header-only reading
+        recorded in Entry 51 §1(d) standing as it was, and §5.3 prints the outcome a ratio would have returned for
+        Option B's three radius conventions at the free-route median alone; §6.4 lets the non-deciding side runs of
+        §§2.9, 2.10, 3.4, 6.4 and
+        6.5 be cut in the order rulebook R10.4 registers, each then reported as not run, which revision 1 had listed
+        without that condition; and §6.7 says that the binomial rates of rulebook R8.4(a) assume the coverage they
+        are computed at, and that no separate calibration run is made. No pass line, threshold or deciding
+        computation changes.
+        (h) §§2.6, 4.3 and Appendix C (r14, seventh issue; round 18): §2.6 adds that rulebook R3.1 evaluates the
+        reservoir's exact solution step by step, never forming G(a) or the integral alone, with weights exact for a
+        source linear in cosmic time; the equation is unchanged, and on the planners' generic tests a constant-source
+        step shifts by x²/12 (7.50 × 10⁻⁷ at γ_u = 2 and E = 1), and the sum to a = 1 on plain ΛCDM shifted by under
+        2 × 10⁻⁷ at γ_u = 2 on each source tried (nothing was evaluated on v2). §2.6's
+        bound at the corner that doubles γ_u alone is 3.82 × 10⁻⁵, from the exact edge, where 3.81 came from a
+        rounded one. §4.3 says that the static galaxy and cluster solves omit the background term it calls
+        negligible. Appendix C lists r14's third to seventh issues. No pass line, threshold or model equation
+        changes.
+        (i) §11's sources (r14, eighth issue; round 19): Madau & Fragos 2017 (ApJ 840, 39; arXiv:1606.07887v2), which
+        §§2.10 and 7.1 cite and Entry 48 §2 registers, is added to the list of sources. No pass line, threshold
+        or model equation changes.
+
+------------------------------------------------------------------------------------------
+ENTRY 50 · 2026-11-06 · Gregory Mandarano (decision); planner (Claude Opus 5.5) and Gemini 4 Argon (checks) ·
+THE SHAPE-CHECK GRID REFINED, WITH A BRACKETING SEARCH AND THE ORIGINAL GRID REPORTED · NOTHING RUN
+------------------------------------------------------------------------------------------
+PURPOSE: The round 6 cold reader (item 7; thread 305) found that, on the spec's own pre-run algebra, the shape check
+would most likely kill v2 through grid spacing rather than physics. Spec §9.2(b) needs 3γ_u Ω_T,0 ≳ 0.082–0.123 for
+V3, with Ω_T,0 = 0.684908 + Ω_coh, so γ_min ≈ 0.0138–0.0207 at Ω_coh = 1.3 and 0.0074–0.0111 at Ω_coh = 3; spec
+§9.5 puts any V1–V4 window at Δγ_u ≲ 0.1 γ_min, so inside γ_u ∈ (0.0074, 0.0228) and about 0.0007–0.002 wide; and
+spec §9.2(e) expects survivors at Ω_coh ≈ 1.3–3. The registered grid (spec §2.7: γ_u = 0, 0.05, …, 2.00) has no
+node there: γ_u = 0 fails V3, and γ_u = 0.05 sits 2.4 to 6.7 times above γ_min and fails V4; a node reaches a window
+only where Ω_coh ≲ 0.2. For Option 2, the step in Ω_Tinit, (Ω_coh + 3)/30 = 0.14–0.20, is wider than §9.5's slice
+of 0.08–0.11, and V1 narrows the passing part of that slice to about 0.02 or less (309_ARGON §2b). Spec §2.7
+disclosed the grid limit in general terms only. Verified by the planner (305) and Argon (309_ARGON §2a). As of this
+entry no v2 model output exists, and no grid point has been solved.
+APPROVAL: Gregory decided to refine the grid (306: "refine the grid"), on the planner's lean (305). The grid and the
+bracketing search are Argon's design (309_ARGON §2c), the search following a suggestion from Gregory's separate
+Argon chat (307 §2); the framing in §1 is the planner's (306 §2), endorsed by Argon (309_ARGON §2a). Revisions: r1
+(310); r2 (316) applies Argon's check (312_ARGON): §3's bisection coordinate and wall pairing, and when a bracketed
+point counts; §7 points to the two-clean-rounds rule; r3 (329) applies round 7 (320–327; 325_ARGON, 327_ARGON): §2
+extends Ω_coh to 10 (Gregory 322) and Ω_Tinit to 1,200 steps, §3 is rebuilt, §5's cost is corrected, §1(a) defines
+the box and §6 adds spec §2.5. The grid and search are a joint design of the planner and Argon, covered by Gregory's
+standing approval of joint recommendations (243, 294), on his decisions to refine (306) and to extend Ω_coh (322).
+r4 (331) applies Argon's check (330_ARGON): §3(b)'s trigger no longer needs a condition to differ. r5 (338) applies
+round 8 (333–337; 337_ARGON): §2's Ω_Tinit spacing at 1,320 steps, so its rule holds at every Ω_coh; §3's edge
+cases, its precedence rule and a disclosure; §5's cost. r6 (346) applies round 9 (340–346; 345_ARGON; Gregory's
+separate Argon chat, 346): §§1(c) and 4, the original grid's passing nodes count and its own outcome is reported
+beside; §2 discloses Ω_coh's spacing; §3 adds the passing end, an [algebra] note, confirmation before the cascade
+and the both-options rule; §5 bounds the search's cost; §6 names §9.6; §8 notes that the stamped point moves.
+r7 (358) applies round 10 (349–357; 355_ARGON, 357_ARGON; Gregory's separate Argon chat, 355): §1 says what else
+the entry carries and scopes (a)'s spacing rule; §3 adds one-pipeline points and a pair's own points, one point per
+pair, and the other-options rule in spec REV2 §2.5's words; §5 says the number of bisected pairs is not estimated;
+§8 says "spacing and extent" and discloses the centroid's weights. r8 (363) applies round 11 (358–363; 361_ARGON,
+363_ARGON; Gregory's separate Argon chat, 363): §1(a) ties the spacing to the window widths the algebra gives; §3
+sends every bracketed point at once, adds the centroid step's fallback, and defines a pipeline's own set to include
+the points it confirmed; §4 labels the original grid's estimate; §8 names Entry 47's D8–D10 and states the centroid's
+weights relative to the other axes. r9 (382) applies round 12 (363–382; 377_ARGON): §6 names the margin-limited
+ranking and the restated post-kill sentence among REV2's changes, §7 points to Rulebook Draft 24 and its closing
+sequence, and §8 gives the 6.9-fold working. r10 (2026-11-17; planner Claude Fable 5.2) applies round 13 (396–430):
+§6 discloses the change to spec §2.6's rule for locating a_turn, §7 points to Rulebook Draft 25, and §8 names what
+that changes in Entry 47. r11 (2026-11-19) applies round 14 (660–664; 661_ARGON; 663_ARGON): §3(c) writes no
+bracketed point on a grid node; §5 corrects the worst cost factor of R3.2's halvings from 8 to 16; §6 states the one
+location rule and the node lock and withdraws Entry 47 §8(a)'s no-flip sentence; §7 points to Rulebook Draft 26. r12
+(2026-11-19; round 15 reader O, item 10) corrects "after pass 12" in §6 and points §7 to Rulebook Draft 27 and round
+16 (second issue, 674_ARGON CHG-7(c): this note completed and set after r11's). r12's third issue (2026-11-25; round
+16 reader O, item 8; 690_ARGON FIX-23) states the lock's condition in §6 as rulebook R3.1 has it, and brings §7 up to
+round 16 and the removal of the restart cap (Gregory, 692). r12's fourth issue (2026-11-25) brings §7 up to round 17
+and Rulebook Draft 29; nothing else changes. r12's fifth issue (2026-11-25) brings §7 up to round 18 and Rulebook
+Draft 30; nothing else changes. r12's sixth issue (2026-11-26) brings §7 up to round 19 and Rulebook Draft 31;
+nothing else changes. r12's seventh issue (2026-11-26) brings §7 up to round 20 and Rulebook Draft 32; nothing else
+changes. r12's eighth issue (2026-11-26) brings §7 up to round 21 and Rulebook Draft 33; nothing else changes. r12's
+ninth issue (2026-11-27) brings §7 up to round 22 and Rulebook Draft 34; nothing else changes. r12's tenth issue
+(2026-11-27; Gregory, 749 and 750) brings §7 up to round 23, the end of the cold rounds and Rulebook Draft 35;
+nothing else changes.
+
+1. WHAT THIS REVERSES, AND THE RULES IT KEEPS. Entry 45 §3 says: "THE SHAPE CHECK IS UNCHANGED. Stage 5.1 runs
+   exactly as frozen ... Changing it now would be redesigning after a preview (Entry 43 §3)." The preview was Entry
+   43 §2's algebra, now spec §9.2 and §9.5, and this entry responds to that same algebra, so it reverses Entry 45
+   §3 for the grid and says so. It keeps three rules, so that the change sets how finely and how far the test
+   looks and nothing about which points pass V1–V4; it also carries the other-options rule of §3, which only adds
+   routes to FAIL, and the ranking of a margin-limited option above a clean lower one, both disclosed (round 10
+   cold Opus, item 10):
+   (a) the spacing along γ_u and Ω_Tinit comes from a rule tied to the window widths the spec's algebra gives
+       (§9.5's upper bound of 10% in γ_u; Argon's ~0.02 slice in Ω_Tinit), narrower windows relying on the
+       bracketing search (round 11 cold Opus, item 9), applied uniformly over the whole box, never only where
+       survivors are expected (Ω_coh keeps its 0.1 spacing, with no width rule, §2; round 10 cold Opus, note 16);
+       the box is the grid's, γ_u ∈ [0, 2] × Ω_coh ∈ [0, 10] (with Ω_Tinit ∈ [0, Ω_coh + 3] for Option 2), which
+       covers spec §1.3's prior box for both;
+   (b) no equation, band (V1–V4), prior, cascade order or kill condition changes;
+   (c) the shape check is also run on the originally registered grid, and that grid's own outcome is reported
+       beside the shape check's in the Round 1 report and the paper. The shape check is the refined grid, the
+       original grid and the bracketing search together: a node of the original grid that passes counts as a grid
+       point, a node the two grids share counted once (round 9 cold Opus, item 1; 346); the original grid's outcome
+       on its own nodes alone decides nothing on its own.
+
+2. THE REFINED GRID (spec REV2 §2.7; rulebook R7.1).
+   γ_u: 0, plus 255 log-spaced nodes γ_u,k = 10⁻³ × 2000^((k−1)/254), k = 1, …, 255 (Δln γ_u = ln 2000/254 =
+     0.029925, so a 10% window, Δln γ_u ≈ 0.0953, holds at least three nodes); 256 nodes in all. The log spacing
+     matches the evidence fit's log-uniform prior on γ_u (spec §1.3).
+   Ω_coh: 0, 0.1, …, 10.0 (101 nodes; i_coh = 10 Ω_coh). The original grid stopped at 3, below the top of spec
+     §1.3's prior (10), while spec §9.2(e) expects survivors up to 3, so a kill could have come from that ceiling;
+     Gregory extended it (322; round 7 cold Opus, item 6). No point with Ω_coh = 0 or γ_u = 0 can pass V3 (ρ_de ≥ 0
+     for every a ≥ 1 there, so E² > 0 for ever); those rows and columns stay in the grid for continuity. Ω_coh
+     keeps its 0.1 spacing with no width rule and no search along it: a passing region narrower than 0.1 in Ω_coh,
+     lying between two Ω_coh lines, can be missed (disclosed; round 9 cold Opus, item 9; 345_ARGON 2c).
+   Option 2's Ω_Tinit: 1,321 equally spaced nodes on [0, Ω_coh + 3] (i_Tinit = 1320 Ω_Tinit/(Ω_coh + 3)), a step
+     of (Ω_coh + 3)/1320 = 0.0023–0.0098. The rule: at least two nodes inside a passing slice about 0.02 wide
+     (309_ARGON §2b), at every Ω_coh (slices narrower than 0.02 rely on the bracketing search), which needs a step
+     of at most 0.01 (r4's 1,200 steps gave 0.0108
+     at Ω_coh = 10 and met it only up to Ω_coh = 9; round 8 cold Opus, item 6). It is an exact 44-fold subdivision
+     of the original 30 steps, so for Ω_coh ≤ 3 the original nodes are every 44th.
+   Index coordinates: i_γ = 0 at γ_u = 0, and γ_u(i_γ) = 10⁻³ × 2000^((i_γ − 1)/254) for i_γ in [1, 255].
+   Points: 25,856 for each of Options 3 and 1; 34,155,776 for Option 2.
+
+3. THE BRACKETING SEARCH (spec REV2 §2.7; rulebook R7.1). Spec §9.5 gives a window's width as an upper bound
+   ("≲"), so a window can be narrower than any fixed spacing. Along γ_u (all options, between consecutive nodes
+   i_γ = k and k + 1 for k = 1, …, 254, so inside spec §1.3's prior range [10⁻³, 2]) and along Ω_Tinit (Option 2),
+   on every pair of consecutive nodes that both fail the full test (a node passing only inside one of the
+   rulebook's band-edge margins counting as failing here):
+   (a) Solvability. A point is solvable if κ ≥ 0 on every pass (a point fails on the first pass on which κ < 0),
+       the fixed-point loop converges within 50 passes, and E² > 0 on a ≤ 1 (spec §2.6). If neither node is
+       solvable the pair is skipped; if only one is, 20 bisection steps on solvability alone find the last solvable
+       point x_sol between them, and (b)–(c) run from the solvable node to x_sol (if x_sol is that node itself, the
+       pair is skipped); if both are, on the whole interval.
+   (b) Five one-way conditions, evaluated on converged solutions at both ends: V3; f_dm,excur < 0.05;
+       f_dm,gross < 0.05; dρ_de/dln a > 0 at z = 0.8; dρ_de/dln a < 0 at z = 0.2 (the derivatives interpolated
+       linearly in ln a between the bracketing solver nodes). If every condition passes at one end or the other, each
+       that differs has its change point found by 20 bisection steps on its pass state (to 2⁻²⁰ of the interval
+       searched), its passing part running from its passing end to its last passing bisection point (or the
+       passing end itself if every bisection step fails), and a
+       condition that passes at both ends has the whole interval as its passing part, so two nodes failing only on
+       V2, V1's count or a margin still have their middle tested; a step that is not solvable takes the pass states
+       found at x_sol when only one node was solvable, and counts as failing the condition being bisected when both
+       were.
+   (c) If the passing parts of all five overlap, the full test (κ ≥ 0 and V1–V4, with V2 and V1's exact
+       single-crossing count) is evaluated at the middle of the overlap. A failure there ends the search on that
+       interval: a passing stretch elsewhere in the overlap, cut off by V2 or V1's count, is not looked for
+       (disclosed; round 8 cold Opus, item 18). If the overlap is a single point on one of the interval's two
+       grid nodes, no bracketed point is written, since that node is on the grid already (r11; round 14).
+   V2 is left out of (b) because it can fail on both sides of a window: near κ = 0 the tension decays from a high
+   start, and at high pump the late bump is large (round 7 sealed Gemini, item 1; 325_ARGON). Bisection and the
+   middle are taken in the fractional grid index: along γ_u, linear in ln γ_u; along Ω_Tinit, linear in Ω_Tinit.
+   (Bisecting linearly in γ_u instead would move the middle by up to Δln γ_u/8 ≈ 3.7 × 10⁻³ of a step; 312_ARGON.)
+   The rule needs no derivative and leaves no choice. Stated assumption: solvability and each of the five conditions
+   change at most once between consecutive nodes; the search is a registered rule, not a proof that no window
+   exists. Inside z < 1.863 every zero of dρ_de/dln a is a crossing from + to −, since S and P are both positive and
+   fall with ln a there, so the two derivative conditions are both necessary for V1 [algebra] (round 9 cold Opus,
+   note 16; 345_ARGON 2d). A point it finds counts for an option only when that option has no grid point (of either
+   grid) that both pipelines pass outside the rulebook's band-edge margins, or when no such grid point qualifies as
+   the evidence-fit centroid point (rulebook R7.1a). For such an option, every bracketed point either pipeline found
+   is sent to both pipelines at once: a pair both pipelines find in the same interval as its mean fractional index
+   together with its two own points, and a point one pipeline alone finds at its own index; both pipelines confirm
+   each (before the cascade, or in the centroid step's fallback), a pair puts at most one point forward, and rulebook
+   R7.1a sets when each counts, margin-limited included, the pipeline that found a point keeping its own stamped
+   result (round 10 sealed Gemini, items 1 and 8; 355_ARGON; round 11 sealed Gemini, item 1, and cold Opus, item 2;
+   363_ARGON). A margin-limited option outranks a clean option lower in the cascade (disclosed). Where either
+   pipeline's own passing set (its grids, its own bracketed points as found, and every bracketed point it passed when
+   confirming them before the cascade, inside a margin or not, before exclusions) would select under the cascade an
+   option other than the stamped one (never on a split; under this definition a difference can arise only from an
+   unresolved exclusion or a margin-limited set), the evidence test (Run 2) and the a₀ cross-check also run on each
+   such option (one or two), and the least favourable outcome across the options run decides (ii) and (vii), FAIL if
+   any of them returns FAIL on either compilation (rulebook R7.1a; spec REV2 §2.5; round 10; round 11 cold Opus,
+   item 1).
+   Revision 3 replaced r2's two "walls", which had the two derivative conditions on the wrong sides (A43; round 7
+   cold Opus, item 1) and left a stopped solve undefined (round 7 sealed Gemini, item 1).
+
+4. THE ORIGINAL GRID, RUN AND COUNTED. The grid of spec REV1 §2.7 (γ_u = 0, 0.05, …, 2.00; Ω_coh = 0, 0.1, …, 3.0;
+   31 Option 2 values of Ω_Tinit) is also solved at its nodes, with no bracketing search, in both pipelines, and
+   frozen and stamped with the refined grid (rulebook R7.1, R7.1a). Its nodes sit at fractional i_γ = 1 +
+   254 ln(γ_u/10⁻³)/ln 2000 (131.73 at γ_u = 0.05) and at i_Tinit = 44k; those at γ_u = 0 and 2.00 are also refined
+   nodes and count once. A node of it that passes counts as a grid point of the shape check (round 9 cold Opus,
+   items 1 and 13). Its outcome on its own nodes alone (which options have passing points, or none) is reported
+   beside the shape check's, saying plainly whether they differ, and decides nothing on its own. The original grid
+   had no node in any window at Ω_coh ≈ 1.3–3, where spec §9.2(e) expects survivors, and none above Ω_coh ≈ 0.2
+   [pre-run estimate; spec §9.6]; if it has a passing node there, the report says the estimate was wrong (round 11
+   cold Opus, item 10).
+
+5. COST. About a quarter of Option 2's 34,155,776 points exit on the first pass with κ < 0; the rest take about
+   0.3–1.5 ms each at rulebook R3.1's solver settings, so a few core-hours in all (about 2–11), a few minutes of
+   wall-clock time across parallel Modal CPU cores (327_ARGON; r2's "4.5 core-minutes" was wrong, A45). These are
+   estimates, not from any v2 solve. The bracketing search adds at most 20 + 5 × 20 + 1 = 121 point solves per
+   pair of nodes it bisects (each bisection step is one point solve), and it bisects only where one node alone is
+   solvable or every condition passes at one end or the other; the original grid adds about 0.1% of Option 2's
+   points; R3.2 can put the spacing in force as fine as Δ/16, the finer member of its last comparison, which
+   scales every later solve's cost by up to 2⁴ = 16 (r11; r10 and earlier said 2³ = 8, counting the halvings
+   and not the finest grid solved). The timing run times the base spacing, so rulebook R10.4's one price states
+   that factor as its upper case. The timing run (rulebook R10.2) times one point solve, never a bisection,
+   since a bisection needs
+   pass states (round 9 cold Opus, items 12 and 25; 346). The number of pairs bisected is not estimated before the
+   lock (round 10 cold Opus, item 9).
+
+6. THE SPEC REVISION. Spec revision 2 (MULTIVERSE_V2_SPEC_REV2.txt) also applies this entry: §2.7's grid, the
+   bracketing search, the original grid's counted nodes and own outcome, and the disclosures, among them that a
+   margin-limited option outranks a clean option lower in the cascade (§§1, 3) and revision 1's post-kill sentence
+   restated as reported, never deciding (round 11; round 12 cold Opus, note 4); §2.5, so that a point found by the
+   search or a node of the original grid counts for the cascade and the kill (round 7 cold Opus, item 3; round 9),
+   with the other-options rule; §9.6, the pre-run estimates (round 9 cold Opus, item 8); with the header, §0.1, §0.4,
+   §11's design-record line and Appendices B and C shared with Entry 49. Frozen and stamped with Entries 49, 50 and
+   51 (SPEC_FREEZE_v3). As of r10: REV2 r12 §2.6 locates a_turn by the three-node rule of rulebook R3.1
+   (ln a_turn − ln a = αE² + βE³ through the last three positive nodes), with linear interpolation between the
+   bracketing pair as its fallback wherever that rule's guards fail (planner 398; 419_ARGON Part 7; 420 §4; 422
+   §3(a); 424_ARGON Part 3; 427). The reason: near a turnaround E² carries a (ln a_turn − ln a)^{3/2} term, and with
+   the linear rule alone the running integrals were first order in the grid spacing there. This changes how one
+   point is solved; the grid, the bands, the cascade, the search and the kill condition are untouched. Disclosed
+   with this revision, in the manner of Entry 44 §7's pre-run estimates (433): on 2026-11-08 a planning log,
+   424_ARGON Part 4, printed an unchecked far-field κ scaling from the Bullet Cluster's registered masses; spec
+   REV2 r12 §9.4 carries the dated note and Entry 51 §5 the figures. No rule, gauge or masking choice used it.
+   As of r11: REV2 r13 §2.6 and rulebook R3.1 locate a_turn on every pass by one rule (the first pair of nodes
+   with a_k ≥ 1 that brackets the root; the three-node fit on k − 2, k − 1, k; linear interpolation where its
+   conditions fail), the clause by which a continuation line gave a new a_turn being struck, and add a registered node
+   lock: when, at pass p ≥ 12, the last six pass indices take exactly two neighbouring values k and k + 1 with at
+   least two changes (rulebook R3.1), the lower node is held and the three-node rule is applied from it out to 2Δ,
+   with conditions, a release and
+   a log; 50 passes without convergence still fails the point. The reason: the rule's branches on the two
+   sides of a node differ at order Δ^{3/2}, and on generic coupled problems that produces cycles which never
+   end, so Entry 47 §8(a)'s sentence that the iteration "cannot flip between two nodes" is withdrawn as not
+   shown (round 14's maths reader; 661_ARGON §3; 663_ARGON §4). The lock is a stabilising rule tested on
+   generic problems and no theorem about v2's iteration. This changes how one point is solved; the grid, the
+   bands, the cascade, the search and the kill condition are untouched.
+
+7. AUDIT. This entry, Entries 49 and 51, REV2's changes and the rulebook's drafts to Draft 34 r2 were read together
+   in the rulebook's closing sequence (R0.5 and R0.6 as set in Rulebook Draft 24 and kept in Draft 25:
+   rounds of general readers on one fixed brief, a maths read and an implementer read on every new text, a final
+   integration read, and a budget of four restarts, which Gregory removed on 2026-11-25, 692; Gregory, 312 and
+   374–382; the smoke test of Draft 24's R0.7 removed, Gregory 638), which began with round 7 under the earlier rule
+   of two consecutive clean rounds (rounds 7 to 23 not clean; Draft 25 was the first restart, Draft 26 the second,
+   Draft 27 the third, Draft 28 the fourth, Draft 29 the fifth, Draft 30 the sixth, Draft 31 the seventh, Draft 32
+   the eighth, Draft 33 the ninth and Draft 34 the tenth). Gregory ended the rounds after round 23 and withdrew the
+   final integration read (2026-11-27; 749, 750), before any of them is stamped: Rulebook Draft 35's R0.6 records
+   what was registered and what replaced it, and Draft 35's repairs of round 23's findings were checked by the two
+   planners on written cases and read by no fresh reader.
+
+8. UNCHANGED: Entries 1–49, apart from Entry 45 §3's "runs exactly as frozen" for the grid's spacing and extent,
+   Entry 47 D8–D10 as applied across options (§3; round 11 cold Opus, item 4), and, since r10, Entry 47 §8(a)'s
+   linear interpolation for a_turn, which becomes the fallback of the three-node rule (§6). The refinement does move
+   the point
+   stamped for (ii)'s and (vii)'s fakes, since rulebook R8.2(ii)'s centroid is taken in the index coordinates, which
+   the new spacing rescales (round 9 cold Opus, note 19); those coordinates weigh the axes by their index ranges, so
+   Option 2's centroid is set mostly by Ω_Tinit: the refinement raised i_Tinit's range 44-fold, its weight about
+   6.9-fold against i_γ (from 30/40 to 1,320/255) and about 13-fold against i_coh (disclosed; round 10 cold Opus,
+   note 25; round 11 cold Opus, note 17). The bands, the cascade's order, the kill condition, the post-kill
+   diagnostic (spec §7.3), the priors and every model equation are unchanged. v2's dial count is unchanged.
+
+------------------------------------------------------------------------------------------
+ENTRY 51 · 2026-11-17 · Gregory Mandarano (decision); planner (Claude Fable 5.2) and the GPT-6 Inspector (checks);
+checked by Argon (Gemini 4 Carbon, 642; Gemini 4 Neon, 645) · T-d1's κ̄ RATIO PART EXPLORATORY FOR ROUND 1 ·
+NOTHING RUN ON v2
+------------------------------------------------------------------------------------------
+PROPOSED, r5 (673). Not stamped. It went through Rulebook R0.6's rounds with the rulebook's drafts to Draft 34 r2 and
+spec REV2 r14; Gregory ended the rounds after round 23 (2026-11-27; Rulebook Draft 35, R0.6). r5's second
+issue (2026-11-25; round 16 reader O, items 2, 4 and 7; 690_ARGON FIX-07, FIX-09 and FIX-22; Gregory, 692) names the
+shear catalogue and what the 619 pilot read, restates the ground of the decision without a spending cap, records
+Gregory's confirmation of it, and brings §6 up to date. r5's third issue (2026-11-25; 693_ARGON D28-CHG-1 and
+D28-CHG-4) states in §1(d) that the 619 pilot generated the synthetic catalogues and R001 rebuilt the scoring only,
+and counts five commitments in §6. r5's fourth issue (2026-11-25; Gregory, 699) records in APPROVAL his own
+confirmation of the decision. r5's fifth issue (2026-11-25; round 17 reader O, items 5 and 6; 701_ARGON FIX-08 and
+FIX-20; Gregory, 704) closes every file of the 2006 release folder in §2(d) and §6, and narrows §2(b)'s hypothetical
+outcome to Option B's three radius conventions, as rulebook R7.5 has it. r5's sixth issue (2026-11-25; 705_ARGON
+D29-CHG-4; rulebook CH487) names round 17 reader O's item 5 in §6. r5's seventh issue (2026-11-25; round 18 reader O,
+items 3 and 6; 710_ARGON FIX-02 and FIX-05) dates PURPOSE's "As of this entry" and names Rulebook Draft 30 above;
+nothing else changes. r5's eighth issue (2026-11-26) names Rulebook Draft 31 above; nothing else changes. r5's ninth
+issue (2026-11-26) names Rulebook Draft 32 above; nothing else changes. r5's tenth issue (2026-11-26) names Rulebook
+Draft 33 above; nothing else changes. r5's eleventh issue (2026-11-27) names Rulebook Draft 34 above; nothing else
+changes. r5's twelfth issue (2026-11-27; Gregory, 749 and 750) records the end of the cold rounds above; nothing else
+changes. r5 (round
+15
+reader O, items 6 and 9) makes §2(b) say "either beyond 3σ", as spec §5.3 does, and closes the shear catalogue to
+every session in §2(d). r4 applies
+round 14: §6 names where this entry's commitments now stand in the rules, and §7's list is completed. r2 applied
+Argon's check (642_ARGON S6-6, S6-9): §5 discloses a far-field figure printed on 2026-11-08, and §6 completes its
+list of the places this entry lands. r3 (645_ARGON) corrects the heading's check line and adds R8.3(a) to §6.
+
+PURPOSE: Spec §5.3 registered T-d1's κ̄ ratio test as deciding: v2's plasma-to-BCG ratios of mean convergence, from
+its own κ map, against the ratios Clowe et al. 2006 state. Round 13's cold readers found that the rulebook's
+two-profile fit behind those ratios (Draft 24 R7.5(b)) was not well defined (BLOCKING; two readers independently;
+thread 396). The repair was pursued from 420 to 635 and did not produce a qualified deciding comparison without a
+further qualification programme (about 700 to 1,100 dollars by the planner's arithmetic, §1(d)) whose outcome could
+still be NO QUALIFIED DECIDER. This entry records what was found, Gregory's decision, and its consequences. As of
+this entry's date (2026-11-17) no v2 model output exists, no v2 κ map has been made and no aperture or ratio
+estimate for the Bullet Cluster is on record. One far-field figure is, and §5 discloses it.
+
+APPROVAL: Gregory, 638 ("i agree and approve everything inspector said"), on the planner's proposal (636, 637) and the
+GPT-6 Inspector's recommendation with three conditions (INSPECTOR_LETTER_2026-11-17_ON_636.txt and _ON_637.txt), all
+accepted: the change is recorded as a change; the cost of computing the reported ratios stays inside the single Round
+1 price; the T4b clause is deciding only if it clears its own pre-lock check. Correction (round 16 reader O, item 4):
+638 also recorded a "hard cap" on spending as Gregory's, which was the planner's error and was retracted in 639
+("I'll spend whatever I need to spend as long as it's making tangible progress"; no project-wide ceiling; rulebook
+R10.4), and no file then recorded that this decision stood on the corrected rule. Gregory confirmed it on 2026-11-25
+(692), in words the GPT-6 Inspector drafted and he sent: "Decision 2: Stands. We already decided this. I am not
+spending $700–$1,100 on additional Bullet Cluster qualification work. Correcting your misunderstanding of my spending
+policy did not reverse my decision to make the ratio test exploratory." He confirmed it again in his own words on
+2026-11-25 (699). The ground is the one PURPOSE now states, not
+a spending cap.
+
+1. WHAT WAS FOUND (each from the thread; nothing here is a v2 value).
+   (a) The two-profile fit does not fix its own answer. Adding a constant to one profile and removing it from the
+       other leaves the fitted map unchanged and moves the two BCG means in opposite directions, so the ratios
+       depend on a choice the paper does not state (396; 401; 420 Part 3 §§3a, 5). Draft 24's form also moved the
+       ratio by up to 0.02 with the order of its sweeps (440).
+   (b) A single-objective common-region form removed the order dependence (436_ARGON §6.2; 440), but on a sealed
+       synthetic suite every eligible form missed the accuracy mark fixed in advance, 0.002 in the ratio: the lead
+       form reached 0.00306 unmasked and 0.00250 masked (442_ARGON; 444). On the same tests the fit absorbed 5 to
+       35% of the plasma signal into the peaks, an effect larger than the differences between forms (444).
+   (c) The paper gives too little of its own procedure to reproduce its operator, and its journal ratio errors are
+       not derivable from its Table 2 (470). An email to its first author (2026-11-09; 456, 461) has no reply on
+       record.
+   (d) The alternative, a forward comparison through the 2006 released shear catalogue (464 onward; design 518, not
+       frozen), reached a full-size pilot of its scoring on simulated skies (619; 2.00 dollars) and an independent
+       rebuild of that scoring (R001). Qualifying it as a deciding test was priced at 146.51 to 267.40 dollars for
+       the next stage (635_ARGON, not authorised) plus the paired comparison of 518's K5(ii), 10,000 draws at 2,500
+       rotations each: by the planner's arithmetic at the pilot's rates about 700 to 1,100 dollars in all, with NO
+       QUALIFIED DECIDER a possible ending (636). No data value, row, galaxy position, mask, weight or redshift of the
+       released shear catalogue was read: the 619 pilot generated purely synthetic catalogues (Mode D) from the survey
+       footprints and densities published in Clowe et al. 2006, 1e0657.release1.README and the WCS/grid header cards
+       of 1e0657.release1.kappa.fits (recorded earlier in 451_ARGON and 518_ARGON with zero pixels read), and R001
+       independently rebuilt only the scoring stage from 619's raw synthetic outputs.
+
+2. THE DECISION. For Round 1, T-d1's κ̄ ratio part is EXPLORATORY.
+   (a) Both pipelines still compute the ratios, from the full 3D AQUAL solve of spec §5.3, in the one form the
+       rulebook states (R7.5(b)), for Option B and for the halved and doubled radii and Option A as before.
+   (b) They are reported beside the registered lines, built by the unchanged 2σ and 3σ rule on the version of
+       record's errors (Gregory, 430; Entry 49 r12): within 2σ, main ≤ 0.32 and subcluster ≤ 0.34; either beyond 3σ
+       (main > 0.41 or subcluster > 0.46), as spec §5.3 has it. Option B's ratios under the three radius conventions
+       at the free-route median are reported with the outcome each would have returned had the part been deciding
+       (Option A and other reported-beside ratios as numbers only; rulebook R7.5), and with the limits of §1(a)–(c).
+       The ratios return no PASS, TENSION or FAIL to D8(iii).
+   (c) T-d1's deciding part is the T4b clause, unchanged (Entry 48 §1; Entry 49 §3a), subject to its own pre-lock
+       check. If the clause is itself EXPLORATORY after that check, T-d1 has no deciding part and is reported so.
+   (d) The forward comparison through the Clowe et al. 2006 Release 1 release (local folder D:\v2 Model
+   Discussion\clowe_release_2006\, including 1e0657.release1.shear.dat, 388,943 B, SHA-256
+   4a3cabbcee64fd6dbeff480fc261bdb76de571f01cc55171b06f894950a2d567, 1e0657.release1.kappa.fits and
+   1e0657_central_gasmass_mod.fits) is not part of Round 1. No file in that folder is opened from here on by any
+   session of this project (prior header-only read of README and kappa.fits WCS cards recorded in §1(d); enforced by
+   R1.5 deny lists and R1.6(b)/R0.6(a) scans on both pipelines and audited sealed readers, and resting on each
+   session's standing fence and logged record for unaudited sessions: planners, Primary Multiverse Code, Inspector,
+   unsealed web readers; the paper states that limit). It may be registered later as a new test, with its own entry,
+   before
+   any of its data is read.
+
+3. WHAT THIS IS UNDER THE RULES. Spec §6.7 and Rulebook R8.0 already provide that a deciding test, or one part of
+   T-d1, that cannot be shown fit to decide before the lock is registered EXPLORATORY in advance (Entry 32;
+   Entry 49 §1e). They were written for a failed power check or thin data. Here the part would pass its registered
+   power check by construction (its fixed rival lies more than 11σ above the measured ratios on the version of
+   record's errors, 425; more than 5.6σ on the preprint's, Rulebook Draft 24 R8.2); what could not be established is
+   that v2's map and the paper's measurement are being compared by the
+   same operator. This entry therefore EXTENDS remedy 3 of R8.0 to a comparison that cannot be qualified, and is a
+   change to spec §5.3 and §6.7, recorded under Rulebook R0.3 before the lock.
+
+4. WHAT IT COSTS, STATED PLAINLY.
+   (a) Spec §5.3 itself says the T4b clause "can't fail on design data" and "can't separate v2 from ΛCDM", and that
+       "the κ̄ ratio is T-d1's discriminating part". With that part EXPLORATORY, T-d1 cannot sink v2 in Round 1,
+       and on design data its outcome will be the strict table's INCONCLUSIVE.
+   (b) The deciding tests that are live on design data fall from five to four: the shape check, the evidence sink
+       line, T-e and the a₀ cross-check (Rulebook R11.2).
+   (c) The SPARC test's disclosed escape, a large R_core (Rulebook R7.3(e); Gregory 294), was guarded in part by
+       T-d1's ratios. That guard is now a reported number, not a sinking one. T-e and the a₀ cross-check still
+       test the fitted values.
+   (d) The Bullet Cluster is the best-known observational challenge to models of this kind. A reader is entitled to
+       weigh a Round 1 survival accordingly, and the paper says so in its summary.
+
+5. WHAT IT DOES NOT DO. It is symmetric: v2 cannot claim a pass on the Bullet Cluster either. It was decided before
+   any v2 output existed and without reference to what v2 predicts (Rulebook R8.6: no v2 prediction for the Bullet
+   Cluster is computed before the lock). One figure has to be disclosed beside that statement. On 2026-11-08 a
+   planning log (424_ARGON Part 4) printed an unchecked back-of-envelope far-field κ scaling from spec §5.3(c)'s
+   masses at a₀ = 1.2 × 10⁻¹⁰ m s⁻²: about 0.0014 at 4,500 kpc and 0.003 to 0.005 at 1,400 to 1,980 kpc, with the
+   size of the shift a uniform offset of that order would give the paper's ratios (about 0.001 at most). It used no
+   fitted v2 value, gave no aperture mean and no ratio for v2, and entered no rule and not this decision. It is
+   recorded because Rulebook R8.6 was written to prevent even that (433; spec REV2 r12 §9.4).
+   This entry changes no pass line, no data, no model equation and no other test.
+   The record of 420–635 is kept in full and published with the paper as part of the method's history.
+
+6. WHERE IT LANDS. Spec REV2 r12: §5.3 (T-d1's heading, lines, verdict and disclosure; the convention flag of
+   (c); T-d2's power sentence), §6.7, §7.2 (iii), §9.4's dated note, §0.1, §0.4, §11's design-record line and
+   Appendices B and C. Rulebook Draft 25: R7.5, the outcome maps (which stand in R8.1), R8.2(iii) and its power
+   paragraph,
+   R8.3(a),
+   R9.2, R11.2, R3.5(b), R7.3(e) [CH272]. Entry 49 §1(e) stands as written; this entry adds the designation by
+   decision beside its designation by a failed check. As of r4 and r5 (round 14 reader O, item 1; round 15 reader O,
+   items 6 and 9; round 16 reader O, items 2 and 7, in r5's second issue; round 17 reader O, item 5, in r5's fifth
+   issue), five commitments made above stand in the
+   rules themselves and not in this entry alone: the Clowe et al. 2006 Release 1 folder (D:\v2 Model
+   Discussion\clowe_release_2006\, including 1e0657.release1.shear.dat, 1e0657.release1.kappa.fits and
+   1e0657_central_gasmass_mod.fits) is closed to every session, and a comparison through it may be registered only by
+   a new entry before any of its data is read (§2(d);
+   Rulebook Draft 27 R7.5 [CH413], Draft 28 R1.6(b) [CH443], Draft 29 [CH473]; spec REV2 r14 §5.3); §4(d)'s summary
+   disclosure stands
+   in R11.2 [CH411]; the outcome a ratio would have returned is never worded
+   as support for or against v2 (§5's symmetry; R11.1); and the record of 420–635 is published (§5; R11.3).
+
+7. UNCHANGED: Entries 1–50, apart from Entry 47 D8 and D13 as applied to T-d1's κ̄ ratio part (now reported, not
+   deciding) and Entries 32–33's consequence as extended in §3; and, as r4 adds for completeness, the four
+   places where an earlier entry speaks of the ratio part as deciding or as power-checked, each of which is
+   read with this entry: Entry 48 §1(e) (T-d1's verdict combining both parts), Entry 48 §1(f) (the ratio as
+   the discriminating part that cannot go INCONCLUSIVE), Entry 48 §3 (both parts' power check before the
+   lock) and Entry 49 §4 (the ratio test's pre-lock rival). v2's dial count is unchanged.
