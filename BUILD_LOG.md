@@ -189,3 +189,37 @@ Builder: Claude Code (claude-opus-5-5). Sources (read-only): D:\Argon_Code\Ropew
 - 2026-11-24T23:58:00-05:00 Committed the two .ots only: ec8b25c "Upgraded proofs: v2 design log e48 and SPEC_FREEZE_v2 (Bitcoin block 974808)". Plain push: 91edfc4..ec8b25c.
 - 2026-11-24T23:58:00-05:00 Remote check (a fresh clone outside the clone), all PASS: HEAD ec8b25c; both pushed proofs identical to the work copies, digests match their manifests, Bitcoin block 974808; sha256sum -c passes MULTIVERSE_V2_SPEC_FREEZE_v2.sha256 (both lines) and MULTIVERSE_V2_DESIGN_LOG_e48.sha256; the diff from 91edfc4 is the two .ots only.
 - 2026-11-24T23:58:00-05:00 Drive (MULTIVERSE_REPORTS/V2_MODEL): the 440 B pending MULTIVERSE_V2_SPEC_FREEZE_v2.sha256.ots was renamed MULTIVERSE_V2_SPEC_FREEZE_v2_PENDING_SUPERSEDED.sha256.ots (identical to the backup), and the upgraded proof was written as a new file under the original name (1,511 B, 90a5ef0a...164e, hash checked). Nothing was overwritten. The e48 proof was never on Drive. Nothing was written into MULTIVERSE_V2_DISCUSSION. This log entry is pushed as one more commit.
+
+## V2 design records: Entries 49-51 and spec revision 2 (SPEC_FREEZE_v3)
+- 2026-11-28T18:19:14-05:00 Gregory's records push (records only: no computation, no GitHub release, no Zenodo version; no frozen file's bytes changed). The STILL OPEN item "Entries 49, 50 and 51 and spec REV2: appending and stamping (SPEC_FREEZE_v3)", released once Draft 35 was agreed by both planners (r4).
+- 2026-11-28T18:19:14-05:00 Fetched by name, read-only, from Drive MULTIVERSE_REPORTS/V2_MODEL/MULTIVERSE_V2_DISCUSSION into D:\Multiverse_V2\00_design\_incoming_2026-11-28\. All match the push's bytes and SHA-256:
+  - MULTIVERSE_V2_SPEC_REV2_r14.txt 136,208 B b3c7fee0fad8e7397b16215bd51072b0ab3ab30d23ad06dd180451a1ea2144a8
+  - ENTRY49_PROPOSED_r19.txt 46,442 B 01702aa5aac68463479d379e7155da9e6a6add2b1caa499b94cd314d800cc448
+  - ENTRY50_PROPOSED_r12.txt 22,880 B 52e653ba5f25a323bfe34350824b0d2bf227fec787c0e15b0dd2dd33cc3a0a78
+  - ENTRY51_PROPOSED_r5.txt 14,315 B 4a87c9d684d586784a4abdbc4e84b58bbd213e5dd39b37032de506d095721920
+- 2026-11-28T18:19:14-05:00 Checks before any change, all PASS: the log is 176,283 B, 932247f1...0978e (e48), its last entry Entry 48; each entry file is UTF-8, LF, no BOM, one final newline, dashed line and ENTRY header first.
+- 2026-11-28T18:19:14-05:00 Entries 49, 50 and 51 appended in order, each as one blank line then the file exactly. All checks PASS: the first 176,283 B still hash to e48; each appended block hashes to its entry file.
+
+  | Entry | Bytes | Lines (header) | L_n | e_n |
+  |:--|:--|:--|--:|:--|
+  | 49 | 176,285-222,726 | 1911-2356 (1912) | 222,726 | 0602a08445c79546c071f80b546387f75934a16dfa13f09c16d400672ccfe5cb |
+  | 50 | 222,728-245,607 | 2358-2578 (2359) | 245,607 | 974a89eaef7a472dadbf17c344aef86d299ebb7564d9095edbc3d38f90db35d5 |
+  | 51 | 245,609-259,923 | 2580-2731 (2581) | 259,923 | a165d690294d78e084d0af04319b79489cb14bc16bb62c3918f819aca695ca5b |
+
+- 2026-11-28T18:19:14-05:00 MULTIVERSE_V2_SPEC_REV2.txt is a byte copy of MULTIVERSE_V2_SPEC_REV2_r14.txt (136,208 B, b3c7fee0...2144a8). MULTIVERSE_V2_SPEC_FREEZE_v3.sha256 (37cadcbf1a87a413338af941113445fba7206f1194b17adb9c79e0535dae1915) has the same format and line order as v1 and v2. sha256sum -c passes both lines:
+  - `b3c7fee0fad8e7397b16215bd51072b0ab3ab30d23ad06dd180451a1ea2144a8  MULTIVERSE_V2_SPEC_REV2.txt`
+  - `a165d690294d78e084d0af04319b79489cb14bc16bb62c3918f819aca695ca5b  MULTIVERSE_V2_DESIGN_LOG.txt`
+- 2026-11-28T18:19:14-05:00 Stamped with OpenTimestamps (opentimestamps-client 0.8.0). Bob and catallaxy at a minimum of 2 attestations failed (bob's TLS certificate still expired), as did adding alice (TLS handshake failure) and finney (certificate expired); no file was written by either try. Stamped with bob and catallaxy at a minimum of 1: each proof carries catallaxy's pending attestation, and its digest equals the SHA-256 of its manifest. Certificate checks were never turned off.
+
+  | Proof | Size | SHA-256 | Bitcoin block |
+  |:--|--:|:--|:--|
+  | e49 | 304 B | e07d941b11427083deea24d202f7268e5f05dcfa7bfc9e53b65c324b95efefea | pending |
+  | e50 | 304 B | 6796ff7074c1c8d77613e5a6fe6c06955e836b2314d20ad931d30d40b9e24f6b | pending |
+  | e51 | 304 B | 8c261a6a9eeec815e847cc3e95b4a2a2cd423eb48821ecc9bae83c26e8d09a2d | pending |
+  | SPEC_FREEZE_v3 | 304 B | b5afa6eb04f458ce66739a4367a42beaff0cd9b40e0d22e4d0d3a2d3c46eb280 | pending |
+
+- 2026-11-28T18:19:14-05:00 SPEC_FREEZE_v2's log line now covers the log as it stood at Entry 48, so plain sha256sum -c reports its spec line OK and its log line FAILED, as v1 has since Entry 48; expected for an append-only log. Check its log line against `head -c 176283 MULTIVERSE_V2_DESIGN_LOG.txt`. The README says the same, and its v2 row now reads "176,283 (log prefix) and 97,499 (spec in full)".
+- 2026-11-28T18:19:14-05:00 Clone: git pull --ff-only (already up to date at 8f33a68); the repo's log (176,283 B) is an exact prefix of the new log. Copied in the log, MULTIVERSE_V2_SPEC_REV2.txt, the e49, e50 and e51 .sha256 and .ots, and the SPEC_FREEZE_v3 .sha256 and .ots. README: the v2_design description, the eN row (e49 to e51), the v2 row and a new v3 row, and the paragraph below the table.
+- 2026-11-28T18:19:14-05:00 Committed README.md and those 10 v2_design files: 4dbcfd6 "v2 design log Entries 49-51, spec revision 2 (SPEC_FREEZE_v3), stamps; README log table". Plain push: 8f33a68..4dbcfd6.
+- 2026-11-28T18:19:14-05:00 Remote check (a fresh clone outside the clone), all PASS: HEAD 4dbcfd6; the 10 pushed v2_design files, the unchanged specs and v1 and v2 freeze manifests, and README.md match by SHA-256; sha256sum -c passes MULTIVERSE_V2_SPEC_FREEZE_v3.sha256 and MULTIVERSE_V2_DESIGN_LOG_e51.sha256; every e42-e51 manifest passes on its prefix; v1 and v2 pass with their specs in full and their log lines on their prefixes. No rulebook draft is in the repo.
+- 2026-11-28T18:19:14-05:00 Drive (MULTIVERSE_REPORTS/V2_MODEL): new files MULTIVERSE_V2_SPEC_REV2.txt, MULTIVERSE_V2_SPEC_FREEZE_v3.sha256 and .ots, and MULTIVERSE_V2_STAMP_REPORT_e49_e51_FREEZE_v3_2026-11-28.txt, each matching 00_design by SHA-256. MULTIVERSE_V2_DESIGN_LOG.txt refreshed under the same name, as in earlier pushes (the copy there was the e48 log, an exact prefix): 259,923 B, hash equal to e51. Nothing was written into MULTIVERSE_V2_DISCUSSION. D:\Argon_Code\Ropewalk untouched. This log entry is pushed as one more commit.
