@@ -1,0 +1,138 @@
+ROUND1_RESULTS_DIGEST · MULTIVERSE v2 Round 1 · both pipelines side by side · Primary Multiverse Code · 2026-12-03
+Bookkeeping from the stamped archive (repository v2_design/round1/, R113_ROUND1_ARCHIVE.sha256 7ed465ea, commit 1bb14c3); no new
+computation except percentiles and counts over frozen files (scripts r71_grid_counts.py, digest_numbers.py beside this file).
+Each number is followed by [file@first 8 hex of its SHA-256]. P = primary (Neon), R = rebuild (Astra).
+VERDICT (r9_compare_verdict.py, locked): Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.
+
+1. R7.1 SHAPE CHECK, per option (spacing_div 1)
+  Option 1
+    P: grid 27065 points (refined 25856 + added 1209 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 0, E2 10975, conv 72;
+       V1 fail 12293, V2 fail 2243, V3 fail 7383, V4_excur fail 16018, V4_gross fail 16018 (of converged); rows with any R9.2 margin flag 93;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 1271 nodes, 0 passing -> the original grid's own outcome: FAIL [exchange/r71_grid_opt1.csv (primary exchange; frozen in ROUND1_FREEZE_primary_R7.1)@dff16418]
+    R: grid 27065 points (refined 25856 + added 1209 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 0, E2 10975, conv 72;
+       V1 fail 12293, V2 fail 2243, V3 fail 7383, V4_excur fail 16018, V4_gross fail 16018 (of converged); rows with any R9.2 margin flag 93;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 1271 nodes, 0 passing -> the original grid's own outcome: FAIL [rebuild_freeze/R7.1_a2_part7/r71_grid_opt1_a2.csv@13656be4]
+    P solver log: n_converged 16018, n_not_converged 72, n_non_finite 0, kappa<0 on pass 1 0, later 0, E2<=0 10975; locks taken (shape) 18, releases 0,
+      locks (evidence) 0, releases 0; bracketing pairs searched 25654, skipped 25654, failed mid 0, found 0 [primary_freeze/logs/r71_shape_check_log.json@6e9e66dc]
+    R bracketing: r71_bracketed_opt1_a2.csv holds its header only, 0 pairs found [rebuild_freeze/R7.1_a2_part7/r71_bracketed_opt1_a2.csv@a75cba9d]; the rebuild's searched/skipped and lock counts are in its
+      run logs (r71_run_opt1.jsonl.gz), not in a frozen summary file.
+    Passing points: 0 in both (P results/r71/r71_passing_detail_opt1.json = [] [primary_freeze/results/r71/r71_passing_detail_opt1.json@a5338d95]).
+  Option 2
+    P: grid 34193255 points (refined 34155776 + added 37479 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 6586440, E2 13856238, conv 41944;
+       V1 fail 9106810, V2 fail 3202907, V3 fail 5794108, V4_excur fail 13221829, V4_gross fail 13112039 (of converged); rows with any R9.2 margin flag 118280;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 39401 nodes, 0 passing -> the original grid's own outcome: FAIL [exchange/r71_grid_opt2.csv (primary exchange; frozen in ROUND1_FREEZE_primary_R7.1)@0d3e4b4f]
+    R: grid 34193255 points (refined 34155776 + added 37479 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 6586440, E2 13856238, conv 41944;
+       V1 fail 9106810, V2 fail 3202907, V3 fail 5794108, V4_excur fail 13221829, V4_gross fail 13112039 (of converged); rows with any R9.2 margin flag 118280;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 39401 nodes, 0 passing -> the original grid's own outcome: FAIL [rebuild_freeze/R7.1_a2_part7/r71_grid_opt2_a2.csv@ae5cd3ca]
+    P solver log: n_converged 13708633, n_not_converged 41944, n_non_finite 0, kappa<0 on pass 1 6586440, later 0, E2<=0 13856238; locks taken (shape) 9868, releases 0,
+      locks (evidence) 10, releases 0; bracketing pairs searched 68018854, skipped 68018854, failed mid 0, found 0 [primary_freeze/logs/r71_shape_check_log.json@6e9e66dc]
+    R bracketing: r71_bracketed_opt2_a2.csv holds its header only, 0 pairs found [rebuild_freeze/R7.1_a2_part7/r71_bracketed_opt2_a2.csv@a75cba9d]; the rebuild's searched/skipped and lock counts are in its
+      run logs (r71_run_opt2.jsonl.gz), not in a frozen summary file.
+    Passing points: 0 in both (P results/r71/r71_passing_detail_opt2.json = [] [primary_freeze/results/r71/r71_passing_detail_opt2.json@a5338d95]).
+  Option 3
+    P: grid 27065 points (refined 25856 + added 1209 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 0, E2 11998, conv 17;
+       V1 fail 7393, V2 fail 4122, V3 fail 7086, V4_excur fail 15050, V4_gross fail 15050 (of converged); rows with any R9.2 margin flag 103;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 1271 nodes, 0 passing -> the original grid's own outcome: FAIL [exchange/r71_grid_opt3.csv (primary exchange; frozen in ROUND1_FREEZE_primary_R7.1)@89552c50]
+    R: grid 27065 points (refined 25856 + added 1209 by grid_type 0/1); pass_full 1: 0; solvability fails: kappa 0, E2 11998, conv 17;
+       V1 fail 7393, V2 fail 4122, V3 fail 7086, V4_excur fail 15050, V4_gross fail 15050 (of converged); rows with any R9.2 margin flag 103;
+       ORIGINAL grid (rows with orig_i_gamma >= 0): 1271 nodes, 0 passing -> the original grid's own outcome: FAIL [rebuild_freeze/R7.1_a2_part7/r71_grid_opt3_a2.csv@1aaa277c]
+    P solver log: n_converged 15050, n_not_converged 17, n_non_finite 0, kappa<0 on pass 1 0, later 0, E2<=0 11998; locks taken (shape) 0, releases 0,
+      locks (evidence) 0, releases 0; bracketing pairs searched 25654, skipped 25654, failed mid 0, found 0 [primary_freeze/logs/r71_shape_check_log.json@6e9e66dc]
+    R bracketing: r71_bracketed_opt3_a2.csv holds its header only, 0 pairs found [rebuild_freeze/R7.1_a2_part7/r71_bracketed_opt3_a2.csv@a75cba9d]; the rebuild's searched/skipped and lock counts are in its
+      run logs (r71_run_opt3.jsonl.gz), not in a frozen summary file.
+    Passing points: 0 in both (P results/r71/r71_passing_detail_opt3.json = [] [primary_freeze/results/r71/r71_passing_detail_opt3.json@a5338d95]).
+  R7.1a stamped outcome: kill, no option [r9/inputs/r71a_stamped.json@9b1fbfed]. R7.1a Stage 1 requests 0 [P logs/r71_shape_check_log.json].
+
+2. R7.3 SPARC, free-a0 route (deciding test (vi))
+  P: R_core median 927.6 kpc, 16/84 840.2/980.8, 2.5/97.5 740.1/997.0; a0 median 1.2047e-10, 16/84 1.1957e-10/1.2137e-10, 2.5/97.5 1.1870e-10/1.2223e-10 m s^-2 [primary_freeze/results/r73/pools/sparc_free.npz@853b6e9f, 44283 samples]
+     R_core >= 900 kpc: 0.639 of samples; >= 990 kpc: 0.087; the densest of 40 ln R_core bins on [10, 1000] kpc is the top one (ratio 1.00)
+  R: R_core median 927.1 kpc, 16/84 838.1/979.9, 2.5/97.5 740.9/997.0; a0 median 1.2047e-10, 16/84 1.1957e-10/1.2139e-10, 2.5/97.5 1.1868e-10/1.2226e-10 m s^-2 [rebuild_freeze/R7.3_free/free/equal_weight_20261126_20261127_20261128.npz@1615b9de, 70617 samples]
+     R_core >= 900 kpc: 0.636 of samples; >= 990 kpc: 0.081; the densest of 40 ln R_core bins on [10, 1000] kpc is the top one (ratio 1.00)
+  PRIOR EDGE: in both pipelines R_core's posterior presses on the prior's upper edge (log-uniform [10, 1000] kpc, spec §1.3): its
+  density is highest in the top bin and its 97.5th percentile is 997 kpc. Spec §6.6's boundary rule (the rulebook has no R6.6; the
+  rule is spec REV2 §6.6) covers a marginal with density at its LOWER edge, reported as a one-sided 95% upper limit, and names γ_u and
+  k; it says nothing of an upper edge, so neither pipeline applied any boundary treatment to R_core, and no verdict depends on
+  R_core's interval (G3 uses the posterior median). The median, 927.6 kpc, is therefore partly set by the prior's edge; a one-sided
+  statement would be R_core > 740 kpc (2.5th percentile) in both. R6.5's rcore_double box moves the median to 3873 kpc and keeps PASS [primary_freeze/results/r73/r73_summary.json@e93ad80e].
+  Held-out median reduced chi^2 (87 galaxies, at the posterior median): P 10.051570 [r73_summary.json], R 10.052243 [r9_summary_rebuild.json rebuild_freeze/r9_summary_rebuild.json@b06afa92];
+     B_RAR (the RAR benchmark's held-out median) P 9.170192, R 9.170192.
+  G3 (median of Delta_g = chi2_red,g(v2) - chi2_red,g(RAR), 95% bootstrap interval): P median 0.08693, [0.04193, 0.36746]; R median 0.08724, [0.04206, 0.36889].
+  The line (R7.3(e)): 'PASS if U95 <= 0.25 B_RAR; FAIL if L95 > B_RAR; TENSION otherwise.' 0.25 B_RAR = 2.2925; U95 0.3675 (P) and 0.3689 (R) are
+  below it: PASS in both. R7.3(e)'s disclosure: the FAIL line is effectively out of v2's reach on design data, a0 being free.
+  Outer-curve creep (R7.3(f), reported, never deciding):
+     P r [20,30)  n 111  delta_RAR median 0.0033  delta_obs median 0.0406  z median 0.997
+     P r [30,40)  n  60  delta_RAR median 0.0028  delta_obs median 0.0320  z median 0.580
+     P r [40,50)  n  32  delta_RAR median 0.0024  delta_obs median 0.0102  z median 0.476
+     P r >=50     n  24  delta_RAR median 0.0022  delta_obs median -0.0245  z median -1.501
+     P outer quarter (r >= 0.75 r_max), per-galaxy medians of delta_obs: {"n_galaxies": 27, "median": 0.06923005762764564, "q25": -0.0102837214669212, "q75": 0.13596918774098998}
+     R bin 0  n 111  delta_RAR 16/50/84 0.0025/0.0033/0.0055  delta_obs -0.1522/0.0406/0.1400 [R7.3_free/galaxies.json rebuild_freeze/R7.3_free/galaxies.json@4bf9d907]
+     R bin 1  n  60  delta_RAR 16/50/84 0.0018/0.0028/0.0041  delta_obs -0.0866/0.0320/0.1492 [R7.3_free/galaxies.json rebuild_freeze/R7.3_free/galaxies.json@4bf9d907]
+     R bin 2  n  32  delta_RAR 16/50/84 0.0021/0.0024/0.0027  delta_obs -0.0781/0.0102/0.1258 [R7.3_free/galaxies.json rebuild_freeze/R7.3_free/galaxies.json@4bf9d907]
+     R bin 3  n  24  delta_RAR 16/50/84 0.0021/0.0022/0.0029  delta_obs -0.1067/-0.0245/0.0088 [R7.3_free/galaxies.json rebuild_freeze/R7.3_free/galaxies.json@4bf9d907]
+     R outer (r >= 0.75 r_max) median and IQR: [{"gal_idx": 42, "median": 0.14475935680174543}, {"gal_idx": 46, "median": 0.1127889723123272}, {"gal_idx": 48, "median": -0.009834690537917683}, {"gal_idx": 50, "median": 0.11717525017524275}, {"gal_idx": 52, "median": 0.06923796367328018}, {"gal_idx": 54, "median": 0.10986555707748966}, {"gal_idx": 56, "median": 0.06116953902497766}, {"gal_idx": 58, "median": 0.1406443652618321}, {"gal_idx": 72, "median": 0.05643841033740644}, {"gal_idx": 74, "median": 0.06969496533667266}, {"gal_idx": 82, "median": 0.17673788887198924}, {"gal_idx": 86, "median": -0.15067541602522055}, {"gal_idx": 88, "median": 0.1559870072017436}, {"gal_idx": 90, "median": -0.040781574206574106}, {"gal_idx": 92, "median": 0.13131083164325985}, {"gal_idx": 102, "median": 0.306804761563091}, {"gal_idx": 108, "median": -0.011443813316320864}, {"gal_idx": 110, "median": -0.10363542040797764}, {"gal_idx": 112, "median": 0.019854959508188316}, {"gal_idx": 120, "median": 0.06753110903676608}, {"gal_idx": 124, "median": 0.44358294143453053}, {"gal_idx": 132, "median": 0.1050961230861634}, {"gal_idx": 136, "median": -0.2089096331160405}, {"gal_idx": 160, "median": -0.07876355873784933}, {"gal_idx": 162, "median": 0.2349795630267581}, {"gal_idx": 166, "median": 0.018903856598614408}, {"gal_idx": 170, "median": -0.010717865700652937}], [-0.01027627811928531, 0.06923796367328018, 0.13597759845254598]
+  Sensitivity boxes (R6.5, primary r73_summary): sparc_box_rcore_half median R_core 315.1, a0 1.1914e-10, U95 0.0226 -> PASS; sparc_box_rcore_double median R_core 3872.7, a0 1.2051e-10, U95 0.3832 -> PASS; sparc_box_a0_half median R_core 927.7, a0 1.2046e-10, U95 0.3641 -> PASS; sparc_box_a0_double median R_core 930.2, a0 1.2046e-10, U95 0.3659 -> PASS
+
+3. R7.6 T-e, NGC 1052-DF2 (deciding test (iv))
+  M_pred(<2.7 kpc): P 6.4997e+08, R 6.4448e+08 M_sun; M_pred(<3.1 kpc): P 7.7188e+08, R 7.6665e+08 [primary_freeze/results/r76/r76_summary.json@58e7d3f6; rebuild_freeze/R7.6/te.json@6806ba84]
+  Lines (spec REV2 §5.4, lines 830-831): PASS if M_pred(<2.7) <= 2.9e8 and M_pred(<3.1) < 3.2e8; FAIL if M_pred(<2.7) > 3.7e8;
+  otherwise TENSION. Both pipelines: 6.4-6.5e8 > 3.7e8 -> FAIL, at the free-route SPARC median (R_core 927.6 kpc, a0 1.2047e-10).
+  P checks: R3.5(b) resolution h 0.3 vs 0.15 kpc max rel diff 4.48e-04; R3.5(c) box L 600 vs 1200 0.0061 (missed), then 1200 vs 2400 9.03e-04 (met,
+     adopted L 1200 kpc, grid [214, 84, 84]); Lebedev 590 points, pair max rel diff 7.08e-06; AQUAL vs QUMOND rel diff 0.0771 (R3.5(d)); solve converged in 13
+     nonlinear iterations, rel residual 6.9e-10.
+  R checks [rebuild_freeze/R7.6/field.json@8b9ce9eb]: test b trial 0 rel ['4.69e-03', '3.22e-03'] meets True; test c trial 0 rel ['1.01e-02', '1.16e-02'] meets False; test c trial 1 rel ['1.93e-03', '2.38e-03'] meets True; quadrature upper order 59 (Lebedev), changes ['2.39e-04', '3.87e-04'], shortfall False; mesh {'doublings': 1, 'halvings': 0, 'iterations': 26, 'residual': 8.610140964986849e-09}.
+     The rebuild's frozen files hold no AQUAL-QUMOND figure for T-e.
+
+4. R7.7 T-g (deciding test (v))
+  chi2_het: P 8.9347, R 8.934664; p_het: P 0.34783764, R 0.347837642; dof 8, 9 retained regions [primary_freeze/results/r77/r77_summary.json@296b46a6; rebuild_freeze/R7.7/tg.json@7c527f9e].
+  Line: v2 PASS if p_het > 0.00270, else FAIL (the locked scripts/r77_tg.py line 52: outcome = "PASS" if p_het > 0.00270 else "FAIL").
+  WHY r77_summary's detail says "verdict": "FAIL" ("p_het = 0.347838 > 0.3173"): R7.7 runs v1's T6 code of each pipeline's own lineage
+  unchanged (R1.4), and that code scores v1's hypothesis, which predicted regional H0 heterogeneity. _ORIGINALS/v1_ropewalk/scripts/
+  local_h0_t6.py line 289: 'if n_pix >= 2 and p_het > 0.3173:' then line 290 'verdict = "FAIL"' (comment line 284: '1. FAIL: N_pix >= 2
+  and p_het > 0.3173 (< 1-sigma heterogeneity)'). v2 predicts no heterogeneity, so its registered outcome reads the same p_het the other
+  way: PASS. The rebuild's t6.json carries the same v1 verdict ('FAIL') beside its PASS [rebuild_freeze/R7.7/t6.json@94d3ec0e]. Both v1 words are v1's, not v2's.
+
+5. R7.5 T-d1 (deciding test (iii), its T4b clause) and T-d2
+  k_fail = 1 (r82_combined, R8.2) [rebuild_freeze/R9.1/prior_records/r82_combined_a3.json@0406d672].
+  Strict table (P): n_gal 1, n_gas 0, n_unres 0 -> INCONCLUSIVE; row 13 MACS J0025.4-1222, delta_d 0.708 arcmin, sigma 0.282, gal.
+  Lenient table (P): n_gal 13, n_gas 0, n_unres 3 -> PASS; unresolved: Abell 1758N, Abell 3376, ZwCl 0008.8+5215 [primary_freeze/results/r75/r75_summary.json@f84e616f].
+  R: the same assignments row for row (strict row 13 gal; lenient 13 gal, rows 4, 8 and 16 unres) [R7.5_free/maps.json t4b_assignments rebuild_freeze/R7.5_free/maps.json@07bd1329];
+     outcomes strict INCONCLUSIVE, lenient PASS, combined INCONCLUSIVE [rebuild_freeze/R7.5_free/td1.json@de94d287].
+  EXPLORATORY kappa-bar ratios (not a test result): P ratio_main null, ratio_sub null; R ratio_main 0.5575, ratio_sub 0.7500.
+  WHY THE PRIMARY HAS NONE: its R7.5 ran without --run_bullet_aqual, so scripts/r75_clusters_modal.py took the branch at line 300-307,
+  'Gregory's Decision (14): real-data Bullet Cluster AQUAL calculations (D1-D9) deferred until v2 passes F1 or F2', writing status
+  "deferred_decision_14" and null ratios [r75_summary.json bullet_aqual]. Its ACTIVITY_LOG.md (entry 2026-12-01T08:56:44Z, PUSH_primary_76)
+  says the same. The rebuild computed the ratios. R11.2 must report this difference: one pipeline deferred an EXPLORATORY
+  computation under Decision (14), the other ran it; the deciding T4b clause is identical in both.
+  T-d2 and Option A (R7.5(e), reported): R free_A_1.0_5.36 ratios ['1.6171', '1.4001']; free_B variants (cloud ratio, a0 scale): free_B_0.5_5.36 ['0.5818', '0.7900'] (hypothetical FAIL); free_B_1.0_0.0 ['0.6529', '0.8832']; free_B_1.0_5.36 ['0.5575', '0.7500'] (hypothetical FAIL); free_B_2.0_5.36 ['0.4781', '0.6203'] (hypothetical FAIL).
+     posterior share above 3 sigma: 1.0; ratio limits {"accuracy_mark": 0.002, "masked_suite_error": 0.0025, "omitted_background_term_a0": 0.0013, "plasma_absorbed_fraction": [0.05, 0.35], "unmasked_suite_error": 0.00306}. P: none (deferred, as above).
+
+6. R7.8 REPORTS (not deciding; Run 2 parts skipped on the kill path)
+  P: centroid dates and collapse not run (centroid point null); run2_compilations empty; cloud-ratio swap not run (R7.2 did not run);
+     swap outcomes NOT RUN [primary_freeze/results/r78/r78_summary.json@21ef4fd4].
+  R: risk context only: {"cluster_abundance": "no Bucket 1 cluster-count data", "growth": "untested", "planck_tau": [0.054, 0.007], "small_scale_lyman_alpha_flux_power": "untested"} [rebuild_freeze/R7.8/reports.json@5ed13e79].
+
+7. R8 POWER, FALSE-SINK AND RECOVERY (stage A2 fakes, the deciding tests that ran)
+  Combined pass flags (r82_combined_a3, both pipelines' scoring combined) [rebuild_freeze/R9.1/prior_records/r82_combined_a3.json@0406d672]:
+     (iii) T-d1 T4b: k_fail 1; power pass [True, True, True, True, True, True, True, True, True, True, False, False, False, False, False, False, False]; false-sink pass [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True] (17 entries each)
+     (iv) T-e (DF2): power pass True | (v) T-g: power True, false-sink True | (vi) SPARC: power True, false-sink True, recovery True
+  The numeric rates and recovery counts (R8.6's rates and tables_2x2) are inside the sealed r86_fake_results_sealed_A2_<w>.json.enc
+  files (P 85aa4991..., R 71953ef7...). Opening them needs R8.5's private key, which is outside Code's fences; they are not in this
+  digest. (ii) evidence and (vii) a0 cross-check: not run on the kill path.
+
+8. R7.9 POST-KILL DIAGNOSTIC (both pipelines; non-deciding)
+  pantheon: P ln Z -716.550, sigma 0.263, seeds [20261106, 20261107, 20261108]; best chi2 1397.7197 (min over seeds); pool 67656; passing 0 (share 0) [primary_freeze/results/r79/r79_summary.json@cbb7664b]
+  pantheon: R ln Z -716.775, sigma 0.170, seeds [20261126, 20261127, 20261128]; best chi2 1397.6949 (-2 max logl over its seed posteriors); pool 109953 (N_eff 29621); passing 0 (share 0) [rebuild_freeze/R7.9/postkill.json@8890d3c0; rebuild_freeze/R7.9/pantheon/equal_weight_20261126_20261127_20261128.npz@83d57898]
+  dovekie: P ln Z -839.329, sigma 0.283, seeds [20261106, 20261107, 20261108]; best chi2 1641.1217 (min over seeds); pool 70929; passing 0 (share 0) [primary_freeze/results/r79/r79_summary.json@cbb7664b]
+  dovekie: R ln Z -838.638, sigma 0.151, seeds [20261126, 20261127, 20261128]; best chi2 1641.1475 (-2 max logl over its seed posteriors); pool 110952 (N_eff 29405); passing 0 (share 0) [rebuild_freeze/R7.9/postkill.json@8890d3c0; rebuild_freeze/R7.9/dovekie/equal_weight_20261126_20261127_20261128.npz@dcbe0f38]
+  (R7.9 is not compared under R9.2; the two pipelines' ln Z differ by up to 0.7, larger than their sigmas, reported as found.)
+
+9. R9 TABLE (r9_verdict.json@60608a55): all seven deciding words identical; every compared number within its R9.2 tolerance;
+  sparc          held_out_median    P 10.0516      R 10.0522      diff -0.000673563 tol 0.05       within
+  sparc          g3_l95             P 0.0419282    R 0.0420595    diff -0.000131272 tol 0.45851    within
+  sparc          g3_u95             P 0.367462     R 0.368888     diff -0.00142582 tol 0.45851    within
+  td1            ratio_main         P null         R 0.557545     diff null        tol null       EXPLORATORY
+  td1            ratio_sub          P null         R 0.75001      diff null        tol null       EXPLORATORY
+  te             m_pred_2p7         P 6.49974e+08  R 6.44475e+08  diff 5.49852e+06 tol 1.29445e+07 within
+  te             m_pred_3p1         P 7.7188e+08   R 7.66645e+08  diff 5.23448e+06 tol 1.53852e+07 within
+  tg             chi2_het           P 8.9347       R 8.93466      diff 3.64583e-05 tol 0.05       within
+  tg             p_het              P 0.347838     R 0.347838     diff -2.28823e-09 tol 0.01       within
