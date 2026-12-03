@@ -87,4 +87,4 @@ The Mandarano Model, version 2: a pre-registered two-pipeline test on design dat
 - Paper: [`paper/MULTIVERSE_V2_PAPER.pdf`](paper/MULTIVERSE_V2_PAPER.pdf) (Markdown source [`paper/MULTIVERSE_V2_PAPER.md`](paper/MULTIVERSE_V2_PAPER.md); build record in `paper/v2_build/`)
 - Verdict: **Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.**
 - Round 1 archive (frozen results of both pipelines, the comparison, the verdict, the blindness audits; OpenTimestamps-stamped): [`v2_design/round1/`](v2_design/round1/) (`R113_ROUND1_ARCHIVE.sha256`)
-- Zenodo DOI: to be added
+- Zenodo DOI: [10.5281/zenodo.24778676](https://doi.org/10.5281/zenodo.24778676) (the archive file there is named multiverse-v1-2-round1-paper.zip; it is GitHub's own archive of the tag, and its 8,677 files are byte-identical to the tag's tree; see `v2_design/ZENODO_V2_ARCHIVE_NOTE.txt`)

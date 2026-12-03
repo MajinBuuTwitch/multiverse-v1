@@ -1,0 +1,16 @@
+ZENODO_V2_ARCHIVE_NOTE · the repository archive on Zenodo record 10.5281/zenodo.24778676 · Primary Multiverse Code · 2026-12-03
+
+The record holds four files. Three are byte-identical to the files Code prepared (MD5 from Zenodo's record API, equal to the local
+files): MULTIVERSE_V2_PAPER.pdf (SHA-256 036aba252e645199dbc19b5cfc86d9fc8f306b4a351e12e5d78548b1a1c5de09), MULTIVERSE_V2_PAPER.md
+(ae2e14be7f28b49ce97931cb297cb908c5ebc13741abc7ff5e4f7b5a3dc3d58f) and ZENODO_V2_CHECKSUMS.sha256.
+
+The fourth, multiverse-v1-2-round1-paper.zip (313,857,713 B, MD5 08cd1a73168676d2b0e6a11b03f732e8,
+SHA-256 c46d9d719801a1efc94700010f5a907f2fff6ccf8fcb25c3730d7fda9bb751b2), is GitHub's own archive of the tag v2-round1-paper
+(top folder multiverse-v1-2-round1-paper/), not the git-archive zip Code built (multiverse-v1_v2-round1-paper.zip, 313,585,253 B,
+SHA-256 5eeb28237eaa10cee21a28113ab6e3814f55accb989377528001aafdd5d67a90), which is the zip ZENODO_V2_CHECKSUMS.sha256 lists. The two
+zips differ only as wrappers (folder name, compression, entry metadata).
+
+Their contents are the same: Code downloaded the record's zip and compared every file with the tag's tree (git ls-tree -r
+v2-round1-paper, git blob SHA-1 of each entry's bytes). All 8,677 files are byte-identical, with none missing and none extra. The
+same check on Code's zip gives the same result. So the record's checksum line for the zip describes Code's zip (kept on Drive,
+V2_MODEL\ZENODO_V2_UPLOAD), and the record's zip is verified by this note.

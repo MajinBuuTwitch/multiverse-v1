@@ -1,0 +1,47 @@
+CODE_REPORT_109 · 2026-12-03 10:25 UTC · Primary Multiverse Code
+PLANNER_PUSH_144 DONE. The v2 paper is released on GitHub; the Zenodo folder is ready for Gregory. Local CPU, $0.
+
+1. FETCH AND CHECK: from Drive V2_PAPER (MULTIVERSE_V2_DISCUSSION\V2_PAPER), MULTIVERSE_V2_PAPER_FINAL.md = ae2e14be7f28b49c... and
+   breakable_code.lua = ad8ba3e3c35f2db8..., both as given. The text was not edited.
+
+2. PDF: MULTIVERSE_V2_PAPER.pdf, SHA-256 036aba252e645199dbc19b5cfc86d9fc8f306b4a351e12e5d78548b1a1c5de09, 203,347 B, 41 PAGES.
+   Built as v1: pandoc 3.13 to LaTeX with the filter, then Tectonic 0.17.0, with the fontconfig template (DejaVu + Latin Modern
+   Math only).
+   - Fonts: exactly DejaVuSerif, DejaVuSerif-Bold, DejaVuSerif-Italic, DejaVuSansMono and LatinModernMath-Regular.
+   - LaTeX log: 0 OVERFULL boxes, 1 underfull (badness 2351, a paragraph); xurl loaded with no error.
+   - Appendix C (pages 36-40) rendered to images and checked by eye: every long path wraps inside its cell.
+   - Spot check: 25 of Appendix C's cited SHA-256 prefixes, against the repository's files: all match.
+
+3. REPOSITORY (new files only; v1 untouched):
+   - paper/MULTIVERSE_V2_PAPER.md and .pdf.
+   - paper/v2_build/: breakable_code.lua and BUILD.txt (commands, tool versions and digests, the fontconfig workaround, hashes).
+   - v2_design/paper_review/:
+       thread_945_964/ (21 files, including both 959s)
+       inspector_channel/ (DOCTORE_TO_INSPECTOR_052-057, INSPECTOR_TO_DOCTORE_089-093)
+       planner_pushes/ (PLANNER_PUSH_128-144)
+       code_reports/ (CODE_REPORT_095-108)
+       drafts/ (SUPERSEDED r1-r3, V2_PAPER_OUTLINE_r0)
+   - README.md: the "Version 2" section appended (paper path, the verdict sentence, the Round 1 archive path, "Zenodo DOI: to be
+     added"); the diff is 9 added lines, nothing else changed.
+   - This report (109) comes after the commit, so it is on Drive only; it can join paper_review in a later commit if you want it
+     there.
+
+4. STAMP, COMMIT, TAG:
+   - paper/V2_PAPER_RELEASE_MANIFEST.sha256: 73 lines, every file added in item 3 plus README.md. SHA-256 f505960c57bc0b1216821672da679f1e080f5ccee4e840673f499fc377789b0f; its
+     OpenTimestamps proof (.ots 66d9965ea4503fd7...) was submitted to both calendars and is PENDING.
+   - Re-upgraded on copies: R113_ROUND1_ARCHIVE and V3_NOT_REGISTERED_MANIFEST are STILL PENDING at about 10:21Z (about 4.5 h
+     after stamping), so there was no upgraded .ots to commit. Code will upgrade all three at the next opportunity and commit any
+     proof that carries a block.
+   - COMMIT 3591c60dd1a791345324172c35e5eedcbf841c97, pushed; GitHub's server push time is 2026-12-03T10:22:09Z (activity API,
+     8a33a59 -> 3591c60).
+   - TAG v2-round1-paper (annotated, tag object a40bc06b...) on 3591c60, pushed and confirmed on the remote by git ls-remote.
+     GitHub's public event feed has not yet shown the tag's server time; Code will add it when it appears.
+
+5. DRIVE:
+   - V2_PAPER now holds MULTIVERSE_V2_PAPER.pdf and MULTIVERSE_V2_PAPER.md (hashes as above).
+   - ZENODO_V2_UPLOAD (new, under V2_MODEL): https://drive.google.com/drive/folders/1KKYtVEwlS3WojL0DnGasqbNTpsi5utVM
+       MULTIVERSE_V2_PAPER.pdf, MULTIVERSE_V2_PAPER.md
+       multiverse-v1_v2-round1-paper.zip (git archive of the tag, prefix multiverse-v1/, 313,585,253 B, SHA-256 5eeb2823...)
+       ZENODO_V2_CHECKSUMS.sha256 (the three files; verified on Drive with sha256sum -c)
+       ZENODO_V2_METADATA.txt (copied as is from the planner-push folder; byte-identical)
+   Gregory uploads to Zenodo himself.

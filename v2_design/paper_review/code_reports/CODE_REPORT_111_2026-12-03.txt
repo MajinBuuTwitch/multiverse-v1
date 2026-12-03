@@ -1,0 +1,28 @@
+CODE_REPORT_111 · 2026-12-03 · Primary Multiverse Code
+PLANNER_PUSH_146 STOPPED AT ITEM 1: ONE ZENODO FILE DIFFERS. Item 2 (README DOI line, CITATION_V2.cff, commit) NOT done.
+
+HOW VERIFIED: Zenodo's record API (https://zenodo.org/api/records/24778676) gives each file's size and MD5. Code compared them with the
+MD5 of its own files (00_design\r9\paper_build\zenodo\, the same bytes as Drive ZENODO_V2_UPLOAD). No file was downloaded: downloading
+needs Gregory's explicit word in chat, which is asked separately; matching MD5s and sizes already prove three files byte-identical.
+  MULTIVERSE_V2_PAPER.pdf           Zenodo 203,347 B md5 f5d2af71...  = local f5d2af71...  MATCH (SHA-256 036aba25... per CODE_REPORT_109)
+  MULTIVERSE_V2_PAPER.md            Zenodo 101,775 B md5 5f8668b5...  = local 5f8668b5...  MATCH (SHA-256 ae2e14be...)
+  ZENODO_V2_CHECKSUMS.sha256        Zenodo 279 B     md5 aefae4c8...  = local aefae4c8...  MATCH
+  multiverse-v1-2-round1-paper.zip  Zenodo 313,857,713 B md5 08cd1a73...  vs Code's git archive multiverse-v1_v2-round1-paper.zip
+                                    313,585,253 B md5 794e20d8... (SHA-256 5eeb2823...)  DIFFERS (272,460 B larger)
+Record metadata as published: title "A Pre-Registered Two-Pipeline Test of a Dark-Sector Exchange Cosmology: The Mandarano Model,
+Version 2, Round 1"; version 1.0; 2026-12-03; cc-by-4.0; the keywords of ZENODO_V2_METADATA.txt.
+
+LIKELY CAUSE: the uploaded zip is GitHub's own archive of the tag (Gregory asked Code for the GitHub link to download the zip, and Code
+gave https://github.com/MajinBuuTwitch/multiverse-v1/archive/refs/tags/v2-round1-paper.zip, noting that its bytes would not match the
+checksum file). GitHub's archive holds the same tree at the tag, but its zip bytes (prefix folder name, compression, entry metadata)
+differ from git archive's. So the record's ZENODO_V2_CHECKSUMS.sha256 lists a zip hash (5eeb2823...) that the record's zip does not have.
+The paper files themselves are exact.
+
+OPTIONS FOR THE PLANNER AND GREGORY:
+  (a) Gregory uploads a NEW VERSION on Zenodo (or edits the files, if the record still allows it) with the Drive
+      multiverse-v1_v2-round1-paper.zip, so the record's checksum file is true as published; or
+  (b) keep the record, and Code verifies that the Zenodo zip holds exactly the tag's tree (download it, with Gregory's word, then
+      compare every entry's bytes with git ls-tree of v2-round1-paper), then records in the README and in a new note in the repository
+      the zip's actual SHA-256, saying the record's checksum file describes the Code-built zip on Drive and GitHub's tag.
+Code's recommendation: (b) if the tree matches entry for entry (nothing is wrong with the science record; only the archive wrapper
+differs), with the note; (a) if Gregory prefers the record to be self-consistent.
