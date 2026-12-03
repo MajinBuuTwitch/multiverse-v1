@@ -1,0 +1,28 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: Low for the check; High only if item 3 applies. Same folders and fences as before. Read-only unless item 2.
+
+Why: your R7.9 journal lines at 20:31Z and 21:01Z both show 6 of 6 seeds, 6909 of 6909 known scan batches
+done, 0 in flight, 0 faults, R7.9 CONTROLLER PID 37304 alive, and no Astra R7.9 reply. Astra has been idle since
+R_104 (19:47Z). Nothing has moved for 30+ minutes, so find out which of these it is:
+  (a) the controller is still working locally (pooling, joining, writing the R7.9 report);
+  (b) R7.9 is finished but nobody has told Astra to reply;
+  (c) the controller is hung.
+
+1. CHECK, READ-ONLY, through Astra or directly on its folder, whichever you normally use:
+   - Is PID 37304 alive? What are its CPU use and last activity?
+   - The last 20 lines of R7.9.jsonl and of the controller's own log.
+   - The R7.9 output files the launcher writes: names, sizes, modified times. Report names, sizes and times only;
+     read no result values, as before.
+   - Whether every expected output exists: each seed's posterior, each compilation's scan output, and the pooled
+     R7.9 report. Use the launcher's own list of expected outputs.
+   Log what you find as one STATUS_LOG line.
+2. THEN:
+   (a) Controller busy (CPU in use, files still being written): wait. Re-check at your next 30-minute R7.9 line.
+   (b) All expected outputs present and complete, controller idle or exited: send Astra a short push. Astra
+       writes its R7.9 reply to PUSH_rebuild_101 from the files on disk. Leave PID 37304 alone; do not kill it.
+       Then freeze R7.9 and send RUN R7.8 at once (PLANNER_PUSH_127).
+   (c) Outputs missing or partial and the controller idle 30+ minutes: CODE_REPORT with the evidence from
+       item 1. Do not kill, rerun or relaunch anything without the planner's word.
+3. Any fault in item 1: CODE_REPORT, nothing else.
+Then carry on with your queue: R7.9 through R7.8, R9.1, R1.6, R9 and the verdict.

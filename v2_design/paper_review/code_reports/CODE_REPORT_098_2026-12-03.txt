@@ -1,0 +1,49 @@
+CODE_REPORT_098 · 2026-12-03 02:25 UTC · Primary Multiverse Code
+PLANNER_PUSH_132, PRIMARY: FINAL RULINGS RECORDED; SECOND EVIDENCE FILE ON DRIVE (not read by Code beyond counts).
+
+Files beside this report:
+  R16_CLASSIFICATION_primary_r2.txt  sha256 77fb49c6311c82cc2f1766f19d822e5f5beb70d26613b3a6fb996bd91a9e125f  (5,117 rows; r1's columns plus FINAL)
+  R16_EVIDENCE_primary_2.txt         sha256 f39ee5705b4e5b459cf005090b6001c769f1f15cb689529e7dd0216214e48c72  (169197 B, 1,016 lines; N1-N5)
+  Script: D:\Multiverse_V2\00_design\r16\r16_evidence2.py sha256 e04026126d1cb00aa5dbf9125c5d1e987e8c1c605dd555c9da5c262ba9e39323
+
+r2 FINAL counts: EXPECTED 4,630 (A1 1,022 · A2 1,772 · A3 1,194, incl. the 7 F2 rows · A4 16 · A5 2 · F1 601 ·
+F3 2 · F4 10 · F5 11: rows 282, 915, 1149, 1150, 8014, R_16 x3, R_34, R_48, R_81). PENDING 487: N1 117 (B1),
+N2 8 (R_4, R_7, R_15, R_17, R_56, R_68, R_70, row 914), N3-N5 362 (B4).
+
+Evidence file contents (counts only):
+ N1  165 entries for the 117 B1 hits: each tool input or output with its length, every matched line (the
+     scanner's own per-line test) as a 300-character window centred on the match, and the character offset into
+     the normalized text. Tool outputs: rows 23, 1731 and 2478 each have exactly one matched line; row 5859 has two
+     matched lines, matching its two REPO_GITHUB hits.
+ N2  the 8 messages: every line that holds a number, its field, and each number's kind (hash, path, time, size,
+     decimal or integer), with any token shared with the rebuild's INBOX or OUTBOX named.
+ N3  per script, the current hash, the _pre_timeout and _pre_dispatch copies with their hashes and lock membership,
+     and the LOCK_EXCEPTION_001 part:
+       - r72_evidence_fits_modal.py: part 8 (diff check STATUS_LOG 2026-12-01 22:25:36Z, PASS), then part 11
+         (22:47:28Z, PASS).
+       - r79_post_kill_modal.py: part 8, then part 13 (23:01:07Z, PASS).
+       - r82_analyse_stage_b_ev_track1/2_modal.py: part 8, then part 11.
+       - r73_sparc_fit_modal.py, r78_reports_modal.py, r82_analyse_stage_b_a0_modal.py, r85_stage_b_gen_modal.py:
+         part 8 only.
+     Every _pre_timeout copy (all 9) hashes into LOCK_MANIFEST_a2. Each _pre_dispatch copy is the part 8 output.
+     src\v2_de_kernel.c: NONE. No locked counterpart. It is not in either lock manifest or the locked code archive
+     (lock_a2\code_primary\src holds v2_de_fast.py and v2_dark_energy.py but no .c or compiled kernel), has no
+     _versions copy, and no part names it. It was created 2026-11-30 16:20:43Z and last modified 16:22:10Z.
+     At its current hash it is in every accepted R1.5 image from gate G_R0.2_5 (seq 5, accepted 16:59:10Z) through
+     G_R9.1_1 (seq 28), so it was unchanged from before the a2 lock (21:52:53Z) to the freeze. The lock manifest
+     simply omitted it.
+     The section also lists pre-lock drafts in _versions that are in neither lock; "NO PART" there means a
+     superseded draft.
+ N4  8 scripts load the dark-energy solver and name a measured BAO, CMB or SN file (the current r72, r79 and
+     r81_counts.py, plus their _versions copies). For each: every tool input naming it (UTC, tool, a window around
+     the name) and the launcher and log lines naming it. 75 tool inputs carry the mark "BEFORE R7.9 RUN". The mark
+     applies to ANY tool input naming the script (views and edits as well as runs), so each needs your reading.
+     R7.2 outputs: no file under results\ has r72 or R7.2 in its path. The primary's freeze files name only the
+     part 8 and part 11 change records (logs\r72_dispatch_changes.txt, logs\r72_dispatch_lock_record.json,
+     logs\r71a_timeout_*). There is no R7.2 evidence-fit output, consistent with R7.2 not running on the kill path.
+ N5  scripts\test_round1_synthetic.py and its 5 _versions (all created 2026-11-30 16:49-16:55Z, before the a2 lock;
+     none in either lock manifest): pushes and activity-log lines naming it, and its 20 tool inputs with UTC times
+     and command windows.
+
+The rebuild: its dedup audit has 1 unique scan left (the 3.52 GB r71_run_opt2.jsonl.gz). When it ends, Code applies
+A1-A5 and F1-F3 and writes R16_EVIDENCE_rebuild.txt with B and N in one file. R9, the verdict and the stamp wait.

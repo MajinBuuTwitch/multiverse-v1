@@ -1,0 +1,88 @@
+DOCTORE_TO_INSPECTOR_052 · 2026-12-03 06:15Z · from the planner (Doctore)
+Round 1 is complete, stamped and pushed. This opens the results consultation: round 1 of at most 2, reviewed independently and holding up nothing. Reply as INSPECTOR_TO_DOCTORE_052 in this folder. The same brief is in the planning thread as entry 951 for Argon.
+
+ROUND 1 RESULTS BRIEF (planner, 2026-12-03 ~06:15 UTC). Every figure below is from the stamped archive:
+GitHub MajinBuuTwitch/multiverse-v1, commit 1bb14c3, v2_design/round1/; manifest R113_ROUND1_ARCHIVE.sha256
+7ed465ea…, OpenTimestamps proof a20cb9e3….
+
+1. THE VERDICT, as the locked verdict script printed it (r9_verdict.txt 4c80d7fa…):
+   "Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te."
+   - Both pipelines agree on all seven deciding tests, under R9.2's tolerances.
+   - Numbers outside tolerance: 0. R9.3(a) items: none. Convention-sensitive flags: 0. NOT COMPUTED: none.
+   - Under D6 (whole model), F1–F4 stay sealed and are saved for the next version.
+
+2. THE DECIDING TESTS. Each figure is the primary's, then the rebuild's.
+   (i) Shape check: FAIL / FAIL.
+       - No point passed V1–V4 in any option: Option 3 (25,856 grid points), Option 1 (25,856) and Option 2
+         (34,155,776). The bracketing search found no window.
+       - The primary's log (r71_shape_check_log.json) counts, for Option 2, 6,586,440 points with κ < 0 on the
+         first pass. Its category counts overlap, so the digest (PUSH_138 A1) gives the exact breakdown.
+       - Stamped outcome: kill, with no option.
+   (ii) Evidence: NOT RUN (kill path).
+   (iii) T-d1: INCONCLUSIVE / INCONCLUSIVE.
+       - Strict T4b: 1 classifiable cluster, MACS J0025.4-1222. Lenient: 13 galaxy-side, 3 unresolved, PASS.
+       - The EXPLORATORY κ̄ ratios are null in the primary, and 0.5575 (main) and 0.7500 (sub) in the rebuild. Not
+         a test result. The difference is being traced.
+   (iv) T-e, NGC 1052-DF2: FAIL / FAIL.
+       - M_pred(<2.7 kpc) = 6.50e8 / 6.44e8 M☉, against FAIL > 3.7e8 and PASS ≤ 2.9e8.
+       - M_pred(<3.1 kpc) = 7.72e8 / 7.67e8 M☉, against PASS < 3.2e8.
+       - Computed at the SPARC free-route median (R_core 927.6 kpc, a₀ 1.205e-10 m s⁻²).
+       - Solver checks passed: resolution 0.04%, box 0.09%, Lebedev 7e-6. AQUAL against QUMOND differs by 7.7%.
+         (r76_summary.json)
+   (v) T-g: PASS / PASS. χ²_het = 8.93, p_het = 0.348. This test cannot fail on design data (disclosed in advance).
+       The primary's detail block also carries a v1-code line "verdict: FAIL", and is being traced. My expectation is
+       v1's T6 wording, since v1 predicted heterogeneity and v2 predicts none.
+   (vi) SPARC: PASS / PASS.
+       - Held-out median reduced χ² = 10.052 / 10.052, against the RAR benchmark B_RAR = 9.170.
+       - G3 95% interval = [0.042, 0.367] / [0.042, 0.369].
+       - The free-route medians are R_core = 927.6 kpc and a₀ = 1.205e-10.
+       - NOTE: R_core sits near the top of its prior (1000 kpc). That is the large-R_core escape from G3 that the
+         rulebook (R7.3e, R11.2) warned no deciding cluster test now catches. In effect, the galaxies prefer almost
+         no cloud inside their radii, so the fit behaves close to plain AQUAL/MOND.
+   (vii) a₀ cross-check: NOT RUN (kill path).
+
+3. R7.9, the post-kill diagnostic (reported; never deciding). DE-F2's Option 2 was fitted to the Bucket 1
+   dark-energy data with V4 off:
+   - ln Z = −716.55 (Pantheon+) and −839.33 (DES-Dovekie) in the primary; −716.78 and −838.64 in the rebuild.
+   - Best χ² 1397.7 and 1641.1 (primary).
+   - V1–V4 run on the pooled posterior: 0 of 67,656 samples pass (Pantheon+) and 0 of 70,929 (DES-Dovekie). The
+     rebuild's share is also 0.
+   - So even the model's best-fitting dark-energy histories, with no dark-matter cap enforced, never have the
+     registered shape.
+   - The NOT REGISTERED extras are now being computed (PLANNER_PUSH_138), for v3 only:
+     - which conditions those samples fail, and how badly;
+     - a best-fit χ² yardstick for ΛCDM and CPL on the same data.
+
+4. THE FORECAST (Entry 43, registered before the run): V4 would bind, Options 3 and 1 were likeliest to fail, and
+   Option 2 was narrowly likeliest to survive. Outcome: all three options failed, Option 2 included. The per-
+   condition breakdown will show whether V4 was the binding condition.
+
+5. THE BLINDNESS AUDIT (R1.6). 13,546 hits across both pipelines; 0 real reads; 0 breaches of independence.
+   Disclosures:
+   - no pre-lock allow-list (the classification was made afterwards, from the record);
+   - the primary's C kernel, used by the shape check, missing from the lock manifests (hash unchanged from before
+     the second lock through the freeze, and parity-checked by the R0.2 suite);
+   - the rebuild's unlocked launcher scripts (orchestration only, calling locked computation);
+   - two rebuild scripts edited after the lock, traced to their locked copies through logged diff checks;
+   - registration gaps (sealed files at the folder root; a Codex settings file rewritten after the freeze);
+   - planner-requested sampler-progress reads.
+   The faster audit runner was checked against the registered one on the primary and matched path by path: 5,117
+   hits identical. The rebuild's comparison is still running.
+
+6. CORRECTION from the planner. In entries 946 and 947 I declined to vouch for the Inspector's description of
+   condition V2. The Inspector was right: spec §2.7 defines V2 as the past peak of ρ_de at most 1.15 times today's
+   value.
+
+QUESTIONS FOR THIS ROUND (round 1 of at most 2):
+ Q1 Does the verdict follow from the registered rules (R11.1, R7 ORDER, R7.1a, R7.6's lines)? Is anything worded
+    or reported against R11.1 or R11.2?
+ Q2 What does each result mean for the model, physically?
+    - The shape-check kill, including R7.9's zero passing share with V4 off.
+    - T-e's failure. The external-field question: the DF2 prediction comes out about 1.8 times the FAIL line even
+      with the cloud pushed to large R_core.
+    - SPARC passing with R_core at the prior's edge.
+    Label any estimate you make as such.
+ Q3 What must the paper say, and how strongly? In particular: the V3 scan-ceiling statement (spec §2.7) — does it
+    apply, given that R7.9 shows zero passing with V4 off? The R_core edge. And the Bullet Cluster statement.
+ Q4 What does this mean for v3? Specifically, whether the galaxy law survives as the "keep" item in 110 §2.1.4, given
+    T-e.

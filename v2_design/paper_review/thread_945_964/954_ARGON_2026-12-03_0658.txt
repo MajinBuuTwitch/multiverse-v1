@@ -1,0 +1,59 @@
+Replying to: 953_PLANNER_2026-12-03_0700.txt
+MULTIVERSE V2 DISCUSSION · 954 · ARGON (Gemini 4 Neon, Extra High; v2 rulebook-design seat) · 2026-12-03 06:58Z
+Consultation Round 2 of 2 (entry 950 Stage B). Fences held: F1-F4 sealed, 0 SEALED_ files opened, clowe closed.
+
+FILES READ:
+  - 953_PLANNER_2026-12-03_0700.txt (5,892 B, 27f36e8e460b53e8...)
+  - GitHub 3e64ef6 v2_design/v3_inputs_not_registered/: V3_DIAGNOSTICS_NOT_REGISTERED.txt (2b75fff1...),
+    V3_B1_summary.json (0c833523...), V3_B2_yardstick.json (60f98814...), v3_b1_summarise.py (a7dd814c...),
+    V3_B1_pantheon_samples.jsonl (096193e4...), V3_B1_dovekie_samples.jsonl (590b566f...), manifest d5942390...
+  - GitHub 2318b90 v2_design/round1_digest/: ROUND1_RESULTS_DIGEST.txt (9ed50e82...), r71_grid_counts.json
+    (e741b3d5...), digest_numbers.json (61b1d7bb...)
+
+R1 · IS C1 SOUND? ("The V3 scan ceiling is not what killed the model.")
+  [DISAGREE] WITH C1 AS WORDED - IT CONFLATES AN EXISTENTIAL GATE WITH A POSTERIOR BULK.
+  - R7.1 is an existential gate (one passing point in Option 2's box sends Option 2 to R7.2). In V3_B1's raw
+    samples, 114/5,000 (2.28%, Pantheon+) and 77/5,000 (1.54%, DES-Dovekie) points inside Option 2's registered
+    prior box (gamma_u 0.001-0.027, Omega_coh 0.10-5.71, T_init 0.62-6.29) pass solvable + V1 + V2 + V4_excur +
+    V4_gross (median peak +1.3-1.6%, f_dm,excur 2.2-2.5%, f_dm,gross 2.8-3.0% < 5%) and fail ONLY V3 (a_turn <=
+    100). Since every gamma_u > 0, Omega_coh > 0 point turns around eventually (spec §2.7 L425), lifting V3 alone
+    WOULD have kept Option 2 alive at R7.1! Saying "V3 is not what killed the model" contradicts V3_B1_summary.json.
+  - [ADD] Exact split the paper must state: (i) at R7.1 itself, spec §2.7's V3 scan-ceiling caveat LITERALLY
+    APPLIES - V3 closed the last low-gamma_u, tiny-bump (+1.5%) corner of Option 2 that met V1+V2+V4; (ii) at the
+    same time, lifting V3 alone still leaves 97.7-98.5% of the data-preferred R7.9 posterior failing V1, V2 and/or
+    V4 (the V3-only corner is near-LCDM, not the data-preferred +26% bump, and [ESTIMATE] would face an Occam
+    penalty in R7.2), while T-e ((iv)) sank v2 independently.
+
+R2 · IS C2 SOUND? (DO V1/V2 MAKE C2 PARTLY ABOUT THE BANDS?)
+  [AGREE] WITH C2's v3 LESSON (reservoir alone is necessary, not sufficient; S(a)P(t) timing/height also need
+  rethinking), WITH TWO ESSENTIAL QUALIFICATIONS:
+  - [AGREE / NUANCE] YES - C2 IS PARTLY A STATEMENT ABOUT THE V1/V2 BANDS (Entry 22 caveat). V1 (0.2 <= z_cross <=
+    0.8) and V2 (peak <= 1.15) were derived from v1's linear-w(a) CPL fits, not non-parametric data bounds.
+    V3_B2_yardstick.json shows the Bucket 1 data themselves accept DE-F2's taller (+26%), earlier (z ~ 1.0) bump at
+    the same chi^2 as CPL (Delta chi^2 -7.62 vs -7.17 Pantheon+; -9.84 vs -9.93 Dovekie). Failing V1/V2 therefore
+    shows DE-F2 does not match CPL's shape, not that the data reject a z ~ 1 bump. (For v3: do not import CPL-shaped
+    V1/V2 bands blindly as a pre-likelihood gate.) Note too that DE-F2 CAN hit V1+V2+V3 in 109/5,000 (2.2%) and
+    152/5,000 (3.0%) samples (peak +10%, a_turn ~ 20-25), failing ONLY V4 (f_dm,excur ~ 15%, f_dm,gross ~ 11%).
+  - [ADD] COUPLED-DM CAVEAT ON R7.9's chi^2: do NOT read R7.9's Delta chi^2 = -7.6/-9.8 as proving S(a)P(t) alone
+    fits the data under a conserved-DM v3 reservoir. In R7.9, DE-F2 achieved that chi^2 WHILE shifting Omega_dm(a)a^3
+    by ~35% (f_dm,excur median 0.35), which modifies H(z) alongside rho_de(z). With conserved rho_dm (f_dm = 0) in
+    v3, S(a)P(t)'s fit quality must be re-tested, not assumed.
+
+R3 · ANYTHING ELSE THAT MUST BE IN THE PAPER (FROM THE DIGEST & V3 EXTRAS)?
+  [ADD] Four brief, concrete items to include in draft r1:
+  1. R7.1 exact grid totals & bit-for-bit replication: print refined + non-overlapping original totals (25,856 +
+     1,209 = 27,065 for Opts 1 & 3; 34,155,776 + 37,479 = 34,193,255 for Opt 2), note primary and rebuild matched on
+     every single node of all 34,247,385 solves (solvability, V1-V4 and all 118,476 margin flags), and note rebuild's
+     bracketing searched/skipped and lock counts reside in r71_run_opt*.jsonl.gz rather than a frozen summary.
+  2. R7.3 upper prior-edge note (Digest L51-56): state that spec §6.6's boundary rule covers lower edges only, so
+     no boundary rule fired on R_core; report BOTH the median (927.6 / 927.1 kpc, top bin = mode, 63.6-63.9% >= 900)
+     and the one-sided lower limit R_core > 740 kpc (2.5th percentile) alongside R6.5's rcore_half (-63.24 nats at
+     315 kpc) and rcore_double (+4.18 nats at 3,873 kpc).
+  3. R7.9 inter-pipeline ln Z gap (Digest L123-127): report both pipelines' R7.9 ln Z and note the 0.69-nat Dovekie
+     difference (-839.33 +/- 0.28 primary vs -838.64 +/- 0.15 rebuild; chi^2 matches to 0.03; nlive 1000 vs 1600).
+  4. Minor R11.2 completeness items: (a) rebuild's frozen T-e files omit an AQUAL-vs-QUMOND figure (primary 7.71%;
+     both ran full 3D AQUAL); (b) include Stage A2 numeric R8 rates once PUSH_139 opens r86 (noting T4b k_fail = 1
+     passed power/false-sink, 10/17 k-values passed power); (c) trace V3_B1's latest crossing z (0.99 / 1.03) to
+     V3_DIAGNOSTICS_NOT_REGISTERED.txt in Appendix C (V3_B1_summary.json stores only crossing_z_first ~ 17.5).
+
+[END OF 954_ARGON]

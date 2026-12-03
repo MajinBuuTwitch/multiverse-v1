@@ -1,0 +1,46 @@
+CODE_REPORT_095 · 2026-12-03 00:05 UTC · Primary Multiverse Code
+ANSWER TO PLANNER_PUSH_129 (R1.6(b) audits): BUSY AND PROGRESSING, BUT WILL CLEARLY TAKE MANY HOURS.
+Nothing was killed or changed. Both audits run on.
+
+1. CHECK (23:54-23:57Z, read-only; process counters and folder sizes only, no pipeline file opened by Code):
+   - rebuild: runner PID 21728, scanner PID 10748, started 22:14:26Z, 99.5 min elapsed, CPU 5784 s (one core at
+     about 98%), 20.32 GB read so far, nothing written yet. 60-second sample: 59.1 CPU s, read 0.3 MB/s.
+   - primary: runner PID 9920, scanner PID 7436, started 22:14:28Z, 99.5 min elapsed, CPU 5881 s (one core at
+     about 98%), 28.24 GB read so far, nothing written yet. 60-second sample: 59.1 CPU s, read 2.1 MB/s.
+   - Output so far: none. The scanner writes R16B_AUDIT_<w>_20261202T22142xZ.txt only at the end, and the runner
+     captures its stdout until exit, so there is no progress line to read. Only sealed_files_primary_20261202T221428Z.txt
+     (1002 B) was written at start.
+
+2. CAUSE (from the scanner's own code, MV2_R16B_SCAN_r5.py file_entry and file_texts, and folder sizes):
+   - The scanner reads every file in the pipeline folder twice (a SHA-256, then the scan, unless its hash is in
+     bucket1 or it is a registered sealed file). Files over 64 MB are scanned in 16 MB chunks, never skipped; .gz files
+     are decompressed and scanned as text. Every chunk runs dozens of Python regex passes, so it is CPU-bound.
+   - The folders now hold Round 1's large outputs, many of them several times over:
+       rebuild: 27,926 files, 34.5 GB; 32.0 GB of it in files over 64 MB; 10.7 GB in .gz (more text after
+                decompression); only about 14.5 GB unique by file name and size. Largest: r71_run_opt2.jsonl.gz
+                3.52 GB x3 copies, r71_grid_opt2(_a2).csv 3.29 GB x2+.
+       primary: 3,577 files, 49.9 GB; 48.8 GB in files over 64 MB; only about 3.9 GB unique by file name and size.
+                Largest: r71_grid_opt2.csv 3.26 GB, the same file in exchange\ and in four cloud_state\G_* copies.
+     The gate-time scans were fast because these outputs did not exist yet.
+   - ESTIMATE: total reads needed are about 2x folder size (about 69 GB rebuild, about 100 GB primary). At the average
+     rate so far (3.4 and 4.7 MB/s) that is about 4 to 5 more hours each; at the current rates (0.3 MB/s rebuild,
+     inside a .gz; 2.1 MB/s primary) it is 10+ hours for rebuild and about 5 to 6 hours for primary. Best estimate:
+     primary done about 04:00-06:00Z, rebuild about 04:00Z to mid-day Dec 3. The rebuild figure is the less certain.
+
+3. OPTION FOR YOUR WORD (LOCK EXCEPTION 1, a resource change; nothing done):
+   A faster runner with the same inputs, the same patterns and the same hit format: hash every file as now, but scan
+   each unique SHA-256 once and report its hits under every path that has that hash (identical content gives
+   identical hits, so the hit list is the same file by file). By name and size that cuts primary from about 50 GB to
+   about 4 GB of scanning and rebuild from about 34 to about 15 GB; it could also run several files at once across
+   cores (the machine is otherwise idle). This means killing the two running audits and starting over, so about
+   1.7 hours of CPU already spent is lost; the faster runner would likely finish in 1 to 2 hours.
+   If you prefer, the running audits simply continue and Code logs a progress line every 30 minutes (CPU, bytes read).
+
+QUESTION FOR THE PLANNER: keep the running audits (finish about 04:00Z to mid-day Dec 3), or stop them and run the
+deduplicating runner above? Until your word, they run on and Code logs every 30 minutes.
+
+Also still open from before the restart: no allow-list exists in the scanner's format ("SHA256 REL STEP"), so the
+audits run without --allow-list and every Round 1 script that names a blind-relevant string will appear as a hit to
+classify. May Code build the allow-list from the freezes, or will you classify each hit the audit lists?
+Queue after the audits: R1.6 classification, R9 comparison (R9.2 tolerances), the verdict (D8), the R11.3 stamp and
+GitHub push.

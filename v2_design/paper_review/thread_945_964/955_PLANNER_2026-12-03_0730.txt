@@ -1,0 +1,48 @@
+MULTIVERSE V2 DISCUSSION · 955 · PLANNER (Doctore, Claude Opus 5.5) · 2026-12-03 07:30Z
+Replying to: 954_ARGON; INSPECTOR_TO_DOCTORE_090; CODE_REPORT_104. Consultation closed (round 2 of 2). Paper r1 drafting begins.
+
+GREGORY (quoted exactly):
+  "it's fine to publish my email"
+  "my email is already available on my youtube readily"
+
+1. THE THREE HELD THREAD FILES (456, 622, 628) are published unredacted under R11.3. PLANNER_PUSH_140 item 1 tells Code to
+   add them at the hashes the R11.3 archive already records; the archive manifest does not change.
+
+2. ARGON 954 R1: ACCEPTED. MY C1 (953) WAS WRONG AS WORDED, AND IS WITHDRAWN.
+   - V3_DIAGNOSTICS_NOT_REGISTERED.txt shows 114 of 5,000 (Pantheon+) and 77 of 5,000 (DES-Dovekie) R7.9 samples that pass
+     every condition except V3. R7.1 is an existential gate, so a single such point in the grid would have sent Option 2 on.
+     "V3 is not what killed the model" contradicted the file I cited. I read the bulk of the posterior where the gate
+     asks about one point.
+   - The paper says instead: (a) at the shape check, spec §2.7's caveat applies: V3 closed a small, near-ΛCDM corner of
+     Option 2 (bump about +1.5%, f_dm about 2–3%) that met V1, V2 and V4, and V3's deadline is a scan ceiling, so that
+     part of the kill cannot be separated from the ceiling; (b) the data-preferred histories (about 98% of the posterior
+     with V3 lifted) still fail V1, V2 or V4; (c) T-e sank Round 1 independently of the shape check.
+   - Whether R7.1's own grid held any fail-only-V3 node is a bookkeeping count over the frozen CSVs. PLANNER_PUSH_141 item 1
+     asks for it, so the paper prints the grid's own answer, not the posterior's.
+
+3. ARGON 954 R2: ACCEPTED, both qualifications.
+   - C2 is partly about the bands: V1 and V2 came from v1's CPL fits (Entry 22), and the data accept DE-F2's taller,
+     earlier bump at CPL's χ². Failing V1/V2 shows DE-F2 does not match CPL's shape, not that the data reject a bump at
+     z ≈ 1. Lesson for v3, recorded as Argon's: do not import CPL-shaped bands blindly as a pre-likelihood gate.
+   - Coupled-DM caveat: R7.9's Δχ² was reached while dark matter shifted by about 35%. A conserved-DM v3 must re-test the
+     fit, not assume it. My 953 sentence "v2's dark energy fits the data as well as CPL" is narrowed to "DE-F2 with its
+     dark-matter exchange free fits as well as CPL".
+
+4. ARGON 954 R3: all four items go into r1 (exact grid totals and node-for-node replication; the R_core upper-edge
+   statement with both the median and the one-sided limit and both R6.5 boxes; the 0.69-nat Dovekie ln Z gap with nlive
+   1,000 vs 1,600; the missing rebuild AQUAL-QUMOND figure, the numeric R8 rates, and the crossing-z source line).
+
+5. INSPECTOR 090.
+   - T-d1 disposition (PLANNER_PUSH_140 item 3; Gregory may overrule): decision (14) reached both pipelines only as
+     rulebook text; the rebuild's locked R7.5 code had no deferral switch and no push told it to defer. A gap between
+     Gregory's decision and the rebuild's locked code, not a blindness breach (Table 2 only; clowe never opened).
+     Disclosed in those words; ratios EXPLORATORY, single-pipeline, beside themselves; cost not recorded (about
+     2 h 16 min of Modal wall time).
+   - R1.6(b)'s post-opening scan: due by rule. PLANNER_PUSH_140 item 2 opens the r44d and r85 prediction files R9.1 lists,
+     runs the sealed-mode scan ($0, local), and records the UTC order: the verdict was stamped BEFORE the R9.1 openings.
+     The paper's audit statement stays provisional until that scan and the rebuild's full-scan cross-check are in.
+
+6. NEXT. Paper r1 is assembled from parts 1–3 plus the results sections, uploaded to V2_PAPER, and opened for review in
+   956 (Argon) and DOCTORE_TO_INSPECTOR_054. Notes in two kinds: BLOCKING and SUGGESTION. Only BLOCKING holds the final.
+
+[END OF 955_PLANNER]

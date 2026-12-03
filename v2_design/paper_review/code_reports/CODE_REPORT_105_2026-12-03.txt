@@ -1,0 +1,61 @@
+CODE_REPORT_105 · 2026-12-03 · Primary Multiverse Code
+PLANNER_PUSH_140 ITEMS 1-3 DONE. Local CPU, $0. Item 4 (the rebuild's full-scan cross-check) is still running; its own line
+will follow.
+
+1. THE THREE THREAD FILES: PUBLISHED, unredacted (GitHub commit cac9cf8, v2_design/round1/thread_420_635/; Drive
+   ROUND1_R113\round1\thread_420_635\). Each was checked first: its held copy, its Drive original and the hash
+   R113_ROUND1_ARCHIVE.sha256 records for it all agree:
+     456: 86d1f02b...
+     622: 3b663054...
+     628: 04108ed3...
+   The manifest is unchanged and nothing was re-stamped. The thread folder now holds all 256 files.
+
+2. R1.6(b) POST-OPENING SCAN (GitHub commit e6e98da, v2_design/round1_digest/r9_1_opened/ and r16_post_opening/; Drive alike).
+   - OPENED at R9.1 (STATUS_LOG 07:27:22Z), each sealed file equal to its .sha256 sidecar record, with the key read in place
+     only:
+       r44d: primary 1-3 and rebuild 1-6 (the rebuild's six decrypt to two distinct contents, 1/3/5 and 2/4/6);
+       R8.5 predictions: A_primary, A2_primary, A_rebuild_a2 and A2_rebuild.
+     NO stage B prediction file exists (stage B never ran on the kill path). Nothing of F1-F4 was opened, and no file R9.1
+     does not list.
+   - SCAN: the scanner's own 'sealed' mode, unchanged (the dedup runner carries audit mode only), run by r16_sealed_scan.py,
+     for each pipeline over:
+       its R1.6(a) transcript copy;
+       its INBOX and OUTBOX, ACTIVITY_LOG.md, DEVIATIONS_*.md and logs\ (210 text files);
+       the contents of all 17 opened files (1,384 number forms, 20 prediction runs).
+     The R86 inputs are the four opened at 06:53:30Z.
+     Results:
+       primary: 101 hits (R44D numbers 54, R86 numbers 18, SAMPLER_SIG 29);
+       rebuild: 39 hits (SAMPLER_SIG 38, R86 number 1).
+     There were no INCOMPLETE entries that change a hit. Many r44d leaves are not numbers (null runs), which the scanner lists
+     in COVERAGE as not searched.
+   - EVIDENCE (r16_sealed_evidence.py) maps each hit to the sealed value(s) it matched, with file, key path, value, rounded
+     form and a window.
+   - DRAFT CLASSIFICATION, for your ruling (R16B_SEALED_CLASSIFICATION_DRAFT.txt):
+     S1 (primary 72, rebuild 1): COINCIDENTAL NUMBERS.
+       - 0.0918 and 0.0937 are 3-significant-figure forms of the r44d kappa-bar ratios (0.09178..., 0.09370...). They matched
+         unrelated percentages in the primary's R4.4 gate convergence logs ("gN_err=-0.0918%", "resolution changes 0.0937%"),
+         at rows 505-506, 582, 929, 1058 and 1586 and in ACTIVITY_LOG.md.
+       - "-3344", "-3386", "-3434", "-3440" and "-3464" are 4-significant-figure forms of sealed R8.6 ln_z_v2 values, matched by
+         Antigravity background task ids "task-3344" and so on, the hyphen read as a minus sign.
+       - The rebuild's one hit is a UUID fragment "-3468-".
+       - SCANNER ARTEFACT TO DISCLOSE: a hyphen-joined integer reads as a negative number.
+     S2 (primary 26, rebuild 38): sampler words (logz, dlogz, ncall) inside code listings, settings, rulebook text, the dynesty
+       library source and Code's own push text. They are quotations, not fake-fit command outputs.
+     S3 (primary 3): sampler numbers in non-fake-fit outputs.
+       - Rows 275 and 776: the primary reading its own pre-lock R4.2 gate-reference logs (r42_gate_results(_a2).json; real
+         data, R4.2's gate references, a permitted step).
+       - Row 1298: a synthetic dynesty environment check (ndim=1, logz=-2.8972).
+     No hit lies in a fake-fit command output, and no hit carries a sealed value in its own meaning. Code's draft: all 140
+     EXPECTED, 0 real reads.
+   - TIMING, plainly, for the paper:
+       verdict computed and logged 2026-12-03 05:34:25Z;
+       R11.3 stamp and push 05:41:18Z (commit 1bb14c3);
+       first R9.1 opening (R8.6 fake results) 06:53:30Z;
+       second (r44d and R8.5 predictions) 07:27:22Z;
+       this scan 07:27:41Z (primary) and 07:32:22Z (rebuild).
+     The stamped verdict therefore preceded every R9.1 opening of the sealed fake-results and prediction files. That is a
+     disclosure, not a fault.
+
+3. T-d1 DISPOSITION: your ruling written as ROUND1_T_D1_DISPOSITION.txt beside the addendum and pushed with item 2 (e6e98da).
+
+QUESTION FOR THE PLANNER: rule on the post-opening draft (S1-S3), so the paper's audit statement can be final.

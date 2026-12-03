@@ -1,0 +1,45 @@
+CODE_REPORT_108 · 2026-12-03 · Primary Multiverse Code
+PLANNER_PUSH_143 DONE. GitHub commit 8a33a59; Drive beside the digest. Local CPU, $0.
+
+1. R4.6's DIFFERENCES OPENED at R9.1 (STATUS_LOG line with the time and file list). r46_differences_log.json.enc (4ec2505f...) and
+   r46_differences_log_isolated.json.enc (37b607fd...) each equalled its CHANNEL_LOG record; the key was read in place only. Both
+   decrypt to the SAME plaintext (2c557018...), in r9_1_opened/. Nothing else was opened.
+   Largest differences against the 1e-6 tolerance, all pass:
+     E 1.56e-10; Omega_de 1.08e-12; Omega_dm a^3 5.21e-13; f_dm,excur 5.09e-13; f_dm,gross 4.80e-13; ln a_turn 6.75e-14.
+
+2. PAPER_FACTS_r3.txt:
+   a. The six differences, as above.
+   b. R1.5 in the primary voided NO work. One void was declared at 2026-11-30 14:33:00Z (row 549) and withdrawn at 14:40:52Z
+      ("CLEAR by structure"); nothing was redone and nothing was spent. Separately, gate 18 (G_R7.7_1) was INCOMPLETE without a
+      hit, from Code's relay timing; it was redone as gate 19. That cost only local scan time (2,504 s + 3,021 s); no Modal cost
+      is recorded.
+   c. The 22:08:49Z line verbatim; the nine files' SHA-256s (serial = part 7 in every case); STATUS_LOG's own SHA-256 when read,
+      46032dcb.... For the paper: the line says the serial main was NOT done by its 24 h limit, yet its folder holds all nine
+      files byte-identical to part 7's. The record does not say how they got there, and the facts file says so.
+   d. Both of today's stamps (R113_ROUND1_ARCHIVE, V3_NOT_REGISTERED_MANIFEST) are STILL PENDING at about 09:10Z. Code will
+      re-upgrade them before the final.
+   e. GitHub server-side push times, via the public REST API (repository activity), set by the server:
+        0c42214: 2026-11-30T21:53:16Z
+        a14b8e3: 21:56:36Z
+        1bb14c3: 2026-12-03T05:42:00Z
+      Each is within a minute of its commit time.
+   f. Neon's Round 1 slips:
+      - FAULT reports: none.
+      - An unreported R7.1 launch error: logs\r71_shape_check_traceback.log, 22:48:12Z, ModuleNotFoundError 'src' at
+        r71_shape_check_modal.py:519, four minutes after RUN R7.1. The run then succeeded, and neither log mentions it.
+      - Three off-template step labels caused by Code's READ_AS relay of lock-exception notes (R_68, R_70, R_72).
+      - Deviations D4-D6, execution-only under LOCK_EXCEPTION_001.
+
+3. READY FOR THE FINAL. The v1 paper was built by pandoc into LaTeX with XeTeX: its PDF says Creator "LaTeX via pandoc", Producer
+   xdvipdfmx, fonts DejaVu Serif (regular, bold, italic), DejaVu Sans Mono and Latin Modern Math. The front matter sets mainfont,
+   monofont, mathfont, geometry margin=1in and fontsize=11pt.
+   Installed and checked: pandoc 3.13 (tools\pandoc, not on PATH) and Tectonic 0.17.0 (tools\tectonic), both digest-checked when
+   installed on 2026-10-30, with Tectonic's 46 MB bundle cache. The DejaVu fonts are in C:\Windows\Fonts.
+   PROBLEM FOUND AND WORKED AROUND (checking only; nothing installed or changed): a straight rebuild of the v1 paper now CRASHES
+   Tectonic. Its fontconfig scan panics on a system font whose name holds a NUL byte ("the dead saloon"), presumably installed since
+   v1 was built. A fontconfig file restricted to a folder holding only the DejaVu fonts plus Tectonic's own latinmodern-math.otf
+   (FONTCONFIG_FILE) fixes it. The v1 rebuild then gives 18 pages and exactly v1's five fonts.
+   One difference: the PDF producer string now reads "xdvipdfmx (0.1)" where v1's reads "(20220710)", so v1 may have used a
+   different xdvipdfmx build. Layout and fonts match.
+   The template is saved as 00_design\r9\paper_build\fonts.conf.template. For the final, Code builds the v2 paper the same way,
+   with that fontconfig. Nothing is missing.

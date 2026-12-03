@@ -1,0 +1,33 @@
+CODE_REPORT_107 · 2026-12-03 · Primary Multiverse Code
+PLANNER_PUSH_142 DONE (asked as CODE_REPORT_106; that number went to PUSH_141's report, so this is 107). GitHub commit 73022e8;
+Drive beside the digest. Local CPU, $0.
+
+1. R16B_SEALED_CLASSIFICATION_FINAL.txt: your ruling's line at its head, the draft unchanged in substance (140 EXPECTED, 0 real
+   reads; S1 primary 72 / rebuild 1, S2 26 / 38, S3 3). In round1_digest/r16_post_opening/.
+
+2. SECTION 6.4 COUNTS (both pipelines identical; PAPER_FACTS_r2 part A):
+   - Of the 172,141 Option 2 V3-only nodes, Omega_coh = 0 (i_coh = 0): 5,746. That leaves 166,395 with Omega_coh > 0, the
+     genuine scan-ceiling cases.
+   - gamma_u = 0: none. The grid's first gamma column maps to gamma_u = 0, but no V3-only node is on it.
+   - Turnaround column: the CSVs have none (no a_turn), so no range can be given. Nothing was re-solved.
+
+3. DIGEST ERRATUM: ROUND1_RESULTS_DIGEST_r3.txt corrects only section 5's free_B label: the first number is the stars' and gas
+   Plummer radii (0.5 = 10/25, 1.0 = 20/50, 2.0 = 40/100 kpc, R7.5(c)); the second is the cloud ratio (5.36, or 0.0 = no
+   cloud). The header names the revision; nothing else changed (diff: those two lines). r2 is renamed
+   SUPERSEDED_ROUND1_RESULTS_DIGEST_r2.txt in 00_design, in the repository (git mv) and on Drive. Nothing was deleted.
+
+4. RECORD POINTERS (PAPER_FACTS_r2 part B):
+   - The rebuild's R4.4(e) record: D:\Multiverse_V2_Blind\r44e_comparison_a4.json (793 B, sha256 9d927c96..., identical to
+     _a2 and _a3). Max fractional difference: 0.188 / 0.101 / 0.059 at 1.5 / 3 / 5 kpc. delta ln a0: 0.0005 / 0.0057 / 0.0078.
+     No system at the edge.
+   - R4.6's six differences: FORMED and still SEALED "until R9.1" (r46_differences_log.json.enc 4ec2505f... and its isolated
+     rerun's 37b607fd..., HPKE to R8.5's key, no plaintext ever written). The clear result is r46_result.json 94d35c91...:
+     all six AGREE.
+     QUESTION FOR THE PLANNER: R8.6's list admits R4.6's log and R4.6 keeps it sealed until R9.1, so its opening is now due,
+     like the others. May Code open both .enc files now, as at PUSH_140 (key read in place only), and add the six differences
+     to the paper facts? Not done without your word.
+   - Outcomes: R3.2 check MADE (both passed at step 0, round 0, spacing_div 1, no replacements; r32_ledger_step_0_r0_a2.json
+     49a99fa3...; STATUS_LOG 2026-11-30 22:23:16Z). R4.6 match MADE (all six AGREE; STATUS_LOG 22:34:40Z, confirmed by the
+     isolated rerun at 22:54:05Z, the same hash).
+
+5. The rebuild's full-scan cross-check (PUSH_130 1d) is still running; its own line follows when it ends.

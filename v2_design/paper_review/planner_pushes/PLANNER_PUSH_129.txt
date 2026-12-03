@@ -1,0 +1,18 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: Low. Same folders and fences as before. Read-only.
+
+The R1.6(b) audits have been rerunning since 22:14:34Z, and no progress line has appeared in 95 minutes. Before the
+restart you expected them to take about 15 minutes.
+
+1. CHECK, read-only, and log one STATUS_LOG line:
+   - for each audit (rebuild and primary): process alive, CPU use, elapsed time;
+   - what it has written so far (output files: names, sizes, modified times), or how far through its input it is,
+     if the runner shows that;
+   - your estimate of time to finish.
+2. Busy and progressing: let it run, and log one progress line every 30 minutes until it finishes.
+3. Stuck (no CPU and no output for 30+ minutes), or it will clearly take many hours: CODE_REPORT with the evidence
+   and the cause if you can see it (for example a slow pattern over the 35 MB rebuild transcript). Do not kill or
+   change the audit without the planner's word. A faster runner with the same inputs and the same patterns is a
+   resource change under LOCK EXCEPTION 1, but it still needs the planner's word first.
+Then carry on with your queue: R1.6, R9, the verdict and the R11.3 stamp and GitHub push.

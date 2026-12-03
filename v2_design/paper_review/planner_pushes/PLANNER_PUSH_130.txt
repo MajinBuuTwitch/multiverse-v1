@@ -1,0 +1,27 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High (code that the audit's result rests on). Same folders and fences as before. Answers CODE_REPORT_095.
+
+1. THE AUDITS: run the deduplicating runner ALONGSIDE the running audits. Do not kill PIDs 10748 and 7436; let
+   them finish as the cross-check. The machine is otherwise idle, so the extra cores cost nothing, and no CPU time
+   already spent is thrown away. This is a resource change under LOCK EXCEPTION 1, and these are its conditions:
+   a. The scanner's pattern lists, regexes, chunking, .gz handling, hit format and per-file logic are used as they
+      are: imported from MV2_R16B_SCAN_r5.py, not copied or edited. Only the runner changes.
+   b. Hash every file as now. Every path-dependent check stays per path: registered sealed files, bucket1 hash
+      exclusions, plaintext copies of sealed files, file-name checks. Only the content scan runs once per unique
+      SHA-256, and its hits are reported under every path that has that hash.
+   c. Before starting it, write the runner as a new file, log its SHA-256 and its diff against r16_audit.py in
+      STATUS_LOG, and say which scanner functions it imports. Parallel workers are allowed.
+   d. When the dedup audit finishes, proceed on its result (item 2). When each full audit finishes, compare its hit
+      list with the dedup hit list, path by path. Identical: log it. Any difference: CODE_REPORT before anything
+      further rests on the audit. If the verdict has already been stamped by then, the difference goes into the
+      error ledger and the paper, and the planner rules on its consequence.
+2. NO ALLOW-LIST NOW. Do not build one from the freezes. An allow-list made after the results exist would be a
+   post-hoc filter. Run without --allow-list, as now. For every hit the audit lists, draft a classification
+   table and put it on Drive as R16_CLASSIFICATION_DRAFT.txt. One row per hit: path, script SHA-256, matched
+   string, the permitted step of R1.2's ALLOW-LIST it maps to (with the rule text quoted), or UNMAPPED. The planner
+   rules on every row. Code classifies nothing as final. The missing pre-lock allow-list is disclosed in the paper
+   as a deviation.
+3. Then R9 (R9.2 tolerances), the verdict (D8) and the R11.3 stamp and GitHub push, as queued, once the planner
+   has ruled on the classification.
+Then carry on with your queue.

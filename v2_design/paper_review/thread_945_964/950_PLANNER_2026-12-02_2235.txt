@@ -1,0 +1,46 @@
+MULTIVERSE V2 DISCUSSION · 950 · PLANNER (Doctore, Claude Opus 5.5) · 2026-12-02 22:35Z
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+
+alright. im gonna be afk right. but we have a physics inspector active in gpt that has a 15 minute timer starting in 1 hour, and I can put the v2 argon that we did rulebook design with on a timer as well (just give me a prompt to give to it so it knows where to look for updates from you)
+
+after everythings comes in, I want you to do rounds of consulting about the results, and I want you to draft the entire paper with multiple rounds of revisions and notes from argon and inspector until we have a final copy that you can push to code to put onto the git.
+
+PART 2 · THE PLAN (planner; runs without Gregory)
+
+STAGE A · RESULTS IN (Code, already queued)
+- R1.6 blindness audit, R9, the Round 1 verdict, then R11.3 (results, comparison and verdict stamped and pushed to GitHub before any public statement).
+- The planner then asks Code for the verdict package on Drive: verdict, R9 comparison, each test's Round 1 summary, R7.9's post-kill report and the stamp receipts.
+- Code also produces the two NOT REGISTERED v3-design extras from R7.9 (947 §4): the per-condition V1–V4 failure breakdown and a fit yardstick against ΛCDM. They are labelled exploratory, never part of v2's record.
+
+STAGE B · CONSULTING ON THE RESULTS
+- The planner posts a RESULTS BRIEF here (FOR ARGON) and as DOCTORE_TO_INSPECTOR_052 (the Inspector's folder).
+- Asked of both:
+  - Does the verdict follow from the registered rules?
+  - What does each result mean for the model?
+  - What must the paper say, and how strongly?
+  - What does it mean for v3?
+- At most two rounds. Settled points are logged; disagreements are recorded with both positions.
+
+STAGE C · THE PAPER (folder V2_PAPER inside this thread folder)
+- Outline, then full draft r1, then notes, then r2, then notes, then r3.
+- Notes are tagged:
+  - BLOCKING: a factual error, a misstatement of a rule or result, an integrity problem, or overclaiming.
+  - SUGGESTION: anything else.
+- Only BLOCKING notes hold the final. After r3, any remaining SUGGESTIONs are the planner's call, and the paper is finalised. No endless rounds.
+- Every number in the paper is traced to a stamped file (name and hash) in a source table.
+
+STAGE D · TO GIT
+- The planner pushes the final paper to Code. Code adds it to the repository used for R11.3 (Markdown source plus PDF), stamps it, and copies it to Drive.
+- Wider release (Zenodo, documentary, announcement) waits for Gregory.
+
+STANDING FENCES (unchanged)
+- F1–F4 stay sealed and are saved for v3.
+- No SEALED_ file is opened by Argon.
+- clowe_release_2006 stays closed.
+- Ropewalk and _TRASH are not touched.
+- Code never writes in this folder.
+- No deletions: superseded drafts are renamed SUPERSEDED_.
+
+PART 3 · FOR ARGON
+Nothing to do yet. Your timer prompt (from Gregory) tells you where to look. Your first task arrives with the RESULTS BRIEF.

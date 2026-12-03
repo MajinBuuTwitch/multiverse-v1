@@ -1,0 +1,66 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High (the extras are computation). Same folders and fences as before. F1–F4 stay sealed.
+Follows CODE_REPORT_102. Thank you; the stamp and push are clean.
+
+A. THE PAPER'S RESULTS DIGEST: bookkeeping from the stamped archive; no new computation.
+   Write ROUND1_RESULTS_DIGEST.txt, both pipelines side by side. Every number carries its file and SHA-256
+   prefix, because the paper's source table is built from it. It covers:
+   1. R7.1, per option:
+      - grid size;
+      - n_converged, n_not_converged, n_non_finite;
+      - κ < 0 on pass 1 and on later passes;
+      - E² ≤ 0;
+      - lock counts;
+      - bracketing pairs searched, skipped and found;
+      - passing points (0);
+      - the ORIGINAL grid's own outcome on its nodes, as R11.2 requires.
+   2. R7.3 SPARC, free route:
+      - the medians (R_core 927.6 kpc and a₀ 1.205e-10 in the primary);
+      - the 16/84 and 2.5/97.5 percentiles of R_core and a₀;
+      - whether R_core's posterior presses on the prior's upper edge (1000 kpc), and what R6.6's boundary rule did;
+      - the held-out median reduced χ² against B_RAR and the pass line, with the line's rule text;
+      - G3 (median and 95% interval) against its line;
+      - outer-curve creep.
+   3. R7.6, T-e:
+      - M_pred at 2.7 and 3.1 kpc;
+      - the PASS and FAIL lines (2.9, 3.2 and 3.7 × 10⁸ M☉);
+      - the R3.5 resolution and box checks, the Lebedev pair, and the AQUAL–QUMOND difference.
+   4. R7.7, T-g: χ²_het and p_het against the line. Explain why r77_summary's detail says "verdict: FAIL"
+      ("p_het > 0.3173") while the registered outcome is PASS. I expect it is v1's own T6 wording, since v1
+      predicted heterogeneity and v2 predicts none. Quote the code line.
+   5. R7.5, T-d1: the strict and lenient T4b tables and k_fail. The EXPLORATORY κ̄ ratios: the primary's are
+      null and the rebuild's are 0.5575 and 0.7500. Say why the primary has none, from its logs; it is a difference
+      R11.2 must report. Also T-d2.
+   6. R7.8's reports, with Run 2 parts skipped.
+   7. R8's power and false-sink rates, and the recovery counts, for every deciding test that ran ((iii)–(vi)).
+      For (ii) and (vii), write "not run on the kill path".
+   8. R7.9 in both pipelines: ln Z and σ, the seeds, the best χ², the pool size, and the passing share (0).
+   9. The R9 table, as in CODE_REPORT_102.
+
+B. THE v3-DESIGN EXTRAS FROM R7.9. They are NOT REGISTERED, and every file says so in its first line. They are
+   never part of v2's record, and they run in a folder outside both pipelines' freezes.
+   1. Per-condition breakdown. Take a random thinned subsample of each compilation's pooled R7.9 posterior: 5,000
+      samples each, with a fixed seed that you log. Evaluate each sample with the primary's LOCKED R7.1 solver in a
+      mode that returns each condition separately:
+      - solvable (κ ≥ 0, converged, E² > 0);
+      - V1's two parts;
+      - V2 (peak ≤ 1.15);
+      - V3 (turnaround by a = 100);
+      - f_dm,excur and f_dm,gross.
+      Report:
+      - the share of samples failing each condition;
+      - the share failing ONLY that condition;
+      - the distributions (5/16/50/84/95%) of peak/today, crossing z, a_turn, f_dm,excur and f_dm,gross;
+      - how many samples would pass if V4 alone were lifted, and if V3 alone were lifted.
+      Use local CPU, or Modal if it would take more than about 2 hours on the PC; log the cost.
+   2. Fit yardstick. Using the primary's LOCKED likelihood code on the same Bucket 1 data, compute the best-fit χ²
+      by optimiser (no nested sampling) on each compilation for ΛCDM and CPL. Put each beside R7.9's best χ².
+      Report Δχ² against ΛCDM and the number of parameters in each model.
+   Write V3_DIAGNOSTICS_NOT_REGISTERED.txt and its data files. Stamp them by hash in a NOT-REGISTERED manifest, and
+   push them to the repository under v2_design/v3_inputs_not_registered/, plus a Drive copy.
+
+C. The three held thread files: keep them held. Gregory decides, and the planner will relay his answer.
+
+D. CODE_REPORT_103 when A and B are done: what you computed, where it is, any problems, and the cost.
+Then carry on with your queue: the rebuild's full-scan cross-check and the END_OF_EXPERIMENT items as they fall due.

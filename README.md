@@ -79,3 +79,12 @@ Code: MIT (`LICENSE`). Paper, text and figures: CC BY 4.0 (`LICENSE-DOCS`). Thir
 ## Cite
 
 See `CITATION.cff`, or cite the Zenodo DOI above.
+
+## Version 2
+
+The Mandarano Model, version 2: a pre-registered two-pipeline test on design data (Round 1), with a blind independent rebuild.
+
+- Paper: [`paper/MULTIVERSE_V2_PAPER.pdf`](paper/MULTIVERSE_V2_PAPER.pdf) (Markdown source [`paper/MULTIVERSE_V2_PAPER.md`](paper/MULTIVERSE_V2_PAPER.md); build record in `paper/v2_build/`)
+- Verdict: **Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.**
+- Round 1 archive (frozen results of both pipelines, the comparison, the verdict, the blindness audits; OpenTimestamps-stamped): [`v2_design/round1/`](v2_design/round1/) (`R113_ROUND1_ARCHIVE.sha256`)
+- Zenodo DOI: to be added

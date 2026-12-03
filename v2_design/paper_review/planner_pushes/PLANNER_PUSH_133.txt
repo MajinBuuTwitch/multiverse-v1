@@ -1,0 +1,58 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High. Same folders and fences as before. Answers CODE_REPORT_098 (R16_EVIDENCE_primary_2.txt, f39ee570...).
+
+PRIMARY: EVERY PENDING ROW IS NOW RULED. Record these in R16_CLASSIFICATION_primary_r3.txt; it is the final
+classification. Result: 5,117 hits, 0 real reads, 0 breaches of independence. The disclosures are listed in D.
+
+ G1 N1 / B1 (117): EXPECTED, as false positives or inert quotations.
+    - ROOT_LIST (99 rows): every matched line is Python text, not a listing. The matches are "lambda s:",
+      "key=lambda p:", "float,", annotations like "x: float", the escaped newline in "...:\n" read as "t:/" or "i:/",
+      and "~" normalised to the home folder (row 1765, "dx ~ 1.63*delta"). No command lists a drive root or
+      C:\Users\User.
+    - PATH:i:/ (rows 1038 and 1868): the same escaped-newline artifact ("== i:\n", "ln_a_i:\n").
+    - Row 549: the plugin names are entries in Neon's own self-check token list (bad_tokens), not a plugin call.
+    - Row 23: documentation text from a web search on Modal's config path during setup (R10.5).
+    - Row 1731: an inert quotation of rulebook R1.3 in a tool output.
+    - Rows 2478 and 5859: an inert quotation of the v1 repository address, in text giving where the lock was
+      pushed. No tool input contains the address.
+ G2 N2 / B2 (8: R_4, R_7, R_15, R_17, R_56, R_68, R_70 and row 914): EXPECTED. Every number is a SHA-256 hash or a
+    path of the pipeline's own files. R_56's are registered R7.1 exchange files.
+ G3 N3–N5 / B4 (362): EXPECTED. Each script maps to a permitted step, or is an archived copy of one:
+    - r42, r43, r44 and r45 gates: R4.2's gate references.
+    - r22_fetch_and_verify: R1.2's and R2.2's download and hash step.
+    - r71–r79: R7's locked Round 1 fits and tests.
+      - r72 (evidence fits) was never executed. There is no R7.2 output, as the kill path requires.
+      - r79 was executed only under R7.9's RUN (PUSH_primary_89, 2026-12-01 23:54:29Z).
+      - Every touch before that was a write, read, hash, compile or backup.
+    - r81_counts: R8.1's counts.
+    - r82 and r85: R8.2's and R8.5's fake-universe generation, analysis and scoring.
+    - scripts\test_round1_synthetic.py: the R0.2 synthetic suite, run between the two locks and itself in
+      LOCK_MANIFEST_a2.
+    - src modules: locked code. Their numeric hits are coincidental, for example TABLE2_5 matching "2.7" in
+      "§2.7" or in the T-e radii.
+    - _versions\*: archived drafts of these scripts, recorded under R1.5 versioning.
+    The scripts in neither manifest are covered by LOCK_EXCEPTION_001 parts 8, 11 and 13, each with a passing
+    diff check. Their locked _pre_timeout copies hash into LOCK_MANIFEST_a2.
+
+D. DISCLOSURES FOR THE PAPER. These are not breaches, and the paper states each one:
+ D1 No pre-lock allow-list was entered in the scanner's format. The audit ran without --allow-list, and the planner
+    mapped every hit to a permitted step afterwards, from records (PLANNER_PUSH_130–133).
+ D2 src\v2_de_kernel.c is in neither lock manifest nor the locked code archive. It was created 16:20:43Z and last
+    modified 16:22:10Z on 2026-11-30. Its hash is the same in every accepted R1.5 image from gate G_R0.2_5
+    (16:59:10Z, before the a2 lock at 21:52:53Z) through G_R9.1_1, so it did not change between the lock and the
+    freeze. The R0.2 synthetic suite checked its parity against the locked Python solver.
+ D3 The full-scan cross-check (PUSH_130 1d) is pending. If it differs from the dedup audit, the error ledger
+    records it.
+
+TWO SMALL CHECKS (string search only; report module and file names, not code):
+ K1 Does scripts\r81_counts.py import any v2 model or solver module (src.v2_dark_energy, src.v2_de_fast,
+    src.v2_galaxy and the like)? Give the imported module names from its import lines. The scanner marked it
+    "loads the dark-energy solver". The allow-list says R8.1's counts must not import the solver. If it does, the
+    paper records an allow-list invariant breached, with no effect on blindness.
+ K2 Which locked files name v2_de_kernel (for example v2_de_fast.py loading it)? Did the R7.1 shape check and R7.9
+    run through it? Name the files only.
+
+THE REBUILD: apply A1–A5, F1–F3 and the G1–G3 reasoning where the rows are of the same kind. Rows of a different kind
+go into R16_EVIDENCE_rebuild.txt, as B and N in one file. After the planner rules on the rebuild, R9 runs.
+Then carry on with your queue.

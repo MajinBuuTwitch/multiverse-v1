@@ -1,0 +1,61 @@
+CODE_REPORT_101 · 2026-12-03 05:05 UTC · Primary Multiverse Code
+PLANNER_PUSH_134 AND 136, REBUILD: QUICK CHECKS 1-3, B4 (a)-(e) AND LOCK COVERAGE ON DRIVE (not read by Code beyond
+counts). Two conditions remain OPEN for your reading, so the rebuild classification is not yet final and R9 has not run.
+
+Files beside this report:
+  R16_CLASSIFICATION_rebuild_r2.txt  sha256 40faf0595f5c6ca945d662266b5a180b131cfe88d74afe49987fbfa56435217b
+  R16_EVIDENCE_rebuild_2.txt         sha256 004383035e30d3000a8fc5a673b26bb001dce182a14bd0e2236a7ddcf31db233 (872 lines)
+  R16_LOCK_COVERAGE_rebuild.txt      sha256 12d3e79e9de2f90702d8f35f071b05c8cfd611688c58661ea29657669c081d9d (271 lines)
+
+r2 FINAL column (8,429 rows): EXPECTED 7,702 (A1 92 · A2 2,879 · A3 916 · A4 38 · F1 545 · H3 99 · H4 10 ·
+H6 2,065 (U1 1,952, U2 113) · PUSH_136 B4 1,058: (a) 943 on 284 pip-installed paths, all equal to their RECORD
+entries; (b) 78 on 31 locked or diff-checked paths; (c) 37 on 23 _versions drafts). CONDITION OPEN: H5 282 (B1) and
+H7 436 (U3). PENDING: 9 (B4 (d), 5 paths). H1 and H2 recorded in the header.
+
+QUICK CHECK 1 (H5's condition): 282 windows, each centred on the scanner's own match. The match span was found by
+shrinking the matched line from both sides while the scanner still reported the same id. 34 windows fall on your
+listed rows (62, 287, 602, 1684, 2909, 5496, 8542, 10483, 22342); the rest are every other B1 line over 300 characters.
+Code has not read them. H5 stands or falls on your reading.
+
+QUICK CHECK 2 (H7's condition): of the 479 distinct U3 matched lines, 108 do NOT appear in the text of any other
+(non-product_record) event of the transcript. Each of the 108 is listed with its row, record type, id, UTC and a
+centred window. So H7 is not final without your reading of those 108. Likely sources are compacted summaries and
+world_state rows, which the app writes itself, but Code has not looked.
+
+QUICK CHECK 3 (N4 with r32_solver/r32_compare):
+  - 5 B4 scripts name the solver modules and a measured BAO, CMB or SN file; 66 tool inputs name them, and 57 of those
+    come before the rebuild's R7.9 RUN (PUSH_rebuild_101, 2026-12-01 23:54:30Z). That mark counts views and edits as
+    well as runs.
+  - No file under round1_results has r72 or R7.2 in its path.
+  - td1_free_input.json (in R7.5_free and its R9.1_freeze copy) has top-level keys free_medians and predicted_route.
+    In each, HELD_PENDING_R7.2 sits at one key path, as a string under predicted_route; the file gives the path and
+    the string.
+
+PUSH_136 B4:
+  (d) 5 paths, 9 rows, for your ruling by name: cloud_state\order002\independent_worker.py, cloud_state\order002\
+      r73_free.py, cloud_state\r82_A2\analyze.py, cloud_state\r82_A2\opening.py and cloud_state\r82_A2\score.py.
+      opening.py was not in 134 item 5's list; it is in neither manifest and no diff-check record names it.
+      R16_LOCK_COVERAGE_rebuild.txt item 5 covers the other four and r85_A2\launch.py: imports, definitions, calls
+      into locked modules, and the tool inputs that name each (8, 12, 7, 1 and 4).
+  (e) Of the B4 scripts, only round1_cosmo.py both imports r32_solver and names a measured file. It is a module, so
+      it runs inside the scripts that import it: round1_aqual, round1_galaxy, round1_reports, round1_sampling,
+      round1_stage_b, round1_synthetic and round1_worker, with the Modal entry points round1_cloud.py and
+      cloud_state\*\launch.py. The transcript shows 5 tool inputs that run one of these. Their governing pushes (the
+      latest INBOX push before each) are READ_AS R7.1 (2), RUN R0.2 (1), RUN R8.5 (1) and READ_AS R7.2 (1). By your
+      rule, 3 are NOT under an R4.2, R7.1 or R7.9 push: R0.2 (the pre-lock synthetic period), R8.5 (r85_A2\launch.py,
+      matched by the name "launch") and READ_AS R7.2 (the part 9 dispatch note's delivery). Each is listed with its
+      command window. Most Round 1 cloud work started through the launchers' own runs, which these 5 inputs may not
+      cover fully; the file says so.
+
+LOCK COVERAGE (items 4 and 5, for the paper):
+  - round1_reports.py: locked 31e0f25a..., current f6fe5fd4..., before_push_99 copy equal to the locked copy; part 12,
+    diff check 2026-12-01 22:59:51Z (part12.diff 00fa4b2c...); unified diff of 135 lines.
+  - round1_stage_b.py: locked 2c810470..., current ededf97a..., before_push_98 copy equal to the locked copy; parts 9-10,
+    diff check 22:36:58Z (parts9_10.diff b96210c7...); unified diff of 41 lines.
+  - The five cloud_state scripts: as above (all in neither manifest).
+
+ALSO DONE: the PUSH_130 1d cross-check for the primary. The full audit (PID 7436) finished with 5,117 hits and is
+IDENTICAL to the dedup audit, path by path. The rebuild's full audit (PID 10748) is still running.
+
+WAITING: your reading of check 1 (H5) and check 2 (H7), your ruling on (d)'s five paths, and on (e)'s three
+executions. Then the rebuild classification is final, and R9 and the verdict run.

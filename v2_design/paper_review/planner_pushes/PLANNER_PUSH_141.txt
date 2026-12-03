@@ -1,0 +1,33 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: Auto (bookkeeping over frozen and stamped files; no new computation of any model quantity). Local CPU, $0.
+Same folders and fences as PUSH_140. F1–F4 stay sealed. Run it beside PUSH_140; neither waits for the other.
+
+PAPER FACTS FOR DRAFT r1. One file, v2_design/round1_digest/PAPER_FACTS_r1.txt, each figure with
+[file@first 8 hex of its SHA-256] as the digest does. Push to GitHub, copy to Drive beside the digest, log the commit.
+
+1. V3-ONLY NODES IN THE R7.1 GRIDS (Argon 954 R1; the paper must say whether the kill at the shape check came from V3's
+   scan ceiling). From the frozen r71_grid_opt{1,2,3} CSVs of BOTH pipelines, per option:
+   - the number of converged, solvable nodes failing V3 and passing V1, V2, V4_excur and V4_gross (fail-only-V3);
+   - the same for the original grid alone;
+   - for those nodes, if any: the range of gamma_u, Omega_coh and T_init, and the peak/today and f_dm,excur ranges if
+     the CSV carries them (say so if it does not);
+   - the counts of nodes failing ONLY V4 (both parts) and ONLY V1, for comparison.
+   If the CSV columns cannot give this, say exactly which column is missing and stop that item; do not re-solve.
+
+2. APPENDIX A, THE CRYPTOGRAPHIC RECORD. For each of: MULTIVERSE_V2_SPEC_FREEZE_v1/v2/v3, MULTIVERSE_V2_DE_FREEZE_F1/F2,
+   MULTIVERSE_V2_FENCE_v1, MULTIVERSE_V2_DESIGN_LOG_e51 (and e1 if it exists), lock/R04_RULES_r9, lock/LOCK_MANIFEST,
+   lock/LOCK_MANIFEST_a2, round1/R113_ROUND1_ARCHIVE, v3_inputs_not_registered manifest:
+   the file's SHA-256, its stamp's Bitcoin block height and block time (ots info / ots verify; ots upgrade first where
+   a stamp is still pending, and say which are still pending).
+
+3. TIMELINE (UTC) from STATUS_LOG and the stamps: rulebook r9 lock; the a2 lock; each R7 step's start and freeze in each
+   pipeline (R7.1, R7.1a, R7.3, R7.5, R7.6, R7.7, R7.8, R7.9); R1.6 start and end; R9 verdict stamp; R11.3 commit;
+   the R9.1 openings. One line each.
+
+4. COUNTS THE PAPER NEEDS: the primary's R1.6 transcript row count (the rebuild's is 22,376); Neon's and Astra's transport
+   faults redone in Round 1 (number, never counted as results); the Modal cost to date as the record holds it (STATUS_LOG
+   estimates and any CODE_REPORT figures, labelled as estimates; say "not recorded" where it is not).
+
+5. CODE_REPORT_106 when done.
+Then carry on with your queue.

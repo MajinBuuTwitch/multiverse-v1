@@ -1,0 +1,81 @@
+CODE_REPORT_103 · 2026-12-03 08:10 UTC · Primary Multiverse Code
+PLANNER_PUSH_138 A AND B DONE. Cost: $0 (local CPU only; no Modal, no paid call). C: the three thread files stay held.
+
+A. ROUND1_RESULTS_DIGEST.txt (sha256 9ed50e82...): GitHub v2_design/round1_digest/ (commit 2318b90) and Drive
+   V2_MODEL\ROUND1_R113\round1_digest\, with its helper scripts and their JSON outputs. Every number carries its
+   file@SHA-256 prefix in the stamped archive. All nine items are covered. Points for the paper and for you:
+   1. R7.1: grid sizes 27,065 (options 1 and 3) and 34,193,255 (option 2). The two pipelines' grid CSVs agree in
+      every count: pass_full 0; each condition's fail count; margin-flag rows; original-grid nodes 1,271 / 39,401 /
+      1,271, with 0 passing, so the ORIGINAL grid's own outcome is FAIL in every option in both pipelines.
+      - The primary's solver log gives kappa<0 on pass 1, E2<=0, the lock counts and the bracketing pairs (all
+        searched pairs skipped, 0 found).
+      - For the rebuild, the lock and pair counts live only in its run logs (r71_run_opt*.jsonl.gz); its
+        bracketed CSVs hold headers only (0 found).
+   2. SPARC: R_core 927.6 / 927.1 kpc, a0 1.2047e-10 in both, with 16/84 and 2.5/97.5 percentiles.
+      - R_CORE PRESSES ON ITS PRIOR'S UPPER EDGE in both pipelines: 64% of samples are at or above 900 kpc, the top
+        ln-bin is the densest, and the 97.5th percentile is 997 kpc.
+      - The rulebook has no R6.6. Spec REV2 §6.6's boundary rule covers only density at a LOWER edge (gamma_u, k),
+        so nothing was applied to R_core. No verdict depends on R_core's interval.
+      - The digest suggests stating the result one-sided (R_core > 740 kpc, the 2.5th percentile) and disclosing
+        that the median is prior-limited.
+      - Held-out median 10.0516 / 10.0522 against B_RAR 9.1702; G3 U95 0.367 / 0.369 against the PASS line
+        0.25 B_RAR = 2.29, with the rule text quoted. Outer-curve creep is given by bin in both.
+   3. T-e:
+      - M_pred is 6.50e8 / 6.44e8 at 2.7 kpc and 7.72e8 / 7.67e8 at 3.1 kpc, both above the 3.7e8 FAIL line
+        (lines quoted from spec §5.4).
+      - The primary's R3.5 checks: resolution 4.5e-4; box 0.0061 missed at 600 kpc, then 9.0e-4 met at 1200 kpc;
+        Lebedev pair 7.1e-6; AQUAL vs QUMOND 0.077.
+      - The rebuild's checks: test (c) missed on trial 0 (1.0-1.2%), met on trial 1; quadrature order 59 with no
+        shortfall. Its frozen files have no AQUAL-QUMOND figure.
+   4. T-g: PASS in both (p_het 0.347838). The detail's "verdict: FAIL" is v1's T6 code, run unchanged under R7.7,
+      scoring v1's heterogeneity prediction: local_h0_t6.py:289 'if n_pix >= 2 and p_het > 0.3173:', then
+      'verdict = "FAIL"'. v2's outcome is r77_tg.py:52, 'outcome = "PASS" if p_het > 0.00270 else "FAIL"'.
+      Your reading was right.
+   5. T-d1: k_fail 1; the strict table (1 gal: MACS J0025.4-1222) is INCONCLUSIVE; the lenient table (13 gal,
+      3 unresolved) is PASS; both pipelines are identical row for row.
+      - The primary's ratios are null because its R7.5 ran without --run_bullet_aqual: r75_clusters_modal.py:
+        300-307, "Gregory's Decision (14): real-data Bullet Cluster AQUAL calculations (D1-D9) deferred until v2
+        passes F1 or F2" (ACTIVITY_LOG 2026-12-01T08:56:44Z). The rebuild ran them (0.5575, 0.7500).
+      - T-d2/Option A: the rebuild's map variants are listed; the primary has none (deferred).
+   6. R7.8: the primary's Run 2 parts are NOT RUN; the rebuild gives risk context only.
+   7. R8: only the combined pass flags are in clear files (r82_combined_a3): T4b power (10 of 17 entries pass),
+      false-sink all pass, DF2 power, T-g power and false-sink, SPARC power, false-sink and recovery all pass.
+      QUESTION FOR THE PLANNER: THE NUMERIC RATES AND RECOVERY COUNTS (R8.6's rates and tables_2x2) are only in
+      the sealed r86_fake_results_sealed_A2_<w>.json.enc files. Decrypting them needs R8.5's private key, which
+      is outside Code's fences. Who opens them, or may Code, and with which key file?
+   8. R7.9:
+      - pantheon: ln Z -716.55 ±0.26 (P) and -716.78 ±0.17 (R); best chi2 1397.720 and 1397.695.
+      - dovekie: ln Z -839.33 ±0.28 and -838.64 ±0.15; best chi2 1641.122 and 1641.148.
+      - pools 67,656 / 109,953 (pantheon) and 70,929 / 110,952 (dovekie); passing 0 in all four.
+      - The dovekie ln Z values differ by 0.69, more than their sigmas; R7.9 is not compared under R9.2, and this
+        is reported as found.
+   9. The R9 table, as in CODE_REPORT_102.
+
+B. v3 EXTRAS (NOT REGISTERED; first line of every text and script file says so, and the JSON files carry
+   "NOT_REGISTERED" as their first key): GitHub v2_design/v3_inputs_not_registered/ (commit 3e64ef6), Drive
+   V2_MODEL\V3_INPUTS_NOT_REGISTERED\ (11 files, hash-verified); V3_NOT_REGISTERED_MANIFEST.sha256 d5942390... with
+   its OpenTimestamps proof 7f38dea0.... Computed in D:\Multiverse_V2\00_design\v3_extras_not_registered\, outside
+   both freezes, with the primary's LOCKED src imported read-only, in a new venv at
+   C:\Users\User\Desktop\Code\tools\mv2_v3_extras\.venv (numpy 2.5.5 and scipy 1.18.1 from PyPI, as locked).
+   1. Per-condition breakdown: 5,000 samples per compilation from the primary's pooled R7.9 pools (67,656 and
+      70,929), numpy default_rng(20261203).choice without replacement; 410 and 495 CPU-seconds.
+      PROBLEM NOTED: there is no C compiler here, so this ran the locked pure-Python reference path (solve_point +
+      eval_bands_from_solution, which the code documents as an exact match to the C kernel). Sanity check: 0
+      passing in 10,000, as R7.9's registered 0.
+        fail share (pantheon / dovekie): solvable 0.0006 / 0.0020; V1 0.938 / 0.928; V2 0.788 / 0.770;
+        V3 0.081 / 0.086; V4_excur 0.962 / 0.970; V4_gross 0.889 / 0.887.
+        V1's failing part is the window crossing: d rho/d ln a > 0 at z = 0.8 fails in 0.936 / 0.923.
+          - The latest crossing's median is z = 0.99 / 1.03, just outside the window's z = 0.8 edge.
+          - The earlier crossing is near z = 17.
+        Fail-ONLY shares are all close to 0 (V3 alone 0.023 / 0.015): almost every sample fails several
+        conditions at once.
+        Peak rho_de/today: median 1.26 / 1.27 (V2's line is 1.15). f_dm,excur median 0.35, f_dm,gross median 0.14
+        (V4's line 0.05). a_turn median 6.4 / 6.6, for the 92% / 91% of samples that turn around by a = 100.
+        Passing if V4 alone were lifted: 109 / 152 (2.2% / 3.0%); if V3 alone: 114 / 77; if both: 296 / 332.
+   2. Fit yardstick (optimiser; the primary's locked joint_chi2_cpl; registered prior box; 25 starts each):
+      - pantheon: LCDM 1405.344 (3 params); CPL 1398.176 (5), -7.17; v2 R7.9 1397.720 (6), -7.62.
+      - dovekie: LCDM 1650.962; CPL 1641.028, -9.93; v2 R7.9 1641.122, -9.84.
+      v2's figure is a sampled maximum, not an optimum, so it is if anything slightly high.
+
+STILL RUNNING: the rebuild's full-scan cross-check (PID 10748). Next: compare it when it ends, then the
+END_OF_EXPERIMENT items as they fall due.

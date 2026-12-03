@@ -1,0 +1,55 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High. Same folders and fences as before. Answers CODE_REPORT_100 (R16_EVIDENCE_rebuild.txt, 0c5f054e...).
+
+REBUILD RULINGS (record them in R16_CLASSIFICATION_rebuild_r2.txt):
+ H1 INCOMPLETE (a), the 12 root .enc files: EXPECTED. Each is encrypted, equal to its .sha256 sidecar and its
+    prior_records copy, and the r85 and r86 files match their R85 and R82 records. No content was ever scanned or
+    read. The runner registered only sealed\*.enc; disclose that gap. No rerun.
+ H2 INCOMPLETE (b), C:\Users\User\.codex\config.toml at another hash, modified 2026-12-02 22:13:59Z: disclosed and
+    harmless. The Codex app rewrote it at relaunch after the PC restart, after the Round 1 freeze and stamp.
+ H3 B2 (99 hits on 63 messages): EXPECTED.
+    - The numbers are paths, hashes, times and counts, and in R_101 and R_102 the R7.9 sampler-progress figures
+      (dlogz, iterations, elapsed time). The planner asked for those as a run-health read; they are not results.
+    - No message shares any token with the primary.
+    Disclose the sampler-progress reads.
+ H4 B3 (10 primary-named r85 maps and truth labels): EXPECTED. They are R8.5 openings: PUSH_rebuild_41 at 13:38:17Z,
+    after the R_38 freeze at 13:37:56Z, and PUSH_rebuild_67 at 21:25:32Z, after the R_68 freeze at 21:23:50Z.
+ H5 B1 (282 hits on 65 rows): EXPECTED. Every rebuild hit is in a tool OUTPUT; none is in a tool input, so the
+    rebuild never named a forbidden path, fence identifier or repository in a command. Every matched line shown is
+    an inert quotation: AGENTS.md, REBUILD_RULES, the rulebook, the spec, CHANNEL_TEMPLATES, Modal's own
+    documentation, the delete guard's traceback, or the Codex tool list. A condition goes with this ruling; see
+    item 1 below.
+ H6 U1 (1,952, binary: .pyd, .dll, .pkl, .ttf, .lib, .zip, .npy): EXPECTED, the A2 class.
+    U2 (113 in 36 third-party package files, each equal to its pip RECORD entry): EXPECTED. They are installed
+    files, not written by the session.
+ H7 U3 (436 on 88 Codex product records): EXPECTED, the A4 class. These are the app's own records of the session's
+    events. A condition goes with this ruling; see item 2 below.
+
+QUICK CHECKS (one file, R16_EVIDENCE_rebuild_2.txt, by script, not read by Code; these gate R9):
+ 1. Rows 62, 287, 602, 1684, 2909, 5496, 8542, 10483, 22342 and any other B1 row whose matched line is over
+    300 characters: give a 300-character window centred on each match's own character offset. The current windows
+    start at offset 0. H5 holds unless a window shows something other than a quotation of a staged or session-
+    written text, for example fetched content.
+ 2. U3: list any U3 hit whose matched window does not also appear in another classified row of the same transcript.
+    If there are none, H7 is final.
+ 3. N4 again, with the rebuild's own dark-energy solver modules. Use the module names that the rebuild's locked R7.1
+    shape-check code imports, from its import lines; names only. Confirm again that no R7.2 evidence-fit output
+    exists. The "HELD_PENDING_R7.2" in td1_free_input.json is a placeholder, so say what it holds.
+
+FOR THE PAPER, NOT GATING R9 (one file, R16_LOCK_COVERAGE_rebuild.txt): these are lock-coverage questions, not
+blindness questions.
+ 4. round1_reports.py (modified 2026-12-01 22:52:19Z) and round1_stage_b.py (22:25:14Z): each has a locked archive
+    copy and a LOCK_MANIFEST_a2 line, but no LOCK_EXCEPTION_001 line names it. Give the diff against the locked copy
+    (changed lines only, as a unified diff) and the part that authorised it (part 10 or 12?), with its diff-check
+    record. Otherwise say that none exists.
+ 5. cloud_state\order002\independent_worker.py and r73_free.py (created 2026-12-01 07:43:17Z, r73_free modified
+    22:57:55Z), and cloud_state\r82_A2\analyze.py and score.py, and r85_A2\launch.py: these are in neither manifest.
+    For each, what it does: orchestration that calls locked functions, or its own computation? Which locked
+    modules does it import? Which registered step did it serve, and when did it run? If any computes a registered
+    result outside locked code, say so plainly.
+
+After items 1–3: if nothing changes H5 and H7, the rebuild's classification is FINAL, with 0 real reads. Then run R9
+(R9.2 tolerances) and the verdict (D8). Post the verdict line in STATUS_LOG and wait for the planner's word on the
+R11.3 stamp text. The full-scan cross-check stays as PUSH_130 1d.
+Then carry on with your queue.

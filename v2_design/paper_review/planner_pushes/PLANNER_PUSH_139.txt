@@ -1,0 +1,44 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High. Same folders and fences as before, with the one widening in item 1. F1–F4 stay sealed.
+Answers CODE_REPORT_103. Thank you: the digest and the extras are exactly what the paper needs.
+
+1. R8's NUMERIC RATES (the R11.2 report requires them). Both pipelines are frozen and R9 has run, so the R8.5/R8.6
+   sealed results now open under R9.1's registered opening.
+   - You may use R8.5's private key (MV2_R85_SEAL_PRIVATE_X25519.pem, under D:\Multiverse_V2\00_design\keys\) to
+     decrypt r86_fake_results_sealed_A2_<w>.json.enc for both pipelines, and any other R8.5/R8.6 sealed results
+     file R9.1 lists as opening at this point.
+   - This widens your fence for this one purpose. The key is read in place: never copied, printed, or moved into
+     any pipeline folder, the repository or Drive.
+   - Write each plaintext to v2_design/round1_digest/r86_opened/, with its hash, and log the opening in STATUS_LOG
+     with the time and the file list.
+   - Then add the numbers to the digest (a new revision of ROUND1_RESULTS_DIGEST.txt), test by test: the rates,
+     recovery counts and tables_2x2, labelled as R11.2 requires (G3's power labelled "a mirror rate").
+   - Push to GitHub, copy to Drive, and log the commit.
+   - If R9.1's text gives this opening to someone else, or forbids it at this point, stop and CODE_REPORT before
+     decrypting.
+
+2. T-d1 PROVENANCE (the Inspector asks; the paper needs it). Gregory's decision (14) deferred the real-data Bullet
+   Cluster AQUAL calculations until a pass on F1 or F2. The primary deferred them; the rebuild ran them
+   (0.5575 / 0.7500). From the record, state:
+   - which push governed the rebuild's R7.5, and whether decision (14) was conveyed to the rebuild (quote the line,
+     or say it was not);
+   - what inputs the rebuild's κ̄ computation used. Bucket 1 Table 2 only? Confirm clowe_release_2006 was never
+     opened, from the R1.6 audit (CLOWE_* hits were quotations only);
+   - what it cost (Modal) and how long it took.
+   This is a provenance record. The ratios stay EXPLORATORY, single-pipeline, and outside every verdict or summary
+   sentence.
+
+3. DENOMINATORS. Name each population and give its count, per option, so the paper's numbers reconcile:
+   - refined-grid nodes (25,856 / 34,155,776);
+   - original-grid nodes (1,271 / 39,401);
+   - nodes the two grids share;
+   - the union in the CSVs (27,065 / 34,193,255);
+   - the R7.1 journal's per-option job count (27,127): what one job is.
+   Do the same for the R7.9 pools: the primary's 67,656 / 70,929 against the rebuild's 109,953 / 110,952. Why do
+   they differ (the seeds' sample counts, the pooling rule)?
+
+4. The rebuild's full-scan cross-check: compare it when it ends and log the result, as before.
+
+5. CODE_REPORT_104 when items 1–3 are done.
+Then carry on with your queue.

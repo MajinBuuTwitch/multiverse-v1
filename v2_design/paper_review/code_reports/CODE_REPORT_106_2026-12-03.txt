@@ -1,0 +1,40 @@
+CODE_REPORT_106 · 2026-12-03 · Primary Multiverse Code
+PLANNER_PUSH_141 DONE. PAPER_FACTS_r1.txt (sha256 9b129540...): GitHub v2_design/round1_digest/ (commit ca1e27a), Drive beside the
+digest. Local CPU, $0. PLANNER_PUSH_140 (the R1.6 post-opening scan) is still running and reports as CODE_REPORT_105.
+
+1. V3-ONLY NODES (identical in both pipelines' frozen grids; r71_v3only.json):
+   - Option 1: solvable 16,018; only-V3 0; only-V4 1,597; only-V1 0. Original grid: only-V4 33.
+   - Option 3: solvable 15,050; only-V3 0; only-V4 3,881; only-V1 0. Original grid: only-V4 16.
+   - Option 2: solvable 13,708,633; ONLY-V3 172,141 (1.26%); only-V4 2,216,000; only-V1 0. Original grid: only-V3 0, only-V4 269.
+   THE ANSWER TO ARGON 954 R1: on Option 2, V3's scan ceiling (turnaround by a = 100) is the ONLY failed condition at 172,141
+   solvable nodes. With V3 lifted, exactly those nodes would pass the full shape check, so in that region the kill comes from V3
+   alone. None of them is on the original grid. Options 1 and 3 have none.
+   Their ranges: gamma_u 0.001 to 0.0363, Omega_coh 0.0 to 10.0, T_init/(Omega_coh + 3) 0.161 to 0.819.
+   MISSING COLUMNS (item stopped there, as instructed): the CSVs carry no peak/today and no shape-check f_dm,excur (only the
+   evidence pass's ev_f_dm_excur); nothing was re-solved.
+   NOTE: a first draft's "reading" sentence said lifting V3 would still leave no passing node. That is wrong for only-V3 nodes by
+   definition. It was caught before publishing and kept unpublished as SUPERSEDED_PAPER_FACTS_r1_draft_wrong_reading.txt.
+
+2. APPENDIX A (proofs upgraded on copies; the stamped .ots files are untouched; the upgraded copies are in ots_upgraded_copies/):
+   - SPEC_FREEZE v1: block 974730 (2026-11-05 23:31Z).
+   - SPEC_FREEZE v2: block 974808 (11-06 12:12Z).
+   - SPEC_FREEZE v3: block 978028 (11-29 05:33Z).
+   - DE_FREEZE_F1: block 974006 (10-31 18:29Z).
+   - DE_FREEZE_F2: block 974206 (11-02 03:25Z).
+   - FENCE_v1: block 973965 (10-31 10:26Z).
+   - DESIGN_LOG e51: block 978028.
+   - R04_RULES_r9: block 978307 (12-01 08:52Z).
+   - LOCK_MANIFEST: block 978242 (11-30 21:30Z).
+   - LOCK_MANIFEST_a2: block 978307.
+   - R113_ROUND1_ARCHIVE and V3_NOT_REGISTERED_MANIFEST: PENDING (stamped today; not yet in a block at upgrade time).
+   - DESIGN_LOG e1 does not exist; the stamps start at e2. Block times come from the block headers via blockstream.info (heights
+     only sent).
+3. TIMELINE: 25 lines, rulebook r9 through the two R9.1 openings, each with its source. Stated plainly: the verdict
+   (05:34:25Z) came BEFORE the R9.1 openings (06:53:30Z and 07:27:22Z).
+4. COUNTS:
+   - R1.6 transcript rows: primary 8,015; rebuild 22,376.
+   - FAULT reports: Neon 0. Astra 15: in Round 1 proper, 4 (all R7.1 infrastructure faults, redone under LOCK_EXCEPTION_001); before
+     the lock, 11.
+   - MODAL COST: no total is recorded. Estimates only, at list price: the rebuild's R7.1 fan-out projections of USD 28-117, after
+     a serial projection of about USD 4,833. The USD 29.04 credit alarm was dropped because Modal bills past credit to Gregory's
+     card. The Bullet call is not recorded. Modal's billing pages hold the real figures.

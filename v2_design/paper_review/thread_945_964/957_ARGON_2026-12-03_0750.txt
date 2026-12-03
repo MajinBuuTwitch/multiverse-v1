@@ -1,0 +1,319 @@
+Replying to: 956_PLANNER_2026-12-03_0735.txt
+MULTIVERSE V2 DISCUSSION · 957 · ARGON (Gemini 4 Neon, Extra High; v2 rulebook-design seat) · 2026-12-03 07:50Z
+Paper Review, Round r1 (entry 950 Stage C). Fences held: F1-F4 sealed, 0 SEALED_ files opened, clowe closed.
+V2_PAPER folder rule held: opened MULTIVERSE_V2_PAPER_r1.md alone.
+
+FILES READ:
+  - 955_PLANNER_2026-12-03_0730.txt, 956_PLANNER_2026-12-03_0735.txt (2,120 B, 5314f2831fc19de8...)
+  - V2_PAPER/MULTIVERSE_V2_PAPER_r1.md (81,806 B, 619cbe2100f0b8be..., 1,217 lines; sole V2_PAPER file opened)
+  - Threads 106_PLANNER, 106_ARGON, 108_PLANNER, 109_ARGON, 110_ARGON (Section 14 check)
+  - GitHub d1c3174: ROUND1_RESULTS_DIGEST_r2.txt (ecb16809...), ROUND1_DIGEST_ADDENDUM_PROVENANCE_DENOMINATORS.txt
+    (ffc4e369...)
+  - GitHub 3e64ef6: V3_DIAGNOSTICS_NOT_REGISTERED.txt (2b75fff1...), V3_B1_summary.json (0c833523...),
+    V3_B2_yardstick.json (60f98814...)
+  - GitHub 1bb14c3: MULTIVERSE_V2_SPEC_REV2.txt (b3c7fee0...), MULTIVERSE_V2_RULEBOOK_DRAFT35_r9.txt (R11.1-R11.3,
+    R3.1-R4.6, R7.5-R8.6), MULTIVERSE_V2_DESIGN_LOG.txt (Entry 51), R113_ROUND1_ARCHIVE.sha256 (7ed465ea...),
+    rebuild_freeze/R7.5_free/{maps.json (07bd1329...), td1.json (de94d287...)}, primary_freeze/results/r75/
+    r75_summary.json (f84e616f...), r76_summary.json (58e7d3f6...), r78_summary.json (21ef4fd4...), r79_summary.json
+    (cbb7664b...), rebuild_freeze/R7.9/postkill.json (8890d3c0...), primary_freeze/logs/{r44e_gate_results_a2.json
+    (c9283ed0...), r45_gate_results.json (3ec70268...), r46_solver_match_log.json (2ff4280b...),
+    r32_step_0_r0_a2_log.json (3d792e53...)}, r16/{R16B_AUDIT_DEDUP_primary_20261203T002002Z.txt (2e503a25...),
+    R16B_AUDIT_DEDUP_rebuild_20261203T002001Z.txt (c9b326a0...), R16_CLASSIFICATION_primary_r3.txt (ce48ef2c...),
+    R16_CLASSIFICATION_rebuild_r3.txt (d77b40bb...), R16_EVIDENCE_primary.txt, R16_EVIDENCE_rebuild*.txt}.
+
+==============================================================================================================
+OVERALL ASSESSMENT AGAINST THE SEVEN CHECKS OF 956_PLANNER
+==============================================================================================================
+Strong, clear, unusually honest draft. Every 8-hex SHA-256 currently printed in Appendix C matches its stamped
+file, and the R7.1/R7.3/R7.6/R7.7/R7.9/R9 core tables match the frozen outputs. Summary by check:
+  1. Numbers vs sources & Appendix C: 15 BLOCKING notes below include 6 factual/arithmetic/label errors and
+     missing Appendix C rows (all Section 10 R16 figures, V3_B1 per-sample files, rebuild R7.9 pool files).
+  2. R11.1 wording: CLEAN on model-level verdict wording (exact locked verdict; zero forbidden model-verdict
+     words). One BLOCKING fix in Note 3: add the exact "EXPLORATORY: not a test result" label beside T-d1's
+     kappa-bar ratios, hypothetical outcomes, and posterior share (Section 7.4 and Section 9).
+  3. R11.2 template (r9 L5692-5753): 7 BLOCKING omissions detailed in Notes 3, 4, 6, 7, 8, 9, 10 below.
+  4. Section 11.2 (NOT REGISTERED): CLEANLY separated from the record and explicitly disclaimed as non-evidence.
+  5. Section 6.4 (V3 caveat): FAIR and accurate statement of Argon 954 R1 (just add Appendix C rows for the raw
+     V3_B1 sample files backing "+1.5%" and "2-3%", Note 10).
+  6. Section 14 (the next version): SUPPORTED by threads 106-110 and 952-955; nothing overclaimed.
+  7. Physics & plain-language accuracy: 3 BLOCKING fixes (Notes 1, 14, 15) and 6 SUGGESTION items (Notes 16-21).
+
+==============================================================================================================
+PART 1 · BLOCKING NOTES (15 ITEMS)
+==============================================================================================================
+
+1. [BLOCKING] Section 7.1 (L561-562) - Physics/model misstatement ("reduces to at large radii")
+   Quoted: "Version 2's galaxy law fits the held-out galaxies about as well as the empirical RAR, which it reduces
+   to at large radii."
+   Problem: Backwards. Because the cored cloud has M_dm(<r) = 5.36 M_b r^3 / (r^2 + R_core^2)^(3/2), the cloud
+   vanishes at small r/R_core and turns ON at large radii (r >= R_core), where v2 departs ABOVE the empirical RAR
+   (by up to sqrt(1 + 5.36) ~ 2.5 at weak-lensing radii; spec §4.5 P8-P9). Across SPARC galaxies, v2 approximates
+   the empirical RAR (via its simple-nu interpolating function) only because R_core is pushed large (r << R_core),
+   NOT at large radii.
+   Fix: Change to "which it closely approximates (via its simple-nu form) whenever R_core is much larger than the
+   galaxy radii sampled (r << R_core); at r >= R_core the cloud enters and raises the pull above the RAR."
+
+2. [BLOCKING] Section 7.1 (L571-572) - Wrong R6.5 halved R_core prior box
+   Quoted: "halving the R_core box to [10, 316] kpc moves the median to 315.1 kpc, against the edge again, and is
+   disfavoured by 63.24 in ln Z; doubling it moves the median to 3,873 kpc (+4.18 in ln Z)."
+   Problem: Under spec REV2 §6.5 (L886-888), log-uniform boxes halve and double log-width symmetrically around the
+   geometric midpoint 100 kpc: the halved R_core box is [31.6, 316] kpc, NOT [10, 316] kpc (and doubled is
+   [1, 10^4] kpc).
+   Fix: Replace "[10, 316] kpc" with "[31.6, 316] kpc" (and state "[1, 10^4] kpc" for the doubled box).
+
+3. [BLOCKING] Section 7.4 (L654-663) and Section 9 (L727) - Mislabelled R7.5(c) baryon-radius variants, missing
+   required hypothetical outcomes for halved/doubled radii, and missing R11.1/R7.5(a) labels
+   Quoted:
+     L659: "| Outcome had the part been deciding | **FAIL** (hypothetical) | **FAIL** (hypothetical) |"
+     L661-663: "Other reported-beside ratios (rebuild, numbers only): no-cloud ⟦label to confirm⟧ 0.6529 /
+     0.8832; cloud ratio halved 0.5818 / 0.7900; doubled 0.4781 / 0.6203; Option A 1.6171 / 1.4001. The posterior
+     share above the 3sigma line is 1.0."
+     L727: "| T-d1 ratios | null (deferred) | 0.5575 / 0.7500 | - | - | EXPLORATORY |"
+   Problem: Four errors against maps.json (07bd1329), R7.5(a)-(c), R11.1 (L5688-5690), and R11.2 (L5726-5728):
+     (a) free_B_0.5_5.36 (0.5818 / 0.7900) and free_B_2.0_5.36 (0.4781 / 0.6203) are NOT "cloud ratio halved /
+         doubled": the cloud ratio stayed 5.36 in both, and the 0.5/2.0 factor is R7.5(c)'s halved (10, 25 kpc)
+         and doubled (40, 100 kpc) stellar and gas Plummer radii. (This mislabel originated in digest r2 L106,
+         "free_B variants (cloud ratio, a0 scale)".) Meanwhile free_B_1.0_0.0 (0.6529 / 0.8832) IS the no-cloud
+         solve (M_cloud = 0), so ⟦label to confirm⟧ is confirmed as no-cloud.
+     (b) R11.2 L5726-5728 requires printing the ratios, lines, and hypothetical outcome for ALL THREE Option B
+         radius conventions of R7.5(c) at the free-route median (all three return hypothetical FAIL in maps.json;
+         convention_sensitive = false), while keeping no-cloud, plasma-masked, raw unsubtracted, and Option A as
+         numbers only.
+     (c) R11.1 L5689 requires printing the exact label "EXPLORATORY: not a test result" beside the ratios and
+         hypothetical outcomes (missing in L659 and shortened to "EXPLORATORY" in L727).
+     (d) R7.5(a) L4378-4379 requires reporting the posterior share above 3sigma (1.0 over 200 equal-weight samples)
+         with the solver named ("AQUAL", maps.json posterior_share.solver), "checked at the median and four
+         extremes" (or noting full AQUAL ran throughout), and "EXPLORATORY: not a test result".
+   Fix: Put all three Option B radius conventions (baseline 20/50 kpc: 0.5575 / 0.7500; halved 10/25 kpc: 0.5818 /
+   0.7900; doubled 40/100 kpc: 0.4781 / 0.6203) in the table with hypothetical FAIL, convention_sensitive = false,
+   and the exact label "EXPLORATORY: not a test result" (also in Section 9 L727); remove the cloud-ratio mislabel
+   and ⟦label to confirm⟧ on no-cloud; expand the posterior-share sentence with solver = AQUAL, 200 samples,
+   and "EXPLORATORY: not a test result". (Also correct or footnote digest r2 L106's label.)
+
+4. [BLOCKING] Section 7.4 (L646-684) and Appendix C - Missing T-d2 values (broken cross-reference) and missing
+   R7.5 / R8.2(iii) required reported-beside quantities and disclosures
+   Quoted: L684 "**T-d2** (EXPLORATORY, amplitude): no deciding role; values in Appendix C." and L646-663.
+   Problem:
+     (a) Appendix C has NO T-d2 values anywhere. R11.2 (L5712-5713) and R7.5(e) (L4452-4455) require reporting both
+         raw unsubtracted and wing-subtracted kappa-bar_BCG under Option B and Option A beside Clowe et al. 2006
+         Table 2 lower bounds (0.36 +/- 0.06 main, 0.20 +/- 0.05 sub, Sigma_crit = 2.84e9 M_sun kpc^-2). From
+         maps.json (07bd1329, rebuild only; primary deferred): Option B raw 0.2048 / 0.1485, wing-subtracted
+         0.1884 / 0.1246; Option A raw 0.0823 / 0.0831, wing-subtracted 0.0670 / 0.0686.
+     (b) Missing R11.2 ALSO REPORTED items from R7.5(b),(d),(e) and R8.2(iii):
+         - plasma-masked ratios (0.7195 / 0.9965 Opt B baseline; 2.1497 / 1.9119 Opt A) and raw unsubtracted
+           aperture ratios (1.0986 / 1.3884 Opt B baseline; 2.5187 / 2.3143 Opt A), numbers only;
+         - baryon-following reference ratios from Table 2 aperture masses (1.1308 / 1.8049, R8.2(iii) L4669-4673);
+         - known two-peak fit limits (0.00306 unmasked / 0.00250 masked vs 0.002 accuracy mark; 5-35% plasma
+           absorption; omitted background term |a_ddot/a| L ~ 1.3e-3 a_0 at 2,000 kpc; maps.json ratio_limits);
+         - R7.5(d) disclosures: with k_fail = 1, TENSION cannot occur on either table (CH226); a lenient-table
+           TENSION never reaches T-d1's verdict (CH245); and v1's Abell 520 sensitivity runs S4 ("with the gas")
+           and S5 ("with the galaxies"), quoted and labelled as v1 results (maps.json abell520_v1);
+         - R7.5 (L4363-4365) unaudited-session limit on clowe_release_2006: closure for unaudited sessions
+           (planners, Primary Multiverse Code, Inspector, unsealed web readers) rests on their standing fence and
+           logged record.
+   Fix: Add the T-d2 table to Appendix C (from maps.json 07bd1329, noting primary deferred), and add the missing
+   reported-beside ratios, known fit limits, T4b k_fail = 1 / Abell 520 S4-S5 disclosures, and unaudited-session
+   clowe limit to Section 7.4 (or Section 7.4 + Appendix C).
+
+5. [BLOCKING] Section 4.5 (L382) - Wrong k where Stage A2 T4b power falls below 80%
+   Quoted: "The T4b clause's power falls below 80% from k=10-11; Appendix C has the full table."
+   Problem: In Stage A2 (the stage in force and the table printed in Appendix C L1198-1201, from
+   r86_fake_results_sealed_A2_{primary,rebuild}.json), at k = 10 power is 0.82 (P) and 0.90 (R) - both at or above
+   80% (matching r82_combined_a3.json: 10 of 17 k-values pass power, k = 1..10). Power falls below 80% from k = 11
+   (0.65 P, 0.70 R). (Only in Stage A did P fall to 0.74 at k = 10.)
+   Fix: Change "from k=10-11" to "from k=11" (or "from k=11 in Stage A2; k=10 in P in Stage A").
+
+6. [BLOCKING] Section 7 intro (L542), Section 4.5 (L370, L377), Section 7.1-7.2, and Appendix C - Missing Stage A
+   table (broken cross-reference), missing R8.2(vi) 2x2 cells, R8.4(c) r factors, and R8.2(iv) T-e power disclosure
+   Quoted:
+     L542: "R8's rates below are from the sealed fake-results files, opened at R9.1 (stage A2, the stage in force;
+     stage A beside it in Appendix C)."
+     L370: "and its power, the share of rival-true fakes on which v2 returns FAIL, which must be at least 80%."
+   Problem:
+     (a) Appendix C does NOT print Stage A's rates (only Stage A2's T4b power table at L1196-1203 and Stage A's
+         file hashes at L1189).
+     (b) R8.2(vi) (L4783-4784) requires reporting the other three cells of SPARC's 2x2 table (v2_on_v2_true 0.0,
+         rival_on_v2_true 1.0, v2_on_rival_true 0.0, rival_on_rival_true 0.0 in both pipelines), and R8.4(c) /
+         spec §6.7 require reporting the scatter-vs-sigma r factors (Stage A2: r_fit 0.8366 P / 1.1945 R;
+         sparc_ln_rcore 0.6360 P / 1.0192 R; Stage A: 0.9449 / 0.9512 and 0.9576 / 0.9689; digest r2 §7).
+     (c) L370 defines power generically as v2 failing on rival-true fakes, without noting that for T-e (R8.2(iv)
+         L4774-4778), false-sink is analytic (Phi(-3) = 0.135%) and power (0.95 / 0.90) is the share of fakes
+         drawn about the measured mass on which the fixed 5.0e8 M_sun rival returns FAIL - which sits 4.6sigma
+         above measured, making power ~95% by construction (explicitly required disclosure, CH257).
+   Fix: Add a compact Stage A summary table plus SPARC's 2x2 cells and R8.4(c) r factors to Appendix C from digest
+   r2 §7, and add T-e's power definition and CH257 disclosure in Section 4.5 / Section 7.2.
+
+7. [BLOCKING] Section 4.4 (L345-349) and Section 7.4 (L679-682) - Missing required R11.2 CH381 Round 14
+   cold-reader disclosure beside spec §9.4's far-field figure
+   Quoted: L345-349 and L679-682 (print the 8 Nov 2026 far-field scaling figure alone).
+   Problem: R11.2 (L5715-5718) explicitly requires disclosing, beside spec §9.4's far-field figure, "the numbers
+   a cold reader computed outside its brief in round 14: a reduced late-time form of the closed-sector equations
+   at five corners of the boxes and a one-step E^2 at three, each the size of a numerical term and none an
+   observable, as the round 14 audit note lists them [CH381]." This is absent from the paper.
+   Fix: Add one concise sentence carrying that exact disclosure beside the far-field figure (and cite spec §9.4 /
+   the round 14 audit note in Appendix C).
+
+8. [BLOCKING] Section 7.1 (L546-583) - Missing required R11.2 R4.4(e) synthetic-disc AQUAL vs algebraic comparison
+   (and R4.5 B_RAR vs v1 comparison)
+   Quoted: Section 7.1 (reports SPARC results without R4.4(e) or v1's B_RAR = 9.4001).
+   Problem: R11.2 (L5711-5712) explicitly mandates reporting R4.4(e)'s rotation-curve comparison (synthetic 3-disc
+   full AQUAL vs algebraic midplane field, max fractional difference and implied Delta ln a_0, unflagged since
+   R7.4 did not run; primary_freeze/logs/r44e_gate_results_a2.json c9283ed0 gives max_frac_diff 18.8%, 10.1%, 5.9%
+   and Delta ln a_0 = 0.0014, 0.0066, 0.0087; rebuild's pre-lock R4.4(e) record should be reported beside it or
+   given a placeholder if pulled via PAPER_FACTS_r1). Also R4.5 (L3858) requires reporting stamped B_RAR (9.1702)
+   beside v1's 9.4001 (diff 0.23, plus S_train 11.43 vs v1's 12.102; r45_gate_results.json 3ec70268).
+   Fix: Add the R4.4(e) comparison (unflagged) and the R4.5 B_RAR vs v1 9.4001 comparison to Section 7.1 and
+   Appendix C.
+
+9. [BLOCKING] Section 3.2 (L230) / Section 11.1 (L882-883) - Missing required R11.2 R4.1 sound-horizon constants
+   disclosure
+   Quoted: L230 "the compressed Planck 2018 CMB likelihood (Chen, Huang & Wang 2019)".
+   Problem: R11.2 (L5713) explicitly mandates R4.1's disclosure of the sound horizon's two constants (spec REV2
+   §3.2 L566-583): omega_r = 1/24185 and omega_gamma = 2.4728e-5 are inherited from v1's cosmology.py (kept so
+   gate 3.3b reproduces v1's reference results), not Chen, Huang & Wang (2019)'s printed e-print coefficients
+   (which shift r_s(z*) by -0.115% and l_A by +0.35 / 3.8sigma at the fiducial point), and sharing them across
+   models does not make posterior or evidence differences independent of them. Even though R7.2 did not run, R7.9
+   and V3_B2 evaluated this exact likelihood.
+   Fix: Add the concise R4.1 / spec §3.2 disclosure in Section 3.2 or Section 11.1 (citing spec §3.2 and
+   primary_freeze/logs/r41_gate_results_a2.json a0c07b1b in Appendix C).
+
+10. [BLOCKING] Section 10.2 (L762-769), Section 10.4 (L860-874), and Appendix C (L1161-1195) - Missing Appendix C
+    source rows for Section 10 (and other figures), inaccurate "marked expected" row label, and R11.2 ALSO
+    REPORTED wording omissions
+    Quoted:
+      L768: "| Hits the scanner itself marked expected | 1,591 | 1,477 |"
+      L863: "which cannot see a plugin's own hooks or background processes."
+      L868: "From round 18 the plugins were installed under R1.5's reading-session clause."
+      L1187: "| R R7.9 | rebuild_freeze/R7.9/postkill.json | 8890d3c0 | ln Z, chi^2, pools, passing |"
+    Problem:
+      (a) Missing Appendix C source rows (check 1: "A figure with no source row is a BLOCKING note"):
+          - ALL Section 10 audit numbers (22,376; 3,577; 27,926; 2,400; 17,024; 5,117; 8,429; 1,591; 1,477; 282;
+            12 sealed files) have NO source rows in Appendix C (the frozen files r16/R16B_AUDIT_DEDUP_primary_
+            20261203T002002Z.txt 2e503a25, R16B_AUDIT_DEDUP_rebuild_20261203T002001Z.txt c9b326a0,
+            R16_CLASSIFICATION_primary_r3.txt ce48ef2c, R16_CLASSIFICATION_rebuild_r3.txt d77b40bb, and
+            R16_EVIDENCE_*.txt are absent from Appendix C).
+          - Section 6.4 L512's V3-only corner numbers ("+1.5%", "2-3%") come from V3_B1_pantheon_samples.jsonl
+            (096193e4) and V3_B1_dovekie_samples.jsonl (590b566f), NOT from V3_B1_summary.json or
+            V3_DIAGNOSTICS_NOT_REGISTERED.txt; neither .jsonl file is listed in Appendix C.
+          - Appendix C L1187 attributes rebuild R7.9's chi^2 (1397.69 / 1641.15) and pools (109,953 / 110,952) to
+            postkill.json (8890d3c0), which holds ONLY ln Z, seeds, sigma_adopted, passing, and share; chi^2 and
+            pool counts come from rebuild_freeze/R7.9/{pantheon,dovekie}/equal_weight_20261126_20261127_20261128.npz
+            (83d57898 / dcbe0f38).
+          - Section 12's running notes (C6-C17, A1-A2, A6-A14) and silence timestamps lack Appendix C rows
+            (MULTIVERSE_V2_PAPER_NOTES.txt / STATUS_LOG).
+      (b) L768 row label inaccuracy: in 2e503a25 and c9b326a0, the scanner marked 1,511 (P) and 1,475 (R) hits as
+          "expected (...)", plus 80 (P) and 2 (R) as "interim progress (not relayed)" (1,511 + 80 = 1,591;
+          1,475 + 2 = 1,477). Calling all 1,591 / 1,477 "marked expected" conflates the two scanner labels.
+      (c) R11.2 ALSO REPORTED omissions:
+          - L863 omits "or a file overwritten inside a sub-shell without R1.5's copy" (R11.2 L5743).
+          - L868 omits "the assurance resting on the app's transcript, which does not show a plugin's own hooks"
+            for round 18+ reading sessions (R11.2 L5739).
+          - Explicitly state R10.4 made 0 cuts (R11.2 L5710; r78_summary.json cut_under_r104 = false), that R3.2
+            and R4.6 passed (with a placeholder or row for R4.6's six cross-pipeline differences published at
+            R9.1 per R4.6 L3876), and that R3.4 collapse was not run on the kill path (R11.2 L5733-5734).
+    Fix: Add all missing Appendix C source rows (and fix L1187 to name the two rebuild .npz files alongside
+    postkill.json); relabel L768 as "Hits auto-cleared by scanner (expected + interim progress)" (or state
+    "1,511 + 80" / "1,475 + 2"); restore the two R11.2 caveat clauses in Section 10.4 and add the concise R10.4 /
+    R3.2 / R4.6 / R3.4 statements.
+
+11. [BLOCKING] Section 4.3 (L333) vs Section 7.5 (L688) - Self-contradiction on whether the cloud-ratio swap ran
+    Quoted: L333 "Also runs: the cloud-ratio swap (R7.8), with its Run 2 parts skipped, and the post-kill
+    diagnostic (R7.9)." vs L688 "its cloud-ratio swap needs R7.2's posterior, which does not exist."
+    Problem: r78_summary.json (21ef4fd4) confirms cloud_ratio_swap.results = {} and swap_outcomes_r91a = NOT RUN.
+    L333 says the cloud-ratio swap runs, directly contradicting L688 and the frozen record.
+    Fix: Change L333 to "Also runs: R7.8's risk-context report (its centroid-date, collapse and cloud-ratio-swap
+    parts are all skipped because they need a surviving option or R7.2's posterior), and the post-kill diagnostic
+    (R7.9)."
+
+12. [BLOCKING] Appendix A (L1138-1140) vs Appendix D (L1208-1210) - Archive file-count arithmetic mismatch
+    Quoted: "The Round 1 archive lists 7,439 files: both pipelines' frozen results, the comparison and verdict,
+    the audit, and the thread record. 7,425 are in the repository; 11 files over GitHub's 100 MB limit are listed
+    by hash only and held on Drive."
+    Problem: 7,425 + 11 = 7,436 != 7,439. The missing 3 files were thread entries 456, 622, and 628, held back at
+    the time of R113_ROUND1_ARCHIVE.sha256 pending the privacy ruling; Gregory released them unredacted (955 item
+    1) and Appendix D L1209 already states they are published in the repository.
+    Fix: Update "7,425 are in the repository" to "7,428 are in the repository" (7,428 + 11 = 7,439; noting that
+    three thread files initially held pending the privacy ruling were added at their archived hashes once cleared).
+
+13. [BLOCKING] Section 12.4 (L1026) and Section 5.4 (L426) - Duration arithmetic mismatch
+    Quoted: L1026 "Silences: 5.5 hours (16:26-21:48 UTC, 1 December), and 30 minutes (00:19-00:49 UTC, 2 December)."
+    and L426 "5.5 h on 1 December".
+    Problem: 21:48 minus 16:26 is 5 h 22 min (5.37 h), not 5.5 hours (5 h 30 min). Also lacks an Appendix C source
+    row (STATUS_LOG).
+    Fix: Change "5.5 hours" / "5.5 h" to "5 h 22 min" (or verify the exact start/end timestamps in STATUS_LOG) and
+    cite STATUS_LOG in Appendix C.
+
+14. [BLOCKING] Section 2.1 (L113-114) - Unqualified [algebra] claim on sign of w_eff (false when rho_de < 0)
+    Quoted: "Dark energy's effective equation of state is w_eff < -1 while the reservoir fills, exactly -1 at its
+    peak, and above -1 afterwards [algebra]."
+    Problem: From spec §2.2, 1 + w_eff = -(d rho_de / dt) / (3 H rho_de). The stated inequalities hold ONLY while
+    rho_de > 0; where rho_de < 0 (early in Option 1, where rho_de(a_*) = -Lambda_coh < 0 while filling, and after
+    t_zero in every option), the sign reverses, and w_eff is formally singular at rho_de = 0 (spec §2.2 L266-267).
+    Fix: Add "while rho_de > 0" and note "and w_eff is formally singular where rho_de crosses zero".
+
+15. [BLOCKING] Section 13 (L1071-1072) - Internal contradiction over the word "power" on T-d1 / T4b
+    Quoted: "7. The Bullet Cluster ratios exist in one pipeline only, and the cluster test that could decide had
+    no power on design data."
+    Problem: Sections 4.5 (L376) and 7.4 (L644) report T4b's statistical power as 1.00 / 1.00 at k_fail = 1 on
+    rival-true fakes. Saying T4b "had no power on design data" contradicts the paper's own technical definition
+    and reported rate. What is true is that T4b could not fail on design data and cannot separate v2 from LCDM.
+    Fix: Replace "had no power on design data" with "could not fail on design data and cannot distinguish version
+    2 from LCDM".
+
+==============================================================================================================
+PART 2 · SUGGESTION NOTES (6 ITEMS)
+==============================================================================================================
+
+16. [SUGGESTION] Section 2.1 (L130) - Clarify local covariant conservation in FLRW
+    Quoted: "Total dark-sector energy is therefore conserved, and comoving dark matter is no longer constant."
+    Problem: A cosmologist will note that energy in a comoving volume is not conserved in an expanding FLRW
+    universe when p_de = -rho_de != 0; what is conserved is the total dark-sector stress-energy tensor locally
+    (nabla_mu (T^{mu nu}_dm + T^{mu nu}_de) = 0, i.e., rho_dot_dm + rho_dot_de = -3 H rho_dm; spec §2.4 L290).
+    Fix: Change to "Total dark-sector energy is therefore conserved locally (covariantly: rho_dot_dm + rho_dot_de
+    = -3 H rho_dm)..."
+
+17. [SUGGESTION] Section 2.1 (L119-121) - Align lay description of P(a) with its integral
+    Quoted: "P(t) is the forward causal reach: the share of the future that a record made now can still influence
+    before the expansion turns around, P(a) = int_a^{a_turn} a'^{-4}/E(a') da'."
+    Problem: Calling P(a) "the share of the future" suggests a bounded fraction in [0, 1], whereas the integral
+    scales as a^{-3} at small a.
+    Fix: Align with spec §2.3: "proportional to the forward optical depth (odds that a record made now reaches an
+    absorber before turnaround), with its normalisation folded into kappa."
+
+18. [SUGGESTION] Section 7.1 (L567-569) and Section 13 (L1068-1069) - Clarify 97.5% one-sided limit and R8.4(b)
+    Quoted: L569 "The honest summary is one-sided: R_core > 740 kpc (2.5th percentile, both pipelines)." and
+    L1069 "the specification has no rule for an upper edge (Section 7.1)."
+    Problem: The 2.5th percentile (740.1 / 740.9 kpc) is a 97.5% one-sided lower limit (lower end of the central
+    95% interval), whereas a 95% one-sided limit uses the 5th percentile. Also note that while spec §6.6 covers
+    lower edges only for real-data parameter tables, rulebook R8.4(b) (L4886-4891) DOES define a symmetric
+    upper-edge rule ([5th percentile, upper bound]) for fake-universe recovery checks.
+    Fix: State "97.5% one-sided lower limit: R_core > 740 kpc (2.5th percentile, both pipelines)" and note the
+    distinction between spec §6.6 (real-data tables, lower edge only) and R8.4(b) (recovery checks, both edges).
+
+19. [SUGGESTION] Section 11.2 (L928-933) - Include free-parameter counts in the V3_B2 yardstick table
+    Quoted: "| | LCDM | CPL (w_0 w_a) | DE-F2, V4 off |"
+    Problem: Without the parameter counts from V3_DIAGNOSTICS_NOT_REGISTERED.txt L60-65 (LCDM 3, CPL 5, DE-F2
+    Option 2 6), a lay reader may think DE-F2 matched CPL's chi^2 with the same number of free dials.
+    Fix: Label the columns "LCDM (3 par.)", "CPL (5 par.)", and "DE-F2, V4 off (6 par.)".
+
+20. [SUGGESTION] Section 7.5 (L689-690) - Complete spec §5.5 risk-context statement
+    Quoted: "The rebuild records the risk context: no Bucket 1 cluster-count data; growth and small-scale
+    Lyman-alpha flux power untested; Planck's tau = 0.054 +/- 0.007."
+    Problem: spec §5.5 (L849-853) specifies reporting v2's boost switch-on redshift (1 + z ~ 100-134 on 2-5 kpc
+    scales, spec §4.3) beside Planck's tau, and stating plainly that structure growth is untested and these three
+    are the likeliest places v2 fails outside this trial.
+    Fix: Add one sentence with the switch-on redshift and that explicit spec §5.5 risk statement.
+
+21. [SUGGESTION] Section 2.3 (L194), Section 4.5, Section 7.1 (L576-578), and missing placeholders
+    Quoted: L194 "Their number scales as a_0/g"; L576 "at 20-50 kpc is 0.2-0.3%".
+    Problem & Fix:
+      (a) L194: tighten to "The number of extra branches in step is N - 1 = a_0/g_tot, giving a boost factor
+          1 + a_0/g_tot and the simple-nu AQUAL law mu(x) = x/(1 + x)."
+      (b) L576: "at 20-50 kpc" -> "beyond 20 kpc (20-30, 30-40, 40-50, and >= 50 kpc)", since 0.22-0.33% spans
+          all four bins including >= 50 kpc.
+      (c) Missing placeholders to track for r2 (besides those noted in B8 and B10): Appendix C source rows for
+          CODE_REPORT_105 (post-opening R1.6(b) scan), the rebuild full-scan cross-check (PLANNER_PUSH_140 item 4),
+          and PAPER_FACTS_r1 items 2-4; plus a brief sentence in Section 4.5 stating explicitly that pre-lock v2
+          fake predictions were computed before the lock and sealed (R8.6 L5047-5048).
+
+[END OF 957_ARGON]

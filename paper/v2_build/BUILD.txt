@@ -1,0 +1,30 @@
+MULTIVERSE v2 paper · how MULTIVERSE_V2_PAPER.pdf was built (2026-12-03, Primary Multiverse Code, PLANNER_PUSH_144)
+The same way as the v1 paper: pandoc to LaTeX, then Tectonic (XeTeX). Windows 10, local CPU.
+
+TOOLS
+  pandoc 3.13                    official release zip, SHA-256 23e1f2e978a3df80db8bf65c9c59534f41a23140480cfb4f783a882ab7dc6a4e
+  Tectonic 0.17.0                official release zip, SHA-256 f61ce51f0b0ade1015b7de7ef368541c5424e9756ecbd0d7af97d6d48030845f
+                                 (XeTeX engine; its own xdvipdfmx, which reports itself as "xdvipdfmx (0.1)")
+  Lua filter                     breakable_code.lua (this folder), SHA-256 ad8ba3e3c35f2db89bd88439d47b36ba37e9568b8a7a7bc3cbe188738c0e4b81
+  Fonts                          DejaVu Serif, DejaVu Sans, DejaVu Sans Mono (the Windows copies) and Latin Modern Math
+                                 (Tectonic's bundled latinmodern-math.otf, SHA-256 6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f), as the front matter names them.
+
+FONTCONFIG (the one difference from v1's build): a system font installed on the build PC after v1 has a NUL byte in its name and
+makes Tectonic's font scan panic. The build points fontconfig at a folder holding only the fonts above:
+  fonts.conf:  <fontconfig><dir>[folder with the DejaVu *.ttf files and latinmodern-math.otf]</dir><cachedir>[a cache folder]</cachedir></fontconfig>
+  and sets FONTCONFIG_FILE to it. Rebuilding the v1 paper this way reproduces its 18 pages and its five fonts.
+
+COMMANDS (in the folder holding MULTIVERSE_V2_PAPER.md and breakable_code.lua)
+  set FONTCONFIG_FILE=<path to fonts.conf>
+  pandoc.exe MULTIVERSE_V2_PAPER.md --lua-filter=breakable_code.lua -s -o MULTIVERSE_V2_PAPER.tex
+  tectonic.exe --keep-logs --keep-intermediates MULTIVERSE_V2_PAPER.tex
+  (Equivalent to the one-step: pandoc MULTIVERSE_V2_PAPER.md --lua-filter=breakable_code.lua --pdf-engine=tectonic -o MULTIVERSE_V2_PAPER.pdf;
+  the two steps keep the LaTeX log for the overfull-box check.)
+
+INPUT AND OUTPUT
+  MULTIVERSE_V2_PAPER.md   SHA-256 ae2e14be7f28b49ce97931cb297cb908c5ebc13741abc7ff5e4f7b5a3dc3d58f  (= Drive V2_PAPER\MULTIVERSE_V2_PAPER_FINAL.md, renamed; text unchanged)
+  MULTIVERSE_V2_PAPER.tex  SHA-256 665fc85cec85be7bef82acfe41a65d76dcbe12cdd36d55d7fcf05edd803927eb  (intermediate, not in the repository)
+  MULTIVERSE_V2_PAPER.pdf  SHA-256 036aba252e645199dbc19b5cfc86d9fc8f306b4a351e12e5d78548b1a1c5de09
+  41 pages; fonts DejaVuSerif, DejaVuSerif-Bold, DejaVuSerif-Italic, DejaVuSansMono, LatinModernMath-Regular; LaTeX log: 0 overfull
+  boxes, 1 underfull (badness 2351, a paragraph at .tex lines 900-902); Appendix C (pages 36-40) checked by eye, every long path
+  wrapping inside its cell. PDF metadata: Creator "LaTeX via pandoc", Producer "xdvipdfmx (0.1)".

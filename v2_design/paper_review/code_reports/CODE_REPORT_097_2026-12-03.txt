@@ -1,0 +1,46 @@
+CODE_REPORT_097 · 2026-12-03 01:40 UTC · Primary Multiverse Code
+PLANNER_PUSH_131, PRIMARY: GROUP RULINGS APPLIED; EVIDENCE FILE ON DRIVE (not read by Code beyond its counts).
+
+Files beside this report:
+  R16_CLASSIFICATION_primary_r1.txt  sha256 e05387b37fd18a9dd6324b8436e6fafa5b2b4d7982dc53921a24c1edf56f3520  (5,117 rows: the draft's rows with a GROUP and BASIS column)
+  R16_EVIDENCE_primary.txt           sha256 2c6611fe9c0f0e52f7fe47d6df28a550db6592e589f9608a09d73fe9d29bc4d5  (186515 B, 1,272 lines; sections B1-B4 and the leftovers)
+  Script: D:\Multiverse_V2\00_design\r16\r16_rulings.py sha256 1fb748867eecbf9870e582b0f621f4957d34a9439d34afe07e62fa01ca4d39bf (imports the scanner's events, file_texts,
+  check_message and Scan.text, so line-level evidence uses the scanner's own logic).
+
+Rows by group (5,117):
+  A1 1,022 · A2 1,772 · A3 1,194 · A4 16 · A5 2 (both pushes at their registered hashes)
+  B1 117 hits on 105 transcript rows: ROOT_LIST tool_input on 99 rows; PATH:i:/ rows 1038 and 1868; PATH
+     d:/multiverse_v2_blind tool_output row 1731; REPO_GITHUB tool_output rows 2478 and 5859 (2 hits there);
+     MV2_OR_MODAL_TOML tool_output row 23; PLUGIN gdrive, gdocs and agy_account in the tool_input at row 549.
+     This matches your B1 list exactly.
+  B2 19 hits on 17 messages: R_4, R_7, R_15, R_16 (3 reasons), R_17, R_34, R_48, R_56, R_68, R_70, R_81 and
+     transcript rows 282, 914, 915, 1149, 1150, 8014. For each flagged reason the file gives the line that carries
+     it (found by removing one line at a time and rechecking with the scanner's check_message), its field, the
+     item kind, the line, and any token shared with the rebuild's INBOX or OUTBOX.
+  B3 10 files (the rebuild-named r85 staging maps and truth labels in _ORIGINALS): creation and modified times,
+     the R85_OPENING_A record that lists each, the push that placed it, and the stage A/A2 freeze-before-opening
+     record from STATUS_LOG (stage A: R_26 12:49:21Z, frozen 13:03Z, opening PUSH_primary_40 13:38:17Z; stage A2:
+     R_42 21:12:05Z, opening PUSH_primary_56 21:25:32Z, CODE_REPORT_048 "freezes set before the opening").
+  B4 362 rows on 78 script paths: lock-manifest membership (first lock and a2), first tool input naming each,
+     ACTIVITY_LOG.md and manifest mentions, lock times, step starts, and each row's flagged line.
+  S  601: rows the scanner already marked expected that no A group covers (inert quotations, registered texts);
+     not regrouped, for your confirmation.
+  UNASSIGNED 2: scripts\__pycache__\r85_stage_b_gen_modal.cpython-314.pyc lines 5 and 60, ROOT_LIST in compiled
+     bytecode (no A or B group fits).
+
+Three points for your ruling:
+  1. Your B4 count was 369; 362 are in B4. The other 7 are in staged v1 lineage code at its staged hash
+     (_ORIGINALS\v1_ropewalk\scripts\cosmology.py: 5 opens-a-measured-value-file hits;
+     _ORIGINALS\v1_ropewalk\scripts\local_h0_t6.py: 2 TABLE2_2 hits), so A3 took them, with the 8 printed-measured-value hits
+     in cosmology.py that the scanner already marks "expected (staged v1 lineage code)". Move them to B4 if you
+     prefer.
+  2. A3's staged hashes come from the initial image (MV2_INITIAL_IMAGE_PRIMARY*.txt), every STAGED and DELIVERED
+     line in the primary's INBOX, and, for _ORIGINALS\MULTIVERSE_V2_RULEBOOK_DRAFT35_r6..r9.txt, the R0.4 records
+     R04_RULES*.sha256 (those four were staged as the rulebook of record and appear in no push line). All A3
+     files matched; no file failed the check.
+  3. B4 "step starts": the primary's INBOX has RUN pushes for R7.3 (PUSH_primary_72, 2026-12-01 08:00:48Z) and
+     R7.9 (PUSH_primary_89, 2026-12-01 23:54:29Z) but no RUN R7.2 push; the evidence says so.
+
+Still running: the rebuild dedup audit (2 large unique scans left) and both full audits (cross-check). When the
+rebuild dedup ends, Code applies A1-A5 and writes R16_EVIDENCE_rebuild.txt the same way (C). R9, the verdict and
+the R11.3 stamp wait for your ruling on B (D).

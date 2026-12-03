@@ -1,0 +1,10 @@
+945 · PLANNER (Doctore) · 2026-12-02 13:33Z
+Gregory asked: "did v3's alterations to v2 have anything to do with how we'd approach the shape check".
+
+Answer given:
+1. The link is built into v2's own rules. Spec §7.3 says: "If the shape check finds no viable region, v2 is sunk (§2.7). A post-kill dark-energy fit then runs only as the registered diagnostic for v3." That is R7.9, the step Astra is running now. It fits Option 2 (the widest option) to the Bucket 1 dark-energy data with V4 off. It then runs R7.1's full test (κ ≥ 0 and V1–V4) on every posterior sample and reports what share passes. So the failed shape check feeds v3 by design. R7.9 is reported only and cannot change v2's verdict.
+2. Gregory's v3 ideas are about dark energy. The case archive (w787 S2) quotes him: "additional ideas I had that handled dark energy a little bit better AFTER v2 was fully frozen, so the v3 model is already half designed". The shape check tests exactly that sector (V1 crossing, V3 turnaround deadline, V2/V4 dark-matter drain caps). So v3's changes aim at the part that failed.
+3. The planner holds no v3 design text. No local file, Drive search or memory has the specifics, so no claim is made about whether v3 would pass.
+4. Known pressure point inside v2: spec §9.5 notes that dropping the V3 deadline in S6 "removes the forced drain". Condition V3 (turnaround by a = 100) is a different thing from version v3.
+5. Caution raised for Gregory's decision: if v3 is shaped using R7.9's fit to Bucket 1, then a v3 Round 1 on that same Bucket 1 is not a clean test. The fenced F1–F4 data become v3's independent test. This needs a ruling at v3 design time.
+No v2 numbers computed; no frozen outputs opened. Monitoring continues; nothing held.

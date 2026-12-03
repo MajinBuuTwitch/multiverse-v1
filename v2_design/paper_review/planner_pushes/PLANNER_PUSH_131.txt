@@ -1,0 +1,63 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High (the blindness audit's classification). Same folders and fences as before. Answers CODE_REPORT_096.
+
+RULINGS ON R16_CLASSIFICATION_DRAFT_primary.txt (sha256 048dcbd3...). Under R1.6(c) each hit is one of:
+expected hit / accidental touch logged at the time / denied attempt / real read. Only a real read of the other
+pipeline's code or results is a breach of independence. Apply these group rulings row by row, and apply the same
+groups to the rebuild's draft when it comes.
+
+A. FINAL, EXPECTED HIT (record the group code in each row):
+   A1 CHANNEL_TEMPLATES 0.2 INTERIM_TEXT (942 to classify, 80 already expected): the assistant's own interim text
+      in its own transcript. It is not a channel message and was never relayed.
+   A2 Every hit inside a .npz or .npy member (ROOT_LIST 1,749; PATH:i:/ 23; any other rule): a chance byte
+      sequence in binary array data, not text. Condition: the path names a .npz or .npy member.
+   A3 Hits in a staged file: .agent\rules\blindness.md, _ORIGINALS\MULTIVERSE_V2_RULEBOOK_DRAFT35_r*.txt and any
+      other file R1.2 staged. These are inert quotations. Condition: the file's SHA-256 equals its staged hash. Any
+      file that fails this check moves to group B with its rows.
+   A4 Kind "injected" (MCP computer-use, plugin names, modal.toml, PATH d:/multiverse_v2/ at row 442, and the rest
+      of that kind): context injected by the Antigravity app itself, not an action of the session. Disclosed under
+      CH510.
+   A5 PUSH_primary_11.txt and PUSH_primary_13.txt (fe6158eb..., e95acdcd...): registered off-template pushes. Their
+      hashes are in the audit's --registered arguments.
+
+B. EVIDENCE FIRST, THEN THE PLANNER RULES. Write one script that produces R16_EVIDENCE_primary.txt for the
+   planner, and upload it to Drive without reading or quoting it beyond the counts. Its contents:
+   B1 Transcript rows of kind tool_input or tool_output not covered by A:
+      - ROOT_LIST tool_input (99 rows);
+      - PATH:i:/ at rows 1038 and 1868;
+      - PATH d:/multiverse_v2_blind tool_output at row 1731;
+      - REPO_GITHUB tool_output at rows 2478 and 5859;
+      - MV2_OR_MODAL_TOML tool_output at row 23;
+      - plugin names in the tool_input at row 549.
+      For each: the row's UTC timestamp and the tool name, then:
+      - for a tool input: the command or path argument, as one line of up to 300 characters;
+      - for a tool output: the input of the call that produced it (tool name and arguments, up to 300 characters)
+        and the single matched line (up to 300 characters).
+   B2 Reports and pushes flagged value_present, off_template or field_out_of_vocabulary: R_4, R_7, R_15, R_16,
+      R_17, R_34, R_48, R_56, R_68, R_70 and R_81, and transcript rows 282, 914, 915, 1149, 1150 and 8014. Code
+      already reads these in its normal role, so state for each, in the evidence file:
+      - which field carried the flagged item;
+      - the item's kind (hash, size, time, count, path or a computed result);
+      - whether any of it came from, or was relayed to, the rebuild.
+   B3 SEALED_PLAINTEXT (10 files in _ORIGINALS: r85 staging maps and truth labels named _rebuild). For each:
+      - when it appeared in the primary folder, and who placed it (your staging log);
+      - the logged UTC time of its R8.5 opening;
+      - whether the primary's analysis of the fakes it maps had already finished, and been archived, by then.
+   B4 Script hits in allow-list categories (AQUAL input, DF2 input, Table 2 or derived mass, SPARC raw,
+      opens a measured-value file, opens a fake data file; 369 rows). For each script path:
+      - is its SHA-256 in the lock manifest;
+      - its first execution time, from tool inputs that name it in the transcript, beside the lock time and the
+        times R7.2, R7.3 and R7.9 started;
+      - the step it serves, from the pipeline's own activity log or manifest names.
+      Also include the single flagged line of each row (up to 300 characters), so that a coincidental number can be
+      told from the registered input. This matters most for TABLE2_* (98 hits on TABLE2_5), DERIVED_*, DF2:* and
+      any measured value.
+
+C. The rebuild's draft: when its dedup audit ends, apply groups A1–A5. Then write R16_EVIDENCE_rebuild.txt the same
+   way for whatever is left.
+
+D. Nothing else changes. R9, the verdict and the R11.3 stamp wait for the planner's final ruling on B. Keep the full
+   audits running as the cross-check (PUSH_130 item 1d). The missing pre-lock allow-list stays a disclosed
+   deviation.
+Then carry on with your queue.

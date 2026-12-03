@@ -1,0 +1,77 @@
+CODE_REPORT_102 · 2026-12-03 06:00 UTC · Primary Multiverse Code
+R9, THE VERDICT AND R11.3 DONE (PLANNER_PUSH_137).
+
+VERDICT, exactly as r9_compare_verdict.py (locked, sha256 5f8a655b..., LOCK_MANIFEST_a2 line 156) printed it:
+  Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.
+
+Inputs (hash-checked by the script against the hashes in each freeze reply):
+  r9_summary_primary.json 61aa3755e49f10d82c967951e5e676b7b312d3f6d2bcfd7f452407e97c4e6c6d (Neon R_81)
+  r9_summary_rebuild.json b06afa928647596432a80b0da46556cead9a91b52a602437680e97550d27dfe3 (Astra R_108)
+  r71a_stamped.json       9b1fbfed67dd45622e3e525380673a10af15db446ae68e19d150946d4a08b955 (stamped outcome: kill)
+  No --departures (none confirmed), no --rfactors (R7.4 does not run on the kill path).
+Outputs: r9_verdict.json 60608a55bed5a0fc3b506d5e30b90468256c15d591c755d543c2eae2e4a6eb08,
+         r9_verdict.txt  4c80d7fa5eee65e80888bcfdce856e0c79d95c777f69713cd90142d96177f950.
+
+DECIDING TESTS, both pipelines (all identical; R9.2 verdicts agree on every test; R9.3(a) items: none):
+  (i)   shape_check     FAIL          primary FAIL          rebuild FAIL          deciding
+  (ii)  evidence        NOT RUN       primary NOT RUN       rebuild NOT RUN       (not run on a kill)
+  (iii) td1             INCONCLUSIVE  primary INCONCLUSIVE  rebuild INCONCLUSIVE  deciding
+  (iv)  te              FAIL          primary FAIL          rebuild FAIL          deciding
+  (v)   tg              PASS          primary PASS          rebuild PASS          deciding
+  (vi)  sparc           PASS          primary PASS          rebuild PASS          deciding
+  (vii) a0_crosscheck   NOT RUN       primary NOT RUN       rebuild NOT RUN       (not run on a kill)
+  Convention-sensitive flags: 0. Anomalies: 0. NOT COMPUTED tests: none.
+
+R9 AGREEMENT TABLE (R9.2; every number within tolerance; 6 of the script's 15 comparisons are null in both, being
+the evidence and a0 quantities NOT RUN on the kill path):
+  sparc held_out_median     primary 10.0516      rebuild 10.0522      diff -0.00067   tol 0.05     within
+  sparc g3_l95              primary 0.0419282    rebuild 0.0420595    diff -0.00013   tol 0.45851  within
+  sparc g3_u95              primary 0.367462     rebuild 0.368888     diff -0.00143   tol 0.45851  within
+  te m_pred_2p7 (M_sun)     primary 6.49974e+08  rebuild 6.44475e+08  diff 5.4985e+06 tol 1.2944e+07 within
+  te m_pred_3p1 (M_sun)     primary 7.71880e+08  rebuild 7.66645e+08  diff 5.2345e+06 tol 1.5385e+07 within
+  tg chi2_het               primary 8.9347       rebuild 8.93466      diff 3.6e-05    tol 0.05     within
+  tg p_het                  primary 0.347838     rebuild 0.347838     diff -2.3e-09   tol 0.01     within
+  td1 ratio_main / ratio_sub (EXPLORATORY: not a test result): primary null / null; rebuild 0.557545 / 0.750010.
+    The primary reported no ratio while the rebuild did; this is EXPLORATORY and never a split (R9.2), but it is a
+    difference for R11.2's report.
+  R7.4 r-scaled sigma_comb: NOT SUPPLIED (the kill path runs no R7.4).
+
+R11.3 STAMP AND PUSH:
+  Manifest v2_design/round1/R113_ROUND1_ARCHIVE.sha256
+    sha256 7ed465ea3d3fd64c9d0eca41a1aa74660c8a39b5b87d262c96ea3da80c4fafb9 (977,005 B)
+  OpenTimestamps proof R113_ROUND1_ARCHIVE.sha256.ots sha256 a20cb9e3370cc7ffd9c1987101e130e20fcc09f8a45b6aef11bd5a235090adbf
+    (calendars bob and catallaxy; pending Bitcoin confirmation, as usual)
+  The manifest covers 7,439 files: 7,425 in the repository, 11 over GitHub's limit listed by hash and size, and 3 held back (below).
+  GitHub: https://github.com/MajinBuuTwitch/multiverse-v1, branch main, commit
+    1bb14c3cafaf6fcfe68d9621cf174dda6f034e85 ("v2 Round 1 (R11.3): ..."), pushed a14b8e3..1bb14c3 (plain push from
+    D:\MULTIVERSE_RELEASE). The folder is v2_design/round1/, beside v2_design/lock/ where the locks were pushed.
+  Drive: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\ROUND1_R113\round1\ (7,427 files, 285.8 MB, each hash-checked).
+
+WHERE EACH FILE IS (under v2_design/round1/ in the repository and on Drive):
+  primary_freeze/           Neon's whole Round 1 freeze (65 files), incl. results/r73/pools/sparc_free.npz (SPARC
+                            posterior, free-a0 route) and the R6.5 box pools; results/r79/ (R7.9 post-kill:
+                            r79_summary.json, r79_pantheon_pool.npz, r79_dovekie_pool.npz, freeze manifest)
+  rebuild_freeze/           Astra's Round 1 freeze (7,042 files), incl. R7.3_free/free/equal_weight_*.npz (SPARC
+                            posterior) and per-seed posteriors; R7.9/ (post-kill reports, shape_evaluation batches)
+  round1_freezes/           Code's ROUND1_FREEZE_<w>_<step>.sha256 records and both R91_FREEZE_STAMP_<w>.sha256 + .ots
+  r9/                       the three inputs, r9_verdict.json, r9_verdict.txt, r9_compare_verdict.py
+  r16/                      both dedup audits and the primary's full audit; every classification (primary draft, r1-r3;
+                            rebuild r1-r3); R16_EVIDENCE_primary(_2) and R16_EVIDENCE_rebuild(_2);
+                            R16_LOCK_COVERAGE_rebuild.txt; the dedup runner diff; the scanner and every Code R16 script
+  thread_420_635/           the planning thread record 420 to 635 (253 of its 256 files; 262 files counting attachments)
+
+NOT IN THE REPOSITORY:
+  - 11 files over GitHub's 100 MB limit (19.43 GB, all in the rebuild freeze): the R7.1 Option 2 run log and grid
+    copies (R7.1_a2 and R7.1_a2_part7: r71_run_opt2.jsonl.gz x2, r71_grid_opt2(_a2).csv x3) and the six R7.9
+    calls.jsonl sampler logs. They are in the stamp by hash and size. They stay in D:\Multiverse_V2_Blind and go
+    to Drive with END_OF_EXPERIMENT_STEPS' archive, whose step 1 measures the upload first.
+  - 3 thread files held back: 456_PLANNER_2026-11-09_0300.txt, 622_PLANNER_2026-11-17_0008.txt and
+    628_PLANNER_2026-11-17_0014.txt. Each contains Gregory's personal e-mail address (8 occurrences), which Code will not
+    publish without his word. They are in the stamp by hash, unchanged on Drive, and copied to
+    D:\Multiverse_V2\00_design\r113\held\. QUESTION FOR THE PLANNER: publish them as they are (Gregory's call),
+    publish copies with the address redacted (new hashes, originals' hashes kept in the stamp), or keep them back?
+  - The scan before the commit found no token or key. One "BEGIN RSA PRIVATE KEY" match in R16_EVIDENCE_rebuild.txt
+    is a header-only test string inside an installed package's _pss.py, cut at 300 characters, with no key material.
+
+STILL RUNNING: the rebuild's full-scan cross-check (PID 10748). Code compares it and logs the result when it ends.
+Next, by PUSH_137 item 4: waiting for the planner's push on R7.9's NOT REGISTERED v3-design extras; nothing computed.

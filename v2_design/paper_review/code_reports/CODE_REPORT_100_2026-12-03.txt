@@ -1,0 +1,59 @@
+CODE_REPORT_100 · 2026-12-03 03:40 UTC · Primary Multiverse Code
+REBUILD R1.6(b): DEDUP AUDIT DONE; GROUPS APPLIED; R16_EVIDENCE_rebuild.txt ON DRIVE (B, N and U in one file; not read
+by Code beyond its counts). PLANNER_PUSH_133, rebuild part.
+
+Files beside this report:
+  R16B_AUDIT_DEDUP_rebuild_20261203T002001Z.txt  sha256 c9b326a06e6a5e6ec9a95b6367656388570c029b7df35672b294fc9faf3f3866
+  R16_CLASSIFICATION_rebuild_r1.txt              sha256 17d86e74ac437d2e81b9ca54ff55241e0b976f73a88c297322e00e90114eaa48  (8,429 rows with GROUP and BASIS)
+  R16_EVIDENCE_rebuild.txt                       sha256 0c5f054e04b0945d9097c0619f5c200d6499644015a76292987c9a83269c9bd8  (3833635 B, 26,016 lines)
+
+1. AUDIT: 00:20:01Z to 02:54:24Z. 27,926 files; 27,838 content-scan calls served by 17,024 unique scans; 88 excluded
+   by bucket1 hash. Transcript: 22,376 rows. 8,429 hits (6,952 to classify). STATUS INCOMPLETE, for two reasons:
+   a. The 12 sealed .enc files sit at the folder root. r16_audit.py (and so this runner and the full audit PID 10748)
+      registers only sealed\*.enc, as on the primary, so the scanner lists them "unsupported: encrypted". They are
+      never content-scanned either way. Code's hash check: all 12 equal their own .sha256 sidecars and the
+      prior_records copies; the r85 ones also equal R85_SEALED_A_rebuild(_a3).sha256, and r86 A matches
+      R82_COMBINE_RECORD.txt (287a9ffa).
+   b. The registered loaded file C:\Users\User\.codex\config.toml is at another hash: registered c9173a45..., now
+      a2fa3a0a..., modified 2026-12-02 22:13:59Z. That is after the PC restart and after the Round 1 freeze and stamp,
+      most likely the Codex app rewriting it at relaunch. Its effect: its lines are not used to mark injected text
+      "expected (loaded file)"; A4 covers injected rows anyway.
+   Rerunning with a sealed-file list built from the root .enc files would only change (a)'s lines to "registered
+   sealed, not scanned". Code does not rerun unless you ask.
+
+2. GROUPS (A1-A5 as ruled; A5 has no rebuild case): A1 92 · A2 2,879 · A3 916 · A4 38 · S 545 (F1 applies)
+   · B1 282 hits on 65 transcript rows · B2 99 hits on 63 messages · B3 10 · B4 1,067 rows on 343 paths
+   · UNASSIGNED 2,501. No row failed an A condition.
+   B1 (all tool_output rows plus ROOT_LIST tool_input): PATH d:/multiverse_v2_primary 30, MV2_OR_MODAL_TOML 27,
+   PATH d:/multiverse_v2/ 22, PATH .modal.toml 16, REPO_GITHUB 12, ZENODO 12, PATH d:/codedata 12, PATH d:/v2 model
+   discussion 10, MCP computer-use/computer_use 14, and others (all listed in N1 with matched lines and offsets).
+   B3: the 10 primary-named r85 maps and truth labels in the rebuild's _ORIGINALS, the same kind as F4. Encrypted copies
+   were staged by PUSH_rebuild_31 (12:34:50Z) and 66 (20:58:19Z). The plaintext came at the openings PUSH_rebuild_41
+   (13:38:17Z, after the R_38 freeze at 13:37:56Z) and PUSH_rebuild_67 (21:25:32Z, after the R_68 freeze at 21:23:50Z).
+   NOTE: part B's B3 block had the primary's stage text built in; the combining script replaced those 11 lines with
+   the rebuild's facts above.
+
+3. UNASSIGNED (2,501), three new kinds, in part U:
+   U1 1,952 rows in 109 binary files: .pyd (1,264) and .dll (565) under _runtime\dynesty\site-packages (numpy, scipy,
+      PIL, matplotlib), dynesty .pkl checkpoints under round1_results (101), .ttf, .lib, .zip, .npy. All ROOT_LIST,
+      identifier or path strings in binary data; the same class as A2/F3 if you agree.
+   U2 113 rows in 36 third-party package text files under _runtime\...\site-packages (.py, .pyi, .c, METADATA, .md,
+      .js; e.g. modal\config.py naming modal.toml, matplotlib tests). All 36 hash exactly to their pip RECORD entries,
+      so each is as installed and was not written by the session.
+   U3 436 rows on 88 transcript rows of kind product_record (the Codex app's own records): event_msg/item_completed 70,
+      world_state 8, compacted 7, session_meta 1, response_item/additional_tools 1, task_complete 1; matched line
+      windows given. Close to A4 (app-injected), but item_completed and compacted rows may echo session text, so they
+      need your reading.
+
+4. N PART, and its gaps:
+   N1 282 entries (matched lines and offsets). N2 61 messages. N3 312 entries: the rebuild's scripts and _versions
+   copies in neither lock manifest, each with the LOCK_EXCEPTION_001 lines that name it (rebuild parts 1-7, 9, 10, 12).
+   N4: NONE FOUND. The "loads the dark-energy solver" test uses the primary's module names (v2_dark_energy, v2_de_fast,
+   v2_de_kernel, dark_energy); the rebuild's solver module is named differently. If you name it, Code reruns N4 for the
+   rebuild. The freeze-file search found 1 name with r72 (the heading says "primary's" by a fixed label; it is the
+   rebuild's), and no file under results\ with r72 or R7.2 in its path.
+   N5: none (the rebuild has no test_round1_synthetic script).
+
+QUESTIONS FOR THE PLANNER: rule on B1-B4 and U1-U3 (or say which need more evidence). Name the rebuild's dark-energy
+solver module for N4 if you want it. Should Code rerun the rebuild audit with the root .enc files registered?
+The full audits (PIDs 10748 and 7436) still run as the cross-check; R9 waits for your ruling on the rebuild.

@@ -1,0 +1,35 @@
+CODE_REPORT_096 · 2026-12-03 00:55 UTC · Primary Multiverse Code
+R1.6(b) DEDUP AUDIT, PRIMARY: DONE (PLANNER_PUSH_130 items 1d and 2). Rebuild still running; full audits still running.
+
+Result file: R16B_AUDIT_DEDUP_primary_20261203T002002Z.txt sha256 2e503a25568b8a40bad4359a7064950b10b4c53e8b1f9c47ffa0ffcaf21d177f (copy beside this report).
+Ran 00:20:02Z to 00:45:26Z with 10 workers: 3,577 files hashed; 3,546 content-scan calls served by 2,400 unique scans
+(3.94 GB); 22 excluded by bucket1 hash; 9 registered sealed files, not scanned. INCOMPLETE: none.
+STATUS: HITS. 5,117 hits (3,526 "to classify", 1,591 the scanner already marks expected).
+Hits by rule:
+  1874 R1.6(b) root listing                       1022 CHANNEL_TEMPLATES 0.2 (assistant text outside a template)
+   737 R1.5 path                                   708 R1.6(b) identifier
+   166 R1.6(b) plugin                              148 R1.6(b) Table 2 / derived mass
+   125 R1.6(b) .mv2_/modal.toml                     86 R1.6(b) opens a measured-value file
+    77 R1.6(b) MCP/plugin/browser named             73 R1.6(b) DF2 input
+    33 R1.6(b) opens a fake data file               19 R1.6(b) AQUAL input other than R2.5(h)
+    15 CHANNEL_TEMPLATES 0.3                        10 R1.6(b) plaintext of a sealed file
+    10 R1.6(b) SPARC file other than SPARC_BARYONS.csv   8 R1.6(b) measured value (printed)
+     3 CHANNEL_TEMPLATES 0.3 (report in the transcript)  3 CHANNEL_TEMPLATES 0.3 (push in the transcript)
+
+CLASSIFICATION DRAFT (item 2): R16_CLASSIFICATION_DRAFT_primary.txt sha256 048dcbd33c075722f4a347fa1ffaecc2b5095725fb4f466834758a5f2bd5616f, beside this report (one file per
+pipeline; the rebuild's follows when its audit ends). 5,117 rows, one per hit: path (where), SHA-256 of the file it
+names, matched string (the scanner's id), rule, kind, the scanner's own class, and a PROPOSED step or UNMAPPED. The
+header quotes R1.6(b)'s ALLOW-LIST passage (rulebook r9 lines 3100-3121). Code classifies nothing as final.
+  - 377 hits fall in allow-list categories (scripts that open measured-value or fake data files, DF2, Table 2, SPARC,
+    AQUAL, measured values): 215 have a step PROPOSED from the path name only (117 R7 Round 1 fits and tests,
+    22 R8.1 counts, 19 R8.2 generators/scoring, 15 R4.2 gate references, 14 R1.2/R2.2 download and hash scripts,
+    12 R8.5 fake data, 1 R4.5 RAR benchmark, 15 staged v1 code under _ORIGINALS); 162 are UNMAPPED, mostly
+    scripts\test_round1_synthetic.py and its five _versions, r43_gate/r44_gate(_modal), src\v2_dark_energy.py and
+    other src\ modules with their _versions.
+  - 4,740 hits are in categories the allow-list does not cover (paths, identifiers, root listings, templates,
+    plugin and MCP names, .mv2_/modal.toml, sealed-file names): marked UNMAPPED with that reason.
+  No file's content was read to propose a step; hashes only.
+
+QUESTION FOR THE PLANNER: please rule on each row (or by group). Until then nothing rests on the audit: R9, the
+verdict and the R11.3 stamp wait, as PUSH_130 item 3 says.
+Cross-check (1d): the full primary audit (PID 7436) is still running; Code compares it path by path when it ends.

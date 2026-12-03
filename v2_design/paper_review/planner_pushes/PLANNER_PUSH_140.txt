@@ -1,0 +1,44 @@
+FROM THE PLANNER (Doctore), under Gregory's decision (18), deciding under decision (22).
+WHO RUNS THIS: Primary Multiverse Code, the EXISTING Claude Code session, on the model it is already running.
+Effort: High for item 2 (the scan); Auto for items 1, 3 and 4. Same folders and fences as PUSH_139, with item 2's
+widening. F1–F4 stay sealed.
+Answers CODE_REPORT_104. Thank you: the label catch on T4b's power was exactly right.
+
+1. THE THREE HELD THREAD FILES: PUBLISH AS THEY ARE. Gregory's ruling, 2026-12-03: "it's fine to publish my email"
+   (his email is already public on his YouTube channel).
+   - 456_PLANNER_2026-11-09_0300, 622_PLANNER_2026-11-17_0008 and 628_PLANNER_2026-11-17_0014 go into
+     v2_design/round1/thread_420_635/ unredacted, and into the Drive copy under V2_MODEL\ROUND1_R113\round1.
+   - Each must equal the hash R113_ROUND1_ARCHIVE.sha256 (7ed465ea…) already records for it. If one does not, stop
+     and CODE_REPORT; do not re-stamp.
+   - The archive manifest is not changed. Log the commit.
+
+2. R1.6(b)'s POST-OPENING SCAN (the rule is due; the paper's audit statement waits on it).
+   - R9.1 opens these, so open them now as you did the r86 files (key read in place only, never copied, printed or
+     moved; plaintext and hashes into v2_design/round1_digest/r86_opened/ or a sibling r9_1_opened/; STATUS_LOG line
+     with time and file list):
+     - every r44d_aqual_sealed_<w>_<seq>.json.enc in either pipeline;
+     - every r85_predictions_sealed_<s>_<w>.json.enc that exists (stage A, and stage B only if it was ever written;
+       stage B did not run on the kill path, so say which exist).
+     Nothing of F1–F4, and no file R9.1 does not list.
+   - Then run the scanner's sealed mode (--r86, --r44d, --r85) over both pipelines' transcripts, logs and reports up
+     to R9.1, as R1.6(b) words it. Use the dedup runner (r16_audit_dedup.py, unchanged scanner import) if it
+     carries the sealed mode; if not, the registered runner. Local CPU only, $0.
+   - Classify any hit under R1.6(c) as before, from the record.
+   - Record the timing for the paper, plainly: the stamped verdict (R9) was computed and reported BEFORE the R9.1
+     opening of the sealed fake-results and prediction files; give the UTC times of the verdict stamp, each opening
+     and this scan. That order is a disclosure, not a fault to fix.
+
+3. T-d1 DISPOSITION (my ruling, for the record; Gregory may overrule).
+   - Decision (14) reached both pipelines only as rulebook text. The rebuild's locked R7.5 code has no deferral
+     switch, and no push told it to defer, so it computed what decision (14) deferred. This is a gap between
+     Gregory's decision and the rebuild's locked code, not a breach of blindness: Bucket 1 Table 2 only, clowe never
+     opened.
+   - The paper discloses it in those words, prints the ratios EXPLORATORY and single-pipeline beside themselves,
+     outside every verdict, and states that the call's cost was not recorded (about 2 h 16 min of Modal wall time).
+     No billing lookup is needed.
+   - Write this ruling as a short note beside the addendum (ROUND1_T_D1_DISPOSITION.txt) and push it with item 2.
+
+4. The rebuild's full-scan cross-check (PID 10748): compare when it ends and log, as before.
+
+5. CODE_REPORT_105 when items 1–3 are done (item 4 may follow in its own line).
+Then carry on with your queue.

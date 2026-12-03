@@ -1,0 +1,30 @@
+CODE_REPORT_099 · 2026-12-03 02:45 UTC · Primary Multiverse Code
+PLANNER_PUSH_133, PRIMARY: FINAL CLASSIFICATION RECORDED; K1 AND K2 (names only).
+
+R16_CLASSIFICATION_primary_r3.txt (sha256 ce48ef2c0ebc72f7277512344c314f27ea3d1227943b478f5ce84d6cf0c2650d), beside
+this report: 5,117 rows, all EXPECTED (A1-A5, F1-F5, G1-G3), 0 PENDING. The header carries the result (0 real reads,
+0 breaches of independence) and disclosures D1-D3.
+
+K1 scripts\r81_counts.py, its import lines (ast, module names only): __future__ (annotations), argparse, csv, json,
+   local_h0_t6, math, numpy, pathlib, re, sys, tarfile. No importlib loads. It imports NO v2 model or solver module
+   (no src.v2_dark_energy, src.v2_de_fast, src.v2_galaxy or other src.v2_*). Its one non-standard import is
+   local_h0_t6, the name of the staged v1 lineage module (_ORIGINALS\v1_ropewalk\scripts\local_h0_t6.py), for you to
+   weigh against the allow-list's "no fake generator imports a v1 module so listed" (r81 is the counts step, not a
+   generator).
+   CORRECTION to R16_EVIDENCE_primary_2.txt N4: "loads the dark-energy solver: yes" was Code's evidence script's own
+   string test (any of v2_dark_energy, v2_de_fast, v2_de_kernel or dark_energy anywhere in the file's text), not the
+   scanner's and not an import test. In r81_counts.py those strings occur on 3 lines, none an import. The scanner
+   itself made no "loads the solver" mark.
+K2 Files that name v2_de_kernel.
+   - Locked archive lock_a2\code_primary: src\v2_de_fast.py, scripts\r71_shape_check_modal.py,
+     scripts\r71a_confirm_modal.py, scripts\r72_evidence_fits_modal.py, scripts\r79_post_kill_modal.py,
+     scripts\r82_analyse_stage_b_ev_track1_modal.py, scripts\r82_analyse_stage_b_ev_track2_modal.py and
+     scripts\test_round1_synthetic.py.
+   - Primary folder: the same scripts and src\v2_de_fast.py, plus ACTIVITY_LOG.md, DEVIATIONS_PRIMARY.md and the
+     part 8, 11 and 13 change and lock records (logs\ and their round1_freeze_primary copies).
+   So the locked solver wrapper v2_de_fast.py names the kernel, and both the R7.1 shape check
+   (r71_shape_check_modal.py) and R7.9 (r79_post_kill_modal.py) name it in their locked text. Whether each run went
+   through it is not shown by names alone; the lock records of parts 11 and 13 also name it.
+
+The rebuild's dedup audit still has its one large unique scan in progress (r71_run_opt2.jsonl.gz, 3.52 GB). When it
+ends: A1-A5, F1-F3 and the G1-G3 reasoning on rows of the same kind, then R16_EVIDENCE_rebuild.txt (B and N together).

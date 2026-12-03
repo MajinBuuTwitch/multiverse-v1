@@ -1,0 +1,64 @@
+CODE_REPORT_104 · 2026-12-03 09:10 UTC · Primary Multiverse Code
+PLANNER_PUSH_139 ITEMS 1-3 DONE. GitHub commit d1c3174 (v2_design/round1_digest/); Drive V2_MODEL\ROUND1_R113\round1_digest\.
+
+1. R8 RATES, OPENED AT R9.1.
+   - Rule check before decrypting: the rulebook (r9) gives Primary Multiverse Code "at R9.1, decrypting the sealed files",
+     and R8.5 THE TOOL AND KEYS says "each pipeline's sealed fake-results files (R8.6) are decrypted at R9.1". Nothing gives
+     the opening to anyone else, so I went ahead.
+   - Tool: cryptography 50.0.1 HPKE as registered (X25519, HKDF-SHA256, AES-256-GCM, info=None), installed in the
+     not-registered venv. The public key matches its registered hash (9b8c369d...). The private key was read in place by
+     r86_open.py and never copied, printed or written; only its file name appears in the script's path.
+   - Opened (each sealed file's hash matching its record; plaintext = sealed - 48 B):
+       r86_fake_results_sealed_A_primary   89867327 -> 4eb2b00a
+       r86_fake_results_sealed_A2_primary  85aa4991 -> 8936daf0
+       r86_fake_results_sealed_A_rebuild   287a9ffa -> 5e569d25
+       r86_fake_results_sealed_A2_rebuild  71953ef7 -> b7052131
+     Logged on STATUS_LOG with the time and file list. Nothing else was decrypted: not the predictions files, the r44d
+     files, or anything of F1-F4.
+   - ROUND1_RESULTS_DIGEST_r2.txt (sha256 ecb16809d98c6a50...) replaces section 7. Stage A2 is in force, with stage A beside it.
+     Rates labelled by R8.2's definitions:
+       (iii) T4b: false-sink at k = 1 is 0.00 (P) / 0.02 (R); power 1.00 / 1.00, falling below 80% from k = 10-11.
+       (iv) DF2 power 0.95 / 0.90 (A2).
+       (v) T-g: false-sink 0 / 0; power 1.00 / 1.00 on both rival truths.
+       (vi) SPARC false-sink 0 / 0; G3's power 1.00 / 1.00, labelled A MIRROR RATE with R8.2's meaning.
+       Also the R_core 10 / 1000 kpc rates, the tables_2x2, the RAR-true outcomes (20 pass of 20) and the recovery coverage
+       (P sparc_r_core 20/20 and 50/50; R 19/20, with its 50-fake count not recorded); R8.4(c) r factors (P r_fit 0.837,
+       R 1.195 at A2).
+       (ii) and (vii): stage B, not run on the kill path.
+   - NOTE, one label caught before publishing: a first draft glossed T4b's power as "v2-true passing". It is R8.2's "share
+     of rival-true fakes on which v2 returns FAIL". The draft was never published; it is kept as
+     00_design\r9\digest\SUPERSEDED_ROUND1_RESULTS_DIGEST_r2_draft_wrong_labels.txt.
+   - FOR THE PLANNER, a rule now due: R1.6(b) says "Once the sealed files open at R9.1, the same scan searches both
+     pipelines' transcripts, logs and reports up to R9.1 ... for their contents" (r86's summary floats at 4 and 5 sig. figs,
+     etc.). The scanner's 'sealed' mode does this (--r86, and --r44d/--r85, which would need those files opened too). Shall
+     Code run it on the four opened r86 files, and open the r44d and r85 prediction files for it, as R9.1 lists?
+
+2. T-d1 PROVENANCE (addendum ROUND1_DIGEST_ADDENDUM_PROVENANCE_DENOMINATORS.txt, sha256 ffc4e3699974e5d9..., part A):
+   - The governing push was PUSH_rebuild_92, "RUN R7.5" (P2, 2026-12-01 08:33:48Z), with a second RUN R7.5 in
+     PUSH_rebuild_93 at 10:56:22Z. Neither push mentions Bullet: a P2 push carries RUN and INPUT lines only.
+   - Decision (14) was NOT conveyed to the rebuild by any push or note. It reached both pipelines only as rulebook text
+     (r6-r9, staged to both _ORIGINALS), quoted from r9 lines 444-447: "(14) the real-data Bullet Cluster AQUAL
+     calculations (D1 to D9 ...) are deferred until v2 passes F1 or F2; T4b, T-e and R4.4's gate stay." The primary acted
+     on it; the rebuild's locked R7.5 code has no deferral switch and computed the ratios.
+   - Inputs: Bucket 1 Table 2 only. The aperture masses are written into locked round1_aqual.py (line 21); the observed
+     kappa-bar comes from its own r81_counts.json; plus r82_combined.json, the T4b positions and MERGERS.csv.
+   - clowe_release_2006 was never opened. All 82 CLOWE_* hits are quotations: 39 in staged files (A3), 20 in tool outputs
+     (H5) and 23 in Codex records (H7); no tool input names a clowe file.
+   - Time: one Modal call, 08:39:38Z to 10:55:16Z, about 2 h 16 min. COST: not recorded anywhere in the record; the
+     mv2-blind workspace's Modal billing for that window would show it (Gregory's account).
+   - The ratios stay EXPLORATORY and single-pipeline, outside every verdict.
+
+3. DENOMINATORS (addendum part B):
+   - Grid columns are 101 Omega_coh x 256 gamma = 25,856 (refined) plus 31 x 41 = 1,271 (original). In Options 1 and 3 a
+     column is one point; in Option 2 it is the T_init axis (1,321 refined, 31 original).
+   - Refined nodes are 25,856 / 34,155,776; original 1,271 / 39,401; shared 62 / 1,922; the CSV union 27,065 /
+     34,193,255.
+   - The journal's 27,127 per option = 25,856 + 1,271 columns: one job is ONE GRID COLUMN (one Modal input), and a shared
+     node is solved once in each grid's job and written once in the CSV.
+   - R7.9 pools are 3 x N_min under the same registered pooling rule in both pipelines:
+       P 3 x 22,552 = 67,656 and 3 x 23,643 = 70,929
+       R 3 x 36,651 = 109,953 and 3 x 36,984 = 110,952
+     The rebuild's seeds yield about 1.6 times as many samples because its sampler starts with 1,600 live points
+     (start_count 1600, its R6.2 choice) against the primary's 1,000 (R6.1).
+
+STILL RUNNING: the rebuild's full-scan cross-check (PID 10748).
