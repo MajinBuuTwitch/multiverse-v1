@@ -1,0 +1,174 @@
+{
+ "P_opt1": {
+  "option": 1,
+  "file": "D:\\Multiverse_V2_Primary\\exchange\\r71_grid_opt1.csv",
+  "counts": {
+   "solvable": 16018,
+   "only_V3": 0,
+   "only_V4": 1597,
+   "only_V1": 0,
+   "orig_solvable": 143,
+   "orig_only_V3": 0,
+   "orig_only_V4": 33,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {},
+  "only_V3_value_ranges": {},
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ },
+ "P_opt3": {
+  "option": 3,
+  "file": "D:\\Multiverse_V2_Primary\\exchange\\r71_grid_opt3.csv",
+  "counts": {
+   "solvable": 15050,
+   "only_V3": 0,
+   "only_V4": 3881,
+   "only_V1": 0,
+   "orig_solvable": 138,
+   "orig_only_V3": 0,
+   "orig_only_V4": 16,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {},
+  "only_V3_value_ranges": {},
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ },
+ "R_opt1": {
+  "option": 1,
+  "file": "D:\\Multiverse_V2_Blind\\round1_results\\R9.1_freeze\\R7.1_a2_part7\\r71_grid_opt1_a2.csv",
+  "counts": {
+   "solvable": 16018,
+   "only_V3": 0,
+   "only_V4": 1597,
+   "only_V1": 0,
+   "orig_solvable": 143,
+   "orig_only_V3": 0,
+   "orig_only_V4": 33,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {},
+  "only_V3_value_ranges": {},
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ },
+ "R_opt3": {
+  "option": 3,
+  "file": "D:\\Multiverse_V2_Blind\\round1_results\\R9.1_freeze\\R7.1_a2_part7\\r71_grid_opt3_a2.csv",
+  "counts": {
+   "solvable": 15050,
+   "only_V3": 0,
+   "only_V4": 3881,
+   "only_V1": 0,
+   "orig_solvable": 138,
+   "orig_only_V3": 0,
+   "orig_only_V4": 16,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {},
+  "only_V3_value_ranges": {},
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ },
+ "P_opt2": {
+  "option": 2,
+  "file": "D:\\Multiverse_V2_Primary\\exchange\\r71_grid_opt2.csv",
+  "counts": {
+   "solvable": 13708633,
+   "only_V3": 172141,
+   "only_V4": 2216000,
+   "only_V1": 0,
+   "orig_solvable": 2348,
+   "orig_only_V3": 0,
+   "orig_only_V4": 269,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {
+   "i_gamma": [
+    1.0,
+    121.0
+   ],
+   "i_coh": [
+    0.0,
+    100.0
+   ],
+   "i_Tinit": [
+    213.0,
+    1081.0
+   ]
+  },
+  "only_V3_value_ranges": {
+   "gamma_u": [
+    0.001,
+    0.0362695135009252
+   ],
+   "Omega_coh": [
+    0.0,
+    10.0
+   ],
+   "T_init_index_range": [
+    213.0,
+    1081.0
+   ]
+  },
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ },
+ "R_opt2": {
+  "option": 2,
+  "file": "D:\\Multiverse_V2_Blind\\round1_results\\R9.1_freeze\\R7.1_a2_part7\\r71_grid_opt2_a2.csv",
+  "counts": {
+   "solvable": 13708633,
+   "only_V3": 172141,
+   "only_V4": 2216000,
+   "only_V1": 0,
+   "orig_solvable": 2348,
+   "orig_only_V3": 0,
+   "orig_only_V4": 269,
+   "orig_only_V1": 0
+  },
+  "only_V3_index_ranges": {
+   "i_gamma": [
+    1.0,
+    121.0
+   ],
+   "i_coh": [
+    0.0,
+    100.0
+   ],
+   "i_Tinit": [
+    213.0,
+    1081.0
+   ]
+  },
+  "only_V3_value_ranges": {
+   "gamma_u": [
+    0.001,
+    0.0362695135009252
+   ],
+   "Omega_coh": [
+    0.0,
+    10.0
+   ],
+   "T_init_index_range": [
+    213.0,
+    1081.0
+   ]
+  },
+  "missing_columns": [
+   "peak/today (max rho_de / rho_de(today))",
+   "shape-check f_dm,excur (only ev_f_dm_excur, evidence pass)"
+  ]
+ }
+}

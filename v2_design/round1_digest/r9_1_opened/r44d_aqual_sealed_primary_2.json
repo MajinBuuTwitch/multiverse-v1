@@ -1,0 +1,44 @@
+{
+  "runs": [
+    {
+      "system": "cluster",
+      "test": "d",
+      "solver": "aqual",
+      "setting": "base: h_bcg=10kpc h_reg=20kpc max_ratio=1.12 L_box=10000kpc shape=(160, 122, 58)",
+      "kappa_ratio_main": 0.09370004079250367,
+      "kappa_ratio_sub": 0.09192730808828556,
+      "m_pred_2p7": null,
+      "m_pred_3p1": null
+    },
+    {
+      "system": "cluster",
+      "test": "d",
+      "solver": "qumond",
+      "setting": "base: h_bcg=10kpc h_reg=20kpc max_ratio=1.12 L_box=10000kpc shape=(160, 122, 58)",
+      "kappa_ratio_main": 0.09357757904309634,
+      "kappa_ratio_sub": 0.09178405377257808,
+      "m_pred_2p7": null,
+      "m_pred_3p1": null
+    },
+    {
+      "system": "dwarf",
+      "test": "d",
+      "solver": "aqual",
+      "setting": "base: h_dw=0.4kpc max_ratio=1.14 L_box=2000kpc shape=(176, 63, 63)",
+      "kappa_ratio_main": null,
+      "kappa_ratio_sub": null,
+      "m_pred_2p7": 1197549329.1274886,
+      "m_pred_3p1": 1452128382.27706
+    },
+    {
+      "system": "dwarf",
+      "test": "d",
+      "solver": "qumond",
+      "setting": "base: h_dw=0.4kpc max_ratio=1.14 L_box=2000kpc shape=(176, 63, 63)",
+      "kappa_ratio_main": null,
+      "kappa_ratio_sub": null,
+      "m_pred_2p7": 1274831530.09072,
+      "m_pred_3p1": 1549132296.8636217
+    }
+  ]
+}

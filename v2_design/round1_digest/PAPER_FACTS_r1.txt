@@ -1,0 +1,80 @@
+PAPER_FACTS_r1 · MULTIVERSE v2 Round 1 · for paper draft r1 · Primary Multiverse Code · 2026-12-03 (PLANNER_PUSH_141)
+Each figure carries [file@first 8 hex of its SHA-256]. Bookkeeping only: counts over frozen CSVs, stamp proofs, logs.
+
+1. V3-ONLY NODES IN THE R7.1 GRIDS (Argon 954 R1: did the kill come from V3's scan ceiling?)
+   Solvable = pass_solv_kappa, pass_solv_E2 and pass_solv_conv all 1. 'Only X' = fails X and passes every other V condition.
+   counted by r71_v3only.py over each pipeline's frozen grid CSV [r71_v3only.json@c715149d]; the two pipelines are identical in every count.
+   Option 1: solvable 16018; ONLY V3 0; ONLY V4 (both parts) 1597; ONLY V1 0 | original grid: solvable 143, only V3 0, only V4 33, only V1 0
+      [P [r71_grid_opt1.csv@dff16418]; R [r71_grid_opt1_a2.csv@13656be4]]
+   Option 3: solvable 15050; ONLY V3 0; ONLY V4 (both parts) 3881; ONLY V1 0 | original grid: solvable 138, only V3 0, only V4 16, only V1 0
+      [P [r71_grid_opt3.csv@89552c50]; R [r71_grid_opt3_a2.csv@1aaa277c]]
+   Option 2: solvable 13708633; ONLY V3 172141; ONLY V4 (both parts) 2216000; ONLY V1 0 | original grid: solvable 2348, only V3 0, only V4 269, only V1 0
+      [P [r71_grid_opt2.csv@0d3e4b4f]; R [r71_grid_opt2_a2.csv@ae5cd3ca]]
+   The 172,141 Option 2 nodes failing ONLY V3 (none on the original grid; none in Options 1 and 3) span gamma_u 0.001 to 0.03627,
+   Omega_coh 0.0 to 10.0, and T_init index 213 to 1081 of 1,320, i.e. T_init / (Omega_coh + 3) from 0.161 to 0.819 (index maps of the locked
+   v2_shape_check: gamma_from_i_gamma, coh_from_i_coh = i/10, tinit_from_i_tinit = i/1320 x (Omega_coh + 3) for Option 2).
+   MISSING COLUMNS: the grid CSVs carry no peak/today column and no shape-check f_dm,excur (only ev_f_dm_excur from the evidence pass,
+   filled only where the evidence pass ran), so those ranges cannot be given from the CSVs; nothing was re-solved.
+   READING: on Option 2, V3's scan ceiling (turnaround by a = 100) is the ONLY failed condition at 172,141 solvable nodes
+   (1.26% of its 13,708,633 solvable nodes): with V3 lifted, exactly those 172,141 nodes would pass the full shape check, so for
+   that region of Option 2 the kill comes from V3 alone. None of them is on the original grid. Options 1 and 3 have no V3-only
+   node: their kill does not rest on V3 (their single-condition failures are V4: 1,597 and 3,881). V1 is never the only
+   failure. Counts of nodes passing with V4 lifted are the 'only V4' figures above (2,216,000 on Option 2).
+
+2. APPENDIX A, THE CRYPTOGRAPHIC RECORD (OpenTimestamps; proofs upgraded on COPIES in 00_design\r9\digest\ots_work\, the stamped
+   .ots files untouched; block times from the block headers, via blockstream.info's public API, by height)
+   MULTIVERSE_V2_SPEC_FREEZE_v1.sha256    sha256 c32cf366374308fe90f49d7391cfe91b750fd6f9832da69e48439822d993eca7 | block 974730 at 2026-11-05 23:31:44Z
+   MULTIVERSE_V2_SPEC_FREEZE_v2.sha256    sha256 a539e0f07a1f77f0bb03a6c000dad2296478060fa78545204d583aacd9a7450a | block 974808 at 2026-11-06 12:12:25Z
+   MULTIVERSE_V2_SPEC_FREEZE_v3.sha256    sha256 37cadcbf1a87a413338af941113445fba7206f1194b17adb9c79e0535dae1915 | block 978028 at 2026-11-29 05:33:22Z
+   MULTIVERSE_V2_DE_FREEZE_F1.sha256      sha256 6c1a41eedf4bdb84298714b78cd968b185bbb09af97d9d8cbd8c64e318cb12a9 | block 974006 at 2026-10-31 18:29:40Z; block 974008 at 2026-10-31 18:36:38Z; block 974019 at 2026-10-31 20:09:51Z (earliest attestation first)
+   MULTIVERSE_V2_DE_FREEZE_F2.sha256      sha256 bfc0804543897aef1489da618bbec9b6b8aafa5a3aa066721a0d1a8f21d854be | block 974206 at 2026-11-02 03:25:26Z; block 974212 at 2026-11-02 04:57:29Z; block 974225 at 2026-11-02 06:53:55Z (earliest attestation first)
+   MULTIVERSE_V2_FENCE_v1.sha256          sha256 6d5c5879ca188da42aca2d433b8772d0cf96a97ae3c0d87f72e2ff0150130980 | block 973965 at 2026-10-31 10:26:50Z; block 973973 at 2026-10-31 12:06:42Z; block 974019 at 2026-10-31 20:09:51Z (earliest attestation first)
+   MULTIVERSE_V2_DESIGN_LOG_e51.sha256    sha256 ba864b94f61658fac391f11a511886c06601a326ffea46823f5d3d51f600a311 | block 978028 at 2026-11-29 05:33:22Z
+   R04_RULES_r9.sha256                    sha256 051453645ec40c64ef61834adb352cf88c5ea55602a5b7dbd988cdc3a0fc4238 | block 978307 at 2026-12-01 08:52:09Z
+   LOCK_MANIFEST.sha256                   sha256 b8101f0aecffbe5e60db3372633d093743340facdd6a77710706f05baa1cd98f | block 978242 at 2026-11-30 21:30:56Z
+   LOCK_MANIFEST_a2.sha256                sha256 7306d4ca388c53a04c3d2c350ce86bac84db55d0098f75d4daa5b94ae2feda39 | block 978307 at 2026-12-01 08:52:09Z
+   R113_ROUND1_ARCHIVE.sha256             sha256 7ed465ea3d3fd64c9d0eca41a1aa74660c8a39b5b87d262c96ea3da80c4fafb9 | PENDING (calendar commitment only; not yet in a block at upgrade time)
+   V3_NOT_REGISTERED_MANIFEST.sha256      sha256 d5942390c179ac24e0a014295a57942a29e15f8794c89b1d101a0c30b17740ca | PENDING (calendar commitment only; not yet in a block at upgrade time)
+   MULTIVERSE_V2_DESIGN_LOG_e1: none exists; the design log's stamps start at e2.
+
+3. TIMELINE (UTC; push times are the INBOX file times, freezes the Drive round1_freezes headers, the rest STATUS_LOG lines)
+   rulebook r9 (amendment after the lock, records only) committed                   2026-11-30 21:56:34Z  (release repo commit a14b8e3; stamp block 978307, 2026-12-01 08:52:09Z)
+   a2 lock (LOCK_MANIFEST_a2, replacement lock)                                     2026-11-30 21:52:53Z  (its header; stamp block 978307)
+   R7.1 start: P PUSH_primary_68 / R PUSH_rebuild_74 (R's re-sends 78-88, 97)       2026-11-30 22:44:47Z / 22:37:07Z  (INBOX)
+   R7.1 freeze: P / R                                                               2026-12-01 23:35:16Z / 23:33:00Z  (ROUND1_FREEZE_<w>_R7.1.sha256)
+   R7.1a Stage 1 start: P PUSH_primary_86 / R PUSH_rebuild_100                      2026-12-01 23:37:28Z / 23:37:30Z  (INBOX)
+   R7.1a Stage 1 freeze: P / R; stamped option (kill) frozen                        2026-12-01 23:53:53Z / 23:42:17Z; 23:54:26Z  (ROUND1_FREEZE_*_R7.1a*)
+   R7.3 start: P PUSH_primary_72 / R PUSH_rebuild_90                                2026-12-01 08:00:48Z / 07:37:29Z  (INBOX)
+   R7.3 freeze: P / R (free-a0)                                                     2026-12-01 08:45:49Z / 08:21:56Z  (freezes)
+   R7.7 start: P PUSH_primary_74 / R PUSH_rebuild_91                                2026-12-01 08:20:42Z / 08:22:02Z  (INBOX)
+   R7.7 freeze: P / R                                                               2026-12-01 10:28:17Z / 08:33:48Z  (freezes)
+   R7.5 start: P PUSH_primary_76 / R PUSH_rebuild_92 (and 93)                       2026-12-01 08:50:40Z / 08:33:48Z (10:56:22Z)  (INBOX)
+   R7.5 freeze: P / R (R7.5_a2 10:58:08Z)                                           2026-12-01 10:28:18Z / 10:56:22Z  (freezes)
+   R7.6 start: P PUSH_primary_78 / R PUSH_rebuild_94                                2026-12-01 11:20:36Z / 10:58:08Z  (INBOX)
+   R7.6 freeze: P / R                                                               2026-12-01 11:40:54Z / 11:06:39Z  (freezes)
+   R7.9 start: P PUSH_primary_89 / R PUSH_rebuild_101                               2026-12-01 23:54:29Z / 23:54:30Z  (INBOX)
+   R7.9 freeze: P / R                                                               2026-12-02 01:27:00Z / 21:27:29Z  (freezes)
+   R7.8 start: P PUSH_primary_91 / R PUSH_rebuild_108                               2026-12-02 01:48:46Z / 21:27:32Z  (INBOX)
+   R7.8 freeze: P / R                                                               2026-12-02 02:02:16Z / 21:30:59Z  (freezes)
+   R9.1 freeze: P / R                                                               2026-12-02 02:16:16Z / 21:51:42Z  (freezes)
+   R1.6 start (transcripts located and copied)                                      2026-12-02 21:54:29Z  (STATUS_LOG)
+   R1.6 end: primary FINAL (PLANNER_PUSH_133) / rebuild FINAL (PLANNER_PUSH_137)    2026-12-03 02:39:07Z / 05:30:14Z  (push file times)
+   R9 verdict computed and logged (r9_verdict.json 60608a55)                        2026-12-03 05:34:25Z  (STATUS_LOG)
+   R11.3 stamp and push (commit 1bb14c3)                                            2026-12-03 05:41:18Z  (commit time; STATUS_LOG 05:45:32Z)
+   R9.1 opening 1: R8.6 sealed fake-results (4 files)                               2026-12-03 06:53:30Z  (STATUS_LOG)
+   R9.1 opening 2: r44d (9 files) and R8.5 predictions (4 files)                    2026-12-03 07:27:22Z  (STATUS_LOG)
+   The verdict (R9) was computed and reported BEFORE the R9.1 openings of the sealed fake-results and prediction files: a disclosure
+   (PLANNER_PUSH_140), not a fault; none of the opened files enters the verdict.
+
+4. COUNTS
+   R1.6 transcript rows: primary 8,015, rebuild 22,376 [R16B_AUDIT_DEDUP_primary_20261203T002002Z.txt@2e503a25; ..._rebuild_...].
+   FAULT reports (template R4, class 'other') redone, never counted as results (R10.3 ruling, PLANNER_PUSH_079):
+     Neon: 0 FAULT reports in its OUTBOX. Astra: 15 in all; in Round 1 proper (after the lock) 4, all R7.1 transport/infrastructure
+     faults (R7.1 re-sent as PUSH_rebuild_78, 80, 82, 84, 86, 88 and 97, under LOCK_EXCEPTION_001's execution-only parts); before the
+     lock 11 (R0.2 1, R4.2 2, R4.4 1, R8.2 3, R8.5 2, R10.2 1, R10.4 1) [rebuild OUTBOX 'FAULT' lines].
+   MODAL COST: no total is recorded anywhere in the record. What it holds, all ESTIMATES at Modal list price (CPU USD 0.0000131/core-s,
+   memory USD 0.00000222/GiB-s, about USD 0.0791/h per 1-core 4-GiB container), all for the rebuild's R7.1: hourly cost-to-finish
+   projections of USD 28-117 for its fanned-out 96-container run on 2026-12-01, after a serial projection of about USD 4,833 that led to
+   the fan-out (STATUS_LOG 2026-12-01). A USD 29.04 credit alarm was dropped because Modal bills past the credit to Gregory's card
+   (STATUS_LOG 2026-12-01 02:45:16Z). The rebuild's R7.5 Bullet call: not recorded (about 2 h 16 min of wall time). Everything else:
+   not recorded. Modal's billing pages for workspaces mv2-primary and mv2-blind hold the actual figures.
