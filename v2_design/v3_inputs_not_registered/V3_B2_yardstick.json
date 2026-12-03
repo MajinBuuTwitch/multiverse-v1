@@ -1,0 +1,102 @@
+{
+  "NOT_REGISTERED": "v3-design extra, PLANNER_PUSH_138 B.2; never part of v2's record",
+  "seed": 20261203,
+  "fits": {
+    "pantheon": {
+      "v2_r79_best_chi2": 1397.7197329536018,
+      "v2_n_params": 6,
+      "lcdm": {
+        "best_chi2": 1405.3436223710676,
+        "params": [
+          0.3025258999354322,
+          0.6832571149202432,
+          2.250429362950525
+        ],
+        "method": "L-BFGS-B",
+        "n_params": 3,
+        "n_starts": 25,
+        "n_evaluations": 5239,
+        "seconds": 12.12445878982544,
+        "param_names": [
+          "Omega_m",
+          "h",
+          "100omega_b"
+        ]
+      },
+      "cpl": {
+        "best_chi2": 1398.175975003537,
+        "params": [
+          0.31152414573844744,
+          0.675483488293627,
+          2.2434195652895728,
+          -0.8585038891417769,
+          -0.49253190945921416
+        ],
+        "method": "Nelder-Mead",
+        "n_params": 5,
+        "n_starts": 25,
+        "n_evaluations": 12972,
+        "seconds": 26.344493865966797,
+        "param_names": [
+          "Omega_m",
+          "h",
+          "100omega_b",
+          "w0",
+          "wa"
+        ]
+      },
+      "delta_chi2_vs_lcdm": {
+        "cpl": -7.1676473675306625,
+        "v2_r79": -7.623889417465762
+      }
+    },
+    "dovekie": {
+      "v2_r79_best_chi2": 1641.1216851306388,
+      "v2_n_params": 6,
+      "lcdm": {
+        "best_chi2": 1650.9614792078764,
+        "params": [
+          0.3029434043357884,
+          0.6829402991868764,
+          2.2498250800130113
+        ],
+        "method": "L-BFGS-B",
+        "n_params": 3,
+        "n_starts": 25,
+        "n_evaluations": 4788,
+        "seconds": 15.91431999206543,
+        "param_names": [
+          "Omega_m",
+          "h",
+          "100omega_b"
+        ]
+      },
+      "cpl": {
+        "best_chi2": 1641.02829534251,
+        "params": [
+          0.3132192341364528,
+          0.6741333725715254,
+          2.2418042196486936,
+          -0.8307614123057503,
+          -0.5963034693931013
+        ],
+        "method": "Nelder-Mead",
+        "n_params": 5,
+        "n_starts": 25,
+        "n_evaluations": 15605,
+        "seconds": 28.860801696777344,
+        "param_names": [
+          "Omega_m",
+          "h",
+          "100omega_b",
+          "w0",
+          "wa"
+        ]
+      },
+      "delta_chi2_vs_lcdm": {
+        "cpl": -9.933183865366345,
+        "v2_r79": -9.839794077237684
+      }
+    }
+  }
+}

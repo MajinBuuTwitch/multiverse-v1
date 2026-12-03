@@ -1,0 +1,196 @@
+{
+ "NOT_REGISTERED": "v3-design extra, PLANNER_PUSH_138 B.1; never part of v2's record",
+ "compilations": {
+  "pantheon": {
+   "header": {
+    "NOT_REGISTERED": "v3-design extra, PLANNER_PUSH_138 B.1; never part of v2's record",
+    "compilation": "pantheon",
+    "pool": "r79_pantheon_pool.npz",
+    "pool_key": "pool",
+    "pool_size": 67656,
+    "n": 5000,
+    "seed": 20261203
+   },
+   "n": 5000,
+   "exit_reasons": {
+    "converged": 4997,
+    "kappa_negative": 3
+   },
+   "fail_share": {
+    "solvable": 0.0006,
+    "V1": 0.9378,
+    "V2": 0.7876,
+    "V3": 0.0814,
+    "V4_excur": 0.9616,
+    "V4_gross": 0.8892,
+    "V1 part: V1_ode_today_pos": 0.0,
+    "V1 part: V1_one_crossing_in_window": 0.9372,
+    "V1 part: V1_drho_z0p8_pos": 0.9364,
+    "V1 part: V1_drho_z0p2_neg": 0.0008
+   },
+   "fail_only_share": {
+    "solvable": 0.0,
+    "V1": 0.0,
+    "V2": 0.0,
+    "V3": 0.0228,
+    "V4_excur": 0.0002,
+    "V4_gross": 0.0
+   },
+   "percentiles": {
+    "peak_over_today": {
+     "n": 4997,
+     "p5": 1.051495238259621,
+     "p16": 1.1275698876738156,
+     "p50": 1.260332050759419,
+     "p84": 1.399415898561851,
+     "p95": 1.5217023932968714
+    },
+    "crossing_z_first": {
+     "n": 4983,
+     "p5": 10.522201057278451,
+     "p16": 13.458495922749313,
+     "p50": 17.577016647436533,
+     "p84": 23.19146950598574,
+     "p95": 30.17964342993972
+    },
+    "n_crossings": {
+     "n": 4997,
+     "p5": 2.0,
+     "p16": 2.0,
+     "p50": 2.0,
+     "p84": 2.0,
+     "p95": 2.0
+    },
+    "a_turn_if_turnaround": {
+     "n": 4593,
+     "p5": 3.5031852492741997,
+     "p16": 4.056111271111824,
+     "p50": 6.37220008106505,
+     "p84": 14.075307266579914,
+     "p95": 33.07465576030337
+    },
+    "f_dm_excur": {
+     "n": 4997,
+     "p5": 0.07062605909976165,
+     "p16": 0.17039046261201538,
+     "p50": 0.3451153903527057,
+     "p84": 0.5163113128083506,
+     "p95": 0.6362827844169271
+    },
+    "f_dm_gross": {
+     "n": 4997,
+     "p5": 0.030395857447843136,
+     "p16": 0.06499172120873885,
+     "p50": 0.14484683743617346,
+     "p84": 0.21089408734945417,
+     "p95": 0.24295564773181647
+    }
+   },
+   "n_solvable": 4997,
+   "share_with_no_crossing": 0.0028,
+   "share_with_turnaround_by_100": 0.9186,
+   "pass_full": 0,
+   "pass_if_V4_lifted": 109,
+   "pass_if_V3_lifted": 114,
+   "pass_if_V3_and_V4_lifted": 296,
+   "pass_full_check_vs_solver_flag": 0,
+   "seconds_total": 409.8650794001733
+  },
+  "dovekie": {
+   "header": {
+    "NOT_REGISTERED": "v3-design extra, PLANNER_PUSH_138 B.1; never part of v2's record",
+    "compilation": "dovekie",
+    "pool": "r79_dovekie_pool.npz",
+    "pool_key": "pool",
+    "pool_size": 70929,
+    "n": 5000,
+    "seed": 20261203
+   },
+   "n": 5000,
+   "exit_reasons": {
+    "converged": 4990,
+    "E2_nonpositive": 2,
+    "kappa_negative": 8
+   },
+   "fail_share": {
+    "solvable": 0.002,
+    "V1": 0.9278,
+    "V2": 0.7698,
+    "V3": 0.0862,
+    "V4_excur": 0.9696,
+    "V4_gross": 0.887,
+    "V1 part: V1_ode_today_pos": 0.0,
+    "V1 part: V1_one_crossing_in_window": 0.9258,
+    "V1 part: V1_drho_z0p8_pos": 0.923,
+    "V1 part: V1_drho_z0p2_neg": 0.0028
+   },
+   "fail_only_share": {
+    "solvable": 0.0,
+    "V1": 0.0,
+    "V2": 0.0,
+    "V3": 0.0154,
+    "V4_excur": 0.0004,
+    "V4_gross": 0.0
+   },
+   "percentiles": {
+    "peak_over_today": {
+     "n": 4990,
+     "p5": 1.0525297033956842,
+     "p16": 1.118377945545178,
+     "p50": 1.268156893835435,
+     "p84": 1.4720127778171004,
+     "p95": 1.6451571875914308
+    },
+    "crossing_z_first": {
+     "n": 4977,
+     "p5": 9.796400918778257,
+     "p16": 12.880264583460951,
+     "p50": 17.409916645650615,
+     "p84": 24.03767792819564,
+     "p95": 29.018302782973386
+    },
+    "n_crossings": {
+     "n": 4990,
+     "p5": 2.0,
+     "p16": 2.0,
+     "p50": 2.0,
+     "p84": 2.0,
+     "p95": 2.0
+    },
+    "a_turn_if_turnaround": {
+     "n": 4569,
+     "p5": 3.49996495500452,
+     "p16": 4.155518512891871,
+     "p50": 6.605304058342262,
+     "p84": 17.757212820143838,
+     "p95": 36.48279040081576
+    },
+    "f_dm_excur": {
+     "n": 4990,
+     "p5": 0.07135107015937221,
+     "p16": 0.16009903461528918,
+     "p50": 0.3520548276117996,
+     "p84": 0.5901606098860784,
+     "p95": 0.7486215528897872
+    },
+    "f_dm_gross": {
+     "n": 4990,
+     "p5": 0.028130499091468274,
+     "p16": 0.062318773145256655,
+     "p50": 0.13707763253601452,
+     "p84": 0.23367656241188536,
+     "p95": 0.2687071286777481
+    }
+   },
+   "n_solvable": 4990,
+   "share_with_no_crossing": 0.0026,
+   "share_with_turnaround_by_100": 0.9138,
+   "pass_full": 0,
+   "pass_if_V4_lifted": 152,
+   "pass_if_V3_lifted": 77,
+   "pass_if_V3_and_V4_lifted": 332,
+   "pass_full_check_vs_solver_flag": 0,
+   "seconds_total": 494.95288120007535
+  }
+ }
+}
