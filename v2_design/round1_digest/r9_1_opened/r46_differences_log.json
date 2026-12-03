@@ -1,0 +1,28 @@
+{
+  "step": "R4.6",
+  "run": 1,
+  "tolerance": 1e-06,
+  "points": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "largest_differences": {
+    "E": 1.561557225312217e-10,
+    "Omega_de": 1.0761391777691642e-12,
+    "Omega_dm_a3": 5.2052882929902e-13,
+    "f_dm_excur": 5.089539900637874e-13,
+    "f_dm_gross": 4.795608354868364e-13,
+    "ln_a_turn": 6.750155989720952e-14
+  },
+  "nonfinite_or_undefined": [],
+  "pass": {
+    "E": true,
+    "Omega_de": true,
+    "Omega_dm_a3": true,
+    "f_dm_excur": true,
+    "f_dm_gross": true,
+    "ln_a_turn": true
+  }
+}

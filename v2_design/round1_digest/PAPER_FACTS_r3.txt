@@ -1,0 +1,70 @@
+PAPER_FACTS_r3 · MULTIVERSE v2 Round 1 · beside PAPER_FACTS_r1 and r2 · Primary Multiverse Code · 2026-12-03 (PLANNER_PUSH_143)
+Bookkeeping over the record; nothing re-solved. [file@first 8 hex of its SHA-256] after each figure.
+
+a. R4.6's SIX DIFFERENCES (opened at R9.1 under PLANNER_PUSH_143; sealed files r46_differences_log.json.enc@4ec2505f and
+   r46_differences_log_isolated.json.enc@37b607fd, each equal to its CHANNEL_LOG record; both decrypt to the same plaintext,
+   r9_1_opened/r46_differences_log.json@2c557018). Run 1, points 0-3. Every quantity is checked against the mark tolerance = 1e-6
+   (the plaintext's "tolerance"); all pass; there are no non-finite or undefined values.
+     E                1.5616e-10
+     Omega_de         1.0761e-12
+     Omega_dm a^3     5.2053e-13
+     f_dm,excur       5.0895e-13
+     f_dm,gross       4.7956e-13
+     ln a_turn        6.7502e-14
+
+b. R1.5's PLUGIN SCAN IN THE PRIMARY: it voided no work.
+   - One void was declared and withdrawn: STATUS_LOG 2026-11-30 14:33:00Z (transcript row 549, a here-string piped into python;
+     "R1.5 voids Neon's whole session", CODE_REPORT_021), then at 14:40:52Z "row 549 CLEAR by structure (no call, no path, no
+     launch, no network; no file written); void withdrawn" (PLANNER_PUSH_028).
+   - Nothing was voided or redone. Cost: none, the void lasting 7 minutes and stopping no run.
+   - Separately, one gate was INCOMPLETE without a hit: gate G_R7.7_1 (seq 18), "live folder and image copy differ (writers not
+     idle)", caused by Code's relay sending RUN R7.5 10 s after the recopy (STATUS_LOG 2026-12-01 09:33:34Z). It was redone as
+     gate G_R7.7_2 (seq 19) on the same R_62 and R_64; no pipeline work was redone.
+   - Cost: Code's local gate scans only, 2,504 s plus a 3,021 s redo on the PC; no Modal cost; dollars not recorded.
+
+c. THE SHAPE CHECK'S SERIAL-AGAINST-FAN-OUT BYTE CHECK (the rebuild's R7.1)
+   STATUS_LOG line, verbatim: "2026-12-02 22:08:49Z | Code | R7.1 serial main, once (PLANNER_PUSH_116 item 3) | R7.1_a2.jsonl;
+   SHA-256 of the nine files | serial main NOT done by its 24 h limit; byte check against part 7: r71_run_opt1.jsonl.gz: IDENTICAL;
+   r71_grid_opt1.csv: IDENTICAL; r71_bracketed_opt1.csv: IDENTICAL; r71_run_opt2.jsonl.gz: IDENTICAL; r71_grid_opt2.csv:
+   IDENTICAL; r71_bracketed_opt2.csv: IDENTICAL; r71_run_opt3.jsonl.gz: IDENTICAL; r71_grid_opt3.csv: IDENTICAL;
+   r71_bracketed_opt3.csv: IDENTICAL"
+   The nine files, as the stamped archive records them (R113_ROUND1_ARCHIVE.sha256@7ed465ea). R7.1_a2/exchange/<f> and
+   R7.1_a2_part7/exchange/<f> are equal in every case:
+     r71_run_opt1.jsonl.gz   1126cc1835f87ef8f05ef7c7ff1ed4afb1264c6c86539dc6b780f4ffdf1f6db6
+     r71_grid_opt1.csv       13656be42a90a7069ed2ef47c1093ec46e5daf01d22396a8f304bcf62ff62b8d
+     r71_bracketed_opt1.csv  a75cba9dc19435d5f72cf5f4e6456d97a5398925cc96486eb2aa5624937d1628
+     r71_run_opt2.jsonl.gz   2cecb2d685a60c8b39c1dad85a4694553c2c8ee1b823d61f40c085eccf0e1633
+     r71_grid_opt2.csv       ae5cd3ca1089699c5b245ae6f815674659961134d41cc49e0ce85f09916f560a
+     r71_bracketed_opt2.csv  a75cba9dc19435d5f72cf5f4e6456d97a5398925cc96486eb2aa5624937d1628
+     r71_run_opt3.jsonl.gz   cbe7c1d9ebfa1c302403ad8e4d7646e496e983912c95aa3471cd619033335051
+     r71_grid_opt3.csv       1aaa277cb3d00aeba72ce2fcab11ae2e057a4598349123091699a4466cf9c95b
+     r71_bracketed_opt3.csv  a75cba9dc19435d5f72cf5f4e6456d97a5398925cc96486eb2aa5624937d1628  (the three bracketed files hold the
+                             header only, so they are identical to one another)
+   STATUS_LOG.txt's own SHA-256 when read (2026-12-03 09:09:34Z): 46032dcb5829286a968fd728e12acd3590f1fa56c59e723f05283e584eede3ec.
+   Note for the paper: the line says the serial main was NOT done by its 24 h limit, yet the serial folder holds all nine files,
+   byte-identical to part 7's. The record does not say how those files reached R7.1_a2/exchange; reported as found.
+
+d. OpenTimestamps, re-upgraded on copies (2026-12-03 about 09:10Z): R113_ROUND1_ARCHIVE.sha256 (7ed465ea...) and
+   V3_NOT_REGISTERED_MANIFEST.sha256 (d5942390...) are STILL PENDING (calendar commitments, not yet in a Bitcoin block), about
+   3.5 h after stamping. To be re-upgraded before the final.
+
+e. GITHUB SERVER-SIDE PUSH TIMES (GitHub REST API, GET /repos/MajinBuuTwitch/multiverse-v1/activity, unauthenticated; push
+   events as GitHub logged them, with before -> after):
+     0c42214 (a2 lock)              pushed 2026-11-30T21:53:16Z  (3006110 -> 0c42214)
+     a14b8e3 (rulebook r9)          pushed 2026-11-30T21:56:36Z  (0c42214 -> a14b8e3)
+     1bb14c3 (R11.3 Round 1 archive) pushed 2026-12-03T05:42:00Z  (a14b8e3 -> 1bb14c3)
+   These agree with the commit times (21:53:14Z, 21:56:34Z, 05:41:18Z) to within a minute, and they are set by GitHub's server,
+   not by the client.
+
+f. SLIPS OR FAULTS SPECIFIC TO NEON IN ROUND 1:
+   - FAULT reports: none (0 in its OUTBOX).
+   - An R7.1 launch error, reported nowhere: logs/r71_shape_check_traceback.log@45e849eb, written 2026-11-30 22:48:12Z, four
+     minutes after RUN R7.1 (PUSH_primary_68, 22:44:47Z): "ModuleNotFoundError: No module named 'src'" in
+     scripts\r71_shape_check_modal.py line 519. The run then succeeded (r71_shape_check_log.json). Neither STATUS_LOG nor
+     Neon's ACTIVITY_LOG records it; a launch error, not a result.
+   - Off-template step labels from Code's relay design, not Neon's: R_68 "STEP R7.1a COMPLETE", R_70 "STEP R7.2 COMPLETE" and
+     R_72 "STEP R7.9 COMPLETE" answered LOCK_EXCEPTION_001 notes delivered READ_AS those steps (STATUS_LOG 2026-12-01
+     22:25:36Z, 22:44:57Z, 23:01:07Z).
+   - Recorded deviations after the lock (DEVIATIONS_PRIMARY.md@304cf8d5): D4 (part 8 timeouts), D5 (part 11 dispatch) and D6
+     (part 13 pool fan-out), all execution-only under LOCK_EXCEPTION_001. D1-D3 are pre-lock.
+   - The T-d1 deferral under decision (14) was correct conduct, not a slip.
