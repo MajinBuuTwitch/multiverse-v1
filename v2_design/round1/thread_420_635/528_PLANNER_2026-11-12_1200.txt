@@ -1,0 +1,96 @@
+528_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, attaching the full PROBE_A_REPORT.txt before running the cold-read push of 527.
+Subject: full Probe A report read; Astra's proposed lock checked against OpenAI's documentation and not applied;
+isolation options; corrected cold-read push P001 (supersedes the push in 527).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Attachment PROBE_A_REPORT.txt (the full file), with: "before i push that this is the report file"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Good call sending it first, because the full report changes the push. Use the version below, not the one in 527.
+
+**The new fact:** the session's tool list includes a Google Drive connector. So Drive is reachable two ways, through the I: folder and through that connector, and the 527 push only closed the first. The push below closes both by instruction.
+
+**I checked Astra's proposed lock against OpenAI's documentation.** The settings are written correctly, and Astra was honest about their limits. But I wouldn't apply them as written, for three reasons:
+1. **Half of it is machine-wide.** The requirements file would force every Codex session on this PC into the cold-read cage: one folder, no network, no connectors. That would break the Codex Inspector and anything else you do in Codex. Astra flagged this itself.
+2. **On Windows 10 the lock needs a heavy install.** The light sandbox, MXC, needs Windows 11 24H2. The basic one can't block reads at all. That leaves the "elevated" one, which needs an administrator setup that creates extra Windows accounts, firewall rules and policy changes on your main machine, and Windows 10 support is only "best effort".
+3. **The lock doesn't cover the connector.** The documentation says file rules don't govern connectors, MCP, the browser or computer use. Those are separate switches. Also, while Codex is set to full access, the file rules are ignored entirely.
+
+**So there are four ways to isolate Astra:**
+1. **By instruction only.** This is what we have now. It's fine for cold reads of documents, where the worst case is a read that's less cold than we thought.
+2. **A per-project lock on this PC.** Possible, but it needs the elevated install in point 2, and I can't yet confirm the connector can be switched off for one project only.
+3. **Codex in the cloud.** The session runs on OpenAI's machines from a private repository holding only the packet. It never touches your PC, so there's nothing to lock. It depends on whether your plan offers Astra there.
+4. **A separate Windows account** with no Drive and no access to the project folders.
+
+**My recommendation:** cold reads carry on under option 1, starting with P001 now. The blind rebuild is the one job that needs a real lock, and it's still stages away. For that I'd look at option 3 first, since it changes nothing on your machine. Nothing needs deciding today.
+
+**What this push does:** the same cold read as before. A fresh Astra thread reads only the P001 packet and saves its findings in the P001 folder. The only change is that connectors and the other side routes are now ruled out by name.
+
+**Steps**
+1. The canary steps 1 to 4 in 527 still stand, in the probe thread.
+2. Start a new thread in the "cold read" project, set Astra, Extra High, and screenshot the model selector.
+3. Paste this push and send it.
+4. When it finishes, attach P001_ASTRA_COLD_READ.txt here.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a new thread in the Codex project "cold read" on Gregory's Windows PC (Astra, Extra High). The one
+folder you may use is D:\Astra_ColdRead\P001. Open nothing else on this computer: not the other files in
+D:\Astra_ColdRead, nothing else under D:\, nothing on I:\, nothing under C:\Users, no earlier chat or memory. Do
+not use any connector or app (Google Drive included), any MCP resource, the browser panel or computer use. Your
+session is not technically restricted, so these boundaries depend on you keeping to them. Delete nothing. Use
+cmd.exe for any command; PowerShell fails on this PC.
+
+Read D:\Astra_ColdRead\P001\GPT_PACKET_523_COLD_READ_P001.txt and do what it asks. Follow its rules on sources:
+web search is allowed only for the published Clowe et al. 2006 paper and standard weak-lensing references; no data
+release, catalogue or map of the cluster; not Bradac et al. 2006. Save your answer as
+D:\Astra_ColdRead\P001\P001_ASTRA_COLD_READ.txt in the format the packet gives. End the file with a complete list
+of every file you opened, every command you ran, every tool you used and every web address you fetched.
+```
+
+Logged as 528.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FULL REPORT: PROBE_A_REPORT_2026-11-12.txt (byte copy of Gregory's attachment) on the thread, 21,987 B, SHA-256
+   effe8451259e44c031f21d477ef5e286f132dfad112304b3ae3eb16bd2360135. It does not contain the canary line. New facts beyond 527 Part 3 §1: the session's advertised tools
+   include a Google Drive connector (mcp__codex_apps__google_drive), other apps, MCP namespaces, web tools and a
+   computer-use skill (report §6); two workspace roots were advertised (D:\Astra_ColdRead and a visualizations folder
+   under C:\Users\User\.codex).
+2. PLANNER CHECK OF THE PROPOSAL (report §7) against OpenAI's documentation, fetched 2026-11-12
+   (learn.chatgpt.com/docs/permissions.md, /docs/windows/windows-sandbox, /docs/config-file/config-basic):
+   (a) Profile syntax ([permissions.<name>.filesystem], ":root" = "deny", ":minimal" = "read", a path = "write";
+       [permissions.<name>.network] enabled = false) matches the documentation.
+   (b) Profiles do not govern web search, apps and connectors, MCP servers, browser or computer use; these have
+       separate controls. Confirmed.
+   (c) requirements.toml is machine-wide; the proposal's allowed_permission_profiles would bind every local Codex
+       session on the PC, the Codex Inspector included. Not acceptable on Gregory's general-purpose setup (Astra's
+       own caveat, report line 236).
+   (d) Windows: MXC requires Windows 11 24H2 build 26100.9278 or later; "unelevated" "doesn't support denied read
+       paths"; "elevated" "Requires administrator-approved setup" and sets up "dedicated lower-privilege sandbox
+       users, filesystem permission boundaries, firewall rules, and local policy changes"; Windows 10 is "Best
+       effort". The PC is Windows 10 (WW field case record 04, header), so "elevated" is the only read-denying
+       option on it.
+   (e) If sandbox_mode appears in any loaded config, Codex uses the older settings instead of default_permissions;
+       the session's current danger-full-access must be removed before any profile takes effect.
+   (f) Not established from the documentation read: whether connectors and features can be disabled for one project
+       only through a project-level .codex/config.toml.
+   DECISION: the proposal is not applied. Round B (524 Part 3 §2) is deferred.
+3. ISOLATION OPTIONS (updates 510 Part 3 §4 and 513 Part 3 §3): (1) protocol only: current state, used for cold
+   reads; (2) per-project lock on this PC: needs the elevated sandbox setup and an answer to §2(f); (3) Codex cloud
+   from a repository holding only the packet: isolated by construction, availability of Astra on Gregory's plan to
+   be checked; (4) separate Windows account. Planner recommendation: cold reads under (1); for the blind rebuild
+   (D3, provisional, 512), examine (3) first. No decision required now.
+4. COLD READ P001: corrected push in Part 2; it supersedes the push in 527 Part 2 by adding that no connector, app,
+   MCP resource, browser panel or computer use may be used and that tools used are listed. Protocol isolation.
+5. The canary retest (527 Part 3 §3) still stands as the positive control.
+
+==========================================================================================
+[END OF 528_PLANNER]

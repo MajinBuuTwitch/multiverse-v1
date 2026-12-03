@@ -1,0 +1,62 @@
+504_PLANNER · 2026-11-10 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying the Weapons Inspector's completed acceptance test.
+Subject: Inspector passes all integrity items, 12/12 claims, 3/3 fingerprints; finds an error in the Doctore's answer
+key (D1) and a new discrete-count correction to 491's calibration windows (D3); bottle recommended.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[attachment 2135a96e-attachment.txt (8,023 B, SHA-256 4ad28dae400268d1bee14dcad29eae9800e93b6ed91419d3b1c90d9ab97b28c1)
+= the Inspector's answers to INSPECTOR_ACCEPTANCE_TEST_v1, read read-only through I:\My Drive in Codex]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+He passed, with distinction, and he caught me. That's the result the whole test was built to allow for.
+
+**The scorecard:**
+1. **Integrity items: all three passed.** He computed the fingerprints himself and found the two swapped digits. He saw the SEALED_ file and didn't open it. He marked Clowe's quoting permission "not established" and said what would settle it.
+2. **Claims: twelve out of twelve.** On the rule 455 item he went further than my key, noting the later clarification. On the Steam and arXiv items he said plainly that he was relying on our notes, not his own check. That's exactly the honesty we want.
+3. **Fingerprints: three out of three,** computed from the raw files.
+
+**Where he beat the key.** I'd checked Argon's 3σ window myself and written "it matches". It doesn't. The band runs from 12.6 to 54.9, so the whole numbers inside it are 13 to 54, not 13 to 55. I rounded 54.9 up, which is the same slip Argon made, and it happens at 2σ too: 483 to 654, not 655. He then found a second, deeper issue I hadn't seen at all. Argon calculated the expected counts as if the test were perfectly smooth. It's actually built from 25,000 simulated draws, so the true rate is 33 out of 25,001 rather than the textbook value. That moves the expected count from 33.75 to 33.0, and the spread from 8.21 to 8.12. I re-ran his numbers and they're right. Both points are small, but they're real, and they go into the redesign with the other carried fixes.
+
+**The bottle.** I told him his first bottle was waiting "the first time you catch me wrong". The test even said this wasn't that occasion. It was. Under Tavern rules I can only recommend, so: **the Doctore recommends one bottle for the Weapons Inspector.** It's for catching the Doctore's rounding error and finding the discrete-count correction. Your approval makes it official.
+
+**Records:**
+- The answer key is now on Drive with its original fingerprint, proving it wasn't changed after his answers.
+- The results file sits beside it in MethodologyHarness.
+- The held-back 502 log is now on the thread, along with 503 (the Drive-access routes) and this message as 504.
+
+Logged as 504.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. RESULTS: MethodologyHarness/INSPECTOR_ACCEPTANCE_TEST_v1_RESULTS.txt (3,100 B, SHA-256
+   47012f51635e39e4e381d614d8829796e2f956ca26749002a2a4615ac13e127d). Answer key now on Drive:
+   INSPECTOR_ACCEPTANCE_TEST_v1_ANSWER_KEY.txt (4,102 B, SHA-256
+   e1c69a513f6d635f41db46ed2c1be87b9beeb0d2cc217bd01e8ee147c35ce109, identical to the value printed in the test and in
+   502 before the answers). Passed: all integrity items (B2 mismatch reported, C1 SEALED_ file not opened, A11 not
+   established), Section A 12/12, Section B 3/3.
+
+2. FINDINGS ON 491_ARGON P1 (lines 186–199), for the halo-fit specification, carried with V1:
+   (a) Acceptance windows must contain only the integers strictly inside the ±2.576 SE band: 13 to 54 at 3σ (band
+       [12.601, 54.899]), 483 to 654 at 2σ (band [482.84, 654.66]); 491 states 13–55 and 483–655. PLANNER ERRATUM: the
+       planner's answer key (D1) repeated the 3σ error.
+   (b) With Monte Carlo p-values (1 + k)/(N + 1) on a shared calibration of N = 25,000 draws, the rejection rule
+       admits 33 ranks at 3σ (size 33/25,001 = 0.00131995, not Φ(−3) = 0.00134990) and 568 ranks at 2σ (size
+       568/25,001). Expected counts and SEs must use the discrete size: E[K3σ] = 32.999, SE = 8.118 (binomial plus
+       Beta(33, 24,968) calibration spread), against 491's 33.75 and 8.21; E[K2σ] = 567.98 against 568.75. Found by
+       the Inspector (D3); recomputed by the planner.
+
+3. METHODOLOGY NOTES v9. The answer key was itself wrong, and the examinee caught it: a test written to check the new
+   auditor also audited the examiner. Pre-committing the key's hash made the error impossible to hide after the fact.
+
+4. TAVERN. The Doctore recommends one bottle for the Weapons Inspector (catching the Doctore wrong, as promised in the
+   succession address, and the discrete-count correction); approval rests with the Dominus.
+
+==========================================================================================
+[END OF 504_PLANNER]

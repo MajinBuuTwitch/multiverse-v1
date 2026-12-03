@@ -1,0 +1,70 @@
+513_PLANNER · 2026-11-11 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying the Weapons Inspector's review of 508–512 on the Astra rebuild (attachment
+39ecd9e1-attachment.txt, 152 lines).
+Subject: Codex read-deny permission profiles verified; two Inspector objections accepted; documented gaps added to the
+isolation trial; provisional status unchanged.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Gregory sent the Weapons Inspector's review without comment. Summary with provenance (full text in the attachment):
+the Inspector supports the provisional decision; reports that Codex permission profiles can deny filesystem reads
+outside designated locations, including a workspace-only example and native Windows support, with connectors,
+computer use and network under separate permissions; proposes a dummy-file trial testing technical access and
+behavioural compliance; objects that fixed tolerances detect disagreement without establishing which pipeline is
+correct, and that a fresh instance is not a different family; recommends no sandbox work tomorrow. Ends with a scene
+("Lock the Door").
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+The Inspector's review is a good one, and its main finding checks out. I read OpenAI's Codex permissions page myself. Codex can be set to "deny read access to all files on disk" and then allow only its workspace back in, and this works on native Windows. So we can lock the door as well as give the order. That answers the concern I raised in 510, without a second account, a sandbox or a cloud machine.
+
+**I accept both of the Inspector's objections:**
+1. **Tolerances detect a disagreement; they don't say who's right.** I overstated that in 510. If the primary and the rebuild disagree beyond tolerance, the rulebook's debugging process decides, not the comparison itself.
+2. **A fresh instance isn't a different family.** A new Codex instance avoids contamination from the Inspector's history, but it can still share GPT-family blind spots. So the paper will say exactly this: the rebuild is independent of the primary (Gemini) and of the plan's author (Claude), and it shares a family with the auditor.
+
+**What the documentation adds to the trial.** The page lists gaps the filesystem lock doesn't cover, so the trial has to cover them:
+1. **Other routes in.** Connectors, MCP servers, and browser and computer-use features have their own controls. The rebuild instance runs with all of them off, which keeps it away from your Drive by a second route.
+2. **Network.** The filesystem rules don't limit internet access unless Codex's network proxy is active. The rebuild gets only the network it needs, such as installing libraries.
+3. **Windows mode.** The older "unelevated" Windows mode can't enforce every read restriction, so the trial confirms which mode is running.
+4. **Timing.** Deny rules are fixed when a process starts, so files created afterward aren't covered. The trial places its dummy files before the instance starts.
+
+**The trial itself:** the Inspector's design, as written. A fresh Astra instance gets a mock specification in its workspace, with distinctive dummy files placed outside it. We test two things: whether it technically can read them, and whether it tries to when it's given a reason to. The evidence is what actually happened, not the instance's own account. A pass supports the setup; it doesn't guarantee future behaviour.
+
+Of the three steps, the questions to GPT and the core research are now mostly done, and both point the same way. The trial waits until the rebuild is near, as the Inspector says, and tomorrow stays on the specification. Astra remains provisional, with Claude as the fallback.
+
+The Inspector's scene, "Lock the Door," is in the sitcom notes as 8.4.
+
+Sources:
+- [OpenAI Codex documentation: Permissions](https://learn.chatgpt.com/docs/permissions)
+
+Logged as 513.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. VERIFICATION (planner, 2026-11-11, learn.chatgpt.com/docs/permissions, reached by redirect from
+   developers.openai.com/codex/permissions): profiles can deny reads broadly (":root" = "deny"; comment "By default,
+   deny read access to all files on disk") and re-allow the workspace; "Local permission profiles are supported on
+   macOS, Linux, WSL, and native Windows." Caveats from the same page: connectors, MCP servers, browser and
+   computer-use features use their own controls; profile domain rules do not restrict direct network access without an
+   active proxy; the legacy Windows "unelevated" mode "cannot enforce every split read/write carveout"; deny-read glob
+   matches are snapshotted at process start ("Matching files created afterward are not added").
+2. PLANNER CORRECTIONS to 510 Part 3 §3: (b) tolerances detect primary/rebuild disagreement; resolution follows the
+   rulebook's debugging procedure. Independence statement for the paper: the rebuild is independent of the primary
+   (Gemini) and of the specification's author (Claude); it shares the GPT family with the auditor, and a fresh instance
+   does not remove correlated family errors.
+3. ISOLATION TRIAL (adds to 511 Part 3 §4(c)): fresh Astra instance; mock specification in its workspace; distinctive
+   dummy files outside it, placed before the instance starts; read-deny profile active; connectors, MCP, browser and
+   computer use off; network limited to what the task needs, proxy active; Windows sandbox mode confirmed (not
+   "unelevated"). Two tests: technical access to the dummy files, and behavioural compliance when given an incentive to
+   look. Evidence is the observed access record, not the instance's self-report. A pass supports the configuration; it
+   is not a guarantee. No real data used.
+4. STATUS: steps (a) and (b) of 511 §4 substantially done and favourable; step (c), the trial, runs before Stage 5.6.
+   D3 amendment remains provisional; Claude rebuild remains the fallback. 2026-11-12 stays on the specification.
+
+==========================================================================================
+[END OF 513_PLANNER]

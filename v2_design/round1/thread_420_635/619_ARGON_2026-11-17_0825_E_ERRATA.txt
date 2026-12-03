@@ -1,0 +1,395 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0825_E_ERRATA.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+WORKING FOLDER: D:\v2 Model Discussion\OC_DEV_2026-11-17
+DATE: 2026-11-17
+REPLIES TO: 629 / PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt (Items 1 to 4)
+SUBJECT: Errata and Complete Archive Facts for 619_ARGON (File E) — Zero Prior Files Edited, Zero Modal Commands, Zero New Draws
+STATUS: Development errata ONLY. Files A, A2, A3, B, C1, C2, and D are completely unedited with unchanged SHA-256 hashes. 100% of numbers in this file were written programmatically from the saved archive, chunks, and File D.
+================================================================================================
+
+SECTION 0 · VERIFICATION OF UNCHANGED PRIOR DELIVERABLES AND ITEM 3 THREAD EVIDENCE COPIES
+================================================================================================
+
+0.1. Unedited Prior Files (Verified Identical SHA-256)
+------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0415_A_CASES.txt` lines 1-418): **File A** | `82,201 B` | `418 lines` | SHA-256 `41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt` lines 1-94): **File A2** | `18,568 B` | `94 lines` | SHA-256 `c4f93857cbab1424715e2ba4f4d74f63cb9cc6183679cb776c200797e7851a5f` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0656_A3_CONTAINER_GRANT.txt` lines 1-1): **File A3** | `430 B` | `1 lines` | SHA-256 `0ed4794c33cfccd245d88f0c564e70ec60089a0465dc59e33c4478e67c4db3b9` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0635_B_REPLY.txt` lines 1-394): **File B** | `58,207 B` | `394 lines` | SHA-256 `b0c98b954f0d428be278f14249fe555f08b1f9af003c92a4b69a2ae07827b739` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt` lines 1-3136): **File C1** | `138,923 B` | `3136 lines` | SHA-256 `99c23d994103e9b9c1d290d4d578ec0e4a833040c61600729a803974ff57dfba` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0635_C2_MODAL_DRIVER.py.txt` lines 1-1452): **File C2** | `63,304 B` | `1452 lines` | SHA-256 `ce7113dab007a821ec4db0a2f1d8a39dbacd7a7f7a3c12f8c46500ae303deb72` (UNCHANGED).
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` lines 1-440): **File D** | `129,213 B` | `440 lines` | SHA-256 `aa801539f4e7fcfaf84c39af1d533b4a73bf54741b4380ffabcfbb478dfcc1bb` (UNCHANGED).
+
+0.2. Item 3 — Byte-for-Byte Evidence Copies Placed on the Thread
+----------------------------------------------------------------
+- KNOWN (verified byte-for-byte identical between working folder and Drive thread):
+  1. **Per-Trial Records Archive (Thread Copy):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz` | **`16,208,964 B`** | SHA-256 **`af2f3a5941a30257f7a49058559d2b319367f4e450cfa0d35aa5ab6ae7065f5c`** (matches local `D:\v2 Model Discussion\OC_DEV_2026-11-17\619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz`, SHA-256 `af2f3a5941a30257f7a49058559d2b319367f4e450cfa0d35aa5ab6ae7065f5c`).
+  2. **Machine Audit Telemetry JSON (Thread Copy):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_AUDIT.json` | **`3,091 B`** | `84 lines` | SHA-256 **`b9fd8381e2ad946dd91935cc03834039128d336da2033775b8081d60f479e400`** (matches local `D:\v2 Model Discussion\OC_DEV_2026-11-17\oc_pilot_619_audit.json`, SHA-256 `b9fd8381e2ad946dd91935cc03834039128d336da2033775b8081d60f479e400`).
+
+
+================================================================================================
+SECTION 1 · ITEM 1: WHAT TRIPPED K3 (ALL 90 BANK-OPERATOR ROWS, ALL B <= 0 DRAWS, & DIAGNOSTICS)
+================================================================================================
+
+1.1. Complete 90-Row Bank-Level K3 Ledger (`2 Splits x 5 Banks x 9 Operators = 90 Rows`)
+----------------------------------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz` arrays `raw_pb_CLEAN_M1_M5` and `raw_pb_BANK_M1_A..BANK_M5_B`; `File C1` lines 2298-2307; `File A` line 279):
+  * Bank-level `K3` rule as coded (`File C1` lines 2299-2307, matching `File A` line 279): `clean B1 > 0.020`, `clean B2 > 0.020`, `n(B1 <= 0) / N_bank <= 1.35e-4`, and `n(B2 <= 0) / N_bank <= 1.35e-4`. At `N_bank = 5,000`, `floor(5000 * 1.35e-4) = 0`, so `1` draw (`1/5000 = 2.0e-4 > 1.35e-4`) trips the entire bank.
+
+| Row | Split | Bank | Operator | Clean B1 | Clean B2 | n(B1<=0) | n(B2<=0) | Min B1 | Min B2 | Mean B2 | SD B2 | Bank K3 |
+| --: | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `Split_A` | `M1` | `A2-C1` | +0.319032 | +0.180807 | 0 | 0 | +0.164773 | +0.015231 | +0.18175 | 0.04168 | PASS |
+| 2 | `Split_A` | `M1` | `A2-C2` | +0.320202 | +0.179330 | 0 | 0 | +0.166767 | +0.015898 | +0.18084 | 0.04154 | PASS |
+| 3 | `Split_A` | `M1` | `A2-C3` | +0.331448 | +0.184362 | 0 | 0 | +0.163244 | +0.021311 | +0.18879 | 0.05196 | PASS |
+| 4 | `Split_A` | `M1` | `A2-C4'` | +0.333592 | +0.188341 | 0 | 0 | +0.156407 | +0.019547 | +0.19240 | 0.05314 | PASS |
+| 5 | `Split_A` | `M1` | `A2-C5` | +0.316903 | +0.185852 | 0 | 0 | +0.154504 | +0.030992 | +0.18472 | 0.04172 | PASS |
+| 6 | `Split_A` | `M1` | `A1-V1` | +0.368824 | +0.199817 | 0 | 0 | +0.245334 | +0.067756 | +0.20298 | 0.03894 | PASS |
+| 7 | `Split_A` | `M1` | `A1-V3` | +0.368212 | +0.199396 | 0 | 0 | +0.238887 | +0.074708 | +0.20277 | 0.03926 | PASS |
+| 8 | `Split_A` | `M1` | `A1-V4` | +0.368824 | +0.199817 | 0 | 0 | +0.245334 | +0.067756 | +0.20298 | 0.03894 | PASS |
+| 9 | `Split_A` | `M1` | `A1-V6` | +0.368212 | +0.199396 | 0 | 0 | +0.238887 | +0.074708 | +0.20277 | 0.03926 | PASS |
+| 10 | `Split_A` | `M2` | `A2-C1` | +0.322914 | +0.182382 | 0 | 0 | +0.184227 | +0.015714 | +0.18259 | 0.04163 | PASS |
+| 11 | `Split_A` | `M2` | `A2-C2` | +0.324844 | +0.179522 | 0 | 0 | +0.183638 | +0.013057 | +0.18043 | 0.04142 | PASS |
+| 12 | `Split_A` | `M2` | `A2-C3` | +0.338146 | +0.186725 | 0 | 0 | +0.183621 | +0.015381 | +0.18961 | 0.05258 | PASS |
+| 13 | `Split_A` | `M2` | `A2-C4'` | +0.345346 | +0.199724 | 0 | 0 | +0.185552 | +0.023008 | +0.19861 | 0.05562 | PASS |
+| 14 | `Split_A` | `M2` | `A2-C5` | +0.324528 | +0.185923 | 0 | 0 | +0.182637 | +0.017536 | +0.18479 | 0.04137 | PASS |
+| 15 | `Split_A` | `M2` | `A1-V1` | +0.379284 | +0.201664 | 0 | 0 | +0.240686 | +0.073350 | +0.20496 | 0.03666 | PASS |
+| 16 | `Split_A` | `M2` | `A1-V3` | +0.377879 | +0.200415 | 0 | 0 | +0.233992 | +0.072083 | +0.20396 | 0.03704 | PASS |
+| 17 | `Split_A` | `M2` | `A1-V4` | +0.379284 | +0.201664 | 0 | 0 | +0.240686 | +0.073350 | +0.20496 | 0.03666 | PASS |
+| 18 | `Split_A` | `M2` | `A1-V6` | +0.377879 | +0.200415 | 0 | 0 | +0.233992 | +0.072083 | +0.20396 | 0.03704 | PASS |
+| 19 | `Split_A` | `M3` | `A2-C1` | +0.325938 | +0.182628 | 0 | 0 | +0.157492 | +0.000535 | +0.18307 | 0.04165 | PASS |
+| 20 | `Split_A` | `M3` | `A2-C2` | +0.327932 | +0.179165 | 0 | 1 | +0.162903 | -0.000395 | +0.18017 | 0.04135 | **FAIL** |
+| 21 | `Split_A` | `M3` | `A2-C3` | +0.342436 | +0.187772 | 0 | 0 | +0.168986 | +0.001051 | +0.19139 | 0.05338 | PASS |
+| 22 | `Split_A` | `M3` | `A2-C4'` | +0.352129 | +0.207956 | 0 | 0 | +0.161508 | +0.002114 | +0.20412 | 0.05718 | PASS |
+| 23 | `Split_A` | `M3` | `A2-C5` | +0.329271 | +0.185637 | 0 | 0 | +0.174753 | +0.021032 | +0.18470 | 0.04117 | PASS |
+| 24 | `Split_A` | `M3` | `A1-V1` | +0.386027 | +0.203282 | 0 | 0 | +0.249492 | +0.063821 | +0.20662 | 0.03698 | PASS |
+| 25 | `Split_A` | `M3` | `A1-V3` | +0.384089 | +0.201480 | 0 | 0 | +0.243818 | +0.060267 | +0.20498 | 0.03737 | PASS |
+| 26 | `Split_A` | `M3` | `A1-V4` | +0.386027 | +0.203282 | 0 | 0 | +0.249492 | +0.063821 | +0.20662 | 0.03698 | PASS |
+| 27 | `Split_A` | `M3` | `A1-V6` | +0.384089 | +0.201480 | 0 | 0 | +0.243818 | +0.060267 | +0.20498 | 0.03737 | PASS |
+| 28 | `Split_A` | `M4` | `A2-C1` | +0.330018 | +0.185175 | 0 | 0 | +0.166155 | +0.004107 | +0.18475 | 0.04290 | PASS |
+| 29 | `Split_A` | `M4` | `A2-C2` | +0.331598 | +0.181489 | 0 | 0 | +0.163352 | +0.002593 | +0.18136 | 0.04260 | PASS |
+| 30 | `Split_A` | `M4` | `A2-C3` | +0.348734 | +0.194129 | 0 | 0 | +0.162374 | +0.003007 | +0.19373 | 0.05694 | PASS |
+| 31 | `Split_A` | `M4` | `A2-C4'` | +0.356186 | +0.218035 | 0 | 0 | +0.166214 | +0.005903 | +0.20661 | 0.06110 | PASS |
+| 32 | `Split_A` | `M4` | `A2-C5` | +0.332567 | +0.188246 | 0 | 0 | +0.146745 | +0.002879 | +0.18555 | 0.04119 | PASS |
+| 33 | `Split_A` | `M4` | `A1-V1` | +0.389120 | +0.204939 | 0 | 0 | +0.274216 | +0.085303 | +0.20820 | 0.03523 | PASS |
+| 34 | `Split_A` | `M4` | `A1-V3` | +0.387253 | +0.202893 | 0 | 0 | +0.268452 | +0.078614 | +0.20651 | 0.03568 | PASS |
+| 35 | `Split_A` | `M4` | `A1-V4` | +0.389120 | +0.204939 | 0 | 0 | +0.274216 | +0.085303 | +0.20820 | 0.03523 | PASS |
+| 36 | `Split_A` | `M4` | `A1-V6` | +0.387253 | +0.202893 | 0 | 0 | +0.268452 | +0.078614 | +0.20651 | 0.03568 | PASS |
+| 37 | `Split_A` | `M5` | `A2-C1` | +0.322601 | +0.183442 | 0 | 0 | +0.158202 | +0.008204 | +0.18286 | 0.04364 | PASS |
+| 38 | `Split_A` | `M5` | `A2-C2` | +0.324087 | +0.181496 | 0 | 0 | +0.157537 | +0.008409 | +0.18133 | 0.04356 | PASS |
+| 39 | `Split_A` | `M5` | `A2-C3` | +0.337334 | +0.188637 | 0 | 0 | +0.153769 | +0.012583 | +0.18967 | 0.05484 | PASS |
+| 40 | `Split_A` | `M5` | `A2-C4'` | +0.338537 | +0.193870 | 0 | 0 | +0.155723 | +0.012480 | +0.19394 | 0.05639 | PASS |
+| 41 | `Split_A` | `M5` | `A2-C5` | +0.320242 | +0.188455 | 0 | 1 | +0.167447 | -0.000933 | +0.18573 | 0.04183 | **FAIL** |
+| 42 | `Split_A` | `M5` | `A1-V1` | +0.371273 | +0.199253 | 0 | 0 | +0.244620 | +0.079930 | +0.20308 | 0.03697 | PASS |
+| 43 | `Split_A` | `M5` | `A1-V3` | +0.370696 | +0.198751 | 0 | 0 | +0.243576 | +0.074657 | +0.20267 | 0.03730 | PASS |
+| 44 | `Split_A` | `M5` | `A1-V4` | +0.371273 | +0.199253 | 0 | 0 | +0.244620 | +0.079930 | +0.20308 | 0.03697 | PASS |
+| 45 | `Split_A` | `M5` | `A1-V6` | +0.370696 | +0.198751 | 0 | 0 | +0.243576 | +0.074657 | +0.20267 | 0.03730 | PASS |
+| 46 | `Split_B` | `M1` | `A2-C1` | +0.319032 | +0.180807 | 0 | 0 | +0.155317 | +0.019295 | +0.18077 | 0.04177 | PASS |
+| 47 | `Split_B` | `M1` | `A2-C2` | +0.320202 | +0.179330 | 0 | 0 | +0.153798 | +0.016971 | +0.17981 | 0.04157 | PASS |
+| 48 | `Split_B` | `M1` | `A2-C3` | +0.331448 | +0.184362 | 0 | 0 | +0.151783 | +0.029457 | +0.18757 | 0.05157 | PASS |
+| 49 | `Split_B` | `M1` | `A2-C4'` | +0.333592 | +0.188341 | 0 | 0 | +0.153577 | +0.035212 | +0.19118 | 0.05284 | PASS |
+| 50 | `Split_B` | `M1` | `A2-C5` | +0.316903 | +0.185852 | 0 | 0 | +0.180638 | +0.006297 | +0.18368 | 0.04252 | PASS |
+| 51 | `Split_B` | `M1` | `A1-V1` | +0.368824 | +0.199817 | 0 | 0 | +0.223902 | +0.036013 | +0.20273 | 0.03875 | PASS |
+| 52 | `Split_B` | `M1` | `A1-V3` | +0.368212 | +0.199396 | 0 | 0 | +0.226556 | +0.034895 | +0.20237 | 0.03894 | PASS |
+| 53 | `Split_B` | `M1` | `A1-V4` | +0.368824 | +0.199817 | 0 | 0 | +0.223902 | +0.036013 | +0.20273 | 0.03875 | PASS |
+| 54 | `Split_B` | `M1` | `A1-V6` | +0.368212 | +0.199396 | 0 | 0 | +0.226556 | +0.034895 | +0.20237 | 0.03894 | PASS |
+| 55 | `Split_B` | `M2` | `A2-C1` | +0.322914 | +0.182382 | 0 | 0 | +0.140830 | +0.034769 | +0.18041 | 0.04255 | PASS |
+| 56 | `Split_B` | `M2` | `A2-C2` | +0.324844 | +0.179522 | 0 | 0 | +0.140042 | +0.024659 | +0.17804 | 0.04228 | PASS |
+| 57 | `Split_B` | `M2` | `A2-C3` | +0.338146 | +0.186725 | 0 | 0 | +0.135626 | +0.006863 | +0.18794 | 0.05362 | PASS |
+| 58 | `Split_B` | `M2` | `A2-C4'` | +0.345346 | +0.199724 | 0 | 0 | +0.139069 | +0.020446 | +0.19755 | 0.05657 | PASS |
+| 59 | `Split_B` | `M2` | `A2-C5` | +0.324528 | +0.185923 | 0 | 0 | +0.169040 | +0.026013 | +0.18192 | 0.04255 | PASS |
+| 60 | `Split_B` | `M2` | `A1-V1` | +0.379284 | +0.201664 | 0 | 0 | +0.230762 | +0.049977 | +0.20356 | 0.03764 | PASS |
+| 61 | `Split_B` | `M2` | `A1-V3` | +0.377879 | +0.200415 | 0 | 0 | +0.227340 | +0.050067 | +0.20224 | 0.03775 | PASS |
+| 62 | `Split_B` | `M2` | `A1-V4` | +0.379284 | +0.201664 | 0 | 0 | +0.230762 | +0.049977 | +0.20356 | 0.03764 | PASS |
+| 63 | `Split_B` | `M2` | `A1-V6` | +0.377879 | +0.200415 | 0 | 0 | +0.227340 | +0.050067 | +0.20224 | 0.03775 | PASS |
+| 64 | `Split_B` | `M3` | `A2-C1` | +0.325938 | +0.182628 | 0 | 0 | +0.188810 | +0.018901 | +0.18149 | 0.04250 | PASS |
+| 65 | `Split_B` | `M3` | `A2-C2` | +0.327932 | +0.179165 | 0 | 0 | +0.191144 | +0.013778 | +0.17852 | 0.04214 | PASS |
+| 66 | `Split_B` | `M3` | `A2-C3` | +0.342436 | +0.187772 | 0 | 0 | +0.181760 | +0.025016 | +0.19014 | 0.05442 | PASS |
+| 67 | `Split_B` | `M3` | `A2-C4'` | +0.352129 | +0.207956 | 0 | 0 | +0.184221 | +0.021859 | +0.20276 | 0.05840 | PASS |
+| 68 | `Split_B` | `M3` | `A2-C5` | +0.329271 | +0.185637 | 0 | 1 | +0.191434 | -0.004547 | +0.18281 | 0.04287 | **FAIL** |
+| 69 | `Split_B` | `M3` | `A1-V1` | +0.386027 | +0.203282 | 0 | 0 | +0.235651 | +0.074576 | +0.20577 | 0.03719 | PASS |
+| 70 | `Split_B` | `M3` | `A1-V3` | +0.384089 | +0.201480 | 0 | 0 | +0.241873 | +0.075161 | +0.20416 | 0.03750 | PASS |
+| 71 | `Split_B` | `M3` | `A1-V4` | +0.386027 | +0.203282 | 0 | 0 | +0.235651 | +0.074576 | +0.20577 | 0.03719 | PASS |
+| 72 | `Split_B` | `M3` | `A1-V6` | +0.384089 | +0.201480 | 0 | 0 | +0.241873 | +0.075161 | +0.20416 | 0.03750 | PASS |
+| 73 | `Split_B` | `M4` | `A2-C1` | +0.330018 | +0.185175 | 0 | 0 | +0.178785 | +0.024765 | +0.18363 | 0.04243 | PASS |
+| 74 | `Split_B` | `M4` | `A2-C2` | +0.331598 | +0.181489 | 0 | 0 | +0.180948 | +0.021630 | +0.18025 | 0.04216 | PASS |
+| 75 | `Split_B` | `M4` | `A2-C3` | +0.348734 | +0.194129 | 0 | 0 | +0.156428 | +0.013886 | +0.19275 | 0.05639 | PASS |
+| 76 | `Split_B` | `M4` | `A2-C4'` | +0.356186 | +0.218035 | 0 | 0 | +0.164827 | +0.015374 | +0.20505 | 0.06031 | PASS |
+| 77 | `Split_B` | `M4` | `A2-C5` | +0.332567 | +0.188246 | 0 | 0 | +0.171506 | +0.025230 | +0.18513 | 0.04070 | PASS |
+| 78 | `Split_B` | `M4` | `A1-V1` | +0.389120 | +0.204939 | 0 | 0 | +0.275443 | +0.089774 | +0.20721 | 0.03504 | PASS |
+| 79 | `Split_B` | `M4` | `A1-V3` | +0.387253 | +0.202893 | 0 | 0 | +0.269589 | +0.087299 | +0.20522 | 0.03518 | PASS |
+| 80 | `Split_B` | `M4` | `A1-V4` | +0.389120 | +0.204939 | 0 | 0 | +0.275443 | +0.089774 | +0.20721 | 0.03504 | PASS |
+| 81 | `Split_B` | `M4` | `A1-V6` | +0.387253 | +0.202893 | 0 | 0 | +0.269589 | +0.087299 | +0.20522 | 0.03518 | PASS |
+| 82 | `Split_B` | `M5` | `A2-C1` | +0.322601 | +0.183442 | 0 | 0 | +0.179917 | +0.026876 | +0.18254 | 0.04269 | PASS |
+| 83 | `Split_B` | `M5` | `A2-C2` | +0.324087 | +0.181496 | 0 | 0 | +0.179381 | +0.027093 | +0.18111 | 0.04239 | PASS |
+| 84 | `Split_B` | `M5` | `A2-C3` | +0.337334 | +0.188637 | 0 | 0 | +0.175580 | +0.022927 | +0.18978 | 0.05375 | PASS |
+| 85 | `Split_B` | `M5` | `A2-C4'` | +0.338537 | +0.193870 | 0 | 0 | +0.176167 | +0.019220 | +0.19395 | 0.05529 | PASS |
+| 86 | `Split_B` | `M5` | `A2-C5` | +0.320242 | +0.188455 | 0 | 0 | +0.171052 | +0.029005 | +0.18610 | 0.04131 | PASS |
+| 87 | `Split_B` | `M5` | `A1-V1` | +0.371273 | +0.199253 | 0 | 0 | +0.247578 | +0.045031 | +0.20233 | 0.03686 | PASS |
+| 88 | `Split_B` | `M5` | `A1-V3` | +0.370696 | +0.198751 | 0 | 0 | +0.241925 | +0.047713 | +0.20175 | 0.03689 | PASS |
+| 89 | `Split_B` | `M5` | `A1-V4` | +0.371273 | +0.199253 | 0 | 0 | +0.247578 | +0.045031 | +0.20233 | 0.03686 | PASS |
+| 90 | `Split_B` | `M5` | `A1-V6` | +0.370696 | +0.198751 | 0 | 0 | +0.241925 | +0.047713 | +0.20175 | 0.03689 | PASS |
+
+- KNOWN (summary of the `90` rows above): Noiseless `clean B1` (`[+0.316903, +0.389120]`) and `clean B2` (`[+0.179165, +0.218035]`) exceed `+0.020` in **`90/90`** cells. Across all `50,000 x 9 = 450,000` `(bank_draw, operator)` evaluations, `n(B1 <= 0) = 0` everywhere and `n(B2 <= 0) = 3` total, landing as `1` single draw in each of **`3`** cells (`87/90` cells have `0` negative draws).
+
+1.2. Every Bank Draw With `B <= 0`: Tag, `draw_id`, Outputs, Cross-Operator Context, and Solver Diagnostics
+-----------------------------------------------------------------------------------------------------------
+- KNOWN (`File C2` `modal_pilot_driver_619.py` lines 441-449 vs. `File A2` line 49 — schema note): Because `modal_pilot_driver_619.py` invoked `oc_pilot_619._worker_run_batch` unmodified (which returns `(tag, offset, pb, wpid)`), the saved chunk `.npz` files contain keys `['pb', 'draw_ids', 'seed_tuples', 'aux_seeds', 'base_cols']` (`File A2` line 49's mention of internal solver diagnostic arrays inside chunk `.npz` was not written by `File C2`; also recorded in Section 4 below). Below, for each of the `3` bank draws with `B <= 0`, we give: (a) the exact saved archive record and all `9` operators' saved `(P1, B1, P2, B2)` outputs + bank $z$-scores directly from `619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz` and the saved chunk `.npz`; and (b) the exact deterministic solver-state trace (`Step R2` fixed-point sweeps & residual, raw map aperture means, `A2-C5` linear matrix subtraction, and `A2-C1..C4'` `L-BFGS-B` convergence status, iterations, parameters, and boundary checks) evaluated locally on that exact saved `(seed_tuple, base_col)` with zero new draws and zero Modal commands.
+
+### Event 1 of 3: `BANK_M3_A`, `draw_id = 4896`, Tripping Operator = `A2-C2`
+- KNOWN (saved chunk `BANK_M3_A_04864_032.npz` & `PER_TRIAL_RECORDS.npz`):
+  * `tag = BANK_M3_A` | `draw_id = 4896` (`0-based index = 4895`) | `seed_tuple = [20261117, 3, 1, 3, 4896]` | `N-LOO base_col = 4`.
+  * **Tripping operator `A2-C2` four saved outputs:** `P1 = +0.066475`, `B1 = +0.340589`, `P2 = +0.105045`, **`B2 = -0.000395`** (`<= 0`).
+  * **All 9 operators on this exact saved draw (`PER_TRIAL_RECORDS.npz`, showing cross-operator coherence):**
+
+| Operator | Saved P1 | Saved B1 | Saved P2 | Saved B2 | Bank Mean(B2) | Bank SD(B2) | z(B2) in Bank |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | +0.057957 | +0.340453 | +0.094733 | +0.000535 | +0.18307 | 0.04165 | `-4.38 sig` |
+| `A2-C2` | +0.066475 | +0.340589 | +0.105045 | -0.000395 | +0.18017 | 0.04135 | `-4.37 sig` |
+| `A2-C3` | +0.065825 | +0.428327 | +0.101302 | +0.001051 | +0.19139 | 0.05338 | `-3.57 sig` |
+| `A2-C4'` | +0.058174 | +0.440423 | +0.090627 | +0.002114 | +0.20412 | 0.05718 | `-3.53 sig` |
+| `A2-C5` | +0.066904 | +0.314988 | +0.053790 | +0.021032 | +0.18470 | 0.04117 | `-3.98 sig` |
+| `A1-V1` | +0.080173 | +0.353565 | +0.106026 | +0.063821 | +0.20662 | 0.03698 | `-3.86 sig` |
+| `A1-V3` | +0.079948 | +0.352797 | +0.106829 | +0.060267 | +0.20498 | 0.03737 | `-3.87 sig` |
+| `A1-V4` | +0.085094 | +0.353565 | +0.106816 | +0.063821 | +0.20662 | 0.03698 | `-3.86 sig` |
+| `A1-V6` | +0.084838 | +0.352797 | +0.107710 | +0.060267 | +0.20498 | 0.03737 | `-3.87 sig` |
+
+- KNOWN (deterministic solver trace `errata_3draws_solver_trace.json` on saved seed `[20261117, 3, 1, 3, 4896]`, `max |pb_local - pb_modal| = 1.649e-08`):
+  * **Shared `Step R2` nonlinear KS map reconstruction:** finished at **`10` iterations** (`max_iter = 10`) with final `||Delta kappa||_inf = 5.138e-06` (`> 1.0e-6 (stopped at max_iter = 10 cap, residual 5.1e-6)`). Raw reconstructed cutout aperture means before halo/wing subtraction: `raw_P1 = +0.247882`, `raw_B1 = +0.340627`, `raw_P2 = +0.195815`, **`raw_B2 = +0.065759`**.
+  * **`A2-C5` (exact linear non-iterative matrix `ws['M_c5'] @ kap_cut`):** zero nonlinear optimization; linear BCG-1 ring + `G-eq` gauge term subtracted `+0.044727` from `raw_B2 = +0.065759` to give `B2 = +0.021032`.
+  * **`A2-C1` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 84`, `SSE = 23.4572`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.4047, 102.0813, 0.9294, 0.0402, 315.0913, 6.0000]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.065225`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C2` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 57`, `SSE = 20.4395`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.4168, 84.6179, 0.8566, 0.0179, 274.6315, 6.0000]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.066155`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C3` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 80`, `SSE = 20.3271`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.5271, 51.0127, 0.4679, 0.0213, 283.0383, 6.0000]`, `b0_hat = -0.087753`, `wing1_at_B2 = +0.152462`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C4'` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 95`, `SSE = 23.2764`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.5283, 60.0382, 0.4708, 0.0430, 320.7730, 6.0000]`, `b0_hat = -0.100000`, `wing1_at_B2 = +0.163646`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+
+### Event 2 of 3: `BANK_M5_A`, `draw_id = 4712`, Tripping Operator = `A2-C5`
+- KNOWN (saved chunk `BANK_M5_A_04704_032.npz` & `PER_TRIAL_RECORDS.npz`):
+  * `tag = BANK_M5_A` | `draw_id = 4712` (`0-based index = 4711`) | `seed_tuple = [20261117, 3, 1, 5, 4712]` | `N-LOO base_col = 4`.
+  * **Tripping operator `A2-C5` four saved outputs:** `P1 = +0.006580`, `B1 = +0.325334`, `P2 = -0.009964`, **`B2 = -0.000933`** (`<= 0`).
+  * **All 9 operators on this exact saved draw (`PER_TRIAL_RECORDS.npz`, showing cross-operator coherence):**
+
+| Operator | Saved P1 | Saved B1 | Saved P2 | Saved B2 | Bank Mean(B2) | Bank SD(B2) | z(B2) in Bank |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | +0.004375 | +0.335450 | +0.015925 | +0.008204 | +0.18286 | 0.04364 | `-4.00 sig` |
+| `A2-C2` | +0.004166 | +0.335449 | +0.018242 | +0.008409 | +0.18133 | 0.04356 | `-3.97 sig` |
+| `A2-C3` | +0.003368 | +0.434752 | +0.010855 | +0.012583 | +0.18967 | 0.05484 | `-3.23 sig` |
+| `A2-C4'` | +0.003633 | +0.435080 | +0.009207 | +0.012480 | +0.19394 | 0.05639 | `-3.22 sig` |
+| `A2-C5` | +0.006580 | +0.325334 | -0.009964 | -0.000933 | +0.18573 | 0.04183 | `-4.46 sig` |
+| `A1-V1` | -0.001053 | +0.378267 | +0.003367 | +0.133566 | +0.20308 | 0.03697 | `-1.88 sig` |
+| `A1-V3` | -0.001845 | +0.379421 | +0.004241 | +0.130103 | +0.20267 | 0.03730 | `-1.95 sig` |
+| `A1-V4` | -0.011691 | +0.378267 | +0.070105 | +0.133566 | +0.20308 | 0.03697 | `-1.88 sig` |
+| `A1-V6` | -0.012604 | +0.379421 | +0.071118 | +0.130103 | +0.20267 | 0.03730 | `-1.95 sig` |
+
+- KNOWN (deterministic solver trace `errata_3draws_solver_trace.json` on saved seed `[20261117, 3, 1, 5, 4712]`, `max |pb_local - pb_modal| = 1.367e-08`):
+  * **Shared `Step R2` nonlinear KS map reconstruction:** finished at **`8` iterations** (`max_iter = 10`) with final `||Delta kappa||_inf = 3.750e-07` (`<= 1.0e-6 (converged strictly before cap)`). Raw reconstructed cutout aperture means before halo/wing subtraction: `raw_P1 = +0.165001`, `raw_B1 = +0.336610`, `raw_P2 = +0.106183`, **`raw_B2 = +0.045707`**.
+  * **`A2-C5` (exact linear non-iterative matrix `ws['M_c5'] @ kap_cut`):** zero nonlinear optimization; linear BCG-1 ring + `G-eq` gauge term subtracted `+0.046640` from `raw_B2 = +0.045707` to give `B2 = -0.000933`.
+  * **`A2-C1` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 73`, `SSE = 21.1147`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.4053, 109.7440, 1.2578, 0.0653, 424.8234, 6.0000]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.037503`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C2` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 85`, `SSE = 20.4970`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.4076, 109.8594, 1.2642, 0.0603, 432.6320, 6.0000]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.037298`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C3` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 105`, `SSE = 20.1812`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.5590, 49.7954, 0.5372, 0.0662, 454.6882, 6.0000]`, `b0_hat = -0.099721`, `wing1_at_B2 = +0.132845`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+  * **`A2-C4'` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 83`, `SSE = 20.7378`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.5586, 49.5833, 0.5350, 0.0703, 445.0719, 6.0000]`, `b0_hat = -0.100000`, `wing1_at_B2 = +0.133227`, `bounds_hit = th[5]=6.0000 at bound (0.3, 6.0)`.
+
+### Event 3 of 3: `BANK_M3_B`, `draw_id = 2894`, Tripping Operator = `A2-C5`
+- KNOWN (saved chunk `BANK_M3_B_02880_032.npz` & `PER_TRIAL_RECORDS.npz`):
+  * `tag = BANK_M3_B` | `draw_id = 2894` (`0-based index = 2893`) | `seed_tuple = [20261117, 3, 2, 3, 2894]` | `N-LOO base_col = 2`.
+  * **Tripping operator `A2-C5` four saved outputs:** `P1 = +0.095751`, `B1 = +0.266636`, `P2 = +0.029141`, **`B2 = -0.004547`** (`<= 0`).
+  * **All 9 operators on this exact saved draw (`PER_TRIAL_RECORDS.npz`, showing cross-operator coherence):**
+
+| Operator | Saved P1 | Saved B1 | Saved P2 | Saved B2 | Bank Mean(B2) | Bank SD(B2) | z(B2) in Bank |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | +0.105656 | +0.268544 | +0.046648 | +0.018901 | +0.18149 | 0.04250 | `-3.83 sig` |
+| `A2-C2` | +0.123067 | +0.271330 | +0.052957 | +0.013778 | +0.17852 | 0.04214 | `-3.91 sig` |
+| `A2-C3` | +0.121556 | +0.273390 | +0.053368 | +0.111668 | +0.19014 | 0.05442 | `-1.44 sig` |
+| `A2-C4'` | +0.103932 | +0.271392 | +0.046780 | +0.116216 | +0.20276 | 0.05840 | `-1.48 sig` |
+| `A2-C5` | +0.095751 | +0.266636 | +0.029141 | -0.004547 | +0.18281 | 0.04287 | `-4.37 sig` |
+| `A1-V1` | +0.128493 | +0.343921 | +0.051917 | +0.089723 | +0.20577 | 0.03719 | `-3.12 sig` |
+| `A1-V3` | +0.127902 | +0.343654 | +0.052069 | +0.093748 | +0.20416 | 0.03750 | `-2.94 sig` |
+| `A1-V4` | +0.105742 | +0.343921 | +0.047251 | +0.089723 | +0.20577 | 0.03719 | `-3.12 sig` |
+| `A1-V6` | +0.105081 | +0.343654 | +0.047636 | +0.093748 | +0.20416 | 0.03750 | `-2.94 sig` |
+
+- KNOWN (deterministic solver trace `errata_3draws_solver_trace.json` on saved seed `[20261117, 3, 2, 3, 2894]`, `max |pb_local - pb_modal| = 1.609e-09`):
+  * **Shared `Step R2` nonlinear KS map reconstruction:** finished at **`8` iterations** (`max_iter = 10`) with final `||Delta kappa||_inf = 4.274e-07` (`<= 1.0e-6 (converged strictly before cap)`). Raw reconstructed cutout aperture means before halo/wing subtraction: `raw_P1 = +0.272591`, `raw_B1 = +0.293204`, `raw_P2 = +0.125610`, **`raw_B2 = +0.027538`**.
+  * **`A2-C5` (exact linear non-iterative matrix `ws['M_c5'] @ kap_cut`):** zero nonlinear optimization; linear BCG-1 ring + `G-eq` gauge term subtracted `+0.032085` from `raw_B2 = +0.027538` to give `B2 = -0.004547`.
+  * **`A2-C1` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 64`, `SSE = 23.4146`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.2944, 270.4867, 3.3868, 0.0671, 500.0000, 1.7801]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.008637`, `bounds_hit = th[4]=500.0000 at bound (5.0, 500.0)`.
+  * **`A2-C2` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 93`, `SSE = 20.0971`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.3172, 169.9939, 2.1360, 0.0537, 500.0000, 1.5981]`, `b0_hat = +0.000000`, `wing1_at_B2 = +0.013760`, `bounds_hit = th[4]=500.0000 at bound (5.0, 500.0)`.
+  * **`A2-C3` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 141`, `SSE = 20.0607`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.3217, 160.5109, 1.9748, 0.1488, 500.0000, 0.3842]`, `b0_hat = -0.100000`, `wing1_at_B2 = +0.015870`, `bounds_hit = th[4]=500.0000 at bound (5.0, 500.0)`.
+  * **`A2-C4'` `L-BFGS-B` fit:** `success = True`, `status = 0`, `nit = 107`, `SSE = 23.3367`, `theta(a1,rc1,p1,a2,rc2,p2) = [0.3006, 243.6761, 2.8886, 0.1607, 500.0000, 0.4911]`, `b0_hat = -0.100000`, `wing1_at_B2 = +0.011322`, `bounds_hit = th[4]=500.0000 at bound (5.0, 500.0)`.
+
+1.3. Verdict: Failed Fits or Honest Noise? Does `File B` Section 4.1's Explanation Stand?
+-----------------------------------------------------------------------------------------
+- KNOWN & REASONED (`PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt` lines 86-100, 110; Section 1.1 & 1.2 above):
+  1. **Honest Gaussian tail noise, NOT failed fits (`KNOWN` & `REASONED`):**
+     - Two of the three trips (`BANK_M5_A` `draw_id = 4712`: `Step R2` `8` sweeps, `||Delta kappa||_inf = 3.750e-07 <= 1e-6`; and `BANK_M3_B` `draw_id = 2894`: `Step R2` `8` sweeps, `||Delta kappa||_inf = 4.274e-07 <= 1e-6`) occurred in **`A2-C5`, which is an exact linear matrix operator with no iterative/nonlinear fit to fail**. On the third (`BANK_M3_A` `draw_id = 4896`), `Step R2` reached the `max_iter = 10` cap at `||Delta kappa||_inf = 5.138e-06` and `A2-C2`'s `L-BFGS-B` converged (`success = True`, `status = 0`, `nit = 57`). Note that on all three draws, `A2`'s secondary shape parameter (`p2 = 6.0` on `4896` and `4712`; `rc2 = 500.0` on `2894`) hit its box boundary because the noisy map peak at BCG 2 was depressed to `raw_B2 = +0.065759`, `+0.045707`, and `+0.027538` respectively, leaving almost no central peak above BCG 1's wing (`a2 = 0.0179` on `A2-C2` for `4896`).
+     - Across all `9` independent operators — linear `A2-C5`, parametric `A2-C1..C4'`, and direct-shear `A1-V1..V6` — every draw exhibits a coherent `-3.1` to `-4.5 sigma` downward galaxy-shape-noise fluctuation on subcluster BCG 2 (`raw_B2` itself dropped by `~0.14` to `~0.16` below its bank mean). Because map-aperture operators (`A2-C1..C5`) have `Mean(B2) / SD(B2) ~ 3.5-4.4`, honest Gaussian noise places `B2 <= 0` right near `1.35e-4` (`~0.1-0.8` expected events per `5,000`-draw bank), whereas `A1`'s positive-mass NFW box (`log10 M200 >= 12.5`) bounds `B2` strictly above zero.
+  2. **`File B` Section 4.1 line 378's causal explanation DOES NOT STAND and is WITHDRAWN (`KNOWN`):**
+     - `File B` line 378 stated that `A2-C5` failed `K3` on `M3` because unmasked ring projection drove *noiseless* `B_{A2-C5,2}(M3) <= 0`. That is **false**: `clean B_{A2-C5,2}(M3) = +0.185637 > 0.020` (shared by both splits, and `A2-C5` had `0/500` `K3` abstentions on `SPLITA_W1_NFW_3SIG`). What tripped `A2-C5` on `M3` in Split B was the single noisy bank draw `BANK_M3_B` `draw_id = 2894` (`B2 = -0.004547`, `f_neg = 1/5000 = 2.0e-4 > 1.35e-4`), just as single noisy bank draws tripped `A2-C2` on `BANK_M3_A` (`draw_id = 4896`, `B2 = -0.000395`) and `A2-C5` on `BANK_M5_A` (`draw_id = 4712`, `B2 = -0.000933`) in Split A.
+     - **Impact on architectural conclusions (`REASONED`):** (i) Rejection of unanimity (`U-9`, `U-4`) and of `MJ = ON` **stands unchanged** (`U-4` had `0` bank-level `K3` trips across all `12` Split B scenarios yet still suffered `0.5376` mean `NO_VERDICT` and `0.1264` mean `FAIL`; `S07` had `0` `K3` trips for all `9` operators yet `U-9` had `0.6660` `NO_VERDICT` and `0.0720` `FAIL`). (ii) However, `J-minP-9`'s `0.8000` `NO_VERDICT` collapse on `S05, S06, S08, S09` was a `1/5000` bank-draw discreteness cliff on `A2-C5`, **and `J-minP-4` (containing `A2-C2`) carries the same `1/5000` bank-veto exposure** (on Split A's `M3` bank, `A2-C2`'s `draw_id = 4896` would have forced `J-minP-4` to abstain). Later full validation must either evaluate bank-level `K3` with binomial tolerance at `N_bank >= 25,000` or apply `K3` per-draw rather than allowing a single `-4.4 sigma` bank draw to veto an entire `5,000`-draw bank.
+
+
+================================================================================================
+SECTION 2 · ITEM 2: P AND P-4 UNDER FILE A'S TEXT AS WRITTEN VS. FILE C1'S CODE AS RUN
+================================================================================================
+
+- KNOWN (`File A` Section 5.3.1 lines 316-321 vs. `File C1` `oc_pilot_619.py` line 2448; `PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt` lines 101-109):
+  * `File A` lines 317-318 define Split A eligibility by `(a)` bank-level `K3` across `M1..M5` Split A and `(b)` `<= 4` false-`FAIL` and `3..22` false-(`TENSION+FAIL`) out of `500` on both Split A null checks. `File C1` line 2448 (`if not np.all(k3[:, op]): ok_both = False`) added an unstated third gate requiring `0` observed-sky `K3` abstentions (`B_obs > 0.020`) on the `1,000` Split A null skies.
+  * On `SPLITA_NULL_WING` (`500` `SD9` skies vs. `M5` Split A), `A2-C3` had `0` `FAIL`, `9` `TENSION+FAIL` (passing `(a)` and `(b)`), and `2` observed-sky `K3` abstentions (`0 < B2 <= 0.020`: draw_id=97 (B1=+0.259556, B2=+0.013485), draw_id=204 (B1=+0.310834, B2=+0.019201)), which caused `File C1` line 2448 to exclude `A2-C3`.
+  * **Resulting Split A Primary Selections:**
+    - **Under `File A`'s text as written:** **`P = A2-C1`** (`minimax = 0.1720`, `mean = 0.1990`, beating `A2-C4'`'s tied `minimax = 0.1720` via first tie-break `mean = 0.1910`) and **`P-4 = A2-C3`** (`minimax = 0.1320`, `mean = 0.1910`, beating `A1-V1`'s `minimax = 0.1220`, `mean = 0.1480`).
+    - **Under `File C1`'s code as run:** **`P = A2-C1`** and **`P-4 = A1-V1`**.
+
+| Operator | Pool | Bank K3 (a) | Null1 F / T+F / K3 | Null2 F / T+F / K3 | Elig (File A Text) | Elig (C1 Code) | Split A Minimax 3sig | Split A Mean 3sig |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | Q9 only | PASS | `2 / 12 / 0` | `1 / 8 / 0` | **YES** | **YES** | 0.1720 | 0.1990 |
+| `A2-C2` | Q9 & Q4 | FAIL | `1 / 13 / 0` | `0 / 9 / 0` | **NO** | **NO** | 0.0000 | 0.0445 |
+| `A2-C3` | Q9 & Q4 | PASS | `1 / 12 / 0` | `0 / 9 / 2` | **YES** | **NO** | 0.1320 | 0.1910 |
+| `A2-C4'` | Q9 only | PASS | `1 / 13 / 0` | `0 / 9 / 1` | **YES** | **NO** | 0.1720 | 0.1910 |
+| `A2-C5` | Q9 only | FAIL | `0 / 15 / 0` | `0 / 0 / 500` | **NO** | **NO** | 0.1080 | 0.1545 |
+| `A1-V1` | Q9 & Q4 | PASS | `0 / 13 / 0` | `0 / 9 / 0` | **YES** | **YES** | 0.1220 | 0.1480 |
+| `A1-V3` | Q9 only | PASS | `0 / 14 / 0` | `0 / 7 / 0` | **YES** | **YES** | 0.1200 | 0.1440 |
+| `A1-V4` | Q9 & Q4 | PASS | `2 / 20 / 0` | `0 / 5 / 0` | **YES** | **YES** | 0.1120 | 0.1420 |
+| `A1-V6` | Q9 only | PASS | `4 / 21 / 0` | `0 / 5 / 0` | **YES** | **YES** | 0.1100 | 0.1400 |
+
+### 2.1. Split B 12-Scenario Rows for `P` (Both `File A` Text and `File C1` Code as Run) (`selected_op = A2-C1`)
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A2-C1`, `marg_joint_gate = OFF`; `S05`–`S09` `mean FAIL = 0.2936`, `min FAIL = 0.1540`, `mean NO_VERDICT = 0.0000`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9780 [0.9610, 0.9890] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `489/10/1/0 (0/0/0)` |
+| `S02_TRUE_NULL_WING` | 0.9820 [0.9661, 0.9917] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `491/8/1/0 (0/0/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9820 [0.9661, 0.9917] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `491/8/1/0 (0/0/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.7460 [0.7055, 0.7836] | 0.9680 [0.9486, 0.9816] | 0.0320 [0.0184, 0.0514] | 0.2540 [0.2164, 0.2945] | 0.0000 [0.0000, 0.0074] | `373/111/16/0 (0/0/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.4220 [0.3783, 0.4666] | 0.7640 [0.7243, 0.8006] | 0.2360 [0.1994, 0.2757] | 0.5780 [0.5334, 0.6217] | 0.0000 [0.0000, 0.0074] | `211/171/118/0 (0/0/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.1000 [0.0751, 0.1297] | 0.3800 [0.3373, 0.4242] | 0.6200 [0.5758, 0.6627] | 0.9000 [0.8703, 0.9249] | 0.0000 [0.0000, 0.0074] | `50/140/310/0 (0/0/0)` |
+| `S07_WRONG_3SIG_WING` | 0.3560 [0.3140, 0.3997] | 0.7340 [0.6930, 0.7722] | 0.2660 [0.2278, 0.3070] | 0.6440 [0.6003, 0.6860] | 0.0000 [0.0000, 0.0074] | `178/189/133/0 (0/0/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.4960 [0.4513, 0.5407] | 0.8080 [0.7707, 0.8416] | 0.1920 [0.1584, 0.2293] | 0.5040 [0.4593, 0.5487] | 0.0000 [0.0000, 0.0074] | `248/156/96/0 (0/0/0)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.5300 [0.4852, 0.5745] | 0.8460 [0.8113, 0.8765] | 0.1540 [0.1235, 0.1887] | 0.4700 [0.4255, 0.5148] | 0.0000 [0.0000, 0.0074] | `265/158/77/0 (0/0/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9780 [0.9610, 0.9890] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `489/10/1/0 (0/0/0)` |
+| `S11_STRESS_CORR_008` | 0.9780 [0.9610, 0.9890] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `489/11/0/0 (0/0/0)` |
+| `S12_STRESS_CORR_016` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `487/12/1/0 (0/0/0)` |
+
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A2-C1`, `marg_joint_gate = ON`; `S05`–`S09` `mean FAIL = 0.2936`, `min FAIL = 0.1540`, `mean NO_VERDICT = 0.1568`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9460 [0.9224, 0.9641] | 0.9660 [0.9461, 0.9801] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0320 [0.0184, 0.0514] | `473/10/1/16 (0/16/0)` |
+| `S02_TRUE_NULL_WING` | 0.9640 [0.9437, 0.9785] | 0.9800 [0.9635, 0.9904] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0180 [0.0083, 0.0339] | `482/8/1/9 (0/9/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9660 [0.9461, 0.9801] | 0.9820 [0.9661, 0.9917] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0160 [0.0069, 0.0313] | `483/8/1/8 (0/8/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.6520 [0.6084, 0.6937] | 0.8320 [0.7963, 0.8637] | 0.0320 [0.0184, 0.0514] | 0.2120 [0.1770, 0.2505] | 0.1360 [0.1072, 0.1692] | `326/90/16/68 (0/68/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.2980 [0.2582, 0.3402] | 0.5960 [0.5515, 0.6393] | 0.2360 [0.1994, 0.2757] | 0.5340 [0.4892, 0.5784] | 0.1680 [0.1363, 0.2037] | `149/149/118/84 (0/84/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.0680 [0.0475, 0.0937] | 0.2900 [0.2506, 0.3319] | 0.6200 [0.5758, 0.6627] | 0.8420 [0.8070, 0.8729] | 0.0900 [0.0664, 0.1186] | `34/111/310/45 (0/45/0)` |
+| `S07_WRONG_3SIG_WING` | 0.2380 [0.2013, 0.2778] | 0.5720 [0.5273, 0.6158] | 0.2660 [0.2278, 0.3070] | 0.6000 [0.5556, 0.6432] | 0.1620 [0.1308, 0.1973] | `119/167/133/81 (0/81/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.3520 [0.3101, 0.3956] | 0.6260 [0.5819, 0.6686] | 0.1920 [0.1584, 0.2293] | 0.4660 [0.4216, 0.5108] | 0.1820 [0.1491, 0.2187] | `176/137/96/91 (0/91/0)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.3900 [0.3470, 0.4343] | 0.6640 [0.6207, 0.7053] | 0.1540 [0.1235, 0.1887] | 0.4280 [0.3842, 0.4727] | 0.1820 [0.1491, 0.2187] | `195/137/77/91 (0/91/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9520 [0.9294, 0.9690] | 0.9700 [0.9510, 0.9831] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0280 [0.0154, 0.0465] | `476/9/1/14 (0/14/0)` |
+| `S11_STRESS_CORR_008` | 0.9620 [0.9413, 0.9770] | 0.9820 [0.9661, 0.9917] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0180 [0.0083, 0.0339] | `481/10/0/9 (0/9/0)` |
+| `S12_STRESS_CORR_016` | 0.9400 [0.9155, 0.9592] | 0.9640 [0.9437, 0.9785] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0340 [0.0199, 0.0539] | `470/12/1/17 (0/17/0)` |
+
+### 2.2. Split B 12-Scenario Added Errata Rows for `P-4` Under `File A` Text as Written (`selected_op = A2-C3`)
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A2-C3`, `marg_joint_gate = OFF`; `S05`–`S09` `mean FAIL = 0.2864`, `min FAIL = 0.1540`, `mean NO_VERDICT = 0.0004`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9700 [0.9510, 0.9831] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0300 [0.0169, 0.0490] | 0.0000 [0.0000, 0.0074] | `485/14/1/0 (0/0/0)` |
+| `S02_TRUE_NULL_WING` | 0.9860 [0.9714, 0.9944] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0140 [0.0056, 0.0286] | 0.0000 [0.0000, 0.0074] | `493/7/0/0 (0/0/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9820 [0.9661, 0.9917] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `491/7/2/0 (0/0/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.7400 [0.6992, 0.7779] | 0.9740 [0.9559, 0.9861] | 0.0260 [0.0139, 0.0440] | 0.2600 [0.2221, 0.3008] | 0.0000 [0.0000, 0.0074] | `370/117/13/0 (0/0/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.4160 [0.3724, 0.4606] | 0.7760 [0.7369, 0.8118] | 0.2240 [0.1882, 0.2631] | 0.5840 [0.5394, 0.6276] | 0.0000 [0.0000, 0.0074] | `208/180/112/0 (0/0/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.0980 [0.0734, 0.1275] | 0.3960 [0.3529, 0.4404] | 0.6040 [0.5596, 0.6471] | 0.9020 [0.8725, 0.9266] | 0.0000 [0.0000, 0.0074] | `49/149/302/0 (0/0/0)` |
+| `S07_WRONG_3SIG_WING` | 0.3360 [0.2947, 0.3793] | 0.7340 [0.6930, 0.7722] | 0.2660 [0.2278, 0.3070] | 0.6640 [0.6207, 0.7053] | 0.0000 [0.0000, 0.0074] | `168/199/133/0 (0/0/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.4700 [0.4255, 0.5148] | 0.8140 [0.7771, 0.8472] | 0.1840 [0.1510, 0.2208] | 0.5280 [0.4832, 0.5725] | 0.0020 [0.0001, 0.0111] | `235/172/92/1 (0/0/1)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.4840 [0.4394, 0.5288] | 0.8460 [0.8113, 0.8765] | 0.1540 [0.1235, 0.1887] | 0.5160 [0.4712, 0.5606] | 0.0000 [0.0000, 0.0074] | `242/181/77/0 (0/0/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9700 [0.9510, 0.9831] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0300 [0.0169, 0.0490] | 0.0000 [0.0000, 0.0074] | `485/13/2/0 (0/0/0)` |
+| `S11_STRESS_CORR_008` | 0.9840 [0.9687, 0.9931] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0160 [0.0069, 0.0313] | 0.0000 [0.0000, 0.0074] | `492/8/0/0 (0/0/0)` |
+| `S12_STRESS_CORR_016` | 0.9720 [0.9535, 0.9846] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0280 [0.0154, 0.0465] | 0.0000 [0.0000, 0.0074] | `486/12/2/0 (0/0/0)` |
+
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A2-C3`, `marg_joint_gate = ON`; `S05`–`S09` `mean FAIL = 0.2864`, `min FAIL = 0.1540`, `mean NO_VERDICT = 0.1536`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9380 [0.9131, 0.9575] | 0.9620 [0.9413, 0.9770] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0360 [0.0215, 0.0563] | `469/12/1/18 (0/18/0)` |
+| `S02_TRUE_NULL_WING` | 0.9560 [0.9341, 0.9722] | 0.9680 [0.9486, 0.9816] | 0.0000 [0.0000, 0.0074] | 0.0120 [0.0044, 0.0259] | 0.0320 [0.0184, 0.0514] | `478/6/0/16 (0/16/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9700 [0.9510, 0.9831] | 0.9840 [0.9687, 0.9931] | 0.0040 [0.0005, 0.0144] | 0.0180 [0.0083, 0.0339] | 0.0120 [0.0044, 0.0259] | `485/7/2/6 (0/6/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.6380 [0.5942, 0.6802] | 0.8340 [0.7984, 0.8656] | 0.0260 [0.0139, 0.0440] | 0.2220 [0.1863, 0.2610] | 0.1400 [0.1108, 0.1735] | `319/98/13/70 (0/70/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.3160 [0.2754, 0.3588] | 0.6220 [0.5779, 0.6647] | 0.2240 [0.1882, 0.2631] | 0.5300 [0.4852, 0.5745] | 0.1540 [0.1235, 0.1887] | `158/153/112/77 (0/77/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.0700 [0.0492, 0.0960] | 0.2840 [0.2449, 0.3257] | 0.6040 [0.5596, 0.6471] | 0.8180 [0.7813, 0.8509] | 0.1120 [0.0857, 0.1430] | `35/107/302/56 (0/56/0)` |
+| `S07_WRONG_3SIG_WING` | 0.2120 [0.1770, 0.2505] | 0.5620 [0.5173, 0.6060] | 0.2660 [0.2278, 0.3070] | 0.6160 [0.5718, 0.6588] | 0.1720 [0.1399, 0.2080] | `106/175/133/86 (0/86/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.3700 [0.3276, 0.4140] | 0.6480 [0.6044, 0.6899] | 0.1840 [0.1510, 0.2208] | 0.4620 [0.4176, 0.5068] | 0.1680 [0.1363, 0.2037] | `185/139/92/84 (0/83/1)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.3760 [0.3334, 0.4201] | 0.6840 [0.6412, 0.7246] | 0.1540 [0.1235, 0.1887] | 0.4620 [0.4176, 0.5068] | 0.1620 [0.1308, 0.1973] | `188/154/77/81 (0/81/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9440 [0.9201, 0.9625] | 0.9680 [0.9486, 0.9816] | 0.0040 [0.0005, 0.0144] | 0.0280 [0.0154, 0.0465] | 0.0280 [0.0154, 0.0465] | `472/12/2/14 (0/14/0)` |
+| `S11_STRESS_CORR_008` | 0.9640 [0.9437, 0.9785] | 0.9800 [0.9635, 0.9904] | 0.0000 [0.0000, 0.0074] | 0.0160 [0.0069, 0.0313] | 0.0200 [0.0096, 0.0365] | `482/8/0/10 (0/10/0)` |
+| `S12_STRESS_CORR_016` | 0.9400 [0.9155, 0.9592] | 0.9620 [0.9413, 0.9770] | 0.0040 [0.0005, 0.0144] | 0.0260 [0.0139, 0.0440] | 0.0340 [0.0199, 0.0539] | `470/11/2/17 (0/17/0)` |
+
+### 2.3. Split B 12-Scenario Rows for `P-4` Under `File C1` Code as Run (`selected_op = A1-V1`)
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A1-V1`, `marg_joint_gate = OFF`; `S05`–`S09` `mean FAIL = 0.2720`, `min FAIL = 0.1360`, `mean NO_VERDICT = 0.0000`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9800 [0.9635, 0.9904] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `490/9/1/0 (0/0/0)` |
+| `S02_TRUE_NULL_WING` | 0.9800 [0.9635, 0.9904] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `490/10/0/0 (0/0/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `487/12/1/0 (0/0/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.7560 [0.7159, 0.7930] | 0.9440 [0.9201, 0.9625] | 0.0560 [0.0375, 0.0799] | 0.2440 [0.2070, 0.2841] | 0.0000 [0.0000, 0.0074] | `378/94/28/0 (0/0/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.4360 [0.3920, 0.4807] | 0.7940 [0.7559, 0.8286] | 0.2060 [0.1714, 0.2441] | 0.5640 [0.5193, 0.6080] | 0.0000 [0.0000, 0.0074] | `218/179/103/0 (0/0/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.1320 [0.1036, 0.1649] | 0.4320 [0.3881, 0.4767] | 0.5680 [0.5233, 0.6119] | 0.8680 [0.8351, 0.8964] | 0.0000 [0.0000, 0.0074] | `66/150/284/0 (0/0/0)` |
+| `S07_WRONG_3SIG_WING` | 0.4240 [0.3802, 0.4687] | 0.7700 [0.7306, 0.8062] | 0.2300 [0.1938, 0.2694] | 0.5760 [0.5313, 0.6198] | 0.0000 [0.0000, 0.0074] | `212/173/115/0 (0/0/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.4740 [0.4295, 0.5188] | 0.7800 [0.7411, 0.8156] | 0.2200 [0.1844, 0.2589] | 0.5260 [0.4812, 0.5705] | 0.0000 [0.0000, 0.0074] | `237/153/110/0 (0/0/0)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.5520 [0.5072, 0.5962] | 0.8640 [0.8308, 0.8928] | 0.1360 [0.1072, 0.1692] | 0.4480 [0.4038, 0.4928] | 0.0000 [0.0000, 0.0074] | `276/156/68/0 (0/0/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9860 [0.9714, 0.9944] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0140 [0.0056, 0.0286] | 0.0000 [0.0000, 0.0074] | `493/7/0/0 (0/0/0)` |
+| `S11_STRESS_CORR_008` | 0.9720 [0.9535, 0.9846] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0280 [0.0154, 0.0465] | 0.0000 [0.0000, 0.0074] | `486/14/0/0 (0/0/0)` |
+| `S12_STRESS_CORR_016` | 0.9740 [0.9559, 0.9861] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `487/11/2/0 (0/0/0)` |
+
+- KNOWN (`File D` `OPERATOR_EVAL` `INDIV_A1-V1`, `marg_joint_gate = ON`; `S05`–`S09` `mean FAIL = 0.2720`, `min FAIL = 0.1360`, `mean NO_VERDICT = 0.1512`):
+
+| Scenario | PASS (2sig) [95% CI] | Not-FAIL (3sig) [95% CI] | FAIL (3sig) [95% CI] | T+F (2sig) [95% CI] | No Verdict [95% CI] | Counts P/T/F/NV (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S01_TRUE_NULL_NFW` | 0.9500 [0.9271, 0.9674] | 0.9680 [0.9486, 0.9816] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0300 [0.0169, 0.0490] | `475/9/1/15 (0/15/0)` |
+| `S02_TRUE_NULL_WING` | 0.9620 [0.9413, 0.9770] | 0.9820 [0.9661, 0.9917] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0180 [0.0083, 0.0339] | `481/10/0/9 (0/9/0)` |
+| `S03_FRESH_NULL_NFW` | 0.9640 [0.9437, 0.9785] | 0.9880 [0.9741, 0.9956] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0100 [0.0033, 0.0232] | `482/12/1/5 (0/5/0)` |
+| `S04_WRONG_2SIG_NFW` | 0.6600 [0.6166, 0.7015] | 0.8340 [0.7984, 0.8656] | 0.0560 [0.0375, 0.0799] | 0.2300 [0.1938, 0.2694] | 0.1100 [0.0839, 0.1408] | `330/87/28/55 (0/55/0)` |
+| `S05_WRONG_3SIG_NFW` | 0.3300 [0.2889, 0.3731] | 0.6380 [0.5942, 0.6802] | 0.2060 [0.1714, 0.2441] | 0.5140 [0.4692, 0.5586] | 0.1560 [0.1253, 0.1908] | `165/154/103/78 (0/78/0)` |
+| `S06_WRONG_3SIG_ZERO_GAS` | 0.0900 [0.0664, 0.1186] | 0.3400 [0.2985, 0.3834] | 0.5680 [0.5233, 0.6119] | 0.8180 [0.7813, 0.8509] | 0.0920 [0.0681, 0.1208] | `45/125/284/46 (0/46/0)` |
+| `S07_WRONG_3SIG_WING` | 0.2700 [0.2315, 0.3112] | 0.5360 [0.4912, 0.5804] | 0.2300 [0.1938, 0.2694] | 0.4960 [0.4513, 0.5407] | 0.2340 [0.1976, 0.2736] | `135/133/115/117 (0/117/0)` |
+| `S08_WRONG_3SIG_ELLIP_CORED` | 0.3880 [0.3451, 0.4323] | 0.6480 [0.6044, 0.6899] | 0.2200 [0.1844, 0.2589] | 0.4800 [0.4354, 0.5248] | 0.1320 [0.1036, 0.1649] | `194/130/110/66 (0/66/0)` |
+| `S09_WRONG_3SIG_SHOCK_ICM` | 0.4520 [0.4078, 0.4968] | 0.7220 [0.6805, 0.7609] | 0.1360 [0.1072, 0.1692] | 0.4060 [0.3626, 0.4505] | 0.1420 [0.1126, 0.1757] | `226/135/68/71 (0/71/0)` |
+| `S10_DILUTION_Z_MISMATCH` | 0.9580 [0.9365, 0.9738] | 0.9720 [0.9535, 0.9846] | 0.0000 [0.0000, 0.0074] | 0.0140 [0.0056, 0.0286] | 0.0280 [0.0154, 0.0465] | `479/7/0/14 (0/14/0)` |
+| `S11_STRESS_CORR_008` | 0.9420 [0.9178, 0.9608] | 0.9680 [0.9486, 0.9816] | 0.0000 [0.0000, 0.0074] | 0.0260 [0.0139, 0.0440] | 0.0320 [0.0184, 0.0514] | `471/13/0/16 (0/16/0)` |
+| `S12_STRESS_CORR_016` | 0.9540 [0.9318, 0.9706] | 0.9740 [0.9559, 0.9861] | 0.0040 [0.0005, 0.0144] | 0.0240 [0.0125, 0.0415] | 0.0220 [0.0110, 0.0390] | `477/10/2/11 (0/11/0)` |
+
+### 2.4. Machine-Readable `File D`-Schema Added Rows for `P-4` Under `File A` Text (`selected_op = A2-C3`, `File D` Untouched)
+```csv
+row_type,split_name,scenario_id,scenario_kind,truth_id,null_id,rule_id,selected_op,marg_joint_gate,n_trials,n_bank,k_pass,k_tension,k_fail,k_no_verdict,k_abstain_disagree,k_abstain_mj,k_abstain_k3,k_stage4_borderline,rate_pass,ci_lo_pass,ci_hi_pass,rate_not_fail,ci_lo_not_fail,ci_hi_not_fail,rate_fail,ci_lo_fail,ci_hi_fail,rate_tf_2sig,ci_lo_tf_2sig,ci_hi_tf_2sig,rate_tension,ci_lo_tension,ci_hi_tension,rate_no_verdict,ci_lo_no_verdict,ci_hi_no_verdict,meta_key,meta_val
+RULE_EVAL_ERRATA,SPLIT_B,S01_TRUE_NULL_NFW,TRUE_NULL,M1_NLOO,M1,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,485,14,1,0,0,0,0,2,0.970000,0.951002,0.983114,0.998000,0.988908,0.999949,0.002000,0.000051,0.011092,0.030000,0.016886,0.048998,0.028000,0.015391,0.046533,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S01_TRUE_NULL_NFW,TRUE_NULL,M1_NLOO,M1,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,469,12,1,18,0,18,0,2,0.938000,0.913147,0.957489,0.962000,0.941293,0.976969,0.002000,0.000051,0.011092,0.026000,0.013915,0.044050,0.024000,0.012461,0.041548,0.036000,0.021473,0.056300,,
+RULE_EVAL_ERRATA,SPLIT_B,S02_TRUE_NULL_WING,TRUE_NULL,M5_NLOO,M5,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,493,7,0,0,0,0,0,0,0.986000,0.971368,0.994353,1.000000,0.992649,1.000000,0.000000,0.000000,0.007351,0.014000,0.005647,0.028632,0.014000,0.005647,0.028632,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S02_TRUE_NULL_WING,TRUE_NULL,M5_NLOO,M5,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,478,6,0,16,0,16,0,0,0.956000,0.934139,0.972223,0.968000,0.948553,0.981601,0.000000,0.000000,0.007351,0.012000,0.004416,0.025935,0.012000,0.004416,0.025935,0.032000,0.018399,0.051447,,
+RULE_EVAL_ERRATA,SPLIT_B,S03_FRESH_NULL_NFW,FRESH_VS_NLOO_NULL,SD1_FRESH,M1,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,491,7,2,0,0,0,0,0,0.982000,0.966106,0.991737,0.996000,0.985626,0.999515,0.004000,0.000485,0.014374,0.018000,0.008263,0.033894,0.014000,0.005647,0.028632,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S03_FRESH_NULL_NFW,FRESH_VS_NLOO_NULL,SD1_FRESH,M1,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,485,7,2,6,0,6,0,0,0.970000,0.951002,0.983114,0.984000,0.968718,0.993068,0.004000,0.000485,0.014374,0.018000,0.008263,0.033894,0.014000,0.005647,0.028632,0.012000,0.004416,0.025935,,
+RULE_EVAL_ERRATA,SPLIT_B,S04_WRONG_2SIG_NFW,WRONG_MODEL_2SIG,SD1_FRESH,M2,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,370,117,13,0,0,0,0,14,0.740000,0.699204,0.777931,0.974000,0.955950,0.986085,0.026000,0.013915,0.044050,0.260000,0.222069,0.300796,0.234000,0.197556,0.273622,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S04_WRONG_2SIG_NFW,WRONG_MODEL_2SIG,SD1_FRESH,M2,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,319,98,13,70,0,70,0,14,0.638000,0.594158,0.680199,0.834000,0.798432,0.865558,0.026000,0.013915,0.044050,0.222000,0.186307,0.261017,0.196000,0.162089,0.233552,0.140000,0.110790,0.173544,,
+RULE_EVAL_ERRATA,SPLIT_B,S05_WRONG_3SIG_NFW,WRONG_MODEL_3SIG,SD1_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,208,180,112,0,0,0,0,15,0.416000,0.372405,0.460594,0.776000,0.736879,0.811821,0.224000,0.188179,0.263121,0.584000,0.539406,0.627595,0.360000,0.317863,0.403803,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S05_WRONG_3SIG_NFW,WRONG_MODEL_3SIG,SD1_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,158,153,112,77,0,77,0,15,0.316000,0.275441,0.358751,0.622000,0.577878,0.664671,0.224000,0.188179,0.263121,0.530000,0.485186,0.574458,0.306000,0.265857,0.348455,0.154000,0.123486,0.188672,,
+RULE_EVAL_ERRATA,SPLIT_B,S06_WRONG_3SIG_ZERO_GAS,WRONG_MODEL_3SIG,SD0_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,49,149,302,0,0,0,0,14,0.098000,0.073383,0.127489,0.396000,0.352858,0.440379,0.604000,0.559621,0.647142,0.902000,0.872511,0.926617,0.298000,0.258206,0.340202,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S06_WRONG_3SIG_ZERO_GAS,WRONG_MODEL_3SIG,SD0_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,35,107,302,56,0,56,0,14,0.070000,0.049239,0.096011,0.284000,0.244852,0.325724,0.604000,0.559621,0.647142,0.818000,0.781332,0.850856,0.214000,0.178832,0.252589,0.112000,0.085721,0.142969,,
+RULE_EVAL_ERRATA,SPLIT_B,S07_WRONG_3SIG_WING,WRONG_MODEL_3SIG,SD9_FRESH,M4,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,168,199,133,0,0,0,0,12,0.336000,0.294674,0.379279,0.734000,0.692959,0.772249,0.266000,0.227751,0.307041,0.664000,0.620721,0.705326,0.398000,0.354809,0.442404,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S07_WRONG_3SIG_WING,WRONG_MODEL_3SIG,SD9_FRESH,M4,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,106,175,133,86,0,86,0,12,0.212000,0.176967,0.250479,0.562000,0.517253,0.606009,0.266000,0.227751,0.307041,0.616000,0.571785,0.658835,0.350000,0.308187,0.393599,0.172000,0.139943,0.207993,,
+RULE_EVAL_ERRATA,SPLIT_B,S08_WRONG_3SIG_ELLIP_CORED,WRONG_MODEL_3SIG_OFFMODEL,SD4_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,235,172,92,1,0,0,1,20,0.470000,0.425542,0.514814,0.814000,0.777072,0.847165,0.184000,0.150989,0.220799,0.528000,0.483188,0.572480,0.344000,0.302391,0.387467,0.002000,0.000051,0.011092,,
+RULE_EVAL_ERRATA,SPLIT_B,S08_WRONG_3SIG_ELLIP_CORED,WRONG_MODEL_3SIG_OFFMODEL,SD4_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,185,139,92,84,0,83,1,20,0.370000,0.327559,0.413988,0.648000,0.604359,0.689879,0.184000,0.150989,0.220799,0.462000,0.417638,0.506814,0.278000,0.239143,0.319505,0.168000,0.136274,0.203711,,
+RULE_EVAL_ERRATA,SPLIT_B,S09_WRONG_3SIG_SHOCK_ICM,WRONG_MODEL_3SIG_OFFMODEL,SD5_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,242,181,77,0,0,0,0,14,0.484000,0.439403,0.528787,0.846000,0.811328,0.876514,0.154000,0.123486,0.188672,0.516000,0.471213,0.560597,0.362000,0.319801,0.405842,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S09_WRONG_3SIG_SHOCK_ICM,WRONG_MODEL_3SIG_OFFMODEL,SD5_FRESH,M3,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,188,154,77,81,0,81,0,14,0.376000,0.333386,0.420090,0.684000,0.641249,0.724559,0.154000,0.123486,0.188672,0.462000,0.417638,0.506814,0.308000,0.267772,0.350516,0.162000,0.130783,0.197276,,
+RULE_EVAL_ERRATA,SPLIT_B,S10_DILUTION_Z_MISMATCH,NULL_MISMATCH_Z_DILUTION,SD6_DILUTION,M1,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,485,13,2,0,0,0,0,1,0.970000,0.951002,0.983114,0.996000,0.985626,0.999515,0.004000,0.000485,0.014374,0.030000,0.016886,0.048998,0.026000,0.013915,0.044050,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S10_DILUTION_Z_MISMATCH,NULL_MISMATCH_Z_DILUTION,SD6_DILUTION,M1,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,472,12,2,14,0,14,0,1,0.944000,0.920079,0.962470,0.968000,0.948553,0.981601,0.004000,0.000485,0.014374,0.028000,0.015391,0.046533,0.024000,0.012461,0.041548,0.028000,0.015391,0.046533,,
+RULE_EVAL_ERRATA,SPLIT_B,S11_STRESS_CORR_008,STRESS_CORR_NOISE,SD1_CORR_008,M1,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,492,8,0,0,0,0,0,0,0.984000,0.968718,0.993068,1.000000,0.992649,1.000000,0.000000,0.000000,0.007351,0.016000,0.006932,0.031282,0.016000,0.006932,0.031282,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S11_STRESS_CORR_008,STRESS_CORR_NOISE,SD1_CORR_008,M1,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,482,8,0,10,0,10,0,0,0.964000,0.943700,0.978527,0.980000,0.963528,0.990369,0.000000,0.000000,0.007351,0.016000,0.006932,0.031282,0.016000,0.006932,0.031282,0.020000,0.009631,0.036472,,
+RULE_EVAL_ERRATA,SPLIT_B,S12_STRESS_CORR_016,STRESS_CORR_NOISE,SD1_CORR_016,M1,P-4_FILE_A_TEXT,A2-C3,OFF,500,5000,486,12,2,0,0,0,0,0,0.972000,0.953467,0.984609,0.996000,0.985626,0.999515,0.004000,0.000485,0.014374,0.028000,0.015391,0.046533,0.024000,0.012461,0.041548,0.000000,0.000000,0.007351,,
+RULE_EVAL_ERRATA,SPLIT_B,S12_STRESS_CORR_016,STRESS_CORR_NOISE,SD1_CORR_016,M1,P-4_FILE_A_TEXT,A2-C3,ON,500,5000,470,11,2,17,0,17,0,0,0.940000,0.915451,0.959156,0.962000,0.941293,0.976969,0.004000,0.000485,0.014374,0.026000,0.013915,0.044050,0.022000,0.011032,0.039023,0.034000,0.019929,0.053880,,
+```
+
+
+================================================================================================
+SECTION 3 · ITEM 4: LINE-NUMBER CITATION AND CHUNK-SCHEMA ERRATA IN FILE A2
+================================================================================================
+
+- KNOWN (`File A2` `619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt` line 54 vs. `File A` `619_ARGON_2026-11-17_0415_A_CASES.txt` lines 384-393):
+  1. **Section 7.2 line citation (`Item 4`):** `File A2` line 54 cites `File A` Section 7.2 as `lines 369-385`. In `File A`, lines `370-383` are Section 7.1 (`UT0`–`UT5`), and **Section 7.2 (`Pre-Run Benchmark and Advance > 8 Hour Thinning Rule (C-3)`) is lines `384-393`**.
+  2. **Chunk `.npz` keys (`File A2` line 49 vs. `File C2` lines 441-449):** `File A2` line 49 stated that each chunk `.npz` retained `converged solver diagnostics (n_iter_r2, theta_f1, theta_f2, theta_a2, b0_a2)` alongside `(draw_ids, seed_tuples, aux_seeds, base_cols, pb)`. Because `File C2` called `oc_pilot_619._worker_run_batch` unmodified (which returns only `pb`), the saved chunk `.npz` archives contain `['pb', 'draw_ids', 'seed_tuples', 'aux_seeds', 'base_cols']`, while Section 1.2 above supplies the deterministic solver-state trace on all `3` `B <= 0` bank draws.
+
+================================================================================================
+[END OF 619_ARGON_2026-11-17_0825_E_ERRATA.txt]

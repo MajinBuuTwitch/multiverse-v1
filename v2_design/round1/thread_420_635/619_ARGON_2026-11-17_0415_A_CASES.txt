@@ -1,0 +1,418 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0415_A_CASES.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+WORKING FOLDER: D:\v2 Model Discussion\OC_DEV_2026-11-17 (not yet created at the moment File A is saved and hashed)
+DATE: 2026-11-17
+REPLIES TO: 618_PLANNER_2026-11-17_0005.txt (PUSH_ARGON_618_OC_PILOT.txt, lines 76-133 & Part 3 lines 139-159)
+SUBJECT: Pre-Computation Standalone Case Specification (File A) for the Synthetic K7(b) Operating-Characteristics Development Pilot (Incorporating Inspector Corrections C-1 to C-4 and All 617 Section 6 Repairs)
+STATUS: Saved and SHA-256 fingerprinted strictly BEFORE creating OC_DEV_2026-11-17\.venv and strictly BEFORE writing or executing a single line of pilot study code. Development pilot ONLY: certifies nothing, ratifies no rule, and revises nothing in 518_ARGON.
+==========================================================================================
+
+SECTION 0 · SCOPE, STANDING FENCES, PILOT-NOT-CERTIFICATION NOTICE (C-1), AND GAS-SCALE CORRECTION (C-4(i))
+==========================================================================================
+
+0.1. Standing Fences and Governance Scope
+-----------------------------------------
+- KNOWN (`618_PLANNER_2026-11-17_0005.txt` lines 77-87, 113-122, 150-155): This calculation is an authorised synthetic operating-characteristics (`OC`) DEVELOPMENT pilot on the same governance footing as `566_ARGON` and `605_ARGON`. It compares candidate `K7(b)` decision architectures on simulated skies where the injected truth is known, in order to determine which decision architecture deserves full validation. It certifies nothing, ratifies no decision rule, and revises nothing in `518_ARGON_2026-11-12_0325_P1..P4.txt`.
+- KNOWN (`618_PLANNER_2026-11-17_0005.txt` lines 85-86, 120-121): All standing fences remain closed and enforced:
+  1. Zero data values, rows, or pixels of `D:\v2 Model Discussion\clowe_release_2006\` (`1e0657.release1.shear.dat`, `1e0657.release1.kappa.fits`, `1e0657_central_gasmass_mod.fits`, `1e0657.clustergal.dat`) are opened or read.
+  2. Zero `SEALED_*` files on the thread and zero sealed synthetic holdouts (`SH1` to `SH6`) are opened or touched.
+  3. Zero Multiverse `v2` solves and zero `v2` Bullet Cluster numbers are computed or read.
+  4. Bradač et al. (2006, *ApJ*, 652, 937; Bucket 3) remains closed and unread.
+  5. Nothing on the thread or workspace is deleted or overwritten; `C:\Python314` is not altered (all package installation in Step 2 stays strictly inside `D:\v2 Model Discussion\OC_DEV_2026-11-17\.venv`).
+- REASONED (`618_PLANNER_2026-11-17_0005.txt` lines 153-155): Every mathematical definition, physical constant, coordinate transformation, synthetic sky generator, reconstruction step, halo/plasma estimator, combining rule, random-seed derivation, unit test, thinning rule, and output column is written in full standalone form below so that an independent cold reader (such as a fresh Astra instance in Codex) with access to `File A` alone and nothing else can implement its own code from scratch and reproduce any scenario or case. Every statement in `File A` is labelled `KNOWN` (with file and line) or `REASONED`.
+
+0.2. Mandatory Pilot-Not-Certification Statement (`C-1`)
+--------------------------------------------------------
+- KNOWN (`618_PLANNER_2026-11-17_0005.txt` lines 90-92; `INSPECTOR_LETTER_2026-11-17_ON_617_ARGON.txt` lines 30-42): At nominal Gaussian one-sided $3\sigma$ rejection level $p_{3\sigma} = \Phi(-3) = 0.0013498980$, $R_{\text{rep}} = 500$ independent outer synthetic skies yield an expected count of $500 \times 0.0013499 = 0.675$ false rejections under a true null (and even $5,000$ bank draws yield only $\approx 6.75$ tail events).
+- REASONED (`C-1`): Consequently, **this pilot CANNOT measure or certify rare-tail $3\sigma$ false-rejection error control**. It is an engineering and statistical screening pilot designed to eliminate unsuitable decision architectures (e.g. architectures with severe abstention loss, poor wrong-model rejection power, or gross miscalibration) and identify which architecture deserves full rare-tail validation (`N >= 75,000` / large outer ensembles). Rare-tail error-rate certification is explicitly deferred to the subsequent full validation of the chosen architecture. Every rate reported in `File B` and `File D` is accompanied by its exact two-sided $95\%$ Clopper–Pearson binomial confidence interval (`Section 7.4`).
+
+0.3. Correction of `617` Item 7 Statement on Main-Cluster Gas Scale (`C-4(i)`)
+------------------------------------------------------------------------------
+- KNOWN (`618_PLANNER_2026-11-17_0005.txt` lines 104-107; `INSPECTOR_LETTER_2026-11-17_ON_617_ARGON.txt` lines 78-97): In `617_ARGON_2026-11-17_0345.txt` lines 21 and 243-244, Argon stated that the forward model's adopted $a_{\text{gas}} = 50.0\,\text{kpc}$ Plummer scale (`518_P4` line 45) is `"contradicted"` by Tucker et al. (1998)'s $62'' \pm 10''$ ($273.6 \pm 44.1\,\text{kpc}$) X-ray $\beta$-model core radius (`G002_CLEAN_REPORT.md` lines 41-44).
+- KNOWN & REASONED (`C-4(i)`): **The word and claim `"contradicted"` are withdrawn.** Tucker et al. (1998)'s $62''$ radius is a fitted X-ray surface-brightness $\beta$-model core radius of the broad primary intracluster medium, whereas `518_P4` line 45's $50.0\,\text{kpc}$ Plummer radius parameterises a specific modelled mass component around Table 2's $100\,\text{kpc}$ plasma aperture in the `v2` forward calculation; the two are different physical quantities, functional forms, and potentially centres, and the documentary record does not establish direct comparability between them. The underlying methodological question—whether separate main-cluster and subcluster gas profile scales should be treated as declared nuisance axes—stands strictly as an open governance question for later, and **nothing in the forward model changes in this pilot**.
+
+
+==========================================================================================
+SECTION 1 · EXACT CONSTANTS, WCS GEOMETRY, GRID DEFINITIONS, AND COMPONENT COORDINATES
+==========================================================================================
+
+1.1. Physical, Cosmological, and Grid Constants (`C04` Fixes Applied)
+---------------------------------------------------------------------
+- KNOWN (`D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` lines 131-134, 279-282; `518_ARGON_2026-11-12_0325_P1.txt` lines 97-138, 164-175, 235-238; `REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r3.txt` `C04` lines 36-40):
+  1. Cosmological parameters (flat $\Lambda\text{CDM}$):
+     $$\Omega_{m,0} = 0.3, \qquad \Omega_{\Lambda,0} = 0.7, \qquad H_0 = 70.0\,\text{km}\,\text{s}^{-1}\,\text{Mpc}^{-1}, \qquad z_l = 0.296.$$
+  2. Published C06 angular plate scale at $z_l = 0.296$:
+     $$s_{\text{arcsec}} = 4.413\,\text{kpc}/'', \qquad s_{\text{arcmin}} = 60 \times 4.413 = 264.78\,\text{kpc}/'.$$
+  3. Exact physical constants:
+     $$c_{\text{light}} = 299792.458\,\text{km}\,\text{s}^{-1}, \qquad G = 4.300917270 \times 10^{-6}\,\text{kpc}\,M_\odot^{-1}\,(\text{km}\,\text{s}^{-1})^2.$$
+  4. Exact derived Hubble rate and critical density at $z_l = 0.296$ (`C04` corrected from `518_P1` lines 241-242):
+     $$E(z_l) = \sqrt{\Omega_{m,0}(1 + z_l)^3 + \Omega_{\Lambda,0}} = \sqrt{0.3 \times (1.296)^3 + 0.7} = \sqrt{1.3530347008} = 1.1632001980742608,$$
+     $$H(z_l) = H_0\,E(z_l) = 81.42401386519825\,\text{km}\,\text{s}^{-1}\,\text{Mpc}^{-1} = 0.08142401386519826\,\text{km}\,\text{s}^{-1}\,\text{kpc}^{-1},$$
+     $$\rho_{\text{crit}}(z_l) = \frac{3\,H(z_l)^2}{8\pi G} = 184.0031771315826\,M_\odot\,\text{kpc}^{-3}.$$
+  5. Parent reconstruction grid (`590 x 586`) and central `110 x 110` subimage cutout (`kappa.fits` Cards 3-4, 7, 10-15, 22, 25):
+     - Parent grid dimensions: $N_x = 590$, $N_y = 586$, 1-indexed pixel centres $I \in \{1, 2, \dots, 590\}$, $J \in \{1, 2, \dots, 586\}$.
+     - Pixel angular scale: $|\texttt{CDELT1}| = \texttt{CDELT2} = 9.866108 \times 10^{-4}\,\text{deg/pix} = 3.55179888''/\text{pix}$.
+     - Exact physical pixel size and area:
+       $$h \equiv \Delta x_\kappa = 3600.0 \times 9.866108 \times 10^{-4} \times 4.413 = 15.67408845744\,\text{kpc}, \qquad A_{\text{pix},\kappa} = h^2 = 245.67704897173936\,\text{kpc}^2.$$
+     - Canonical right-handed physical tangent-plane coordinates (`+x` West along `+I`, `+y` North along `+J`):
+       $$x(I) = h\,I, \qquad y(J) = h\,J.$$
+     - Outer cell-edge bounding box of the $590 \times 586$ grid: $[0.5\,h,\, 590.5\,h] \times [0.5\,h,\, 586.5\,h] = [7.837044,\, 9255.549234] \times [7.837044,\, 9192.852880]\,\text{kpc}$ (span $9247.7122 \times 9185.0158\,\text{kpc} = 34.\!'926 \times 34.\!'689$).
+     - Parent-grid geometric midpoint (`C04` corrected from `518_P3` line 29):
+       $$(I_0, J_0) = (295.5,\, 293.5), \qquad (x_0, y_0) = (h\,I_0,\, h\,J_0) = (4631.69313917,\, 4600.34496226)\,\text{kpc}.$$
+     - Central $110 \times 110$ subimage cutout (`makesubimage 288 270 110 110`):
+       1-indexed subimage pixels $(i_{\text{sub}}, j_{\text{sub}}) \in \{1, \dots, 110\}^2$ map to parent pixels $I = i_{\text{sub}} + 288 \in \{289, \dots, 398\}$ and $J = j_{\text{sub}} + 270 \in \{271, \dots, 380\}$.
+  6. Data-release $z = 1$ reference critical surface mass density convention (`kappa.fits` Card 25: `7.0e11 M_sun/pix`; labelled explicitly as the release convention per `C04`, $0.27\%$ from the exact flat-$\Lambda\text{CDM}$ $z=1$ value):
+     $$\Sigma_{\text{crit,ref}} = \frac{7.0 \times 10^{11}\,M_\odot}{h^2} = 2.849269001442419 \times 10^9\,M_\odot\,\text{kpc}^{-2},$$
+     $$\Sigma_{\text{crit,ref}}^{-1} = \frac{h^2}{7.0 \times 10^{11}\,M_\odot} = 3.509672128667705 \times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}.$$
+
+1.2. Exact Gnomonic (`TAN`) WCS Transformation and the Four C06 Table 2 Aperture Centres
+----------------------------------------------------------------------------------------
+- KNOWN (`1e0657.emapj.tex` lines 279-282; `518_ARGON_2026-11-12_0325_P1.txt` lines 163-208): Given J2000 $(\alpha, \delta)$ in degrees and tangent point $(\alpha_0, \delta_0) = (104.87485^\circ, -56.098728^\circ)$:
+  $$\cos c = \sin\delta_0\sin\delta + \cos\delta_0\cos\delta\cos(\alpha - \alpha_0),$$
+  $$\xi_{\text{deg}} = \frac{180}{\pi}\,\frac{\cos\delta\sin(\alpha - \alpha_0)}{\cos c}, \qquad \eta_{\text{deg}} = \frac{180}{\pi}\,\frac{\cos\delta_0\sin\delta - \sin\delta_0\cos\delta\cos(\alpha - \alpha_0)}{\cos c},$$
+  $$i_{\text{sub}} = -87.5 - \frac{\xi_{\text{deg}}}{9.866108 \times 10^{-4}}, \qquad j_{\text{sub}} = -101.5 + \frac{\eta_{\text{deg}}}{9.866108 \times 10^{-4}},$$
+  $$I = i_{\text{sub}} + 288.0, \qquad J = j_{\text{sub}} + 270.0, \qquad x = h\,I, \qquad y = h\,J.$$
+- REASONED (Exact `float64` reproducibility rule): Every implementation computes $(I_c, J_c, x_c, y_c)$ in IEEE 754 `float64` directly from the four exact published sexagesimal J2000 coordinates of C06 Table 2 (`1e0657.emapj.tex` lines 279-282):
+  1. `BCG1` (`Main cluster BCG`, `06:58:35.3`, `-55:56:56.3`): $\alpha = 15\times(6 + 58/60 + 35.3/3600)^\circ$, $\delta = -(55 + 56/60 + 56.3/3600)^\circ$ $\implies (I_1, J_1) \approx (329.7650, 320.0757)$, $(x_{\text{BCG},1}, y_{\text{BCG},1}) \approx (5168.77, 5016.90)\,\text{kpc}$.
+  2. `Plas1` (`Main cluster plasma`, `06:58:30.2`, `-55:56:35.9`): $\alpha = 15\times(6 + 58/60 + 30.2/3600)^\circ$, $\delta = -(55 + 56/60 + 35.9/3600)^\circ$ $\implies (I_{p1}, J_{p1}) \approx (341.8458, 325.7782)$, $(x_{\text{plas},1}, y_{\text{plas},1}) \approx (5358.13, 5106.27)\,\text{kpc}$.
+  3. `BCG2` (`Subcluster BCG`, `06:58:16.0`, `-55:56:35.1`): $\alpha = 15\times(6 + 58/60 + 16.0/3600)^\circ$, $\delta = -(55 + 56/60 + 35.1/3600)^\circ$ $\implies (I_2, J_2) \approx (375.4304, 325.8683)$, $(x_{\text{BCG},2}, y_{\text{BCG},2}) \approx (5884.53, 5107.68)\,\text{kpc}$.
+  4. `Plas2` (`Subcluster plasma`, `06:58:21.2`, `-55:56:30.0`): $\alpha = 15\times(6 + 58/60 + 21.2/3600)^\circ$, $\delta = -(55 + 56/60 + 30.0/3600)^\circ$ $\implies (I_{p2}, J_{p2}) \approx (363.1378, 327.3563)$, $(x_{\text{plas},2}, y_{\text{plas},2}) \approx (5691.86, 5131.01)\,\text{kpc}$.
+  5. BCG midpoint: $(x_{\text{mid}}, y_{\text{mid}}) = \frac{1}{2}(x_{\text{BCG},1} + x_{\text{BCG},2},\; y_{\text{BCG},1} + y_{\text{BCG},2})$.
+  6. Exact nearest-edge radii to the $590 \times 586$ data boundary $[0.5, 590.5] \times [0.5, 586.5]$ (`518_P1` lines 460-469):
+     $$R_{\max,i} = h \cdot \min\bigl(I_i - 0.5,\; 590.5 - I_i,\; J_i - 0.5,\; 586.5 - J_i\bigr) = h\,(590.5 - I_i) \qquad (i \in \{1, 2\}),$$
+     giving $R_{\max,1} \approx 4086.78\,\text{kpc}$ and $R_{\max,2} \approx 3371.03\,\text{kpc}$.
+  7. Pilot `K6` BCG core-excision mask (`617_ARGON` line 160, `REASONED`): Fixed across all pilot runs at circular BCG radii $R_{\text{mask},1} = R_{\text{mask},2} = 100.0\,\text{kpc}$ (matching `A1`'s inner fitting cut `518_P1` line 479; `K6` remains open for real data). Active galaxies satisfy $b_m > 0.10$, $R_{1,m} \ge 100.0\,\text{kpc}$, and $R_{2,m} \ge 100.0\,\text{kpc}$.
+
+
+==========================================================================================
+SECTION 2 · DOCUMENTATION-ONLY SYNTHETIC CATALOGUE GENERATOR (MODE D) AND SEED REGISTRY
+==========================================================================================
+
+2.1. Galaxy Positions, Optical Footprints, Redshifts, and Weights (`C06, C12, C22` Fixes)
+-----------------------------------------------------------------------------------------
+- KNOWN & REASONED (`1e0657.emapj.tex` lines 148-159, 212-236; `518_ARGON_2026-11-12_0325_P3.txt` lines 23-93; `REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r3.txt` `C06` lines 43-44, `C12` lines 55-59, `C22` lines 91-93):
+  1. **Optical imaging footprints on the coextensive $590 \times 586$ WFI box (`REASONED` boundary alignment):**
+     - $\Omega_{\text{WFI}} = [0.5\,h,\, 590.5\,h] \times [0.5\,h,\, 586.5\,h]$ ($34.\!'93 \times 34.\!'69$, matching `kappa.fits` Card 7 `590 x 586` so no empty edge pixels exist inside $R_{\max,i}$), density $n_{d,\text{WFI}} = 15.0\,\text{arcmin}^{-2}$ ($1\,\text{arcmin}^2 = 264.78^2 = 70108.4484\,\text{kpc}^2$).
+     - $\Omega_{\text{Mag}}$: disc $\|p - p_{\text{mid}}\| \le 8.0 \times 264.78 = 2118.24\,\text{kpc}$, $n_{d,\text{Mag}} = 35.0\,\text{arcmin}^{-2}$.
+     - $\Omega_{\text{VLT}}$: axis-aligned square $|x - x_{\text{mid}}| \le 3.4 \times 264.78 = 900.252\,\text{kpc}$, $|y - y_{\text{mid}}| \le 900.252\,\text{kpc}$, contributing multi-layer detection weight with $n_{d,\text{VLT}} = 25.0\,\text{arcmin}^{-2}$.
+     - $\Omega_{\text{ACS,main}}$: axis-aligned square $|x - x_{\text{BCG},1}| \le 1.75 \times 264.78 = 463.365\,\text{kpc}$, $|y - y_{\text{BCG},1}| \le 463.365\,\text{kpc}$, $n_{d,\text{ACS,main}} = 54.0\,\text{arcmin}^{-2}$.
+     - $\Omega_{\text{ACS,sub}}$: axis-aligned square $|x - x_{\text{BCG},2}| \le 463.365\,\text{kpc}$, $|y - y_{\text{BCG},2}| \le 463.365\,\text{kpc}$, $n_{d,\text{ACS,sub}} = 87.0\,\text{arcmin}^{-2}$.
+  2. **Deterministic inhomogeneous Poisson point process (`SeedSequence([20261117, 1, 0, 0, 0])`):**
+     - Let $A_{\text{WFI,arcmin}^2} = (590\,h)(586\,h) / 264.78^2$. Draw $N_{\text{cand}} \sim \operatorname{Poisson}(87.0 \times A_{\text{WFI,arcmin}^2})$, draw $(x, y)$ uniformly on $\Omega_{\text{WFI}}$, compute $n_{\text{unique}}(x, y) = \max_{s \in \{\text{WFI, Mag, ACS\_main, ACS\_sub}\} : (x,y)\in\Omega_s} n_{d,s}$, and accept with probability $n_{\text{unique}}(x, y) / 87.0$.
+     - Place $12$ circular bright-star masks of radius $15.0 \times 4.413 = 66.20\,\text{kpc}$ with centres drawn uniformly (`rejection sampling`) on $\{p \in \Omega_{\text{WFI}} : \|p - p_{\text{mid}}\| > 600.0\,\text{kpc}\}$, removing inside-mask galaxies; then apply BCG bright-halo survival probability $P_{\text{surv}}(p) = \prod_{i=1}^{2}[1 - 0.50\exp(-R_i(p)^2 / (2 \times 25.0^2))]$.
+     - For each surviving galaxy $m$ ($m = 1, \dots, M_{\text{gal}}$), assign layer detection indicator $\text{det}_{m,s} \in \{0, 1\}$ for $s \in \{\text{WFI, Mag, VLT, ACS\_main, ACS\_sub}\}$ independently with probability $\min(1,\, n_{d,s} / n_{\text{unique}}(p_m))$ if $p_m \in \Omega_s$ (and $0$ otherwise; if by chance all $\text{det}_{m,s} = 0$, set the highest-density active footprint's $\text{det}_{m,s} = 1$).
+  3. **Source redshifts, 16-point Gauss–Legendre distances, `C12` efficiency ceiling, and 12-quantile `Col 6` binning (`SeedSequence([20261117, 1, 1, 0, 0])`):**
+     - Assign each galaxy independently with probability $0.03$ to foreground/cluster interlopers ($z_{s,m}^{\text{true}} \sim \operatorname{Uniform}[0.05, 0.35]$) and with probability $0.97$ to background galaxies with $z_{s,m}^{\text{true}} = z_{0,m}\,G_m^{2/3}$, $G_m \sim \operatorname{Gamma}(\text{shape}=2.0, \text{scale}=1.0)$, where $z_{0,m} = 0.86$ if $p_m \in \Omega_{\text{ACS,sub}}$, else $0.76$ if $p_m \in \Omega_{\text{ACS,main}}$, else $0.67$ if $p_m \in \Omega_{\text{Mag}}$, else $0.56$.
+     - Compute $\chi(z) = \frac{c_{\text{light}}}{H_0}\int_0^z [0.3(1+z')^3 + 0.7]^{-1/2}\,dz'$ (`Mpc`) by 16-point Gauss–Legendre quadrature on $[0, z]$, $D_l = \chi(z_l)/(1+z_l)$, $D_s = \chi(z_s)/(1+z_s)$, $D_{ls} = [\chi(z_s) - \chi(z_l)]/(1+z_s)$, and:
+       $$\Sigma_{\text{crit},m}^{-1,\text{true}} = \begin{cases} \dfrac{4\pi G}{c_{\text{light}}^2}\,\dfrac{1000.0\,D_l\,D_{ls}}{D_s}, & z_{s,m}^{\text{true}} > z_l, \\ 0.0, & z_{s,m}^{\text{true}} \le z_l, \end{cases}$$
+       $$b_m^{\text{true}} = \min\!\left(1.4297,\; \frac{\Sigma_{\text{crit},m}^{-1,\text{true}}}{\Sigma_{\text{crit,ref}}^{-1}}\right) \qquad (\text{`C12` ceiling enforced}).$$
+     - Draw noisy photo-$z$ proxy $\hat{z}_m = \max\bigl(0.02,\; z_{s,m}^{\text{true}} + 0.08(1 + z_{s,m}^{\text{true}})\,\xi_m\bigr)$ ($\xi_m \sim \mathcal{N}(0, 1)$, labelled an approximation to magnitude-binned HDF-S photo-$z$ per `C22`), partition $\{\hat{z}_m\}_{m=1}^{M_{\text{gal}}}$ into $12$ equal-count quantile bins (`np.argsort` partitioned into 12 contiguous blocks), and set `Col 6` binned efficiency $b_m^{\text{bin}}$ equal to the arithmetic mean of $b_k^{\text{true}}$ within galaxy $m$'s quantile bin (also $\le 1.4297$).
+  4. **Intrinsic + multi-layer measurement noise dispersion and `W-invvar` weights (`SeedSequence([20261117, 1, 2, 0, 0])`):**
+     - With $\sigma_{\text{int}} = 0.26$, for each detected layer $\text{det}_{m,s} = 1$ draw $\ln\sigma_{\text{meas},m,s} \sim \operatorname{Uniform}[\ln 0.06,\, \ln 0.26]$, set $\sigma_{\text{comp},m}^2 = \sigma_{\text{int}}^2 + (\sum_{s:\text{det}_{m,s}=1} \sigma_{\text{meas},m,s}^{-2})^{-1}$, raw weight $w_m^{\text{raw}} = \sigma_{\text{comp},m}^{-2}$, normalised `Col 5` weight $w_m = w_m^{\text{raw}} / \operatorname{mean}[w^{\text{raw}}]$, and known `Mode D` `W-invvar` weight (`617_ARGON` line 160; `C28`):
+       $$\tilde{w}_m^{\text{sel}} = (b_m^{\text{bin}})^2\,w_m, \qquad u_m = \frac{\tilde{w}_m^{\text{sel}}}{(b_m^{\text{bin}})^2} = w_m \qquad (\text{for } b_m^{\text{bin}} > 0.10,\; R_{1,m} \ge 100.0,\; R_{2,m} \ge 100.0;\; \text{else } 0).$$
+  5. **Exact $C^1$-smooth radial noise taper (`C06` repair, `617_ARGON` line 220):**
+     - Define $T(r) = r$ for $0 \le r \le r_0$ and $T(r) = r_0 + (r_{\max} - r_0)\tanh\bigl(\frac{r - r_0}{r_{\max} - r_0}\bigr)$ for $r > r_0$, with $r_0 = 0.70$ and $r_{\max} = 0.95$ ($T(r_0^-) = T(r_0^+) = 0.70$, $T'(r_0^-) = T'(r_0^+) = 1.0$, $T(r) < 0.95$).
+     - For any $\sigma > 0$, define $V(\tilde{\sigma}) = \frac{1}{2}\int_0^\infty T(\tilde{\sigma}\sqrt{2u})^2 e^{-u}\,du$ (computed by 64-point Gauss–Laguerre quadrature). At startup, solve $V(s_m\sigma_{\text{comp},m}) = \sigma_{\text{comp},m}^2$ for each active galaxy's scale factor $s_m \ge 1.0$ via Brent root-finding (`xtol = 1e-12`, confirming $|\operatorname{Var}(\eta_{a,m}) - \sigma_{\text{comp},m}^2| < 10^{-10}$).
+     - To draw a fresh shape-noise realisation $b$: draw $\tilde{\eta}_{1,m}^{(b)}, \tilde{\eta}_{2,m}^{(b)} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, (s_m\sigma_{\text{comp},m})^2)$, let $r_m = \sqrt{(\tilde{\eta}_{1,m}^{(b)})^2 + (\tilde{\eta}_{2,m}^{(b)})^2}$, set $\eta_m^{(b)} = [T(r_m)/r_m](\tilde{\eta}_{1,m}^{(b)} + i\tilde{\eta}_{2,m}^{(b)})$ ($0$ if $r_m = 0$), and compose onto clean reduced shear $g_m^{\text{clean}} = g_{1,m}^{\text{clean}} + i g_{2,m}^{\text{clean}}$ via exact Möbius addition:
+       $$g_m^{\text{obs},(b)} = \frac{g_m^{\text{clean}} + \eta_m^{(b)}}{1 + \bigl(g_m^{\text{clean}}\bigr)^*\,\eta_m^{(b)}}.$$
+
+2.2. Collision-Free Tuple-Keyed Seed Registry With Disjoint Split A and Split B (`C25` Fix)
+-------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`REGISTER_518 r3` `C25` lines 101-104; `617_ARGON` lines 169-170, 217): Every pseudo-random stream in this pilot is instantiated via `np.random.Generator(np.random.PCG64(np.random.SeedSequence([20261117, purpose_id, split_id, bank_or_pool_id, draw_id])))`, where the 5-integer tuple key uniquely partitions all streams with **zero seed collisions** (`UT5` verifies $100\%$ uniqueness across every tuple key generated in the run):
+  * `purpose_id = 1`: `Mode D` base galaxy layout (`split_id = 0`, `bank_or_pool_id in {0, 1, 2}` for positions/masks, redshifts, and $\sigma_{\text{meas}}$).
+  * `purpose_id = 2`: `N-LOO` noisy base catalogues (`split_id = 1` for Split A bases `draw_id = 1..5`; `split_id = 2` for Split B bases `draw_id = 6..10`, completely disjoint; `bank_or_pool_id = 1` for `SD1` bases used by `M1..M3`, `bank_or_pool_id = 2` for `SD9` bases used by `M4, M5`).
+  * `purpose_id = 3`: Shared `N-LOO` null-bank phase rotations (`split_id = 1` for Split A draws `draw_id = 1..5000` [`1000` per Split A base `1..5`]; `split_id = 2` for Split B draws `draw_id = 1..5000` [`1000` per Split B base `6..10`]; `bank_or_pool_id in {1..5}` for `M1..M5`).
+  * `purpose_id = 4`: Split A outer training skies (`split_id = 1`, `bank_or_pool_id in {1..4}` for `Train_N1/W1`, `Train_N2/W2`, `Train_W3`, `Train_W4`; `draw_id = 1..500` or `1..250`).
+  * `purpose_id = 5`: Split B outer evaluation observed-sky pools (`split_id = 2`, `bank_or_pool_id in {1..10}` for `ObsPool_B1..B10`; `draw_id = 1..500`; for `ObsPool_B9` and `ObsPool_B10`, correlated field uses `purpose_id = 6` with matching `(2, pool_id, draw_id)` so correlated lensing and galaxy shape noise have independent streams; for `SD6` interloper draws in `ObsPool_B8`, interloper indicator uses `purpose_id = 7, (2, 8, draw_id)`).
+  * `purpose_id = 8`: Fixed startup Sobol scramble seeds (`[20261117, 8, 0, 1, 0]` for 4D `A1` 512-point Sobol; `[20261117, 8, 0, 2, 0]` for 4D `A2` 256-point Sobol).
+  * `purpose_id = 9`: `C-3` pre-run benchmark draws (`split_id = 0`, `bank_or_pool_id = 0`, `draw_id = 1..256`, discarded before the pilot run).
+
+
+==========================================================================================
+SECTION 3 · EXACT INJECTED LENS MODELS (M1..M5, SD0..SD9) AND CORRELATED-NOISE STRESS GENERATOR
+==========================================================================================
+
+3.1. Circular and Non-Circular Synthetic Lens Configurations (`C11, C16, C29` Fixes)
+------------------------------------------------------------------------------------
+- KNOWN & REASONED (`518_P1` lines 246-286; `518_P3` lines 97-130; `REGISTER_518 r3` `C11, C16, C29` lines 53-54, 70-73, 112-114):
+  1. **Analytic NFW and Plummer building blocks:**
+     - Table-2-scale circular NFW halo parameters (`C16` fix): Halo 1 at $(x_{\text{BCG},1}, y_{\text{BCG},1})$ has $(\log_{10}(M_{200,1}/M_\odot), c_{200,1}) = (14.587, 4.20)$; Halo 2 at $(x_{\text{BCG},2}, y_{\text{BCG},2})$ has $(\log_{10}(M_{200,2}/M_\odot), c_{200,2}) = (14.030, 5.20)$. Let $\bar{\kappa}_{\text{T2},i} \equiv \bar{\kappa}_{\text{ref},i}(<100.0\,\text{kpc};\, \theta_{\text{T2},i})$ ($\approx 0.3586, 0.2008$).
+     - Circular Plummer gas cloud ($a_{\text{gas}} = 50.0\,\text{kpc}$) centred at $(x_{\text{plas},i}, y_{\text{plas},i})$: for target ratio $R_{\text{target},i}$, set $\kappa_{0,\text{P},i} = 5.0\,R_{\text{target},i}\,\bar{\kappa}_{\text{T2},i}$ so $\bar{\kappa}_{\text{P},i}(<100.0\,\text{kpc}) = \kappa_{0,\text{P},i}/(1 + 100^2/50^2) = R_{\text{target},i}\,\bar{\kappa}_{\text{T2},i}$, with:
+       $$\kappa_{\text{P},i}(R) = \frac{\kappa_{0,\text{P},i}}{(1 + R^2/50.0^2)^2}, \qquad \gamma_{t,\text{P},i}(R) = \frac{\kappa_{0,\text{P},i}\,(R^2/50.0^2)}{(1 + R^2/50.0^2)^2}.$$
+     - Each circular component contributes $\gamma_{1,\text{ref}}(x, y) = -\gamma_{t,\text{ref}}(R)\cos 2\varphi$ and $\gamma_{2,\text{ref}}(x, y) = -\gamma_{t,\text{ref}}(R)\sin 2\varphi$ where $\varphi = \operatorname{atan2}(y - y_c, x - x_c)$.
+  2. **Exact definitions of all seven physical lens configurations (`SD0`, `M1..M5`, `SD4`, `SD5`, `SD6`):**
+     - **`SD0_T2_Null`:** Table-2 2-NFW haloes + zero gas ($R_{\text{target}} = (0.000, 0.000)$); uses $b_m^{\text{bin}}$.
+     - **`SD1_T2_C06Gas` (`Null Bank M1`):** Table-2 2-NFW haloes + $50\,\text{kpc}$ Plummer gas at $R_{\text{target}} = (0.140, 0.100)$; uses $b_m^{\text{bin}}$.
+     - **`SD7_T2_Gap2sig` (`Null Bank M2`):** Table-2 2-NFW haloes + $50\,\text{kpc}$ Plummer gas at $R_{\text{target}} = (0.320, 0.340)$; uses $b_m^{\text{bin}}$.
+     - **`SD8_T2_Over3sig` (`Null Bank M3`, `C11` fix):** Table-2 2-NFW haloes + $50\,\text{kpc}$ Plummer gas at $R_{\text{target}} = (0.430, 0.480)$ (strictly above C06's `0.410/0.460` $3\sigma$ lines); uses $b_m^{\text{bin}}$.
+     - **`SD9_Wing_C06Gas` (`Null Bank M5`, added per `C-2`):** $0.80 \times$ Table-2 2-NFW haloes ($\kappa_{s,i} \mapsto 0.80\,\kappa_{s,i}$) + circular softened-isothermal outer wings centred on each BCG,
+       $$\kappa_{\text{wing},i}(R) = \kappa_{w,i}\,\frac{r_{\text{soft}}}{\sqrt{R^2 + r_{\text{soft}}^2}}\,\exp\!\left(-\frac{R}{R_{\text{cut}}}\right) \qquad (r_{\text{soft}} = 120.0\,\text{kpc},\; R_{\text{cut}} = 3500.0\,\text{kpc}),$$
+       with $\kappa_{w,i}$ normalised so $\bar{\kappa}_{\text{wing},i}(<100.0\,\text{kpc}) = 0.20\,\bar{\kappa}_{\text{T2},i}$ (enclosed average $\bar{\kappa}_{\text{wing},i}(<R) = \frac{2}{R^2}\int_0^R u\,\kappa_{\text{wing},i}(u)\,du$ computed by 32-point Gauss–Legendre quadrature on $[0, R]$, $\gamma_{t,\text{wing},i}(R) = \bar{\kappa}_{\text{wing},i}(<R) - \kappa_{\text{wing},i}(R)$) + $50\,\text{kpc}$ Plummer gas at $R_{\text{target}} = (0.140, 0.100)$, followed by the external mass-sheet transformation (`1e0657.release1.README` line 24):
+       $$\kappa_{\text{ref}} = 1 - 0.992\bigl(1 - \kappa_{\text{pre}}\bigr) = 0.992\,\kappa_{\text{pre}} + 0.008, \qquad \vec{\gamma}_{\text{ref}} = 0.992\,\vec{\gamma}_{\text{pre}}; \qquad \text{uses } b_m^{\text{bin}}.$$
+     - **`SD9_Wing_Over3sig` (`Null Bank M4`):** Identical halo + $1/R$ wing + $\kappa_{\text{ext}} = +0.008$ MST as `SD9_Wing_C06Gas`, except $50\,\text{kpc}$ Plummer gas has $R_{\text{target}} = (0.430, 0.480)$; uses $b_m^{\text{bin}}$.
+     - **`SD4_EllipCored_C06Gas` (Off-model elliptical cored haloes):** Two elliptical cored power-law haloes at $(x_{\text{BCG},i}, y_{\text{BCG},i})$: with $x_i' = (x - x_{\text{BCG},i})\cos\theta_i + (y - y_{\text{BCG},i})\sin\theta_i$, $y_i' = -(x - x_{\text{BCG},i})\sin\theta_i + (y - y_{\text{BCG},i})\cos\theta_i$, $\xi_i = \sqrt{q_i x_i'^2 + y_i'^2/q_i}$, $(q_1, \theta_1, r_{c,1}) = (0.78, +25^\circ, 45.0\,\text{kpc})$, $(q_2, \theta_2, r_{c,2}) = (0.82, -15^\circ, 35.0\,\text{kpc})$,
+       $$\kappa_{\text{ell},i}(x, y) = \kappa_{0,\text{ell},i}\bigl(1 + \xi_i^2 / r_{c,i}^2\bigr)^{-0.55}\exp(-R_i / 4000.0\,\text{kpc}),$$
+       scaled so each isolated $100.0\,\text{kpc}$ disc mean equals $(0.360, 0.200)$, plus analytic $50\,\text{kpc}$ Plummer gas with $\kappa_{0,\text{P},1} = 5\times 0.140\times 0.360 = 0.252$ and $\kappa_{0,\text{P},2} = 5\times 0.100\times 0.200 = 0.100$. Non-circular halo shears $(\gamma_{1,\text{ell}}, \gamma_{2,\text{ell}})$ are computed on a $2048 \times 2048$ grid of spacing $\Delta x_{\text{fine}} = h / 2 = 7.83704422872\,\text{kpc}$ (spanning $16050.27\,\text{kpc}$, centred on $(x_0, y_0)$) via 2D FFT spectral Kaiser–Squires relation $\hat{\gamma}_1(\vec{k}) + i\hat{\gamma}_2(\vec{k}) = \frac{k_x^2 - k_y^2 + 2 i k_x k_y}{k_x^2 + k_y^2}\,\hat{\kappa}(\vec{k})$ ($\vec{k} \ne \vec{0}$; $0$ at $\vec{k} = \vec{0}$) and bilinearly interpolated to $(x_m, y_m)$; uses $b_m^{\text{bin}}$.
+     - **`SD5_ShockBridge_DiffuseICM` (Off-model Mach-3 bow shock + stripped gas bridge + diffuse $\beta$-ICM; explicit closed form fixing `C29`):**
+       * Analytic circular part: $0.90 \times$ Table-2 2-NFW haloes ($\kappa_{s,i} \mapsto 0.90\,\kappa_{s,i}$) + two BCG-centred circular $\beta$-ICM profiles $\kappa_{\text{ICM},i}(R) = \kappa_{\text{ICM},0,i}(1 + R^2/180.0^2)^{-1}\exp(-R/2500.0\,\text{kpc})$ with $(\kappa_{\text{ICM},0,1}, \kappa_{\text{ICM},0,2}) = (0.025, 0.015)$ (enclosed mean by 32-pt Gauss–Legendre quadrature).
+       * Non-circular shock + bridge part (evaluated on the same $2048 \times 2048$, $\Delta x_{\text{fine}} = h/2$ spectral FFT grid): let $\vec{p}_1 = (x_{\text{plas},1}, y_{\text{plas},1})$, $\vec{p}_2 = (x_{\text{plas},2}, y_{\text{plas},2})$, $\vec{p}_{\text{br}} = \frac{1}{2}(\vec{p}_1 + \vec{p}_2)$, unit vector $\hat{e}_\parallel = (\vec{p}_2 - \vec{p}_1)/\|\vec{p}_2 - \vec{p}_1\|$, $\hat{e}_\perp = (-e_{\parallel,y}, e_{\parallel,x})$, $u_2 = (\vec{x} - \vec{p}_2)\cdot\hat{e}_\parallel$, $v_2 = (\vec{x} - \vec{p}_2)\cdot\hat{e}_\perp$, $u_{\text{br}} = (\vec{x} - \vec{p}_{\text{br}})\cdot\hat{e}_\parallel$, $v_{\text{br}} = (\vec{x} - \vec{p}_{\text{br}})\cdot\hat{e}_\perp$:
+         $$\kappa_{\text{shock+br}}(\vec{x}) = \frac{0.085}{\bigl[1 + (u_2/\sigma_\parallel(u_2))^2 + (v_2/45.0)^2\bigr]^2} + \frac{0.190}{\bigl(1 + \|\vec{x} - \vec{p}_1\|^2 / 65.0^2\bigr)^2} + 0.030\exp\!\left(-\frac{u_{\text{br}}^2}{2\cdot 110.0^2} - \frac{v_{\text{br}}^2}{2\cdot 55.0^2}\right),$$
+         where $\sigma_\parallel(u_2) = 25.0\,\text{kpc}$ for $u_2 > 0$ (sharp Western bow-shock edge) and $\sigma_\parallel(u_2) = 85.0\,\text{kpc}$ for $u_2 \le 0$ (trailing wake); uses $b_m^{\text{bin}}$.
+     - **`SD6_RadialZDilution` (`C22` single-galaxy efficiency + core interloper dilution sky):** Same $(\kappa_{\text{ref}}, \vec{\gamma}_{\text{ref}})$ as `SD1_T2_C06Gas`, and the catalogue still reports `Col 6` = $b_m^{\text{bin}}$, **except** each observed sky draw $r$ lenses galaxy $m$ with $b_m^{\text{obs},(r)} = 0.0$ with probability $P_{\text{dil}}(p_m) = 0.12\exp(-\min(R_{1,m}, R_{2,m})/250.0\,\text{kpc})$ (unremoved cluster-member interloper) and $b_m^{\text{obs},(r)} = b_m^{\text{true}}$ (unbinned single-galaxy efficiency!) otherwise.
+  3. **Weak-regime verification on all injected clean fields (`C02`):** At startup, verify on every injected model above that every active galaxy ($b_m^{\text{bin}} > 0.10, R_{1,m} \ge 100.0, R_{2,m} \ge 100.0$) satisfies $\lambda_{\min,m} = 1 - b_m\kappa_{\text{ref},m} - b_m|\vec{\gamma}_{\text{ref},m}| > 0$.
+
+3.2. Spatially Correlated Shear Stress-Test Generator (`S11, S12`; `C-2` Requirement)
+-------------------------------------------------------------------------------------
+- KNOWN (`618_PLANNER_2026-11-17_0005.txt` lines 97-99; `INSPECTOR_LETTER_2026-11-17_ON_617_ARGON.txt` lines 56-60): We add **two** correlated-noise stress cases (`S11_STRESS_CORR_008` and `S12_STRESS_CORR_016`) in which a spatially correlated shear/convergence field is added **to the observed skies ONLY** (never to the tested `M1` null bank). **They are stress tests. They certify no noise model.**
+- REASONED (Exact mathematical definition of the correlated E-mode lensing field, labelled explicitly as a synthetic assumption):
+  * On a $N_{\text{pad}} \times N_{\text{pad}} = 1024 \times 1024$ periodic grid of spacing $h = 15.67408845744\,\text{kpc}$ ($L_{\text{box}} = 1024\,h = 16050.27\,\text{kpc}$, with the $590 \times 586$ parent grid embedded at indices `0..589, 0..585`), let $(k_x, k_y) = \frac{2\pi}{L_{\text{box}}}(m_x, m_y)$ be the discrete FFT wavevectors (`np.fft.fftfreq(1024, d=h) * 2*pi`).
+  * Define the isotropic Gaussian spatial covariance $C_\kappa(\vec{r}) = \sigma_{\kappa,\text{corr}}^2\,\exp\bigl(-\|\vec{r}\|^2 / (2\ell_{\text{corr}}^2)\bigr)$ with correlation length **$\ell_{\text{corr}} = 300.0\,\text{kpc}$** ($1.\!'13$, `REASONED` assumption chosen so fluctuations are coherent across an entire $100\,\text{kpc}$ aperture without averaging down across galaxies inside the aperture, while varying across the $194\text{--}721.5\,\text{kpc}$ inter-aperture separations).
+  * Draw real white-noise grid $W_{I,J}^{(r)} \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, 1)$ on $1024 \times 1024$, compute $\hat{W}(\vec{k}) = \operatorname{FFT2}(W^{(r)})$, apply the exact discrete-variance-normalised Gaussian spectral filter $S(\vec{k}) = \exp(-\frac{1}{4}\ell_{\text{corr}}^2(k_x^2 + k_y^2))$ for $\vec{k} \ne \vec{0}$ and $S(\vec{0}) = 0$:
+    $$\widehat{\delta\kappa}_{\text{corr}}^{(r)}(\vec{k}) = \sigma_{\kappa,\text{corr}}\,\frac{S(\vec{k})}{\sqrt{\frac{1}{1024^2}\sum_{\vec{q}\ne\vec{0}} S(\vec{q})^2}}\,\hat{W}(\vec{k}), \qquad
+      \widehat{\delta\gamma}_1^{(r)}(\vec{k}) + i\widehat{\delta\gamma}_2^{(r)}(\vec{k}) = \frac{k_x^2 - k_y^2 + 2 i k_x k_y}{k_x^2 + k_y^2}\,\widehat{\delta\kappa}_{\text{corr}}^{(r)}(\vec{k}),$$
+    invert via `np.fft.ifft2` (taking the real part for $\delta\kappa_{\text{corr}}^{(r)}$ and real/imag parts for $\delta\gamma_{1,2}^{(r)}$; exact grid-point variance is $\sigma_{\kappa,\text{corr}}^2$ by Parseval's identity), bilinearly interpolate $(\delta\kappa_{\text{corr},m}^{(r)}, \delta\vec{\gamma}_{\text{corr},m}^{(r)})$ to each galaxy $(x_m, y_m)$, add to `SD1_T2_C06Gas`'s reference field $(\kappa_{\text{ref},m} + \delta\kappa_{\text{corr},m}^{(r)},\; \vec{\gamma}_{\text{ref},m} + \delta\vec{\gamma}_{\text{corr},m}^{(r)})$ (clamping $b_m\kappa_{\text{tot},m} \le 0.85$ if ever needed), form $g_m^{\text{clean},(r)}$, and compose fresh i.i.d. galaxy shape noise $\eta_m^{(r)}$.
+- KNOWN & REASONED (Declared amplitudes and justifications for `S11` and `S12`):
+  1. **`S11_STRESS_CORR_008`: $\sigma_{\kappa,\text{corr}} = 0.008$.**
+     - `KNOWN` (`D:\Blind_Rebuild\data\papers\clowe2012_a520\src\A520.tex` line 542: *"With the applied CTI correction, the extreme values in the CTI only mass reconstruction are $\kappa \sim \pm 0.008$"*; `518_ARGON_2026-11-12_0325_P1.txt` line 111 quoting `1e0657.release1.README` line 23: *"~0.008"* residual field-scale convergence; `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` lines 342-359 noting arcminute-scale uncorrelated line-of-sight LSS structures).
+     - `REASONED` (**Assumption**): Setting the 1-point RMS $\sigma_{\kappa,\text{corr}} = 0.008$ (with $\ell_{\text{corr}} = 300.0\,\text{kpc}$ Gaussian E-mode covariance) is an adopted stress-test assumption representing moderate combined arcminute-scale LSS cosmic shear plus residual spatially correlated PSF/CTI systematics.
+  2. **`S12_STRESS_CORR_016`: $\sigma_{\kappa,\text{corr}} = 0.016$.**
+     - `REASONED` (**Assumption**): Setting $\sigma_{\kappa,\text{corr}} = 0.016$ ($2\times$ `S11`'s RMS, i.e. $4\times$ variance, producing $100\,\text{kpc}$ aperture fluctuations of $\sim \pm 0.014$, roughly one-quarter of C06 Table 2's $\pm 0.05\text{--}0.06$ error bar, `KNOWN` `1e0657.emapj.tex` lines 279-282) is an adopted severe stress-test assumption probing strong unmodelled coherent shear.
+
+
+==========================================================================================
+SECTION 4 · EQUATIONS OF ALL NINE OPERATORS, NOISE GENERATOR, AND ALL SECTION 6 + C-4(ii) REPAIRS
+==========================================================================================
+
+4.1. `N-LOO` Residual Extraction and Null-Bank Generation (`518_P3` Lines 208-220)
+----------------------------------------------------------------------------------
+- KNOWN (`518_ARGON_2026-11-12_0325_P3.txt` lines 208-220; `REGISTER_518 r3` `C21` lines 89-90): On any active noisy base catalogue $\mathcal{C}_{\text{base}}$ ($\mathcal{M}_{\text{rec}} = \{m : b_m^{\text{bin}} > 0.10,\; R_{1,m} \ge 100.0,\; R_{2,m} \ge 100.0\}$), for each $m \in \mathcal{M}_{\text{rec}}$ compute $\sigma_{\text{S0}}(p_m)$ via `Step R1` below, kernel weights $W_{mk} = \tilde{w}_k^{\text{sel}}\exp\bigl(-\|p_m - p_k\|^2 / [2\sigma_{\text{S0}}(p_m)^2]\bigr)$ truncated at $\|p_m - p_k\| \le 5\,\sigma_{\text{S0}}(p_m)$ for $k \ne m$ ($W_{mm} = 0$), normalised weights $\tilde{W}_{mk}^{(-m)} = W_{mk} / \sum_{j \ne m} W_{mj}$, leave-$m$-out mean $\bar{g}_{\text{ref,LOO},-m} = \sum_{k \ne m} \tilde{W}_{mk}^{(-m)} (g_{k}^{\text{base}} / b_k^{\text{bin}})$, and heteroscedastic residual:
+  $$\epsilon_{\text{res},m}^{\text{LOO}} = \frac{g_m^{\text{base}} - b_m^{\text{bin}}\,\bar{g}_{\text{ref,LOO},-m}}{\sqrt{1 + \sum_{k \ne m}\bigl(\tilde{W}_{mk}^{(-m)}\bigr)^2\,\dfrac{\tilde{w}_m^{\text{sel}}}{\tilde{w}_k^{\text{sel}}}}}$$
+  *(Exact variance preservation holds under inverse-variance weights and additive independent noise per `C21`.)*
+  For draw $b$ around null model $M$ (with clean reduced shear $g_{M,m}^{\text{clean}}$ computed using $b_m^{\text{bin}}$), draw i.i.d. $\phi_m^{(b)} \sim \operatorname{Uniform}[0, 2\pi)$, form $\eta_m^{(b)} = e^{i\phi_m^{(b)}}\epsilon_{\text{res},m}^{\text{LOO}}$ (capped at $|\eta_m^{(b)}| \le 0.95$), and set $g_{M,m}^{(b)} = (g_{M,m}^{\text{clean}} + \eta_m^{(b)}) / [1 + (g_{M,m}^{\text{clean}})^*\eta_m^{(b)}]$.
+
+4.2. Shared Finite-Field Nonlinear Map Reconstruction (`Steps R1-R4`, `C17` Unified Fix)
+----------------------------------------------------------------------------------------
+- KNOWN & REASONED (`518_P2` lines 36-82; `471_ARGON` lines 331-342; `REGISTER_518 r3` `C17` lines 74-78; `617_ARGON` line 222):
+  1. **Step R1 (`W_S0` Gaussian gridding):** At each parent pixel $p_{IJ} = (h\,I, h\,J)$ ($I \in \{1..590\}, J \in \{1..586\}$), with $R_{\text{ACS}} = 450.0\,\text{kpc}$, $\Delta_{\text{tr}} = 100.0\,\text{kpc}$, $(\sigma_1, \sigma_2, \sigma_{\text{out}}) = (45.0, 35.0, 70.0)\,\text{kpc}$,
+     $$v_i(p_{IJ}) = \frac{1}{2}\operatorname{erfc}\!\left(\frac{R_i(p_{IJ}) - 450.0}{100.0}\right)\;\;(i=1,2), \qquad \sigma_{\text{S0}}(p_{IJ}) = \frac{45.0\,v_1 + 35.0\,v_2 + 70.0\bigl(1 - \max(v_1, v_2)\bigr)}{v_1 + v_2 + \bigl(1 - \max(v_1, v_2)\bigr)},$$
+     $$H_{IJ,m} = \frac{\tilde{w}_m^{\text{sel}}\,\exp\!\bigl(-\|p_{IJ} - p_m\|^2 / [2\sigma_{\text{S0}}(p_{IJ})^2]\bigr)}{\sum_{k \in \mathcal{M}_{\text{rec}}} \tilde{w}_k^{\text{sel}}\,\exp\!\bigl(-\|p_{IJ} - p_k\|^2 / [2\sigma_{\text{S0}}(p_{IJ})^2]\bigr)} \qquad \bigl(\text{truncated at } \|p_{IJ} - p_m\| \le 5\,\sigma_{\text{S0}}(p_{IJ});\; \text{untapered if } <3 \text{ galaxies}\bigr).$$
+  2. **Step R2-R4 (`R4-gal` fixed-point loop initialised at $\kappa^{(0)} \equiv 0$, `C17` fix):**
+     - Define outer $4\,\text{Mpc}$ annulus $\text{Ann}_{4\text{Mpc}} = \{(I, J) : 3900.0\,\text{kpc} \le \|p_{IJ} - p_{\text{mid}}\| \le 4100.0\,\text{kpc}\}$.
+     - Initialise $\kappa^{(0)}(I, J) = 0$ identically (`C17` fix: independent of any NFW fit, shared across all map-using operators).
+     - For iteration $t = 1, 2, \dots, t_{\max}$ ($t_{\max} = 10$):
+       (a) Bilinearly interpolate $\kappa_m^{(t-1)} = \min\bigl(0.90,\, (\mathbf{P}_{\text{interp}}\kappa^{(t-1)})_m\bigr)$ at $m \in \mathcal{M}_{\text{rec}}$ and compute $\hat{g}_{a,\text{ref},m}^{(t)} = \frac{1 - b_m^{\text{bin}}\kappa_m^{(t-1)}}{b_m^{\text{bin}}(1 - \kappa_m^{(t-1)})}\,g_{a,m}$ ($a \in \{1, 2\}$).
+       (b) Smooth $\bar{\mathbf{g}}_{a,\text{ref}}^{\text{raw},(t)} = \mathbf{W}_{\text{S0}}\,\hat{\mathbf{g}}_{a,\text{ref}}^{(t)}$ and apply `Step R3` cap $\bar{g}_{a,\text{ref}}^{(t)} = \bar{g}_{a,\text{ref}}^{\text{raw},(t)}\,\min(1,\, 0.85/|\bar{g}_{\text{raw}}^{(t)}|)$ (`g_max = 0.85`).
+       (c) Compute second-order finite differences $(\partial_x\bar{g}_a, \partial_y\bar{g}_a)$ (central in interior $2 \le I \le 589$ / $2 \le J \le 585$; second-order 3-point one-sided `(-3f_1 + 4f_2 - f_3)/(2h)` and `(3f_N - 4f_{N-1} + f_{N-2})/(2h)` on boundaries), form
+           $$\begin{pmatrix} u_{x,IJ} \\ u_{y,IJ} \end{pmatrix} = -\frac{1}{1 - \bar{g}_1^2 - \bar{g}_2^2}\begin{pmatrix} 1 - \bar{g}_1 & -\bar{g}_2 \\ -\bar{g}_2 & 1 + \bar{g}_1 \end{pmatrix}\begin{pmatrix} \partial_x\bar{g}_1 + \partial_y\bar{g}_2 \\ \partial_x\bar{g}_2 - \partial_y\bar{g}_1 \end{pmatrix},$$
+           staggered face fluxes $F_{x,I+1/2,J} = \frac{1}{2}(u_{x,I,J} + u_{x,I+1,J})$ ($1\le I\le 589$), $F_{y,I,J+1/2} = \frac{1}{2}(u_{y,I,J} + u_{y,I,J+1})$ ($1\le J\le 585$), zero ghost fluxes on all four outer edges, discrete divergence $f_{IJ} = h^{-1}(F_{x,I+1/2,J} - F_{x,I-1/2,J} + F_{y,I,J+1/2} - F_{y,I,J-1/2})$, $\tilde{f}_{IJ} = f_{IJ} - \bar{f}$, and invert $\Delta_h^{\text{Neu}}\ell^{(t)} = \tilde{f}$ via 2D orthonormal `DCT-II` (`scipy.fft.dctn` / `idctn`, `type=2, norm='ortho'`) with $\hat{\ell}_{0,0}^{(t)} = 0$ and eigenvalues $-\frac{4}{h^2}[\sin^2(\frac{\pi k_x}{2\cdot 590}) + \sin^2(\frac{\pi k_y}{2\cdot 586})]$.
+       (d) Normalise via Jensen-free arithmetic mean on $\text{Ann}_{4\text{Mpc}}$:
+           $$\kappa^{(t)}(I, J) = 1 - \frac{\exp\bigl(\ell^{(t)}(I, J)\bigr)}{\operatorname{mean}_{(I',J') \in \text{Ann}_{4\text{Mpc}}}\!\bigl[\exp(\ell^{(t)}(I', J'))\bigr]}.$$
+       (e) **Convergence rule (`C17` fix):** Stop as soon as $\|\kappa^{(t)} - \kappa^{(t-1)}\|_\infty \le 10^{-6}$ (or at $t = t_{\max} = 10$), recording converged log-potential $\ell^*(I, J) \equiv \ell^{(t)}(I, J)$ and parent map $\kappa_{\text{A2,parent}}(I, J) \equiv \kappa^{(t)}(I, J)$.
+
+4.3. Map-Fit Family `A2` (`Operators 1-5`: `A2-C1, A2-C2, A2-C3, A2-C4', A2-C5`)
+--------------------------------------------------------------------------------
+- KNOWN & REASONED (`451_ARGON_2026-11-09_0310.txt` lines 664-741; `471_ARGON_2026-11-09_0535.txt` lines 347-359; `C26` single-protocol fix):
+  Extract the $110 \times 110$ cutout $\kappa_p = \kappa_{\text{A2,parent}}(I, J)$ for $(I, J) \in [289, 398] \times [271, 380]$. Define pixel-centre discs $\text{Ap}_c = \{p \in 110\times 110 : R_c(p) \le 100.0\,\text{kpc}\}$ ($c \in \{\text{BCG}_1, \text{Plas}_1, \text{BCG}_2, \text{Plas}_2\}$), unmasked domain $\Omega_{1000} = \{p \in 110\times 110 : R_{\text{BCG},1}(p) < 1000.0\,\text{kpc}\text{ and } R_{\text{BCG},2}(p) < 1000.0\,\text{kpc}\}$ (`6,941` pixels), and plasma-masked domain $\Omega_{1000,\text{mask}} = \Omega_{1000} \setminus (\text{Ap}_{\text{Plas},1} \cup \text{Ap}_{\text{Plas},2})$ (`6,684` pixels).
+  - For parametric operators `A2-C1..C4'`, $g_i(p; A_i, r_i, p_i) = A_i\bigl(1 + R_{\text{BCG},i}(p)^2/r_i^2\bigr)^{-p_i/2}$ on $\mathcal{B}_{\text{A2}} = [0.01, 2.00] \times [5.0, 500.0] \times [0.30, 6.00] \times [0.01, 2.00] \times [5.0, 500.0] \times [0.30, 6.00]$.
+  - **Single deterministic `A2` optimiser protocol (`C26` fix):** At startup, generate $256$ Owen-scrambled 4D Sobol points $(r_1, p_1, r_2, p_2) \in [10.0, 400.0]\times[0.50, 5.00]\times[10.0, 400.0]\times[0.50, 5.00]$. For each draw, solve unconstrained $2\times 2$ (or $3\times 3$ with $b_0$) linear least squares in $(A_1, A_2[, b_0])$, clip to $\mathcal{B}_{\text{A2}}$, evaluate exact objective $S(\theta)$ across all $256$ candidates plus canonical start $\theta_0 = (0.38, 60.0, 1.5, 0.20, 60.0, 1.5)$, pick the `3` lowest-$S$ distinct basins ($\|\Delta\theta_{\text{scaled}}\|_\infty > 0.10$), and run bounded `scipy.optimize.minimize(..., method='L-BFGS-B', bounds=B_A2, jac=True, options={'ftol': 1e-13, 'gtol': 1e-9, 'maxiter': 500})` with exact analytic 6D gradient (retaining the lowest-$S$ converged solution as the best validated minimum).
+  1. **`A2-C1` (`Smooth-Param-Unmask-b0zero`):** Fit $\Omega_{\text{fit}} = \Omega_{1000}$, $b_0 \equiv 0$; $B_1 = \operatorname{mean}_{\text{Ap}_{\text{BCG},1}}[\kappa - g_2]$, $B_2 = \operatorname{mean}_{\text{Ap}_{\text{BCG},2}}[\kappa - g_1]$, $P_i = \operatorname{mean}_{\text{Ap}_{\text{Plas},i}}[\kappa - g_1 - g_2]$.
+  2. **`A2-C2` (`Smooth-Param-Mask-b0zero`):** Fit $\Omega_{\text{fit}} = \Omega_{1000,\text{mask}}$, $b_0 \equiv 0$; same aperture formulas as `A2-C1`.
+  3. **`A2-C3` (`Smooth-Param-Mask-b0free`):** Fit $\Omega_{\text{fit}} = \Omega_{1000,\text{mask}}$ minimising $\sum_{p\in\Omega_{\text{fit}}}[\kappa_p - g_1(p) - g_2(p) - \hat{b}_0(\theta)]^2$ with $\hat{b}_0(\theta) = \operatorname{clip}\bigl(\operatorname{mean}_{\Omega_{\text{fit}}}[\kappa - g_1 - g_2],\, -0.10,\, +0.10\bigr)$; $B_1 = \operatorname{mean}_{\text{Ap}_{\text{BCG},1}}[\kappa - g_2 - \hat{b}_0]$, $B_2 = \operatorname{mean}_{\text{Ap}_{\text{BCG},2}}[\kappa - g_1 - \hat{b}_0]$, $P_i = \operatorname{mean}_{\text{Ap}_{\text{Plas},i}}[\kappa - g_1 - g_2 - \hat{b}_0]$.
+  4. **`A2-C4'` (`Smooth-Param-Unmask-b0free`):** Same concentrated $\hat{b}_0(\theta)$ fit and aperture formulas as `A2-C3`, on unmasked $\Omega_{\text{fit}} = \Omega_{1000}$.
+  5. **`A2-C5` (`CR-pwc-16kpc-Unmask`):** On $\Omega_{1000}$, radial bin indices $b_i(p) = \lfloor R_{\text{BCG},i}(p) / 16.0\,\text{kpc}\rfloor \in \{0, \dots, 62\}$ (`63` bins/peak), constrained by $f_1(62) = f_2(62)$ (`125` free parameters $\mathbf{c} \in \mathbb{R}^{125}$, solved by minimum-norm QR/SVD least squares $\hat{\mathbf{c}} = \mathbf{X}_{C5}^+ \boldsymbol{\kappa}_{\Omega_{1000}}$ with singular-value threshold $10^{-12}$, precomputed as a $4 \times 6941$ linear projection matrix); $B_1 = \operatorname{mean}_{\text{Ap}_{\text{BCG},1}}[\kappa - f_2(b_2)]$, $B_2 = \operatorname{mean}_{\text{Ap}_{\text{BCG},2}}[\kappa - f_1(b_1)]$, $P_i = \operatorname{mean}_{\text{Ap}_{\text{Plas},i}}[\kappa - f_1(b_1) - f_2(b_2)]$.
+
+4.4. Direct-Shear & Hybrid Family `A1` (`Operators 6-9`: `A1-V1, A1-V3, A1-V4, A1-V6`) With `C01/C03/C18/C26` & `C-4(ii)` Fixes
+-------------------------------------------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`518_P1` lines 246-416, 477-501; `518_P2` lines 84-184; `618_PLANNER` lines 108-111; `REGISTER_518 r3` `C01, C02, C03, C18, C26`):
+  1. **20th-order NFW series (`C03` fix):** For $x = R/r_{s,i} > 0$ and $w = x^2 - 1$, use exact closed forms of `518_P1` lines 267, 270, 272, 275 when $|x - 1| > 10^{-2}$, and for $|x - 1| \le 10^{-2}$ use the 20th-order analytic series:
+     $$f(x) = \sum_{n=0}^{20} \frac{(-1)^n}{2n + 3}\,w^n, \qquad h(x) = (1 - \ln 2) + \sum_{n=1}^{20} \frac{(-1)^{n-1}}{2n(2n + 1)}\,w^n,$$
+     with exact derivative $h'(x) = x\,f(x)$ and $f'(x) = \frac{1 - 3x^2 f(x)}{x(x^2 - 1)}$ for $|x - 1| > 10^{-2}$ (`2x \sum_{n=1}^{20} \frac{(-1)^n n}{2n+3} w^{n-1}` for $|x - 1| \le 10^{-2}$; cf. `605_A1_MATH_NOTE.txt`).
+  2. **Corrected trial reduced-shear branch rule (`C01` + `C-4(ii)` fix, `618_PLANNER` lines 108-111):**
+     For parameter vector $\theta = (\log_{10} M_{200,1}, c_{200,1}, \log_{10} M_{200,2}, c_{200,2}) \in \mathcal{B} = [12.5, 16.0] \times [1.0, 20.0] \times [12.5, 16.0] \times [1.0, 20.0]$, let $\kappa_m(\theta) = b_m^{\text{bin}}[\kappa_{\text{ref},1}(R_{1,m};\theta_1) + \kappa_{\text{ref},2}(R_{2,m};\theta_2)]$, $\vec{\gamma}_m(\theta) = b_m^{\text{bin}}[\vec{\gamma}_{\text{ref},1,m}(\theta_1) + \vec{\gamma}_{\text{ref},2,m}(\theta_2)]$, $|\vec{\gamma}_m|^2 = \gamma_{1,m}^2 + \gamma_{2,m}^2$, and Jacobian determinant $\det\mathcal{A}_m(\theta) = (1 - \kappa_m(\theta))^2 - |\vec{\gamma}_m(\theta)|^2$:
+     $$\vec{g}_{\text{mod},m}(\theta) = \begin{cases}
+       (0.0,\, 0.0), & \text{if } |\vec{\gamma}_m(\theta)| = 0, \\[6pt]
+       \dfrac{\vec{\gamma}_m(\theta)}{1 - \kappa_m(\theta)}, & \text{if } |\vec{\gamma}_m(\theta)| > 0 \text{ and } \det\mathcal{A}_m(\theta) \ge 0 \text{ and } |1 - \kappa_m(\theta)| > 0, \\[8pt]
+       \dfrac{\bigl(1 - \kappa_m(\theta)\bigr)\,\vec{\gamma}_m(\theta)}{|\vec{\gamma}_m(\theta)|^2}, & \text{if } \det\mathcal{A}_m(\theta) < 0 \quad \bigl(|\vec{g}| > 1 \text{ saddle branch}\bigr).
+     \end{cases}$$
+     *(As `618_PLANNER` lines 108-110 establish, $\det\mathcal{A}_m < 0 \iff (1 - \kappa_m)^2 < |\vec{\gamma}_m|^2 \iff |\vec{g}| > 1$ selects the $1/\vec{g}^*$ branch; at points where both eigenvalues are negative, $1 - \kappa_m < -|\vec{\gamma}_m| < 0$, $\det\mathcal{A}_m > 0$ and $|\vec{g}| < 1$, so $\vec{\gamma}_m/(1 - \kappa_m)$ is selected, while weak-lensing sample membership uses `C02`'s $\lambda_{\min,m} = 1 - \kappa_m - |\vec{\gamma}_m| > 0$.)*
+  3. **Halo objectives `f1` and `f2` and single deterministic `A1` optimiser (`C26` fix):**
+     - Domains: $\mathcal{A}_i = \{m \in \mathcal{M}_{\text{rec}} : R_{i,m} \le R_{\max,i}\}$ ($i \in \{1, 2\}$).
+     - `f1` (`(f1, c1, r1)` on $\mathcal{D}_{f1} = \mathcal{A}_1 \cup \mathcal{A}_2$): $\tilde{\chi}^2_{f1}(\theta) = \sum_{m \in \mathcal{D}_{f1}} u_m \sum_{a=1}^2 (g_{a,m} - g_{\text{mod},a,m}(\theta))^2$.
+     - `f2` (`(f2, c1, r2)` on $12+12$ log-radial bins over $[100.0, R_{\max,i}]$, merging bins with $< 5$ galaxies upward and final bin inward if $< 5$): $\tilde{\chi}^2_{f2}(\theta) = (\hat{\mathbf{d}}^{\text{obs}} - \hat{\mathbf{d}}^{\text{mod}}(\theta))^\top \tilde{\mathbf{C}}_{f2}^{-1} (\hat{\mathbf{d}}^{\text{obs}} - \hat{\mathbf{d}}^{\text{mod}}(\theta))$ using the exact cross-halo Gram matrix $\tilde{\mathbf{C}}_{f2} = c_u \mathbf{C}_{f2}$ of `518_P1` line 407 (`c_u` cancels identically).
+     - **Single deterministic `A1` optimiser protocol (`C26` fix):** Pre-evaluate `512` Owen-scrambled 4D Sobol points across $\mathcal{B}$ at startup; for every catalogue, evaluate $\tilde{\chi}^2_f$ at all `512` Sobol points, select the `3` lowest-$\tilde{\chi}^2_f$ distinct basins ($\|\Delta\theta_{\text{scaled}}\|_\infty > 0.12$), polish each via bounded `scipy.optimize.minimize(..., method='L-BFGS-B', bounds=B, jac=True, options={'ftol': 1e-12, 'gtol': 1e-7, 'maxiter': 250})` with exact analytic 4D gradient (with `Nelder-Mead` fallback if any start reports non-convergence), and retain the lowest-$\tilde{\chi}^2_f$ solution $\hat{\theta}^*$ (`best validated minimum`).
+     - Analytic BCG denominators: $B_{O,i} = \bar{\kappa}_{\text{ref},i}(<100.0\,\text{kpc};\, \hat{\theta}_i^*) = \frac{4\hat{\kappa}_{s,i}^*}{(100.0/\hat{r}_{s,i}^*)^2}\,h(100.0/\hat{r}_{s,i}^*)$ ($B_{O,i} \ge 0.0155 > 0$ everywhere on $\mathcal{B}$).
+  4. **Plasma estimators `p1` (hybrid) and `p2` (direct-shear conditional contrast, `C18` fix):**
+     - **`p1` (`Step R5` NFW-aligned map residual, `518_P2` lines 93-122):** On $\mathcal{G}_{\text{align}} = \{(I, J) : 2500.0\,\text{kpc} \le h\sqrt{(I - 295.5)^2 + (J - 293.5)^2} \le 4000.0\,\text{kpc}\}$, evaluate $\bar{\kappa}_{\text{NFW},\mathcal{G}}(\hat{\theta}^*) = \operatorname{mean}_{(I,J)\in\mathcal{G}_{\text{align}}}[\kappa_{\text{ref},1}(R_{1,IJ}; \hat{\theta}_1^*) + \kappa_{\text{ref},2}(R_{2,IJ}; \hat{\theta}_2^*)]$ (convolved with $\sigma = 70.0\,\text{kpc}$ Gaussian on $\mathcal{G}_{\text{align}}$), set $\lambda^*(\hat{\theta}^*) = [1 - \bar{\kappa}_{\text{NFW},\mathcal{G}}(\hat{\theta}^*)] / \operatorname{mean}_{\mathcal{G}_{\text{align}}}[\exp(\ell^*)]$, $\kappa_{\text{rec,aligned}}(I, J) = 1 - \lambda^*(\hat{\theta}^*)\exp(\ell^*(I, J))$, and average $\kappa_{\text{rec,aligned}} - \kappa_{\text{ref},1}(\hat{\theta}_1^*) - \kappa_{\text{ref},2}(\hat{\theta}_2^*)$ over the $10 \times 10$ subpixel mesh ($\Delta_{\text{sub}} = h/10$) inside $R_{\text{plas},i} \le 100.0\,\text{kpc}$.
+     - **`p2` (`\hat{\zeta}_c` conditional contrast estimator, `518_P2` lines 145-184 + `C18` bin-merge fix):** Compute $\hat{\vec{\gamma}}_{\text{res,ref},m}(\hat{\theta}^*) = \frac{1 - b_m^{\text{bin}}[\kappa_{\text{ref},1,m}(\hat{\theta}_1^*) + \kappa_{\text{ref},2,m}(\hat{\theta}_2^*)]}{b_m^{\text{bin}}}(\vec{g}_m - \vec{g}_{\text{mod},m}(\hat{\theta}^*))$ on $m \in \mathcal{M}_{\text{rec}}$. Around $(x_{\text{plas},i}, y_{\text{plas},i})$, partition $[100.0, 1500.0]\,\text{kpc}$ into $16$ equal log bins and $[1500.0, 3300.0]\,\text{kpc}$ into $8$ equal log bins. **`C18` strict within-interval merge rule:** merge bins with $< 5$ galaxies strictly within $[100.0, 1500.0]\,\text{kpc}$ (bins `1..16`, final bin merging inward into `15` if `< 5`, **never** across $1500.0\,\text{kpc}$) and separately within $[1500.0, 3300.0]\,\text{kpc}$ (bins `17..24`, final bin `24` merging inward into `23` if `< 5`), then evaluate `518_P2` line 181's $\hat{\zeta}_{c,i}(100.0;\, 1500.0, 3300.0)$.
+  5. **Operators 6 to 9:**
+     - `6. A1-V1`: `(f1, c1, r1, p1)` (shares `f1` fit with `A1-V4` and $\ell^*$ with `A2` + `A1-V3`);
+     - `7. A1-V3`: `(f2, c1, r2, p1)` (shares `f2` fit with `A1-V6` and $\ell^*$ with `A2` + `A1-V1`);
+     - `8. A1-V4`: `(f1, c1, r1, p2)` (PDE-free direct-shear contrast observable);
+     - `9. A1-V6`: `(f2, c1, r2, p2)` (binned direct-shear contrast variant).
+
+4.5. Checklist of All `617` Section 6 Repairs + `C-4(ii)` Implemented Before Any Run
+------------------------------------------------------------------------------------
+- KNOWN & REASONED (`617_ARGON` lines 214-223; `618_PLANNER` lines 108-115):
+  1. `C10`: Exact central $99\%$ `BetaBinomial` quantile windows (`485..656` and `15..57` at $N=25,000$).
+  2. `C19`: Identical discrete bank sizes ($N_{\text{bank}} = 5,000$ across all tested null banks), zero invalid shortcuts, exact Clopper–Pearson intervals on all outer rates.
+  3. `C20`: Leave-one-out (`b' != b`) marginal tail coordinates $u_{O,i}^{(b)}$ on all simulated null banks (`Section 5.1`).
+  4. `C25`: Collision-verified 5-tuple `SeedSequence` registry with strictly disjoint Split A and Split B (`Section 2.2`).
+  5. `C01` + `C-4(ii)`: $\det\mathcal{A}_m = (1 - \kappa_m)^2 - |\vec{\gamma}_m|^2 < 0$ selects $1/\vec{g}^*$, $|\vec{\gamma}_m| = 0 \implies \vec{0}$, and $\det\mathcal{A}_m \ge 0$ selects $\vec{\gamma}_m/(1 - \kappa_m)$, tested at a point with both eigenvalues negative (`UT4`).
+  6. `C02`: Weak-lensing sample membership checked via minimum eigenvalue $\lambda_{\min,m} = 1 - b_m\kappa_m - b_m|\vec{\gamma}_m| > 0$.
+  7. `C03`: 20th-order NFW power series in $w = x^2 - 1$ for $|x - 1| \le 10^{-2}$ + specified 4-point step in `UT0`.
+  8. `C04`: Exact recomputed $\rho_{\text{crit}}(z_l) = 184.00317713\,M_\odot\,\text{kpc}^{-3}$, $H(z_l) = 81.42401387$, and $(x_0, y_0) = (4631.6931, 4600.3450)\,\text{kpc}$.
+  9. `C06`: $C^1$-smooth radial $\tanh$ noise taper above $r_0 = 0.70$ variance-matched per galaxy to $< 10^{-10}$.
+  10. `C11/C12/C16`: Table-2 halo masses ($\log_{10} M_{200} = 14.587, 14.030$), $b_m \le 1.4297$, and $3\sigma$ excess benchmark at $R_{\text{target}} = (0.430, 0.480) > (0.410, 0.460)$.
+  11. `C17/C18/C26`: $\kappa^{(0)} \equiv 0$ initialisation with $\|\Delta\kappa\|_\infty \le 10^{-6}$ stopping rule, strict within-interval `p2` bin merging, and one deterministic optimiser protocol per family.
+  12. `D2` Split A / Split B separation: Primary `(P)` selected strictly on Split A and scored strictly on held-out Split B.
+
+
+==========================================================================================
+SECTION 5 · ORDERING EQUATIONS, COMBINING RULES (U, P, J), AND SPLIT-A PRIMARY SELECTION
+==========================================================================================
+
+5.1. Leave-One-Out (`C20`) Per-Operator Ordering and `K3` Denominator Gate
+--------------------------------------------------------------------------
+- KNOWN & REASONED (`518_P3` lines 269-292; `REGISTER_518 r3` `C20` lines 87-88; `617_ARGON` lines 144-151, 216):
+  Let $p_{2\sigma} = \Phi(-2) = 0.02275013194817921$ and $p_{3\sigma} = \Phi(-3) = 0.001349898031630093$. Given a null bank $\{(P_{O,1}^{(b)}, B_{O,1}^{(b)}, P_{O,2}^{(b)}, B_{O,2}^{(b)})\}_{b=1}^{N_{\text{bank}}}$ ($N_{\text{bank}} = 5,000$):
+  1. **`K3` denominator guard (`474_P1` lines 270-288):** Operator $O$ passes the bank-level `K3` gate on null model $M$ iff $B_{O,i,M}^{\text{clean}} > 0.020$ and $n_{O,i}^{\text{neg}} / N_{\text{bank}} = \#\{b : B_{O,i}^{(b)} \le 0\} / N_{\text{bank}} \le 1.35 \times 10^{-4}$ for both $i \in \{1, 2\}$. On an observed sky $r$, `K3` additionally requires $B_{O,1,\text{obs}}^{(r)} > 0.020$ and $B_{O,2,\text{obs}}^{(r)} > 0.020$; otherwise $O$ outputs `NO_VERDICT` (`ABSTAIN_K3`).
+  2. **Simulated-bank LOO marginal tail coordinates (`C20` fix):** For each bank draw $b \in \{1, \dots, N_{\text{bank}}\}$ and $i \in \{1, 2\}$:
+     $$u_{O,i}^{(b)} = \begin{cases}
+       \dfrac{1 + \sum_{b' \ne b} \mathbf{1}\!\bigl(B_{O,i}^{(b)}\,P_{O,i}^{(b')} - P_{O,i}^{(b)}\,B_{O,i}^{(b')} \le 0\bigr)}{N_{\text{bank}}}, & B_{O,i}^{(b)} > 0, \\[8pt]
+       1.0, & B_{O,i}^{(b)} \le 0,
+     \end{cases} \qquad u_O^{(b)} = \min\bigl(u_{O,1}^{(b)},\, u_{O,2}^{(b)}\bigr),$$
+     and bank draw $b$'s LOO joint $p$-value (used by `J`) is $p_{\text{MC},O,\text{joint}}^{\text{LOO},(b)} = \bigl[1 + \sum_{b' \ne b}\mathbf{1}(u_O^{(b')} \le u_O^{(b)})\bigr] / N_{\text{bank}}$.
+  3. **Observed-sky marginal and joint $p$-values:** For observed sky $(P_{O,i,\text{obs}}, B_{O,i,\text{obs}})$ with $B_{O,i,\text{obs}} > 0.020$, $R_{O,i,\text{obs}} = P_{O,i,\text{obs}} / B_{O,i,\text{obs}}$:
+     $$p_{\text{MC},O,i} = \frac{1 + \sum_{b=1}^{N_{\text{bank}}} \mathbf{1}\!\bigl(P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)} \le 0\bigr)}{N_{\text{bank}} + 1}, \qquad u_{O,\text{obs}} = \min\bigl(p_{\text{MC},O,1},\, p_{\text{MC},O,2}\bigr),$$
+     $$p_{\text{MC},O,\text{joint}} = \frac{1 + \sum_{b=1}^{N_{\text{bank}}} \mathbf{1}\!\bigl(u_O^{(b)} \le u_{O,\text{obs}}\bigr)}{N_{\text{bank}} + 1}.$$
+  4. **Base 3-way threshold function $\mathcal{L}(p)$:**
+     $$\mathcal{L}(p) = \begin{cases} \texttt{FAIL}, & p \le p_{3\sigma}, \\ \texttt{TENSION}, & p_{3\sigma} < p \le p_{2\sigma}, \\ \texttt{PASS}, & p > p_{2\sigma}. \end{cases}$$
+     *(Note: the Stage-4 $N=75,000$ `BORDERLINE` MC-sizing band is NOT applied as a hard abstention at pilot $N_{\text{bank}} = 5,000$, because at $N=5,000$ its width is $\sqrt{15}\times$ wider and would confound the architectural comparison; `File D` logs `k_stage4_borderline` separately as a diagnostic column.)*
+
+5.2. The Seven Combining Rules $\times$ Two Marginal-vs-Joint Modes (`14` Rule Variants Compared)
+------------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`618_PLANNER_2026-11-17_0005.txt` lines 56-57, 115-117; `617_ARGON` lines 120-151, 202-206):
+  Define the full 9-operator pool $\mathcal{Q}_9 = \{\text{A2-C1, A2-C2, A2-C3, A2-C4', A2-C5, A1-V1, A1-V3, A1-V4, A1-V6}\}$, Argon's 4-forward-observable pool $\mathcal{Q}_4 = \{\text{A2-C2, A2-C3, A1-V1, A1-V4}\}$, and the 3-family equal-weight pool $\mathcal{Q}_{\text{3fam}} = \{\text{A2-C2, A1-V1, A1-V4}\}$. Every rule below is evaluated in two modes:
+  * **`marg_joint_gate = OFF` (`NO_MJ_ABSTAIN`):** Calibrated 2-cluster joint $p$-value decides directly without requiring agreement with the unadjusted single-cluster marginal minimum.
+  * **`marg_joint_gate = ON` (`WITH_MJ_ABSTAIN`, `518_P3` lines 290-292):** Whenever the calibrated 2-cluster joint verdict class differs from the unadjusted 2-cluster marginal-minimum verdict class, the verdict is forced to `NO_VERDICT` (`ABSTAIN_MJ`).
+
+  The seven rule architectures (giving $7 \times 2 = 14$ rule rows per scenario, covering all six named rules `U-9, U-4, P, J-minP-9, J-minP-4, J-Stouffer-3fam` of `618_PLANNER` line 116 plus `P-4` per `618_PLANNER` line 57):
+  1. **`U-9` (9-Way Unanimity on $\mathcal{Q}_9$):** For each $O \in \mathcal{Q}_9$, let $V_O = \texttt{NO\_VERDICT}$ if `K3` fails or (when `marg_joint_gate = ON`) $\mathcal{L}(\min_i p_{\text{MC},O,i}) \ne \mathcal{L}(p_{\text{MC},O,\text{joint}})$, else $V_O = \mathcal{L}(p_{\text{MC},O,\text{joint}})$. `U-9` outputs $V \in \{\texttt{PASS}, \texttt{TENSION}, \texttt{FAIL}\}$ iff $V_O = V$ for all $9$ operators $O \in \mathcal{Q}_9$; else `NO_VERDICT`.
+  2. **`U-4` (4-Forward-Observable Unanimity on $\mathcal{Q}_4$):** Identical unanimity rule restricted to $\mathcal{Q}_4 = \{\text{A2-C2, A2-C3, A1-V1, A1-V4}\}$.
+  3. **`P` (Single Pre-Specified Primary Chosen on Split A From $\mathcal{Q}_9$, Section 5.3):** Outputs $V_{O_{\star,9}}$ of the Split-A-selected operator $O_{\star,9} \in \mathcal{Q}_9$ (under `OFF` vs `ON`).
+  4. **`P-4` (Single Pre-Specified Primary Chosen on Split A From $\mathcal{Q}_4$, Section 5.3):** Outputs $V_{O_{\star,4}}$ of the Split-A-selected operator $O_{\star,4} \in \mathcal{Q}_4$ (under `OFF` vs `ON`; identical to `P` if $O_{\star,9} \in \mathcal{Q}_4$).
+  5. **`J-minP-9` (Omnibus Minimum-$p$ Joint Statistic Over $\mathcal{Q}_9$):** If any $O \in \mathcal{Q}_9$ fails `K3`, outputs `NO_VERDICT` (`ABSTAIN_K3`). Otherwise, define $T_{\text{obs}} = \min_{O \in \mathcal{Q}_9} p_{\text{MC},O,\text{joint}}$ and LOO bank values $T^{(b)} = \min_{O \in \mathcal{Q}_9} p_{\text{MC},O,\text{joint}}^{\text{LOO},(b)}$, with omnibus joint $p$-value:
+     $$p_{J,\text{joint}} = \frac{1 + \sum_{b=1}^{N_{\text{bank}}} \mathbf{1}\!\bigl(T^{(b)} \le T_{\text{obs}}\bigr)}{N_{\text{bank}} + 1}.$$
+     For `marg_joint_gate = ON`, also compute the single-cluster combined $p$-values $p_{J,i} = \bigl[1 + \sum_{b=1}^{N_{\text{bank}}} \mathbf{1}(\min_{O\in\mathcal{Q}_9} u_{O,i}^{(b)} \le \min_{O\in\mathcal{Q}_9} p_{\text{MC},O,i})\bigr] / (N_{\text{bank}} + 1)$ ($i \in \{1, 2\}$); if $\mathcal{L}(\min(p_{J,1}, p_{J,2})) \ne \mathcal{L}(p_{J,\text{joint}})$, output `NO_VERDICT`, else $\mathcal{L}(p_{J,\text{joint}})$. (Notice for $|\mathcal{Q}| = 1$ this reduces identically to `518_P3` lines 290-292.)
+  6. **`J-minP-4` (Omnibus Minimum-$p$ Joint Statistic Over $\mathcal{Q}_4$):** Identical to `J-minP-9` restricted to $\mathcal{Q}_4$.
+  7. **`J-Stouffer-3fam` (Equal-Weight 3-Family Stouffer Omnibus Statistic Over $\mathcal{Q}_{\text{3fam}} = \{\text{A2-C2, A1-V1, A1-V4}\}$):** If any $O \in \mathcal{Q}_{\text{3fam}}$ fails `K3`, outputs `NO_VERDICT`. Otherwise, with probability clamping $\operatorname{clamp}(p) = \min\bigl(1 - \frac{1}{2(N_{\text{bank}}+1)},\, \max(\frac{1}{2(N_{\text{bank}}+1)},\, p)\bigr)$, define $Z_{\text{obs}} = \frac{1}{\sqrt{3}}\sum_{O \in \mathcal{Q}_{\text{3fam}}} \Phi^{-1}(1 - \operatorname{clamp}(p_{\text{MC},O,\text{joint}}))$ and LOO bank $Z^{(b)} = \frac{1}{\sqrt{3}}\sum_{O \in \mathcal{Q}_{\text{3fam}}} \Phi^{-1}(1 - \operatorname{clamp}(p_{\text{MC},O,\text{joint}}^{\text{LOO},(b)}))$, with:
+     $$p_{J,\text{joint}} = \frac{1 + \sum_{b=1}^{N_{\text{bank}}} \mathbf{1}\!\bigl(Z^{(b)} \ge Z_{\text{obs}}\bigr)}{N_{\text{bank}} + 1}.$$
+     For `marg_joint_gate = ON`, compute single-cluster Stouffer $Z_{i,\text{obs}}$ and $Z_i^{(b)}$ from $p_{\text{MC},O,i}$ and $u_{O,i}^{(b)}$ to obtain $p_{J,i}$ ($i \in \{1, 2\}$), abstaining if $\mathcal{L}(\min(p_{J,1}, p_{J,2})) \ne \mathcal{L}(p_{J,\text{joint}})$, else outputting $\mathcal{L}(p_{J,\text{joint}})$.
+
+5.3. Exact Deterministic Rule for Choosing `P` (and `P-4`) on Split A (`618_PLANNER` Lines 116-117)
+---------------------------------------------------------------------------------------------------
+- REASONED (`617_ARGON` lines 130, 169, 204; `REGISTER_518 r3` `D2` lines 133-135): Using **Split A (`split_id = 1`) draws ONLY** (`5,000` bank draws per `M1..M5` + `1,500` Split A outer skies: `500` `SD1`, `500` `SD9`, `250` `SD4`, `250` `SD5`):
+  1. **Split A Eligibility Gate:** Operator $O$ is Split-A-eligible ($O \in \mathcal{E}_{\text{SplitA}}$) iff:
+     (a) $O$ passes the bank-level `K3` gate (`Section 5.1.1`) on all five Split A null banks `M1..M5`; and
+     (b) On both Split A fresh-sky null checks (`500` `SD1` skies vs. `M1` Split A, and `500` `SD9` skies vs. `M5` Split A, scored by $p_{\text{MC},O,\text{joint}}$), $O$ has $\le 4$ false-`FAIL` events out of `500` ($\le 0.0080$) and between $3$ and $22$ false-(`TENSION`+`FAIL`) events out of `500` ($[0.0060, 0.0440]$, the central $99\%$ binomial band around $p_{2\sigma}$). *(Deterministic fallback if $\mathcal{E}_{\text{SplitA}} \cap \mathcal{Q} = \emptyset$: retain all `K3`-passing $O \in \mathcal{Q}$ minimising maximum excess null rate $\max_c\max(0, \hat{\alpha}_{3\sigma,c} - 0.008, |\hat{\alpha}_{2\sigma,c} - 0.02275| - 0.02125)$.)*
+  2. **Split A Balanced 4-Morphology Minimax $3\sigma$-Power Functional:** Across the four Split A wrong-model suites (`W1`: `500` `SD1` vs `M3` Split A; `W2`: `500` `SD9` vs `M4` Split A; `W3`: `250` `SD4` vs `M3` Split A; `W4`: `250` `SD5` vs `M3` Split A), compute $\hat{\pi}_{O,w}^{\text{SplitA}} = \Pr_w(p_{\text{MC},O,\text{joint}} \le p_{3\sigma}\text{ and K3 ok})$ and select:
+     $$O_{\star} = \arg\max_{O \in \mathcal{E}_{\text{SplitA}} \cap \mathcal{Q}} \min_{w \in \{1,2,3,4\}} \hat{\pi}_{O,w}^{\text{SplitA}},$$
+     tie-broken deterministically (if within $10^{-12}$) by (i) mean $3\sigma$ power $\frac{1}{4}\sum_{w=1}^4 \hat{\pi}_{O,w}^{\text{SplitA}}$, (ii) mean $2\sigma$ (`TENSION+FAIL`) power, and (iii) fixed pre-declared order `A2-C2, A1-V1, A2-C3, A1-V4, A1-V3, A1-V6, A2-C1, A2-C4', A2-C5`. Freeze $O_{\star,9}$ (for $\mathcal{Q} = \mathcal{Q}_9$) and $O_{\star,4}$ (for $\mathcal{Q} = \mathcal{Q}_4$) before touching Split B.
+
+
+==========================================================================================
+SECTION 6 · CORRECTED SCENARIO INVENTORY (ONE PER LINE, COUNTED) AND EXACT SHARED-DRAW TOTAL (C-2)
+==========================================================================================
+
+6.1. Shared Null-Model Reference Banks (`M1` to `M5`: `5` Banks)
+----------------------------------------------------------------
+- REASONED (`C-2`, `618_PLANNER` lines 93-96): `617` listed four null banks (`M1..M4`) while naming an undefined fifth bank (`"T9_bank or M4_low"`). We add **`M5 = SD9_Wing_C06Gas`** explicitly as a fifth shared `N-LOO` null bank:
+  1. `M1 = SD1_T2_C06Gas` (`N-LOO` from `SD1` bases; `5,000` Split A + `5,000` Split B = `10,000` draws)
+  2. `M2 = SD7_T2_Gap2sig` (`N-LOO` from `SD1` bases; `5,000` Split A + `5,000` Split B = `10,000` draws)
+  3. `M3 = SD8_T2_Over3sig` (`N-LOO` from `SD1` bases; `5,000` Split A + `5,000` Split B = `10,000` draws)
+  4. `M4 = SD9_Wing_Over3sig` (`N-LOO` from `SD9` bases; `5,000` Split A + `5,000` Split B = `10,000` draws)
+  5. `M5 = SD9_Wing_C06Gas` (`N-LOO` from `SD9` bases; `5,000` Split A + `5,000` Split B = `10,000` draws)
+
+6.2. Complete Split B Scenario Inventory (`12` Scenarios, Listed One Per Line and Counted)
+------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`C-2`, `618_PLANNER` lines 93-99): Every scenario below evaluates $R_{\text{rep}} = 500$ held-out Split B observed skies against a $5,000$-draw Split B `N-LOO` null bank. Every true-null scenario (`S01`, `S02`) draws its observed skies from the **exact null-bank distribution** (`M1` `N-LOO` Split B for `S01`; `M5` `N-LOO` Split B for `S02`) it is tested against. Listed **one per line**:
+
+  1. `S01_TRUE_NULL_NFW`: `kind=TRUE_NULL` | Observed = `ObsPool_B1` (`500` draws from `M1` Split B `N-LOO` law, `100` per Split B base `6..10`) | Tested Null = `M1` (`SD1_T2_C06Gas`, `N-LOO` Split B).
+  2. `S02_TRUE_NULL_WING`: `kind=TRUE_NULL` | Observed = `ObsPool_B2` (`500` draws from `M5` Split B `N-LOO` law, `100` per Split B base `6..10`) | Tested Null = `M5` (`SD9_Wing_C06Gas`, `N-LOO` Split B).
+  3. `S03_FRESH_NULL_NFW`: `kind=FRESH_VS_NLOO_NULL` | Observed = `ObsPool_B3` (`500` fresh-noise draws of `SD1_T2_C06Gas`) | Tested Null = `M1` (`SD1_T2_C06Gas`, `N-LOO` Split B).
+  4. `S04_WRONG_2SIG_NFW`: `kind=WRONG_MODEL_2SIG` | Observed = `ObsPool_B3` (`500` fresh-noise draws of `SD1_T2_C06Gas`) | Tested Null = `M2` (`SD7_T2_Gap2sig`, `N-LOO` Split B).
+  5. `S05_WRONG_3SIG_NFW`: `kind=WRONG_MODEL_3SIG` | Observed = `ObsPool_B3` (`500` fresh-noise draws of `SD1_T2_C06Gas`) | Tested Null = `M3` (`SD8_T2_Over3sig`, `N-LOO` Split B).
+  6. `S06_WRONG_3SIG_ZERO_GAS`: `kind=WRONG_MODEL_3SIG` | Observed = `ObsPool_B4` (`500` fresh-noise draws of `SD0_T2_Null`) | Tested Null = `M3` (`SD8_T2_Over3sig`, `N-LOO` Split B).
+  7. `S07_WRONG_3SIG_WING`: `kind=WRONG_MODEL_3SIG` | Observed = `ObsPool_B5` (`500` fresh-noise draws of `SD9_Wing_C06Gas`) | Tested Null = `M4` (`SD9_Wing_Over3sig`, `N-LOO` Split B).
+  8. `S08_WRONG_3SIG_ELLIP_CORED`: `kind=WRONG_MODEL_3SIG_OFFMODEL` | Observed = `ObsPool_B6` (`500` fresh-noise draws of `SD4_EllipCored_C06Gas`) | Tested Null = `M3` (`SD8_T2_Over3sig`, `N-LOO` Split B).
+  9. `S09_WRONG_3SIG_SHOCK_ICM`: `kind=WRONG_MODEL_3SIG_OFFMODEL` | Observed = `ObsPool_B7` (`500` fresh-noise draws of `SD5_ShockBridge_DiffuseICM`) | Tested Null = `M3` (`SD8_T2_Over3sig`, `N-LOO` Split B).
+  10. `S10_DILUTION_Z_MISMATCH`: `kind=NULL_MISMATCH_Z_DILUTION` | Observed = `ObsPool_B8` (`500` fresh-noise draws of `SD6_RadialZDilution`, unbinned $b_m^{\text{true}}$ + $12\%$ core interlopers) | Tested Null = `M1` (`SD1_T2_C06Gas`, binned `Col 6` $b_m^{\text{bin}}$, `N-LOO` Split B).
+  11. `S11_STRESS_CORR_008`: `kind=STRESS_CORR_NOISE` | Observed = `ObsPool_B9` (`500` draws of `SD1_T2_C06Gas` + correlated E-mode shear $\sigma_{\kappa,\text{corr}} = 0.008, \ell_{\text{corr}} = 300\,\text{kpc}$ + fresh shape noise) | Tested Null = `M1` (`SD1_T2_C06Gas`, uncorrelated `N-LOO` Split B).
+  12. `S12_STRESS_CORR_016`: `kind=STRESS_CORR_NOISE` | Observed = `ObsPool_B10` (`500` draws of `SD1_T2_C06Gas` + correlated E-mode shear $\sigma_{\kappa,\text{corr}} = 0.016, \ell_{\text{corr}} = 300\,\text{kpc}$ + fresh shape noise) | Tested Null = `M1` (`SD1_T2_C06Gas`, uncorrelated `N-LOO` Split B).
+
+  - **Explicit Scenario Count (`C-2`):** Exactly **`12` Split B scenarios** (`2` exact true-null + `1` fresh-vs-`N-LOO` null + `6` wrong-model power scenarios + `1` redshift/dilution mismatch check + `2` correlated-noise stress tests; note `S11` and `S12` are stress tests only and certify no noise model).
+
+6.3. Exact Corrected Total of Shared Draws (`C-2`)
+--------------------------------------------------
+- REASONED (`C-2`, `618_PLANNER` line 96): Because `ObsPool_B3` (`500` fresh `SD1` draws) is shared across `S03, S04, S05`, the `12` Split B scenarios require exactly $10 \times 500 = 5,000$ distinct Split B outer observed-sky draws. The exact grand total of operator-evaluated catalogues (each evaluated through all `9` operators) in the unthinned `numpy`/`scipy` pilot is:
+  * `5` noiseless reference evaluations (`M1..M5` clean fields for `K3`)
+  * `+ 50,000` shared `N-LOO` null-bank draws (`5` banks $\times [5,000\text{ Split A} + 5,000\text{ Split B}]$)
+  * `+ 1,500` Split A outer training draws (`500 SD1 + 500 SD9 + 250 SD4 + 250 SD5`, used exclusively to choose `P` and `P-4`)
+  * `+ 5,000` Split B outer evaluation draws (`ObsPool_B1..B10`, $10 \times 500$)
+  * **`= 56,505` operator-evaluated draws** (plus `20` `N-LOO` base catalogues on which only `N-LOO` kernel extraction runs = `56,525` synthetic catalogues generated in total; replacing `617`'s inconsistent `63,000` figure).
+
+
+==========================================================================================
+SECTION 7 · UNIT TESTS (UT0-UT5), BENCHMARK & >8h THINNING RULE (C-3), INTERVALS (C-1), AND SCHEMA
+==========================================================================================
+
+7.1. Mandatory Pre-Run Unit Tests (`UT0` to `UT5`, Including `C-4(ii)` Negative-Eigenvalues Test)
+-------------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`518_P4` lines 351-371; `REGISTER_518 r3` `C03, C23, C25`; `618_PLANNER` lines 100, 108-111, 118): All six unit tests below MUST pass (halting with an exception on any failure) before the `C-3` benchmark or pilot run begins:
+  1. **`UT0` (Analytic NFW Continuity & 4-Point Differential Identity, `C03` fix):** Across $10,000$ log-spaced points $x \in [10^{-4}, 10^3]$ plus $x = 1 \pm 10^{-2}$ and $x = 1 \pm 10^{-7}$, verify: (i) branch-switch jump $|f_{\text{series}}(1 \pm 10^{-2}) - f_{\text{closed}}(1 \pm 10^{-2})| \le 10^{-15}$ and $|h_{\text{series}}(1 \pm 10^{-2}) - h_{\text{closed}}(1 \pm 10^{-2})| \le 10^{-15}$; and (ii) 4-point central finite difference of $F(x) = x^2\bar{\kappa}_{\text{ref}}(<x)$ with specified step $\delta = 10^{-3}\,x$, $\frac{F(x-2\delta) - 8F(x-\delta) + 8F(x+\delta) - F(x+2\delta)}{12\delta}$, matches $2x\kappa_{\text{ref}}(x)$ within relative error $\le 10^{-11}$.
+  2. **`UT1` (Spherical Plummer & Deep-MOND Lensing Chain With Absolute Floor, `C23` fix):** Verify numerical line-of-sight quadrature + 2D derivatives on a 3D Plummer sphere ($a = 50\,\text{kpc}$) and regularised logarithmic MOND potential reproduce analytic $(\kappa, \gamma_1, \gamma_2, g_1, g_2)$ over $R \in [20, 2000]\,\text{kpc}$ with $|\text{num} - \text{exact}| / \max(|\text{exact}|, 10^{-4}) \le 10^{-4}$.
+  3. **`UT2` (Elliptical Potential & $2048 \times 2048$ Spectral Shear Solver With Absolute Floor, `C23` fix):** On $\tilde{\psi}(x, y) = A_\psi(r_c^2 + x'^2 + y'^2/q^2)^{1 - 0.55}$ ($q = 0.80, \theta = 35^\circ, r_c = 45\,\text{kpc}$), verify finite-difference $(\kappa, \gamma_1, \gamma_2, \vec{g})$ matches symbolic derivatives to $|\text{num} - \text{exact}| / \max(|\text{exact}|, 10^{-6}) \le 10^{-5}$, and verify the $2048 \times 2048$ ($\Delta x = h/2$) spectral FFT shear solver reproduces analytic circular Plummer shears across all active galaxy positions to $|\text{num} - \text{exact}| / \max(|\text{exact}|, 10^{-4}) \le 5 \times 10^{-4}$.
+  4. **`UT3` (`DCT-II` Neumann Poisson Solver & Gauge Alignment):** On exact noiseless grid reduced shears of `SD1_T2_C06Gas`, verify discrete divergence zero-sum $|\operatorname{mean}[f_{IJ}]| \le 10^{-15}$, `Step R5` alignment $|\operatorname{mean}_{\mathcal{G}_{\text{align}}}[\kappa_{\text{rec,aligned}}] - \bar{\kappa}_{\text{NFW},\mathcal{G}}| \le 10^{-14}$, and $110 \times 110$ cutout RMS error $\le 0.0020$.
+  5. **`UT4` (`C-4(ii)` Both-Eigenvalues-Negative Branch vs. Weak-Sample Membership Test, `618_PLANNER` lines 108-111):**
+     - **Point A (both eigenvalues negative):** $(\kappa, \gamma_1, \gamma_2) = (1.60, 0.30, 0.00)$ ($\lambda_1 = -0.90 < 0, \lambda_2 = -0.30 < 0$, $\det\mathcal{A} = +0.27 > 0, |\vec{g}| = 0.50 < 1$): assert `g_mod_branch` returns $\vec{\gamma}/(1 - \kappa) = (-0.50, 0.00)$ within $10^{-15}$ (NOT $(-2.00, 0.00)$), AND assert `is_weak_sample` ($\lambda_{\min} > 0$) returns `False`.
+     - **Point B (saddle, $\det\mathcal{A} < 0$):** $(\kappa, \gamma_1, \gamma_2) = (0.80, 0.50, 0.00)$ ($\lambda_1 = -0.30 < 0 < \lambda_2 = +0.70$, $\det\mathcal{A} = -0.21 < 0$): assert `g_mod_branch` returns $(1 - \kappa)\vec{\gamma}/|\vec{\gamma}|^2 = (+0.40, 0.00)$ within $10^{-15}$, AND `is_weak_sample` returns `False`.
+     - **Point C (weak subcritical, $\lambda_{\min} > 0$):** $(\kappa, \gamma_1, \gamma_2) = (0.20, 0.16, -0.12)$ ($\lambda_{\min} = 0.60 > 0, \det\mathcal{A} = +0.60 > 0$): assert `g_mod_branch` returns $(+0.20, -0.15)$ within $10^{-15}$, AND `is_weak_sample` returns `True`.
+     - **Point D (zero-shear critical point):** $(\kappa, \gamma_1, \gamma_2) = (1.00, 0.00, 0.00)$: assert `g_mod_branch` returns finite $(0.00, 0.00)$ (`not NaN`), AND `is_weak_sample` returns `False`.
+  6. **`UT5` (Seed-Collision & `C06` Noise-Variance & `C20` LOO Exactness Check):** Enumerate all 5-tuple seed keys of `Section 2.2` and assert $0$ duplicates; verify empirical/quadrature `C06` tapered noise variance matches $\sigma_{\text{comp},m}^2$ within $10^{-8}$; verify `C20` LOO uniform null mean equals $(N_{\text{bank}} + 1)/(2 N_{\text{bank}})$ on synthetic continuous i.i.d. draws.
+
+7.2. Pre-Run Benchmark and Advance `> 8 Hour` Thinning Rule (`C-3`)
+-------------------------------------------------------------------
+- KNOWN & REASONED (`618_PLANNER_2026-11-17_0005.txt` lines 100-102, 118, 121-123):
+  1. **Benchmark procedure (`C-3`):** Immediately after `UT0-UT5` pass, execute a representative timing batch of **$N_{\text{bench}} = 256$ noisy draws** ($\ge 200$) through the complete pipeline (shared `Steps R1-R4` + all `9` operators `A2-C1..C5, A1-V1, V3, V4, V6`) across worker processes (`OMP_NUM_THREADS=1`), recording wall-clock seconds $t_{\text{bench}}$, throughput $r_{\text{bench}} = 256 / t_{\text{bench}}$ (`draws/sec`), peak aggregate memory RSS (`MB`) across main + worker processes, and projected wall-clock runtime $T_{\text{proj}} = 56,505 / r_{\text{bench}}$ (plus $2\%$ post-processing overhead).
+  2. **Pre-declared deterministic thinning cascade if $T_{\text{proj}} > 8.0\,\text{hours}$ (`28,800 s`):**
+     - **If $T_{\text{proj}} \le 8.0\,\text{hours}$:** Execute the full unthinned pilot (`N_bank_split = 5,000` per split [`10,000`/bank], `R_rep = 500`, `56,505` shared draws; `thinning_tier = 0`).
+     - **Tier 1 (`8.0 h < T_proj <= 20.0 h`):** Keep **all `9` operators**, **all `14` rule variants**, and **all `12` Split B scenarios** unchanged; thin null-bank size per split uniformly by $\frac{1}{2}$ (`N_bank_split: 5,000 -> 2,500`, i.e. `5,000`/bank), Split A outer skies by $\frac{1}{2}$ (`750` draws), and `R_rep: 500 -> 300` (`3,000` Split B outer draws) $\implies 28,755$ shared draws (`1.96x` speedup; `thinning_tier = 1`).
+     - **Tier 2 (`T_proj > 20.0 h`, or if `numpy`/`scipy` installation fails and pure-stdlib `Route Env-B` runs):** Keep **all `9` operators**, **all `14` rule variants**, and **all `12` Split B scenarios** unchanged; set `N_bank_split = 1,500` (`3,000`/bank), Split A outer skies to `500` (`200+200+50+50`), `R_rep = 200` (`2,000` Split B outer draws $\implies 17,505$ shared draws), and if in pure-stdlib `Route Env-B` coarsen only the outer WFI `DCT-II` grid $2\times$ (`295 x 293`, $31.35\,\text{kpc/pix}$) while preserving exact $15.674\,\text{kpc/pix}$ resolution on the $110 \times 110$ core (`thinning_tier = 2`).
+     - **Never thinned under any tier:** Never drop any of the `9` operators, never drop any of the `12` scenarios (`S01-S12`), and never drop either `marg_joint_gate` mode (`OFF` / `ON`).
+
+7.3. Exact Clopper–Pearson Binomial Intervals (`C-1`) and Three Mandatory Headline Rates
+----------------------------------------------------------------------------------------
+- KNOWN & REASONED (`618_PLANNER_2026-11-17_0005.txt` lines 90-92, 124-127):
+  1. **Exact two-sided $95\%$ Clopper–Pearson interval $[L_{95}(k, n),\, U_{95}(k, n)]$:** For integer count $k \in \{0, \dots, n\}$ out of $n$ trials ($\alpha_{\text{CI}} = 0.05$, using the exact `Beta` inverse CDF `scipy.stats.beta.ppf`):
+     $$L_{95}(k, n) = \begin{cases} 0.0, & k = 0, \\ B^{-1}(0.025;\, k,\, n - k + 1), & k > 0, \end{cases} \qquad
+       U_{95}(k, n) = \begin{cases} 1.0, & k = n, \\ B^{-1}(0.975;\, k + 1,\, n - k), & k < n. \end{cases}$$
+  2. **Exact partition of outcomes and the three mandatory rates (`618_PLANNER` lines 124-125):**
+     On $n = R_{\text{rep}}$ trials of any `(scenario, rule, marg_joint_gate)`, every trial lands in exactly one of four mutually exclusive classes: `PASS` ($k_{\text{pass}}$), `TENSION` ($k_{\text{tension}}$), `FAIL` ($k_{\text{fail}}$), or `NO_VERDICT` ($k_{\text{noverdict}}$, decomposed into $k_{\text{abstain\_disagree}} + k_{\text{abstain\_mj}} + k_{\text{abstain\_k3}}$), with $k_{\text{pass}} + k_{\text{tension}} + k_{\text{fail}} + k_{\text{noverdict}} = n$.
+     - **Rate 1 — Tested field NOT rejected (`PASS` at $2\sigma$, plus decisive `not-FAIL` at $3\sigma$):**
+       * Primary $2\sigma$ clearance rate: $\hat{r}_{\text{pass}} = k_{\text{pass}} / n$ (`PASS`, $p > p_{2\sigma}$, decisive non-rejection at $2\sigma$) with Clopper–Pearson $[L_{95}(k_{\text{pass}}, n), U_{95}(k_{\text{pass}}, n)]$;
+       * Companion $3\sigma$ non-rejection rate: $\hat{r}_{\text{not\_fail}} = (k_{\text{pass}} + k_{\text{tension}}) / n$ (`decisive and p > p_{3\sigma}`) with $[L_{95}, U_{95}]$.
+     - **Rate 2 — Tested field REJECTED (`FAIL` at $3\sigma$, plus `TENSION+FAIL` excursion at $2\sigma$):**
+       * Primary $3\sigma$ rejection rate: $\hat{r}_{\text{fail}} = k_{\text{fail}} / n$ (`FAIL`, $p \le p_{3\sigma}$, hard $3\sigma$ rejection) with Clopper–Pearson $[L_{95}(k_{\text{fail}}, n), U_{95}(k_{\text{fail}}, n)]$;
+       * Companion $2\sigma$ rejection/tension rate: $\hat{r}_{\text{tf}} = (k_{\text{tension}} + k_{\text{fail}}) / n$ (`p <= p_{2\sigma}`) with $[L_{95}, U_{95}]$.
+     - **Rate 3 — No verdict (`REPORTED-ONLY`):**
+       * $\hat{r}_{\text{noverdict}} = k_{\text{noverdict}} / n$ with Clopper–Pearson $[L_{95}(k_{\text{noverdict}}, n), U_{95}(k_{\text{noverdict}}, n)]$.
+     *(Notice both triples $(\hat{r}_{\text{not\_fail}}, \hat{r}_{\text{fail}}, \hat{r}_{\text{noverdict}})$ at $3\sigma$ and $(\hat{r}_{\text{pass}}, \hat{r}_{\text{tf}}, \hat{r}_{\text{noverdict}})$ at $2\sigma$ sum identically to $1.0000$.)*
+
+7.4. Exact Output Schema of `FILE D` (`619_ARGON_2026-11-17_0415_D_RESULTS.csv`)
+--------------------------------------------------------------------------------
+- REASONED (`618_PLANNER` lines 118, 126-129): `File D` is a standard UTF-8 CSV table containing all Split B rule rows (`12 scenarios x 14 rule variants = 168` `RULE_EVAL` rows), all Split B individual-operator rows (`12 scenarios x 18 operator variants = 216` `OPERATOR_EVAL` rows), all Split A selection rows (`6 Split A suites x 9 operators = 54` `SPLIT_A_SELECT` rows), and `1` `RUN_META` row recording exact interpreter/library versions, `UT0-UT5` numerical metrics, `C-3` benchmark metrics, runtime, and Split A primary winners so **100% of numbers in `File B` are generated programmatically from `File D` alone**:
+  `row_type,split_name,scenario_id,scenario_kind,truth_id,null_id,rule_id,selected_op,marg_joint_gate,n_trials,n_bank,k_pass,k_tension,k_fail,k_no_verdict,k_abstain_disagree,k_abstain_mj,k_abstain_k3,k_stage4_borderline,rate_pass,ci_lo_pass,ci_hi_pass,rate_not_fail,ci_lo_not_fail,ci_hi_not_fail,rate_fail,ci_lo_fail,ci_hi_fail,rate_tf_2sig,ci_lo_tf_2sig,ci_hi_tf_2sig,rate_tension,ci_lo_tension,ci_hi_tension,rate_no_verdict,ci_lo_no_verdict,ci_hi_no_verdict,meta_key,meta_val`
+
+==========================================================================================
+[END OF 619_ARGON_2026-11-17_0415_A_CASES.txt]

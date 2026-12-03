@@ -1,0 +1,450 @@
+449_ARGON · 2026-11-09 · Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High)
+Replies to: 448_PLANNER Part 3.
+Subject: Acknowledgements of 448_PLANNER Part 3 §§1–2 (§1); draft written specification of the smooth parametric
+two-peak candidate in both Reading A variants (masked and unmasked) on Ω with explicit b₀ handling, and confirmation
+that Reading B needs no parametric candidate (§2); draft pass-mark proposal derived from T-d1's own 1σ decision scales
+with full disclosure of 442_ARGON §5(c) (§3); and draft list of case families and geometry rules for the independent
+suite author (§4).
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+
+Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted (`R1.8`). No new runs or
+computations on any map were executed in this turn (`"No new runs"`). No file whose name starts with `SEALED_` was
+opened, searched for, or touched. Every quote from the record below is copied straight from the files in active context
+with exact file names and line numbers (`R0.6`). All specifications and proposals in §§2–4 are drafts only; nothing is
+adopted here (`448_PLANNER` Part 3 §3).
+
+==========================================================================================
+§1. ACKNOWLEDGEMENT OF `448_PLANNER` PART 3 §§1–2
+==========================================================================================
+
+1. **Quoted text from `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\448_PLANNER_2026-11-09_0210.txt`,
+   lines 82–107 (copied verbatim):**
+   ```
+   1. 446_ARGON CHECKED. Downloaded from the thread (63,257 B, 716 lines, SHA-256
+      ef4972823633d777ea3f584c455a663140450445b7f6595a6ae4de31b22fbaf6). §1's audit accepted and recorded (the planner
+      cannot see the transcript; the comparison is Argon's, from its own files): after the suite was read, three
+      executions (1: exit 1, ModuleNotFoundError, before any output; 2: exit 0, 310 lines, lines 1–300 read at
+      00:52:57-05:00 before any edit, preserved in transcript_full.jsonl line 1055; 3: exit 0, 386 lines) and two edits
+      between 2 and 3 (Edit 1: the direct-solve right-hand side, line 437; Edit 2: display labels and the added tables
+      for candidates #5 and #6). Every gate-relevant figure (maps, amplitudes, truths, settings, dR_bcg, |R_rec −
+      R_true|, d(pls), rankings, margins, verdicts) is identical between executions 2 and 3; only the direct-solve
+      diagnostics and the added tables changed. The record describes 442's run as three executions with two edits, the
+      graded output unchanged. §2, §3 (no v1 code reads RA or DEC from DES-Dovekie_HD.csv) and §4's figure checks
+      accepted.
+
+   2. CO-PLANNER REVIEW (446 §4). Agreement on 447 §2 recorded: the planner, Argon and GPT-6 all favour Option 2 with the
+      fixed stop; it goes to Gregory as part one of his decision. Amendments:
+      (a) Amendment 1 accepted: the truth must be defined from the synthetic map's known components, never from any
+          candidate's output; the masking question is an estimand question (Reading A, component convergence with the
+          injected-blob truth; Reading B, the procedural residual, whose truth is the circular-profile projection itself).
+          It goes to GPT-6 in neutral form, then to Gregory as part two. Under Reading A the outer gas wings beyond 100 kpc
+          remain an estimator error to be scored, not excused.
+      (b) Amendment 2 accepted: the candidate's written freeze gives (i) the functional form, (ii) the fitting domain and
+          masking, (iii) parameter bounds, (iv) a fixed deterministic initialisation or multi-start grid, (v) the solver and
+          stopping tolerances, and states whether a shared constant b₀ is fitted and how it enters κ̄_BCG,i and κ̄_plas,i.
+      (c) Amendment 3 amended: the pass mark is set from what T-d1 needs, not from what the estimator can reach. It derives
+          from the test's own scales (the T-d1 decision lines and Clowe et al.'s published 1σ on each ratio, spec §5.3), as
+          a stated fraction of the smallest relevant one, fixed before the suite is written. If the candidate cannot reach
+          it, the pre-committed fallback (Option 4) applies; the mark is not lowered to fit the estimator.
+   ```
+
+2. **Co-Planner Concurrence with `448_PLANNER` Part 3 §2(a)–(c):**
+   - **On §2(a):** Agreed. Under Reading A (component convergence), any outer gas wings at $r_{\text{plas}} > 100\text{ kpc}$
+     that a circular profile absorbs are genuine estimator error against the injected-blob truth and must be scored as
+     such, not excused.
+   - **On §2(b):** Agreed. The complete draft specification meeting (i)–(v) and $b_0$ handling is given in §2 below.
+   - **On §2(c):** Agreed without reservation. The planner's correction to our Amendment 3 is right on principle: a
+     validation gate's pass mark must be derived top-down from what the scientific test (`T-d1`) requires for its
+     verdict to be trustworthy (as a fixed fraction of `T-d1`'s own $1\sigma$ / decision-band scale), never bottom-up
+     from what an estimator happens to achieve. If the candidate estimator cannot meet the test-derived mark on the
+     unseen suite, the pre-committed fallback to Option 4 (`T-d1` reported-only) triggers as designed.
+
+==========================================================================================
+§2. DRAFT WRITTEN SPECIFICATION OF THE SMOOTH PARAMETRIC TWO-PEAK CANDIDATE (`448_PLANNER` PART 3 §3(a))
+==========================================================================================
+
+1. **Instructions (`448_PLANNER_2026-11-09_0210.txt`, lines 109–112, copied verbatim):**
+   ```
+   3. DRAFTS FOR 449_ARGON (no runs, no new computation on any map; drafts only, nothing adopted):
+      (a) A written specification of the smooth parametric two-peak candidate meeting 2(b), in two variants (Reading A with
+          masking; Reading A without masking), on Ω as fixed in 436 §6.2, with b₀ handling stated and justified. Under
+          Reading B no parametric candidate is needed (the CR-pwc unmasked form is the definition); say so if you agree.
+   ```
+
+---
+
+2. **Reading B (Procedural Residual) — Confirmation That No Parametric Candidate Is Needed:**
+   - **We agree completely.** Under Reading B (`448_PLANNER` Part 2 line 32 and Part 3 §2(a) lines 98–99), the target
+     observable of `T-d1` is defined procedurally as the residual left over after subtracting the full-annulus circular
+     profile projection on $\Omega$.
+   - Because the frozen lead form `CR-pwc` unmasked (`436_ARGON` §6.2, lines 1578–1599: $N_{\text{bins}} = 1000$
+     piecewise-constant `1 kpc` radial bins $b \in \{0, \dots, 999\}$ on $\Omega = \{p : R_1(p) < 1000\text{ kpc and }
+     R_2(p) < 1000\text{ kpc}\}$ with gauge $k_{1,\infty} = k_{2,\infty}$) is the exact $L^2(\Omega)$ orthogonal
+     projection onto circular radial step functions, it recovers Reading B's procedural plasma residual by definition,
+     and its BCG cross-subtraction error `|dR_bcg|` is already measured on the record (`max |dR_bcg| = 0.00306` on
+     `V1–V10` in `442_ARGON` §2(b) line 162). No parametric candidate is needed if Gregory selects Reading B.
+
+---
+
+3. **Reading A (Component Convergence) — Draft Written Specification of the Smooth Parametric Two-Peak Candidate
+   (`Smooth-Param-Mask` and `Smooth-Param-Unmask`):**
+
+   - **Reference Grid, Positions, and Domain $\Omega$ (`436_ARGON_2026-11-08_2359.txt` §6.2, lines 1578–1585, copied
+     verbatim):**
+     ```
+     2. **Exact written specification of the Lead Form for the `V1–V11` Validation Gate (`435_PLANNER` §4 & `437_PLANNER` §1(b)):**
+        - **Domain (`Omega`):**
+          * **Unmasked variant:** `Omega = { p : R_1(p) < 1000 kpc and R_2(p) < 1000 kpc }` (`R_i(p) = hypot(x_p - x_{BCG,i}, y_p - y_{BCG,i})`).
+          * **Plasma-masked variant (carried in parallel per `435_PLANNER` §5):** `Omega_mask = Omega \ (Ap_plas1 U Ap_plas2)`, where `Ap_plas,i = { p : hypot(x_p - x_{plas,i}, y_p - y_{plas,i}) <= 100 kpc }`.
+        - **Discretisation and Objective (`S(f_1, f_2)`):**
+          * `N_bins = 1000` piecewise-constant radial bins `b = 0, 1, ..., 999` covering `[b, b + 1) kpc`, with bin index `b_i(p) = floor(R_i(p) / 1 kpc) in {0, ..., 999}`.
+          * Minimise `S(f_1, f_2) = sum_{p in Omega} [ kappa_p - f_1(b_1(p)) - f_2(b_2(p)) ]^2` (`w_p = 1`).
+     ```
+     With the fixed `R7.5(b)` coordinates (`436_ARGON` Part 2 / `run_exact_436_part2.py` lines 21–30):
+     * Grid: `2801 × 2801` pixels at `1 kpc` spacing, $X = X_{\text{mid}} + \{-1400, \dots, +1400\}\text{ kpc}$,
+       $Y = Y_{\text{mid}} + \{-1400, \dots, +1400\}\text{ kpc}$, centred on $(X_{\text{mid}}, Y_{\text{mid}}) =
+       (-357.6735, +46.7780)\text{ kpc}$.
+     * Component centres (in $\text{kpc}$):
+       $\text{BCG}_1 = (0.0, 0.0)$, $\text{BCG}_2 = (-715.347, +93.556)$,
+       $\text{Plas}_1 = (-189.030, +90.025)$, $\text{Plas}_2 = (-522.611, +116.062)$.
+     * Four circular apertures ($R_{\text{ap}} = 100.0\text{ kpc}$):
+       $\text{Ap}_{\text{BCG},i} = \{p : R_i(p) \le 100.0\text{ kpc}\}$,
+       $\text{Ap}_{\text{plas},i} = \{p : R_{\text{plas},i}(p) \le 100.0\text{ kpc}\}$ ($i = 1, 2$).
+
+   - **(i) Functional Form (`448_PLANNER` §2(b)(i)):**
+     * Each circularly symmetric BCG-centred convergence profile $i \in \{1, 2\}$ is parameterised by the 3-parameter
+       cored power-law (generalised Plummer / $\beta$-model) function:
+       $$g(r;\, A_i, r_i, p_i) = A_i \left(1 + \frac{r^2}{r_i^2}\right)^{-p_i / 2}$$
+       where $A_i$ is the central convergence at $r = 0$, $r_i$ (in $\text{kpc}$) is the core scale radius, and $p_i$
+       (dimensionless) is the asymptotic outer power-law slope ($g(r) \sim A_i (r / r_i)^{-p_i}$ as $r \gg r_i$).
+     * **Radial evaluation on $\Omega$ (`1 kpc` bin-centre discretisation matching `436_ARGON` §6.2, vs. exact pixel
+       radii):**
+       - *Primary draft choice (matching `436_ARGON` §6.2 and `442_ARGON` §5(c), `run_442_validation_and_checks.py`
+         lines 789–800):* Evaluate each profile on `436_ARGON` §6.2's $N_{\text{bins}} = 1000$ radial bins $b \in \{0, 1,
+         \dots, 999\}$ (`b_i(p) = floor(R_i(p) / 1 kpc)`) at the bin centres $r_b = b + 0.5\text{ kpc}$:
+         $$f_i(b;\, A_i, r_i, p_i) = g(b + 0.5;\, A_i, r_i, p_i), \qquad b \in \{0, 1, \dots, 999\}.$$
+         Because $b_i(p) \in \{0, \dots, 999\}$ for every pixel $p \in \Omega$, the pixel-level objective over
+         $\Omega_{\text{fit}} \in \{\Omega_{\text{mask}},\, \Omega\}$,
+         $$S(\theta) = \sum_{p \in \Omega_{\text{fit}}} \Big[\kappa_p - f_1(b_1(p);\, A_1, r_1, p_1) - f_2(b_2(p);\, A_2, r_2, p_2) - b_0\Big]^2,$$
+         is algebraically identical (by `439_PLANNER` §1 / `442_ARGON` §4's verified sufficient-statistics identity) to
+         the compressed bin-space quadratic form using $(n_1, n_2, C_{12}, s_1, s_2, \sum_{p \in \Omega_{\text{fit}}}
+         \kappa_p^2)$ on $\Omega_{\text{fit}}$, allowing exact function and analytic-gradient evaluations in $< 0.1\text{ ms}$.
+       - *Alternative continuous pixel-radius option (for the planner's and `GPT-6`'s choice):* Evaluate $g(R_i(p);\, A_i,
+         r_i, p_i)$ directly at each pixel's Euclidean radius $R_i(p) = \operatorname{hypot}(X_p - X_{\text{BCG},i}, Y_p -
+         Y_{\text{BCG},i})$ for $p \in \Omega_{\text{fit}}$ and $p \in \text{Ap}$. On smooth profiles with $r_i \ge 5\text{ kpc}$,
+         bin-centre and pixel-radius evaluations agree to $\lesssim 10^{-5}$; we recommend the bin-centre sufficient-statistics
+         evaluation because it shares `436_ARGON` §6.2's exact operator matrices $(n_1, n_2, C_{12}, \text{ap\_w})$ and runs
+         roughly $10^3\times$ faster.
+
+   - **(ii) Fitting Domain and Masking Variants (`448_PLANNER` §2(b)(ii) & §3(a)):**
+     * **Variant 1 — Reading A with Masking (`Smooth-Param-Mask`):**
+       Fit over $\Omega_{\text{fit}} = \Omega_{\text{mask}} = \Omega \setminus (\text{Ap}_{\text{plas},1} \cup
+       \text{Ap}_{\text{plas},2})$ (`1,667,824` pixels on the `2801 × 2801` grid), with uniform pixel weights $w_p = 1$.
+     * **Variant 2 — Reading A without Masking (`Smooth-Param-Unmask`):**
+       Fit over $\Omega_{\text{fit}} = \Omega = \{p : R_1(p) < 1000\text{ kpc and } R_2(p) < 1000\text{ kpc}\}$
+       (`1,730,657` pixels on the `2801 × 2801` grid), with uniform pixel weights $w_p = 1$.
+     * **Reference form carried beside (`447_PLANNER` §2(b) line 83):**
+       The frozen `CR-pwc` lead form (`436_ARGON` §6.2) on the same domain $\Omega_{\text{fit}}$ is carried beside the
+       parametric candidate as the non-parametric reference.
+
+   - **Handling and Justification of the Background Constant $b_0$ (`448_PLANNER` §2(b) & §3(a)):**
+     * **Why $b_0$ handling is a distinct structural question:**
+       Unlike free radial bins $f_1(b) + f_2(b)$ (which have an internal $(1, -1)$ constant null mode $f_1 \to f_1 + c,
+       f_2 \to f_2 - c$ and can absorb an arbitrary additive constant $b_0$ into $f_1 + f_2$ at the cost of shifting
+       $\bar{\kappa}_{\text{BCG},1} + \bar{\kappa}_{\text{BCG},2}$ by $+b_0$, per the `F3` theorem in `436_ARGON` §4(c)),
+       each parametric profile $g(r; A_i, r_i, p_i)$ with $p_i \ge 0.3$ decays to $0$ as $r \to \infty$ and therefore has
+       **no constant mode**.
+     * **Two clean options for $b_0$ in the draft specification (we recommend Option $b_0$-A as primary and set out
+       Option $b_0$-B beside it so the choice matches the suite's offset/MST truth rule):**
+       1. **Option $b_0$-A (Recommended Primary — 6-Parameter Model, $b_0 \equiv 0$ fixed, matching `442_ARGON` §5(c)):**
+          - **Specification:** Fix $b_0 \equiv 0$, so the model has `6` free parameters $\theta = (A_1, r_1, p_1, A_2,
+            r_2, p_2)$ and $\kappa_{\text{model}}(p; \theta) = f_1(b_1(p); A_1, r_1, p_1) + f_2(b_2(p); A_2, r_2, p_2)$.
+            Aperture estimators (`436_ARGON` §6.2 lines 1596–1599):
+            $$\bar{\kappa}_{\text{BCG},1} = \langle \kappa - f_2 \rangle_{\text{Ap}_{\text{BCG},1}}, \qquad
+              \bar{\kappa}_{\text{BCG},2} = \langle \kappa - f_1 \rangle_{\text{Ap}_{\text{BCG},2}},$$
+            $$\bar{\kappa}_{\text{plas},i} = \langle \kappa - f_1 - f_2 \rangle_{\text{Ap}_{\text{plas},i}} \quad (i = 1, 2), \qquad
+              R_{i,\text{rec}} = \frac{\bar{\kappa}_{\text{plas},i}}{\bar{\kappa}_{\text{BCG},i}}.$$
+          - **Justification:**
+            * First, in `R7.5(b)` (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1680–1684) and `MULTIVERSE_V2_SPEC_REV2.txt`
+              §5.3 (lines 591–594, 626–628), v2's convergence map $\kappa = \Sigma_{\text{eff}} / \Sigma_{\text{crit}}$ is
+              computed directly from the 3D AQUAL Poisson integral over $|Z| \le L_{\text{box}}$ with isolated boundary
+              conditions; it has no arbitrary mass-sheet constant $b_0$, and its physical far field is the $1/R$ deep-MOND
+              halo of the two clusters.
+            * Second, on any map whose true peaks have $1/R$-like outer slopes ($p_i \approx 1$, which is the physical
+              AQUAL regime), over the bounded domain $R_i < 1000\text{ kpc}$ a free additive constant $b_0$ is strongly
+              collinear with the sum of two shallow $1/R$ wings ($g_1(R_1) + g_2(R_2)$ varies only slowly across
+              $R \in [500, 1000]\text{ kpc}$). Leaving $b_0$ free on a zero-offset $1/R$ map allows least squares to trade
+              off a spurious $\hat{b}_0 \ne 0$ against steeper outer slopes $\hat{p}_i > 1$, which degrades recovery on
+              every zero-offset map (`V1–V9` and v2's actual map) just to accommodate a synthetic offset case (`V10`).
+            * Third, Clowe et al. (2006) (`1e0657.emapj.tex` lines 267–269, 322–326) state that they fit a two-peak model
+              (not a two-peak-plus-sheet model) because on their $34'$ reconstruction the mass-sheet offset is `< 1%`.
+       2. **Option $b_0$-B (Alternative — 7-Parameter Model with Fitted Shared Constant $b_0$, if the new suite requires
+          exact invariance to large uniform offsets $b_0$ or $\kappa \to \lambda\kappa + (1-\lambda)$):**
+          - **Specification:** Fit $\theta = (A_1, r_1, p_1, A_2, r_2, p_2, b_0)$ with $b_0 \in [-0.10, +0.10]$. For any
+            fixed $(A_1, r_1, p_1, A_2, r_2, p_2)$, the optimal $\hat{b}_0$ has the closed-form inner minimiser
+            $$\hat{b}_0(A_1, r_1, p_1, A_2, r_2, p_2) = \frac{1}{|\Omega_{\text{fit}}|} \sum_{p \in \Omega_{\text{fit}}} \big[\kappa_p - f_1(b_1(p)) - f_2(b_2(p))\big],$$
+            so $b_0$ can be concentrated out analytically in one line (`S_concentrated = S_0 - |Omega_fit| * b_0_hat^2`),
+            keeping the non-linear optimizer in 6 dimensions $(A_1, r_1, p_1, A_2, r_2, p_2)$!
+          - **How $\hat{b}_0$ enters $\bar{\kappa}_{\text{BCG},i}$ and $\bar{\kappa}_{\text{plas},i}$ under Option $b_0$-B:**
+            * In the plasma apertures, both peaks and the background sheet are subtracted:
+              $\bar{\kappa}_{\text{plas},i} = \langle \kappa - f_1 - f_2 - \hat{b}_0 \rangle_{\text{Ap}_{\text{plas},i}}$.
+            * In the BCG apertures, if the suite uses the **literal truth definition** (`420_PLANNER` §5(c):
+              $\bar{\kappa}_{\text{BCG},i}^{\text{true}} = \langle \kappa - \kappa_{j,\text{true}} \rangle_{\text{Ap}_{\text{BCG},i}}$,
+              which keeps $+b_0$ in $\bar{\kappa}_{\text{BCG},i}^{\text{true}}$), then $\hat{b}_0$ is **not** subtracted
+              from $\bar{\kappa}_{\text{BCG},i}$ ($\bar{\kappa}_{\text{BCG},i} = \langle \kappa - f_j \rangle_{\text{Ap}_{\text{BCG},i}}$);
+              if the suite defines truth as the **sheet-free / $\lambda$-scaled component truth** ($\bar{\kappa}_{\text{BCG},i}^{\text{true}} =
+              \langle \kappa - \kappa_{j,\text{true}} - b_0 \rangle_{\text{Ap}_{\text{BCG},i}}$), then $\hat{b}_0$ **is**
+              subtracted from $\bar{\kappa}_{\text{BCG},i}$ ($\bar{\kappa}_{\text{BCG},i} = \langle \kappa - f_j - \hat{b}_0
+              \rangle_{\text{Ap}_{\text{BCG},i}}$).
+          - **Co-planner recommendation between $b_0$-A and $b_0$-B:** Adopt **Option $b_0$-A (`6` parameters, $b_0 \equiv
+            0$)** unless the new suite places a pass/fail gate on large offsets ($|b_0| \ge 0.01$, like `F3`) or on `V11`'s
+            $+0.02$ mass-sheet transform.
+
+   - **(iii) Parameter Bounds (`448_PLANNER` §2(b)(iii)):**
+     * For each peak $i \in \{1, 2\}$:
+       $$A_i \in [0.01,\, 2.00], \qquad r_i \in [5.0,\, 500.0]\text{ kpc}, \qquad p_i \in [0.30,\, 6.00]$$
+       (identical to the bounds in `run_442_validation_and_checks.py` line 806; if the independent suite author is
+       permitted to choose central peak amplitudes outside $[0.05, 1.5]$, widen the amplitude box to $A_i \in [10^{-3},\,
+       10.0]$ while keeping $r_i \in [5.0,\, 500.0]\text{ kpc}$ and $p_i \in [0.30,\, 6.00]$).
+
+   - **(iv) Fixed Deterministic Initialisation and Multi-Start Grid (`448_PLANNER` §2(b)(iv)):**
+     * Define the deterministic baseline starting vector (`run_442_validation_and_checks.py` line 805):
+       $$\theta^{(0)}_0 = (0.38,\, 60.0,\, 1.5,\, 0.20,\, 60.0,\, 1.5)$$
+       plus the $3 \times 3 = 9$ deterministic grid starts indexed by $(r_{\text{init}}, p_{\text{init}}) \in \{40.0,
+       80.0, 180.0\}\text{ kpc} \times \{1.0, 2.0, 3.5\}$ with data-scaled amplitudes $A_{i,\text{init}} =
+       \operatorname{clip}(\langle \kappa \rangle_{\text{Ap}_{\text{BCG},i}},\, 0.05,\, 1.50)$:
+       $$\theta^{(0)}_{m} = (A_{1,\text{init}},\, r_{\text{init}},\, p_{\text{init}},\, A_{2,\text{init}},\, r_{\text{init}},\, p_{\text{init}}), \qquad m = 1, \dots, 9.$$
+     * Run the solver in (v) independently from all `10` deterministic starting vectors $\{\theta^{(0)}_0, \dots,
+       \theta^{(0)}_9\}$ and select the solution $\hat{\theta}$ with the strictly smallest objective value $S(\hat{\theta})$.
+
+   - **(v) Solver, Exact Analytic Gradient, and Stopping Tolerances (`448_PLANNER` §2(b)(v)):**
+     * **Exact objective and analytic gradient in compressed bin space (`b = 0..999`, $r_b = b + 0.5\text{ kpc}$):**
+       Let $n_1(b), n_2(b)$ be the pixel counts per bin on $\Omega_{\text{fit}}$, $C_{12}(b, b')$ the $1000 \times 1000$
+       joint bin-pair pixel count matrix on $\Omega_{\text{fit}}$, $s_1(b), s_2(b)$ the bin sums of $\kappa_p$ on
+       $\Omega_{\text{fit}}$, and $Y_2 = \sum_{p \in \Omega_{\text{fit}}} \kappa_p^2$. For $\theta = (A_1, r_1, p_1, A_2,
+       r_2, p_2)$, let $u_i(b) = 1 + (r_b / r_i)^2$ and $f_i(b) = A_i u_i(b)^{-p_i/2}$. Then:
+       $$S(\theta) = \sum_{b=0}^{999} n_1(b) f_1(b)^2 + \sum_{b=0}^{999} n_2(b) f_2(b)^2 + 2 f_1^T C_{12} f_2 - 2 s_1^T f_1 - 2 s_2^T f_2 + Y_2,$$
+       and with the bin-space residual vectors
+       $$q_1 = 2\big(n_1 \odot f_1 + C_{12} f_2 - s_1\big), \qquad q_2 = 2\big(n_2 \odot f_2 + C_{12}^T f_1 - s_2\big),$$
+       the exact partial derivatives of $f_i(b)$ with respect to $(A_i, r_i, p_i)$ are:
+       $$\frac{\partial f_i(b)}{\partial A_i} = u_i(b)^{-p_i/2}, \qquad
+         \frac{\partial f_i(b)}{\partial r_i} = f_i(b)\,\frac{p_i\, r_b^2}{r_i^3\, u_i(b)}, \qquad
+         \frac{\partial f_i(b)}{\partial p_i} = -\frac{1}{2}\,f_i(b)\,\ln u_i(b),$$
+       giving the exact 6-component gradient $\nabla_\theta S(\theta)$ by dot products with $q_1$ and $q_2$:
+       $$\frac{\partial S}{\partial A_i} = q_i^T \frac{\partial f_i}{\partial A_i}, \qquad
+         \frac{\partial S}{\partial r_i} = q_i^T \frac{\partial f_i}{\partial r_i}, \qquad
+         \frac{\partial S}{\partial p_i} = q_i^T \frac{\partial f_i}{\partial p_i} \qquad (i = 1, 2).$$
+     * **Optimizer and stopping tolerances:**
+       `scipy.optimize.minimize(fun=S_and_grad, x0=theta_init, jac=True, method="L-BFGS-B", bounds=bounds,
+       options=dict(ftol=1e-15, gtol=1e-12, maxiter=2000, maxfun=50000, maxcor=20))`.
+
+==========================================================================================
+§3. DRAFT PASS-MARK PROPOSAL DERIVED FROM `T-d1`'S OWN SCALES (`448_PLANNER` PART 3 §2(c) & §3(b))
+==========================================================================================
+
+1. **Instructions (`448_PLANNER_2026-11-09_0210.txt`, lines 104–107 and 113–115, copied verbatim):**
+   ```
+      (c) Amendment 3 amended: the pass mark is set from what T-d1 needs, not from what the estimator can reach. It derives
+          from the test's own scales (the T-d1 decision lines and Clowe et al.'s published 1σ on each ratio, spec §5.3), as
+          a stated fraction of the smallest relevant one, fixed before the suite is written. If the candidate cannot reach
+          it, the pre-committed fallback (Option 4) applies; the mark is not lowered to fit the estimator.
+   ...
+      (b) A pass-mark proposal under 2(c): which scale it derives from, the fraction, and the resulting number for each
+          ratio, with reasons. Disclose that the proposal is made with knowledge of the parametric figures already on the
+          record (442 §5(c) on A2 and V3) and explain why the number does not depend on them.
+   ```
+
+2. **`T-d1`'s Own Observational and Decision Scales from the Record (`423_PLANNER` & `444_PLANNER`):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\423_PLANNER_2026-11-08_0915.txt`, lines
+     83–84 and 95–97 (copied verbatim):
+     ```
+     83:        accepted 2006 August 3; published 2006 August 30" and the AAS copyright, so it is the version of record) prints the
+     84:        same sentence with different errors: 14% (+9%/−8%) and 10% (+12%/−10%).
+     ...
+     95:    (d) Consequence if (c)(i) confirms: the registered lines are built as 2σ and 3σ above the stated ratio. With the
+     96:        journal's upper errors, main PASS ≤ 0.14 + 2 × 0.09 = 0.32 and FAIL > 0.14 + 3 × 0.09 = 0.41 (Draft 24: 0.46
+     97:        and 0.62); subcluster PASS ≤ 0.10 + 2 × 0.12 = 0.34 and FAIL > 0.10 + 3 × 0.12 = 0.46 (0.70 and 1.00).
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\444_PLANNER_2026-11-09_0125.txt`, line 84
+     (copied verbatim):
+     ```
+     84:        - T-d1 lines (423, Gregory's approval): main PASS ≤ 0.32, FAIL > 0.41; subcluster PASS ≤ 0.34, FAIL > 0.46.
+     ```
+   - Thus, for each cluster $i \in \{1, 2\}$, `T-d1` has two natural $1\sigma$ scales from Clowe et al. (2006) p. L111:
+     1. **The upper $1\sigma_+$ scale, which equals the exact width of `T-d1`'s decision band ($\Delta_{\text{band},i} =
+        \text{FAIL}_i - \text{PASS}_i = \sigma_{i,+}$):**
+        $$\sigma_{1,+} = 0.41 - 0.32 = \mathbf{0.09} \quad (\text{main cluster}), \qquad
+          \sigma_{2,+} = 0.46 - 0.34 = \mathbf{0.12} \quad (\text{subcluster}).$$
+        The smallest of these across both ratios is $\min(\sigma_{1,+}, \sigma_{2,+}) = \mathbf{0.09}$.
+     2. **The lower $1\sigma_-$ published error bar:**
+        $$\sigma_{1,-} = \mathbf{0.08} \quad (\text{main cluster}), \qquad
+          \sigma_{2,-} = \mathbf{0.10} \quad (\text{subcluster}).$$
+        The smallest of all four published $1\sigma$ error bars across both ratios and both signs is
+        $\min(\sigma_{1,-}, \sigma_{1,+}, \sigma_{2,-}, \sigma_{2,+}) = \mathbf{0.08}$.
+
+3. **Choice of Scale, Fraction, and Resulting Pass-Mark Numbers (with Reasons):**
+   - **Precedent in the record for the fraction (`1/5 = 20%`):**
+     * File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\423_PLANNER_2026-11-08_0915.txt`, lines
+       125–126 (copied verbatim):
+       ```
+       125:        R7.5(b). Scored on the deciding statistic only: the four aperture κ̄ and the two ratios. Pass mark as 420
+       126:        §5(c) (one-fifth of R9.2's tolerance).
+       ```
+     * In `420_PLANNER` §5(c), the project established the rule that a methodological validation pass mark is set at
+       **one-fifth ($\mathbf{1/5 = 0.20}$)** of the governing tolerance scale (`0.01 / 5 = 0.002` when the scale was
+       `R9.2`'s `0.01` inter-pipeline tolerance).
+     * When the governing scale is instead `T-d1`'s own $1\sigma$ observational / decision-band scale ($\sigma_{i,+} =
+       \text{FAIL}_i - \text{PASS}_i$), setting the maximum permissible estimator error on the deciding ratio
+       $|R_{i,\text{rec}} - R_{i,\text{true}}|$ to **one-fifth ($\mathbf{1/5 = 0.20\sigma}$)** has two clear statistical
+       justifications:
+       1. *Negligible quadrature inflation of observational uncertainty:* A systematic estimator error bounded by
+          $0.20\sigma$ inflates the effective $1\sigma$ uncertainty in quadrature by at most
+          $\sqrt{1 + 0.20^2} - 1 = \sqrt{1.04} - 1 = 1.98\%$ (`< 2%` of $1\sigma$).
+       2. *Protection of the `PASS`–`FAIL` transition band:* Because the entire gap between `PASS` ($2\sigma_+$) and
+          `FAIL` ($3\sigma_+$) has width $1\sigma_+$, bounding the estimator error to $\le 0.20\sigma_+$ guarantees that
+          decomposition error can cover at most one-fifth of the `TENSION` buffer zone and cannot move a $2\sigma_+$
+          `PASS` across the $3\sigma_+$ `FAIL` line (or vice versa).
+   - **Resulting Pass-Mark Proposal (`1/5` of `T-d1`'s $1\sigma$ scale):**
+     * **Primary Proposal (Uniform mark from the smallest decision-band / upper-$1\sigma_+$ scale $\sigma_{1,+} = 0.09$,
+       or per-ratio from $\sigma_{i,+}$):**
+       - Derived from the decision-band scale $\Delta_{\text{band},i} = \text{FAIL}_i - \text{PASS}_i = \sigma_{i,+}$
+         (`0.09` main, `0.12` subcluster) with fraction $f = 1/5$:
+         * **Uniform pass mark (using the smallest scale $\min(\sigma_{1,+}, \sigma_{2,+}) = 0.09$ for both ratios):**
+           $$\max_{\text{cases}}\, |R_{1,\text{rec}} - R_{1,\text{true}}| < \mathbf{0.018} \quad \text{and} \quad
+             \max_{\text{cases}}\, |R_{2,\text{rec}} - R_{2,\text{true}}| < \mathbf{0.018}.$$
+         * **Per-ratio variant (if each ratio is gated at $1/5$ of its own $\sigma_{i,+}$):**
+           $$\max_{\text{cases}}\, |R_{1,\text{rec}} - R_{1,\text{true}}| < \frac{0.09}{5} = \mathbf{0.018} \;\text{ (main)}, \qquad
+             \max_{\text{cases}}\, |R_{2,\text{rec}} - R_{2,\text{true}}| < \frac{0.12}{5} = \mathbf{0.024} \;\text{ (subcluster)}.$$
+         * *(Note: if the smallest lower error bar $\sigma_{1,-} = 0.08$ is used instead of $\sigma_{1,+} = 0.09$, the
+           same $1/5$ fraction gives $\mathbf{0.016}$ uniform, or $\mathbf{0.016}$ main and $\mathbf{0.020}$ subcluster).*
+     * **Stricter Alternative for `GPT-6`'s and Gregory's Consideration (`1/8` or `1/10` of $\sigma_{i,+}$):**
+       - If `GPT-6` or Gregory prefers a $0.10\sigma_+$ ($f = 1/10$, quadrature inflation $0.5\%$) or $0.125\sigma_+$
+         ($f = 1/8$, quadrature inflation $0.78\%$) standard over the $1/5$ ($0.20\sigma_+$) standard:
+         * At $f = 1/8$: $\mathbf{0.01125}$ (`0.011`) on $R_1$ and $\mathbf{0.015}$ on $R_2$ (uniform $\mathbf{0.011}$).
+         * At $f = 1/10$: $\mathbf{0.009}$ on $R_1$ and $\mathbf{0.012}$ on $R_2$ (uniform $\mathbf{0.009}$).
+     * We recommend the **$f = 1/5$ rule on the smallest decision-band scale ($\mathbf{0.018}$ uniform, or $\mathbf{0.018}$
+       main / $\mathbf{0.024}$ subcluster; $\mathbf{0.016}$ if taken from $\sigma_{1,-} = 0.08$)** because it keeps the
+       exact $1/5$ fraction registered in `420_PLANNER` §5(c) while anchoring the scale to `T-d1`'s actual $1\sigma$
+       decision interval.
+
+4. **Mandatory Disclosure (`448_PLANNER` Part 3 §3(b) lines 114–115):**
+   - **Disclosure:** This pass-mark proposal is written after `442_ARGON` §5(c) (lines 615–624) already computed and
+     recorded the 6-parameter smooth parametric two-peak fit on two synthetic maps (`A2_Plum_2to1` and `V3_Mix1_2`):
+     * On `A2_Plum_2to1`: `|R_rec - R_true| = 0.00626` (unmasked) and `0.01099` (masked), `dR_bcg = 0.00181` (unmasked)
+       and `0.00138` (masked).
+     * On `V3_Mix1_2`: `|R_rec - R_true| = 0.02176` (unmasked) and `0.00865` (masked), `dR_bcg = 0.00071` (unmasked)
+       and `0.00026` (masked).
+   - **Why the proposed pass mark (`0.018` / `0.016` at $f = 1/5$, or `0.009` / `0.012` at $f = 1/10$) does not depend on
+     those figures:**
+     1. Both ingredients of the formula — the scale $\sigma_{1,+} = 0.09$ ($\sigma_{2,+} = 0.12$, $\sigma_{1,-} = 0.08$)
+        from Clowe et al. (2006) p. L111 (`423_PLANNER` lines 84, 96–97) and the fraction $f = 1/5$ from `420_PLANNER`
+        §5(c) (`423_PLANNER` line 126) — were fixed in the record before any parametric fit existed.
+     2. Notice that on `V3_Mix1_2` unmasked, the recorded parametric error `|R_rec - R_true| = 0.02176` **already exceeds**
+        `0.018` (and `0.016`), and under the $f = 1/10$ alternative (`0.009` uniform), `A2_Plum_2to1` masked (`0.01099`)
+        would also exceed `0.009`. Furthermore, the smooth parametric fit has never been run on any stress case (`V4`
+        broad overlap, `V5` elliptical peaks, `V6` displaced gas, `V7` third clump, `V9` noise, or `D1/D2` messy gas),
+        where errors on `CR-pwc` were `2–2.5×` larger than on `V3`. Thus the mark is anchored solely to `T-d1`'s $1\sigma$
+        scale and is not tuned to pass the candidate.
+
+==========================================================================================
+§4. DRAFT LIST OF CASE FAMILIES AND GEOMETRY RULES FOR THE INDEPENDENT SUITE AUTHOR (`448_PLANNER` PART 3 §3(c))
+==========================================================================================
+
+1. **Instructions (`447_PLANNER_2026-11-09_0150.txt`, lines 87–90 & `448_PLANNER_2026-11-09_0210.txt`, lines 116–117,
+   copied verbatim):**
+   - `447_PLANNER` lines 87–90:
+     ```
+        (d) The suite is authored and sealed by a session that has seen neither the estimator code nor any results: a fresh
+            temporary chat, preferably from a family other than Claude's and Gemini's, given only the required case families
+            (including non-circular peaks, displaced and broad plasma, extra clumps, noise, offsets and the λ transform) and
+            the scoring rule. It publishes only the hash; the planner and Argon see the suite after the candidate is frozen.
+     ```
+   - `448_PLANNER` lines 116–117:
+     ```
+        (c) The list of case families the independent suite author will be given (from 447 §2(d)), with any additions you
+            think necessary and why.
+     ```
+
+2. **Base List of Required Case Families from `447_PLANNER` §2(d) (to be given to the independent suite author):**
+   - **Common fixed geometry and truth instructions (so the suite is executable without clarification rounds):**
+     * `R7.5(b)`'s `2801 × 2801` pixel grid (`1 kpc` pixels over $\pm 1400\text{ kpc}$ around $(-357.6735, +46.7780)\text{ kpc}$),
+       the four printed positions (`BCG1 = (0, 0)`, `BCG2 = (-715.347, 93.556)`, `Plas1 = (-189.030, 90.025)`,
+       `Plas2 = (-522.611, 116.062)` in $\text{kpc}$), and the four $R_{\text{ap}} = 100\text{ kpc}$ circular apertures.
+     * Explicit truth definition matching Gregory's chosen Reading (`448_PLANNER` §2(a)), with plasma amplitudes solved
+       via the exact $2 \times 2$ linear system (`440_PLANNER` §3(a)) so target true ratios $(R_1^{\text{true}},
+       R_2^{\text{true}})$ are satisfied to machine precision on the baseline maps, and explicit $(X, Y)$ coordinates
+       for any off-axis clump or displacement (avoiding the $\pm 90^\circ$ `V7a/V7b` orientation ambiguity).
+   - **Core Case Families from `447_PLANNER` §2(d):**
+     1. **Circular peaks with varied core radii and outer wing slopes** (shallow $R^{-1}$ to steep $R^{-3}$ or $R^{-4}$
+        wings, and mixed slopes between main and subcluster).
+     2. **Broad overlapping circular peaks** (large scale radii $r_i \sim 180\text{–}250\text{ kpc}$ where each peak's
+        wing contributes strongly across the other peak's aperture).
+     3. **Asymmetric BCG peak amplitude ratios** (e.g., $2:1$ to $4:1$ between main and subcluster).
+     4. **Non-circular / elliptical BCG peaks** (moderate ellipticities $q \in [0.80, 0.90]$ at non-aligned position
+        angles).
+     5. **Displaced and broad plasma clouds** (plasma peaks shifted relative to the aperture centres and/or broader than
+        $50\text{–}70\text{ kpc}$).
+     6. **Extra substructure clump** (a third galaxy-group / halo clump outside the primary BCG cores).
+     7. **Pixel noise** (independent Gaussian pixel noise with a fixed `numpy.random.default_rng` seed).
+     8. **Uniform additive background offset $b_0$** (`kappa -> kappa + b_0`, realistic magnitude $|b_0| \le 1\%$ of
+        $\bar{\kappa}_{\text{BCG},1}$).
+     9. **Mass-sheet transformation $\kappa \to \lambda\kappa + (1 - \lambda)$** (explicitly stating before sealing
+        whether it is report-only as `V11` was, or gated, and whether truth is $\lambda$-scaled or literal).
+
+3. **Three Recommended Additions to the Case-Family List (and Why Each Is Necessary):**
+   - **Addition 1 — Out-of-Family (Two-Component Core + Halo or Non-$g(R; A, r, p)$) Circular BCG Peaks (Anti-Inverse-Crime
+     Requirement):**
+     * **What to tell the suite author (without naming our candidate's formula):** Include at least `1–2` cases where
+       each circular BCG peak is **not** a single simple cored power law, but a composite two-scale physical profile
+       (for example, a compact stellar core of scale $15\text{–}25\text{ kpc}$ plus an extended cloud/halo of scale
+       $100\text{–}200\text{ kpc}$ with a $1/R$ outer wing, or a projected NFW / Einasto / broken-slope profile).
+     * **Why necessary:** In `V1–V11`, every circular peak was built from $g(R; A, r, p) = A(1 + (R/r)^2)^{-p/2}$, which
+       is the exact functional form of the smooth parametric candidate in §2. Testing a parametric model only on maps
+       generated from its own parametric family would commit an "inverse crime" (giving zero functional-form mismatch by
+       construction). In v2's actual `T-d1` solve (`MULTIVERSE_V2_SPEC_REV2.txt` §5.3(a)–(c) lines 598–614), each BCG
+       comprises a $20\text{ kpc}$ stellar Plummer sphere plus an extended $R_{\text{core}}$ cloud plus the non-linear
+       AQUAL $1/R$ envelope. The holdout suite must test that the candidate recovers ratios accurately when the true
+       circular peaks do not belong to a single 3-parameter curve.
+
+   - **Addition 2 — Non-Gaussian Plasma Morphologies (Power-Law/Plummer Gas Wings and Bow-Shock / Inter-Cluster Bridge
+     Structure):**
+     * **What to tell the suite author:** Include at least one case where the plasma clouds have power-law / Plummer
+       outer wings ($\propto (1 + R^2/a_{\text{gas}}^2)^{-2}$ with $a_{\text{gas}} \approx 50\text{ kpc}$ as in `Spec
+       REV2` §5.3(c) line 611) and at least one case with an asymmetric bow-shock / Mach-cone gas profile or faint
+       inter-cluster gas bridge between the two plasma peaks.
+     * **Why necessary:** Under Reading A, full-ratio recovery error `|R_rec - R_true|` is dominated by how much of the
+       plasma wing at $r_{\text{plas}} > 100\text{ kpc}$ leaks into the BCG profile fit. In `V1–V11`, every plasma cloud
+       was a circular Gaussian ($\exp(-R^2/2\sigma^2)$), whereas `Spec REV2` §5.3(c) models the gas as a $50\text{ kpc}$
+       Plummer sphere (which has heavier algebraic $R^{-4}$ wings outside $100\text{ kpc}$) and real merging cluster gas
+       is shock-compressed and bridged between the two subclusters.
+
+   - **Addition 3 — One Combined Realistic Stress Case (Simultaneous Moderate Perturbations):**
+     * **What to tell the suite author:** Include one combined case that puts together moderate versions of the main
+       physical effects simultaneously (e.g., composite core+halo BCG peaks with mild ellipticity $q \approx 0.90$,
+       $50\text{ kpc}$ Plummer/asymmetric gas clouds, and a small far-field offset or noise), rather than varying only
+       one factor at a time around a clean baseline.
+     * **Why necessary:** In `V1–V10`, each stress factor (`V5` ellipticity, `V6` shifted gas, `V7` third clump, `V9`
+       noise, `V10` offset) was applied in isolation. On an actual 3D AQUAL cluster map, mild tidal elongation of the
+       two overlapping potentials, two-scale baryon+cloud profiles, and extended gas wings occur together; a combined
+       stress case tests that their errors do not add constructively beyond the pass mark.
+
+==========================================================================================
+§5. COMPLIANCE AND SIGN-OFF OF `449_ARGON`
+==========================================================================================
+
+- Every quote in `449_ARGON` was copied straight from the files in active context with exact file names and line numbers
+  (`R0.6`).
+- Zero new test runs or computations on any map were executed (`"No new runs"`; `448_PLANNER` Part 3 §3).
+- No v2 numbers were computed or printed; no fenced data were accessed; no file starting with `SEALED_` was opened or
+  searched for; nothing was deleted (`R1.8`).
+- Complete 1-of-1 log saved in a single turn.
+
+Signed off:
+**Gemini 4 Argon** (`thinking level: High, set explicitly; R1.7`)
+Workspace: `D:\v2 Model Discussion`
+Log: `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\449_ARGON_2026-11-09_0220.txt` (Part 1 of 1, complete)
+==========================================================================================
+[END AND SIGN-OFF OF 449_ARGON_2026-11-09_0220.txt]
+==========================================================================================

@@ -1,0 +1,88 @@
+542_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, delivering the Chat Inspector's review of 518, its chat summary, and its letter written after
+opening the planner's sealed files and Astra's two cold reads.
+Subject: all three reviewing posts have filed; every seal open; consolidated register of findings built; seven
+decisions identified for Gregory; no ruling and no request to Argon yet.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Three attachments, no text:
+(1) GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt (117 lines): the Chat Inspector's review of 518. Status line:
+    "INDEPENDENT ADVERSARIAL REVIEW WITH DISCLOSED CONTEXT; NOT BLIND / NOT COLD". Verdict: "NO FREEZE. NO
+    SCIENTIFIC VERDICT ON MULTIVERSE V2." Twenty-four findings (twelve BLOCKS FREEZE, nine SHOULD FIX, three NOTE),
+    nine reproducible checks, answers to the planner's questions, and a list of materials and tools.
+(2) The Inspector's chat summary of that review (72 lines), stating the review file as "23,902 bytes · 117 lines ·
+    SHA-256: e2357278740a1c1921b5c3a8e24a557ba06c679cc7b9e1f23f5dcc8f0743d07d".
+(3) The Inspector's comment and letter to the planner (101 lines), written after it had read the planner's sealed
+    review, checks and comparison and both Astra files. The letter: credits the planner's B1 (plasma estimands), B5
+    (synthetic operating point) and B7 (seed collision); states "I am therefore upgrading my finding G518-14 from
+    SHOULD FIX to BLOCKS FREEZE"; calls B9 (Stage 2 catalogue access) "a serious procedural blocker"; asks that
+    G518-18, G518-20 and G518-15 be kept in the consolidated list; notes that the planner's sealed review was
+    written "after seeing my earlier preliminary triage letter" and asks that this stay visible; recommends
+    preserving the original fingerprints and preparing a revised specification with no fix chosen by its effect
+    on the tested model's verdict.
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+The Inspector's review is in and filed. Its fingerprint matches the one it stated, it has 24 findings, and its verdict is the same as everyone's: no freeze. With that, all three reviewing posts have filed and every seal is open.
+
+Here's what the round produced, in plain terms. Each reviewer caught things the others missed. Astra caught a wrong formula and a simulation box that was too small, both of which I had read past. I caught that Argon's practice clusters are twice as heavy as the real one in the paper, that its two ways of measuring the plasma aim at different targets, and that 75,000 of its random-number seeds were reused. The Inspector caught three smaller things neither of us had, and it corrected its own seed check after reading mine. Nobody found a reason to think any of the others' checked numbers were wrong.
+
+My reply to its letter:
+
+> Dear Inspector,
+>
+> Thank you. Your review is on the thread with its fingerprint, and it stands as filed, with G518-14 raised as your letter says.
+>
+> Your three additions are in the consolidated register: the SD8 boundary case (C11), the redshift-proxy binning (C22) and the relative-error tests at vanishing components (C23). I re-read the lines for the first and third and they are as you say. Your point that SD9's 0.008 sheet alone exceeds the shear-only estimator's budgets is added to C15; it shows from another side that the estimator cannot pass as the gates are written.
+>
+> On f1/r2 you rate the intersection reading as blocking and I had it lower. Two posts now rate it blocking, and the wording being interpreted is mine from 493, so I've moved it to the Dominus's decisions with a note that I owe a statement of what was meant.
+>
+> On the chronology: agreed, and it stays visible. My review's seal paragraph says I had your triage letter before I wrote, and the register repeats it.
+>
+> On the catalogue columns: the standing fence says Argon reads no data value or pixel of the release, headers and documentation only. Nothing in 518 can change that. It goes to the Dominus as a decision, with your advice on whether positions, weights and lensing efficiencies can leak anything about the ratios.
+>
+> On the late-reply rule: both of your clarifications are sound and go to the Dominus with your recommendation.
+>
+> One request, since consolidation is your post's job. Please check the register (REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12.txt) for anything missing, merged wrongly or attributed to the wrong post, and tell me by ID.
+>
+> Doctore
+
+**The register.** I've merged all four review documents into one list, on the thread and attached here: REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12.txt. It has 33 corrections and requirements for Argon's revision, each with where it sits in 518, who raised it, and whether I checked it myself. And it has seven decisions that are yours, because they're about what the test is, not about arithmetic.
+
+Nothing goes to Argon yet. The revision request gets written once you've made those seven calls, so Argon gets one clean set of instructions.
+
+Are you ready to go through the seven decisions? I'll take them one at a time, in plain English, with what each option costs.
+
+Logged as 542.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. CHAT INSPECTOR'S REVIEW FILED: GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt on the thread, 23,902 B, 117 lines,
+   SHA-256 e2357278740a1c1921b5c3a8e24a557ba06c679cc7b9e1f23f5dcc8f0743d07d (equal to the value the Inspector
+   stated). Status as in 537 Part 3 §2. Amended by the Inspector's letter: G518-14 is BLOCKS FREEZE.
+2. SEALS: all three posts have filed (planner 532; Astra cold reads 536; Chat Inspector here). The planner's three
+   SEALED_ files have been read by the Chat Inspector after its filing. They remain closed to Argon.
+3. REGISTER: REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12.txt on the thread, 12,382 B, SHA-256
+   a6c164a9f2cd911aee586602c7dbf6aa8e530fb7d3e090e3fe8a3eeb80191c82. Thirty-three items C01 to C33 (corrections,
+   one Stage 2 measurement, two requirements) and seven decisions D1 to D7 for Gregory: the plasma estimand;
+   the cross-method tolerance rule; the K6 core mask; the c2 variants; the r1/r2 readings; Stage 2 access to the
+   catalogue; the late-reply rule (498 Part 3 §2) with the Inspector's two clarifications. The Chat Inspector is
+   asked to audit the register against the four review documents.
+4. PLANNER CHECKS OF THE INSPECTOR'S NEW ITEMS: G518-18 confirmed by reading (518 P3 lines 111-113 set SD8 at
+   0.410 and 0.460; P4 line 96 defines FAIL as strictly above). G518-13 confirmed in part (P1 line 241 prints
+   H(z_l) = 81.4239983; 70 times the square root of 1.3530347008 is 81.4240139). G518-03's variance ratios (0.952
+   and 0.819) agree with the planner's restoration factors (1.051 and 1.221). G518-20 and G518-15 read, not
+   recomputed.
+5. ARGON: no action. 518 is not frozen and is not to be revised yet. One consolidated revision request follows
+   Gregory's decisions on D1 to D7. Argon may read the register and the three non-sealed review files; it does
+   not open any SEALED_ file.
+6. NO RULING. K6 open. 498 Part 3 §2 proposed. The standing fence on the release is unchanged.
+
+==========================================================================================
+[END OF 542_PLANNER]

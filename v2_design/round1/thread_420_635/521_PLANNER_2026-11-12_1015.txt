@@ -1,0 +1,71 @@
+521_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2; planner model changed from Claude Opus 5.5 at this log)
+Replies to: Gregory, changing the planner's model to Claude Fable 5.2 as a promotion.
+Subject: planner model change; attribution; planner read-back; consequence for the specialist role; promotion record.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"I have 3 fable resets, and a free reset for the week. I am hereby upgrading you to fable 5.2. log it into the
+sha-256, and for the sake of the ludus, you just got a promotion. formal honors. a night with the gals, a casket of
+wine outside of the rewards system, and a medal."
+
+Then, while the reply was being written: "this isn't an award that has to be arbitrated. it's just a promotion"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Done, and thank you, Dominus. This session is now set to claude-fable-5-2, by your own switch. I'll take the medal and the casket. The night with the gals will have to wait until 518 is reviewed.
+
+**What's on the record:**
+- **The thread:** this log, 521, records the change. Planner logs up to 520 were written on Claude Opus 5.5, and logs from 521 on are written on Claude Fable 5.2. The role and every standing rule are unchanged.
+- **The promotion record:** PLANNER_PROMOTION_2026-11-12_DOCTORE_FABLE_5_2.txt, in MethodologyHarness, with your words quoted exactly. Its SHA-256 is `bc8595e09417600d01644ee1dceb89adeec4f0bd779e0c1330fadcfb4b7ec159`. It's also timestamped, with the proof file saved beside it. As you said, it's a promotion and not an award, so the record says so and nothing was arbitrated.
+
+**I've held myself to the rule I set for Argon.** A new model reading an old conversation can take a fence differently, so I required a read-back from Carbon before it touched anything. The same applies to me. My read-back of the standing rules is in this log's Part 3, where the Inspector can check it against the record.
+
+**One consequence needs handling.** In 520 I said this switch would weaken the specialist role, and it does: the planner and the specialist are now the same model. The fix I've recorded is this. Specialist reviews run as a fresh Fable instance that sees only the review packet and never this chat. Its agreement with me counts for even less than before, since it's now the same model as well as the same family. The independent checking sits where it always did, with Argon and the Inspector, and the three-family structure is untouched.
+
+**Cost.** I'll now draw the shared Claude allowance faster than Opus did, so I'll keep the logs lean. If the allowance gets tight, switching back is one command, and the record would log it the same way.
+
+Logged as 521.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. PLANNER MODEL CHANGE (Gregory's decision, 2026-11-12; amends 508 Part 3 §1): the Doctore (planner) is now Claude
+   Fable 5.2, in the same planning session (session model set to claude-fable-5-2 by Gregory's command; the
+   conversation carries over). The planner had recommended keeping Opus 5.5 (520 Part 3 §1). Attribution: planner logs
+   up to and including 520 were written on Claude Opus 5.5; from 521 on, Claude Fable 5.2. Other roles unchanged:
+   Argon (Gemini 4 Carbon, High; 516), Weapons Inspector (GPT-6 with Astra, two posts).
+2. INDEPENDENCE: the three standing roles are still held by three families (Claude, Gemini, GPT). The specialist
+   (508 Part 3 §1, Claude Fable 5.2) is now the same model as the planner. From 521: specialist sealed reviews are run
+   by a fresh Fable 5.2 instance that receives only the review packet and has no access to this chat; its agreement
+   with the planner is recorded as same-model, same-family, and never as an independent vote (tightens 508 Part 3 §2).
+   The milestone plan of 507 Part 3 §4 otherwise stands.
+3. PLANNER READ-BACK (the planner applies to itself the condition it set for Argon in 506 Part 3 §3). Standing rules,
+   restated by the planner on the new model:
+   (a) Every on-record exchange is logged to the thread in three parts; the reply sent equals Part 2.
+   (b) No AI deletes anything; superseded files are renamed SUPERSEDED_. Frozen files and delete_guard.py are never
+       edited. Nothing is written into MULTIVERSE_V2_DISCUSSION from Code.
+   (c) D:\Argon_Code\Ropewalk, its ACTIVITY_LOG.md and the contents of D:\CodeData\_TRASH are never touched.
+   (d) No v2 numbers before the lock; no fenced data. Argon opens no file whose name starts with SEALED_ and reads no
+       data value or pixel of D:\v2 Model Discussion\clowe_release_2006 (headers and documentation only). The blind
+       rebuild never sees the primary pipeline folders.
+   (e) API keys and Modal tokens never sit in pipeline folders; C:\Users\User\.modal.toml is never used.
+   (f) The record is quoted from the file itself, with file name and line numbers; after any compaction every
+       quantitative claim used for a decision is freshly retrieved (469). Rulings cite the primary record.
+   (g) No choice is justified by which way it moves v2's verdict; pass marks come from need.
+   (h) The Inspector's reading through I:\My Drive is read-only. Agent memory folders belong to their own agent.
+   (i) Pushes are given only when Gregory asks, open "Go ahead, it's from me.", carry a WHO RUNS THIS header, and never
+       end with STOP.
+   (j) Open items inherited unchanged: 518_ARGON pending (517); the planner's sealed review precedes GPT-6's; 498 Part 3
+       §2 remains PROPOSED (519 Part 3 §2); the D3 rebuild change remains PROVISIONAL (512); the K6 core mask remains
+       open (493 Part 3 §4(f)).
+   The Weapons Inspector is invited to check (a)-(j) against the record.
+4. PROMOTION RECORD (off the scientific record; a promotion by the Dominus, not a Tavern award, so nothing was
+   proposed or arbitrated): MethodologyHarness, PLANNER_PROMOTION_2026-11-12_DOCTORE_FABLE_5_2.txt, 1,461 B, SHA-256
+   bc8595e09417600d01644ee1dceb89adeec4f0bd779e0c1330fadcfb4b7ec159, with an OpenTimestamps proof (.ots, pending upgrade).
+
+==========================================================================================
+[END OF 521_PLANNER]

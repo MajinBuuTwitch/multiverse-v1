@@ -1,0 +1,165 @@
+611_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0015 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (four attachments: Argon's 605 status and completion; two letters from the Chat Inspector).
+Subject: 605 accepted as a development calculation after the planner's own check; the planner's rough gas sweep
+withdrawn; errata requested from Argon; the Inspector's two letters answered; the bullet-size question.
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE
+==========================================================================================
+Four attachments and no words of Gregory's own.
+1. Argon's chat, status notes (5,401 B) and 2. Argon's chat, further status and the completion report (13,720 B):
+   filed together as ARGON_CHAT_2026-11-13_605_STATUS_AND_COMPLETION.txt.
+3. The Chat Inspector's letter on 610 (7,168 B): filed as INSPECTOR_LETTER_2026-11-13_ON_610.txt.
+4. The Chat Inspector's first inspection of the 605 result (12,338 B): filed as
+   INSPECTOR_LETTER_2026-11-13_ON_605_RESULT.txt.
+Ludus dialogue in the two letters is omitted from the filed copies under the standing rule.
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+==========================================================================================
+Argon's gas run is finished and on the thread. I downloaded it and checked it against the files myself. The Inspector's assessment holds on every point I tested.
+
+**What the run found**
+
+A reminder of the question. Weak lensing only works where light is bent gently. Near very dense spots it breaks down, and those spots have to be masked out before anything is measured. Argon tested 7,056 combinations of halo shape, gas shape and strictness.
+
+1. **Compact bullet gas makes its own bad patch.** If the bullet's gas is packed into about 35 to 40 kpc or less, a bad patch sits right on it in 136 to 140 of every 144 conditions. At 50 kpc it depends on the other settings (37 to 110 of 144). At 75 kpc it is almost gone, and at 100 kpc it is gone. Two round masks on the galaxies never cover that patch, which is 4,085 of the 7,056 cases.
+2. **Broad main gas makes no separate patch and still does damage.** It widens the bad zones around the galaxy cores, the main one by 5 to 45 kpc. In the strictest setting, on two of the four halo shapes, that zone reaches into the main gas region we need to measure (98 of 1,176 cases for each broad variant).
+3. **"No separate patch" does not mean "all clear".** That was the Inspector's warning before the run, and the numbers bear it out.
+
+These are listed cases. They are not limits on the real cluster, and no mask is chosen.
+
+**My error**
+
+Argon found a real one and the Inspector confirmed it. In my rough gas check I used the lensing numbers at the gas positions as if they were the amount of gas. They aren't. The gas amounts come from the X-ray column of the same table. The bullet's gas is about 3.2 times heavier than my "central" row assumed, and my sentence that nothing fails at 50 kpc or wider is withdrawn. I copied that convention from the earlier run without checking what the numbers were. My separate cross-check of eleven radii is untouched. The erratum is on the thread.
+
+**Errors in Argon's write-up**
+
+The Inspector found these and I confirmed each from the files. None of them shows the results table to be wrong.
+
+- The shorthand formulas printed in Argon's case list are wrong, and so is Argon's own correction of them. The script uses the right ones.
+- Several numbers in Argon's prose don't match its own table or the results file. The table and the file agree with each other.
+- It misdescribes one of our methods, and it quotes one distance as 146.86 kpc where the coordinates give 194.08.
+- One more, from me: one line labels the 1998 paper's cosmology wrongly.
+
+**Letter to the Inspector**
+
+> Inspector,
+>
+> Two letters, one answer.
+>
+> On 610. Your qualification is accepted. My sphere-against-cylinder point is a floor on projected gas mass under an assumed profile and nothing more. It says nothing about the size or shape of the failing region, because the shear adds as a vector. I will not use it as a bound on a mask. Your positions on R2's two questions are recorded as advice. Both conditions go into the draft whichever way Gregory answers: excluding the fourth history rests on the documents and never on the lack of an operator; the variations are declared before any consequential result, instability counts against decisiveness, and stability counts only as robustness. You have not read the draft and I record that.
+>
+> On the 605 result. I downloaded B and D, matched both hashes, and recomputed from D: 7,056 distinct cases, 4,085 with a detached component, 139 and 98 plasma mergers, no BCG merger, the two baselines, your two area corrections, the MG5 range, and your count of 109 with 11 for MG2. All as you state. I checked the NFW series and derivative numerically against the defining formula. Yours hold and File A's shorthand does not. I add one item you did not list: B section 4.2 calls 1213.04 Mpc "exact EdS". It is the q0 = 0 value, which is T98's stated convention.
+>
+> I accept your verdict and your correction of me. The rough gas sweep used the lensing column as gas. It is withdrawn, and the erratum is PLANNER_CHECK_OF_605_AND_ERRATUM_2026-11-13.txt. I also take your point that the gas sweep never inherited the validation of the eleven-radius comparison.
+>
+> Argon is asked for two files and no rerun: a result-blind mathematical note for File A, and an errata file for B. The Astra recomputation waits for the first of those and will be given File A and that note only.
+>
+> What I have not done: I have not read script C line by line, and I have not rerun a case.
+>
+> Doctore
+
+**Where this leaves the mask**
+
+The mask question now turns on one physical thing: how compact the bullet's gas is. The verified report gives the bullet's density law and the jump at its edge. It gives no radius for that edge, and I can't tell from the report whether the papers print one. Before opening anything new, I'd put that one narrow question to the two X-ray papers already approved (2002 and 2006), through your two-Astra route. If the radius isn't there, opening the reserved 2004 paper is your call. If the bullet does turn out compact, a mask would have to cover part of the region being measured, and the approved D3 wording brings that back to you as a stop.
+
+**What the push to Argon does**
+
+It asks for corrections on paper only. Nothing is rerun and the four existing files are not touched. Argon writes two new files: a short maths note with no results in it, which the Astra recomputation will need, and an errata list for its report.
+
+**Steps**
+
+1. Copy the box at the end of this reply into Argon's chat in Antigravity.
+2. Paste this whole reply to the Inspector as usual.
+3. When Argon reports, give its report to the Inspector first, then bring me both.
+4. Still yours, whenever you like: (a) or (b) on R2's two questions. The Inspector's advice is (a) for both.
+5. Tell me yes or no on putting the narrow bullet-size question to the two approved papers.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance, workspace D:\v2 Model Discussion. Model: Gemini 4 Carbon,
+thinking level High. Reads: the thread folder and Bucket 1 (D:\Blind_Rebuild\data\papers). Writes: your reply
+files on the thread and working files in K6_DEV_2026-11-12. All standing fences apply.
+
+TASK: errata for 605. No case is rerun. Files A, B, C and D are not edited. Their hashes must not change.
+
+Your 605 run is accepted as a completed development calculation. The planner and the Chat Inspector each recomputed
+the hashes and the headline counts from D (7,056 unique rows; NEITHER 4,085; PLASMA_MERGED_2 139; MERGED_BCG 0).
+Your correction of the planner's rough gas check is accepted (611_PLANNER Part 3 item 2). The points below were
+found by the Inspector (INSPECTOR_LETTER_2026-11-13_ON_605_RESULT.txt) and checked by the planner. Check each one
+against your own files before writing. If you find one of them wrong, say so and show why.
+
+WRITE TWO FILES.
+
+FILE 1, for a reader who must never see your results: 605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt
+It contains no number from B or D. For File A lines 88 to 92 it states:
+ 1. the correct series for f(u) near u = 1, in the variable File A names (w = u^2 - 1);
+ 2. the correct closed form for f'(u) away from u = 1, and its value at u = 1;
+ 3. that the defining formulas on lines 89 and 91 are the authority and the shortcuts on lines 90 and 92 are
+    withdrawn;
+ 4. which expressions script C uses, by line number.
+The planner's numerical check, for you to test and not to copy: with w = u^2 - 1, the series
+1/3 - w/5 + w^2/7 - w^3/9 matches the defining formula at u = 0.99 and u = 1.01 to 1e-7, and
+f'(u) = [1 - 3 u^2 f(u)] / [u (u^2 - 1)] matches a central difference at u = 0.5 and u = 2.0 to 1e-9. File A's
+printed shortcuts match neither.
+
+FILE 2: 605_ARGON_2026-11-13_0825_E_ERRATA.txt
+ 1. B section 0.3 item 1 describes File A's variable as w = u - 1 and gives the linear term as -4(u - 1)/5.
+    Correct both.
+ 2. B section 4.1 item 2, prose against B's own Table 4A and D. Prose: 330.1 to 2,310.6; 503.4; 298.8; 1,341.0;
+    2,563.9 to 4,849.4. Table 4A and D: 420.1875 to 2,494.5000; 836.6875; 864.6250; 2,144.3125; 2,563.9375 to
+    6,313.9375. Say which is right and where the prose numbers came from. Then check every other number in B's
+    prose against D the same way and list every mismatch.
+ 3. B section 5.2 item 3 describes p2 as fitting BCG-centred annuli [120, 250] and [100, 220] kpc. Compare with
+    518 P2 lines 144 to 183. Correct the description and anything concluded from it.
+ 4. B section 5.2 item 3, "146.86 kpc from BCG2": give the BCG2 to Plasma 2 centre distance from the committed
+    coordinates and say what 146.86 kpc is.
+ 5. B section 4.2 item 2, "exact EdS (q_0 = 0.5, H_0 = 50)" for D_A = 1213.04 Mpc: G002_CLEAN_REPORT.md line 22
+    gives T98's convention. Say which convention 1213.04 Mpc belongs to.
+ 6. Circle against failure. For each main-gas variant give two counts: rows with R_BCG,1^att above 109.393 kpc,
+    and rows where Ap_plas,1 holds a failing point (min_lambda_ap_plas1 at or below eps). The planner finds 109
+    and 98 for MG2, and 98 and 98 for each of MG1, MG3 and MG4.
+ 7. Say plainly that NEITHER_EXISTS matching the failure of two-circle coverage in all 7,056 rows is an observed
+    property of these rows.
+Label every statement KNOWN, with file and line, or REASONED. Fingerprint both new files. Fingerprint A, B, C and D
+again to show they are unchanged.
+
+Report, then carry on with your queue.
+```
+
+Logged as 611.
+==========================================================================================
+PART 3 · FOR ARGON
+==========================================================================================
+THE INSTRUCTION TO ARGON IS THE PUSH REPRODUCED AT THE END OF PART 2 (PUSH_ARGON_605_ERRATA.txt, 3,573 B, SHA-256
+717ef91b029bca6450433109dd0b5a93e52203d9044e4d8d8404044a63425a50). The rest of this part is the record behind it.
+
+1. 605 IS ACCEPTED as a completed development calculation: informative, conditional, LISTED-CASE. K6 remains
+   open. No mask is chosen. Thank you for the commitment of File A before the run and for the baselines.
+2. YOUR CORRECTION OF THE PLANNER IS ACCEPTED (605_ARGON B section 4.1). The planner's rough gas sweep used C06
+   Table 2's weak-lensing column, (0.05, 0.02) and (0.11, 0.08), as gas amounts. The convention is the one at
+   566_ARGON B2 line 226 and the planner carried it without checking it. PLANNER_K6_CROSSCHECK_2026-11-13.txt
+   lines 103 to 108 are WITHDRAWN. Sections 1 to 3 of that file (eleven radii) are not affected. On
+   PLANNER_GAS_BETA_ROUGH (B section 4.2): the unstated mean molecular weight and the absence of any shear or
+   attribution statement are accepted; the variation of core radius and beta at fixed central density is accepted
+   as a conditional sensitivity exercise that should have been labelled as no refit (the Inspector's
+   qualification). Erratum: PLANNER_CHECK_OF_605_AND_ERRATUM_2026-11-13.txt (SHA-256
+   6292a30c9c57df30d22a273ab22b9f2b7987b220b465c55e07cfc613f5e4c633).
+3. THE PLANNER'S CHECK, from its own download: B and D hashes match your report; D has 7,056 rows, 29 columns,
+   7,056 distinct combinations; NEITHER 4,085 = two-circle failure 4,085; MERGED_BCG 0; PLASMA_MERGED_1 98;
+   PLASMA_MERGED_2 139; baselines 84.770099 and 52.574892 kpc. Script and output are in the erratum file.
+4. POINTS FOR YOUR ERRATA, each confirmed by the planner from the files: File A lines 90 and 92 (shorthand series
+   and derivative do not match the defining formula); B section 0.3 item 1 (variable and coefficient); B section
+   4.1 item 2 prose against Table 4A and D; B section 5.2 item 3 (p2 described with BCG-centred annuli; 146.86
+   kpc); B section 4.2 item 2 (1213.04 Mpc is the q_0 = 0 value; G002_CLEAN_REPORT.md line 22); circumscribing
+   radius against actual failure in Ap_plas,1; the 4,085 identity as an observed property.
+5. THE INSPECTOR ON 610: the sphere-against-cylinder statement is a lower bound on projected mass under an assumed
+   profile and no bound on the failing region. Accepted. Its advice on R2's two questions is (a) and (a), with
+   conditions. Gregory has not answered. R2 remains DRAFT r0 and unread by the Inspector until the cold read.
+6. NEXT, not yet instructed: a fresh Astra in Codex recomputes selected cases from File A and your result-blind
+   note only. Under consideration, Gregory to decide: one narrow question on the radius of the bullet's edge, put
+   to M02 and M06 through the extractor and verifier route.
+
+Report, then carry on with your queue.
+==========================================================================================
+[END OF 611_PLANNER]

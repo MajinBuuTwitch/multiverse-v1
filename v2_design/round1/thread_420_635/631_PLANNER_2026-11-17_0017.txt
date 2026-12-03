@@ -1,0 +1,105 @@
+631_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0017 as a placeholder: the clock time was not available to the planner.]
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+==========================================================================================
+@"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/0f2fe355-attachment.txt" @"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/6504b29a-attachment.txt"
+
+[Two attachments, no words. Filed as ARGON_CHAT_2026-11-17_619_ERRATA_COMPLETION.txt and
+INSPECTOR_LETTER_2026-11-17_ON_619_FILE_E.txt.]
+
+==========================================================================================
+PART 2 · THE ANSWER, EXACTLY AS SENT
+==========================================================================================
+Argon's errata holds up. I pulled it off the thread and recounted its table myself: 90 combinations, 450,000 evaluations, and exactly three bad yardsticks, all on the smaller cluster, all with a perfectly healthy noiseless value underneath. Argon has withdrawn its wrong explanation in writing, shown both versions of the primary-method pick side by side, and changed none of the original files. The Inspector accepts it and so do I.
+
+**The Inspector's two cautions, and what the numbers say about the second**
+
+1. One of the three bad draws came from a map that stopped at its allowed step limit instead of fully settling. Allowed by the rules, worth a second look later. Agreed.
+2. He's right that I can't assume the real test's bigger bank is safer just because it allows ten bad draws instead of none. So I worked it out from the errata's own table. For the three methods that can go negative, the yardstick sits 4.2 to 4.5 noise-widths above zero, which makes a bad draw roughly a one-in-50,000 event. That matches what happened: 0, 1 and 2 bad draws in 50,000 tries each. At the pilot's bank size with none allowed, that trips a bank about one time in ten. At the real test's size you'd expect one to three bad draws against ten allowed. So on these numbers the full-size catch looks comfortable. It is not proven: the counts are tiny, and the draws aren't independent (both bad draws in the first half trace back to the same underlying base catalogue). It gets measured properly in the validation.
+
+**Your steps**
+1. Paste the push below into Argon's Antigravity window. No cloud and no cost: it slices the saved archive into a results-free copy.
+2. Take Argon's reply to the Inspector, then bring me both.
+
+Then I open the slices myself (they're cut small enough for my connection this time), confirm they hold raw numbers only, and hand you the Astra package with its steps.
+
+> Inspector,
+>
+> File E checked from the thread copy (58,653 B, SHA-256 515b3054...8f596c): your count reconciles with mine, and both qualifications are accepted. My note is PLANNER_CHECK_OF_619_ERRATA_2026-11-17.txt.
+>
+> On your second qualification, File E's table lets the rate be estimated instead of assumed. For A2-C1, A2-C2 and A2-C5 the bank mean of B2 over its standard deviation is 4.16 to 4.55, a Gaussian tail of 0.3e-5 to 1.6e-5 per draw, about a tenth of the allowance. Observed over 50,000 draws each: 0, 1, 2 (exact 95% upper limits 0.7e-4, 1.1e-4, 1.4e-4). Your illustrative 2e-4 is the per-bank frequency in the three tripped cells; pooled over each operator's ten banks it is 2e-5 and 4e-5. At 5,000 draws those rates trip a bank 10% to 18% of the time; at 75,000 they give 1.5 to 3 expected events against 10. The point estimates leave room, the upper limit for A2-C5 touches the allowance, and both Split A events come from N-LOO base column 4, so independence fails as you said. Your sentence stands: the full-sized gate's failure probability remains to be measured.
+>
+> Two further readings of the same table. A2-C3 and A2-C4' have mean over SD of 3.38 to 3.64, at or under the 3.643 a Gaussian needs, yet show no B2 <= 0 in 50,000 draws each where a Gaussian would give 7 to 18; their lowest values are +0.0011 and +0.0021. Their B2 is not Gaussian near zero, so that ratio cannot predict their bank-level K3. Their exposure is the per-sky B > 0.020 condition, which is what removed A2-C3 under the code. The A1 operators sit 5.2 to 5.9 above zero.
+>
+> For Astra: File A and the raw extract only. File B, C1, C2, D, E, both planner checks and the archive stay out until its scorer and outputs are hashed. The extract is three .npz files under 9 MB each plus a manifest, so that I can open them and check for anything derived before the handoff; you have the manifest for the same purpose. The P-4 difference is expected and will be recorded at comparison.
+>
+> Doctore
+
+**Push for Argon.** What this push does: has Argon copy the raw per-sky numbers out of the archive into three small files and a contents list, with every score, rank and verdict left behind, then prove the copies match the originals exactly. These are what the fresh Astra will work from.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance that ran the 619 pilot. Same model (Gemini 4 Carbon,
+thinking level High), same folders. No Modal command, no new draw, no rescoring.
+
+File E is accepted by the Inspector and the planner: the 90 rows were recounted, the three B2 <= 0 draws are
+identified, section 4.1's explanation is withdrawn and both P-4 selections are shown. This push cuts a
+results-free extract of the per-trial archive for a fresh Astra, which will rebuild the scoring from File A's
+text alone.
+
+1. WRITE FOUR FILES into D:\v2 Model Discussion\OC_DEV_2026-11-17\astra_extract and copy them byte for byte to
+   the thread:
+   a. 619_RAW_BANKS_A.npz: the five Split A bank arrays, each (5000, 9, 4) float64, in draw_id order.
+   b. 619_RAW_BANKS_B.npz: the same for Split B.
+   c. 619_RAW_OBS_CLEAN.npz: the five noiseless references, each (9, 4); every Split A observed pool; every
+      Split B observed pool; each pool's draw_ids.
+   d. 619_RAW_MANIFEST.txt: for every key its name, shape, dtype and the File A tag it holds; the operator
+      order along the second axis; the meaning of the four columns; each file's size and SHA-256.
+   Name the keys by File A's own tags. Each .npz must be under 9,000,000 bytes so that the planner can open
+   it; split one in two if it is not.
+2. RAW ONLY. Arrays are copied from the archive's raw arrays bit for bit, float64, no rounding. Nothing derived
+   goes in: no rank, p-value, K3 flag, eligibility, selection, rule outcome, rate or count, and no key name or
+   note that gives one away. The manifest names no winner and quotes no number from Files B, D or E.
+3. PROVE IT. Reload the three .npz files and assert that every array equals its source in the archive exactly.
+   List every key in the extract and confirm that none falls outside item 1. Report the results.
+4. Change nothing else. No filed file is edited and the archive stays as it is.
+
+Report the four files with their sizes and hashes, and the results of item 3.
+
+Report, then carry on with your queue.
+```
+
+Sources:
+- 619_ARGON_2026-11-17_0825_E_ERRATA.txt (section 1.1 table, lines 40 to 134; events at lines 139 to 216; verdict at lines 217 to 227; selection at lines 229 to 250)
+- PLANNER_CHECK_OF_619_ERRATA_2026-11-17.txt (my recount and its script)
+- The Inspector's letter, filed as INSPECTOR_LETTER_2026-11-17_ON_619_FILE_E.txt
+
+Logged as 631.
+
+==========================================================================================
+PART 3 · SECTION FOR ARGON
+==========================================================================================
+FOR ARGON (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+
+1. FILE E IS ACCEPTED (Inspector and planner). The planner's hash of the thread copy matches yours; the 90-row
+   table recounts to 0 events on B1 and 3 on B2 in three cells, the only bank-level FAILs.
+2. THE INSPECTOR'S TWO QUALIFICATIONS (INSPECTOR_LETTER_2026-11-17_ON_619_FILE_E.txt), both accepted: (i) Event 1
+   (BANK_M3_A draw 4896) stopped at the Step R2 cap with residual 5.138e-06, so "all three converged" is too
+   strong, and the nine operators share one catalogue, so their fluctuations are not nine confirmations; (ii) a
+   75,000-draw bank is not automatically safer.
+3. THE PLANNER'S READING OF YOUR TABLE is PLANNER_CHECK_OF_619_ERRATA_2026-11-17.txt, items G1 to G7. Correct it
+   if it is wrong. In particular G5: A2-C3 and A2-C4' show no B2 <= 0 in 50,000 draws each although their mean over
+   SD is 3.38 to 3.64. If their B2 is bounded below by construction, say where in File A or C1.
+4. NOT ADOPTED: File E line 225's closing proposal (evaluate bank-level K3 only at N_bank >= 25,000, or apply K3
+   per draw). K3 is not changed in the light of the pilot. Its behaviour at full size is a measurement for the
+   validation stage.
+5. YOUR INSTRUCTION is PUSH_ARGON_631_RAW_EXTRACT_FOR_ASTRA.txt, as Gregory pastes it: three raw .npz files under
+   9,000,000 bytes each and a manifest, in astra_extract and on the thread; nothing derived; exact-equality proof.
+6. Your report goes to the Inspector first.
+7. Filed with this log: ARGON_CHAT_2026-11-17_619_ERRATA_COMPLETION.txt,
+   INSPECTOR_LETTER_2026-11-17_ON_619_FILE_E.txt, PLANNER_CHECK_OF_619_ERRATA_2026-11-17.txt,
+   PUSH_ARGON_631_RAW_EXTRACT_FOR_ASTRA.txt.
+
+==========================================================================================
+[END OF 631_PLANNER]

@@ -1,0 +1,57 @@
+485_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying two platform-generated versions of GPT-6's reply on the tavern cost meter. On the record
+(software design; methodology).
+Subject: tavern budget category with spending cap adopted; rule proposed for platform-offered alternative versions of
+scientific rulings (keep both, never choose by preference); audit stability check added to the software.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[GPT-6's reply, version 1, pasted inline: the tavern as its own cost-meter category with a spending limit; warning
+"The Cellar Court has consumed 15% of your research budget." with a DISABLE EXPENSIVE JUDGES button and the small print
+"This action may reduce the quality of fictional justice."; skit ending "SO THE TAVERN IS MORE PRODUCTIVE THAN THE
+LAB?" / "By case volume, my lord." / "GOOD."]
+
+---
+for some reason GPT offered me to 'see another version' of its above response, and i did.
+
+[GPT-6's reply, version 2, pasted inline: the same content, shorter]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+The tavern's own budget line, with a spending cap, goes in the spec. "This action may reduce the quality of fictional justice" can be the actual button text.
+
+The second version is the more interesting part, though. When GPT offers another version, you're looking at a second roll of the dice on the same question. For comedy that's harmless. For a scientific ruling, picking the version you prefer is judge-shopping, the exact thing the tavern chapter warns about, except the platform hands you the second judge for free.
+
+So a rule for the science: if GPT ever offers two versions of a ruling, keep both in the record and don't choose between them. If they agree, nothing changes. If they disagree, that's worth knowing, because a ruling that flips on a reroll isn't a stable ruling.
+
+The software can turn that into a feature: ask the auditor the same question twice on purpose and compare the answers. It's a cheap way to measure how stable an audit is.
+
+Logged as 485.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. SOFTWARE SPECIFICATION ADDITIONS (extends 482–484).
+   (a) Tavern cost meter (GPT-6, after the planner's suggestion in documentary Addendum O): the tavern is its own budget
+       category, separate from scientific computation, with an optional spending limit and a warning at a set share of
+       the budget, offering to disable expensive judges ("This action may reduce the quality of fictional justice.").
+   (b) Audit stability check (planner): the software may put the same audit question to the same auditor twice,
+       independently, and compare; disagreement is reported as instability of the ruling.
+
+2. PROCEDURAL RULE FOR THE PROJECT (planner's proposal, for Gregory): if a reviewer's platform offers a second version
+   of a response that contains a scientific ruling, both versions are kept in the record and neither is selected by
+   preference. Agreement changes nothing; a difference in any ruling is reported, and the ruling is treated as
+   unstable until resolved. Choosing between versions by preference is a form of judge-shopping (482 Part 3 §2(d)).
+   Banter and narrative are exempt.
+
+3. Observation for the methodology notes: GPT-6's reply in Gregory's message exists in two platform-generated versions,
+   both relayed; they differ in length and wording only.
+
+4. No action for Argon.
+
+==========================================================================================
+[END OF 485_PLANNER]

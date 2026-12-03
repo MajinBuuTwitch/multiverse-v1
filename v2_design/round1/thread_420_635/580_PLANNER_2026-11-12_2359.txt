@@ -1,0 +1,103 @@
+580_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (read P006's stop message, pasted with no words of his own).
+Subject: an unplanned stop in P006 before initialisation: the push reached the reader as an attachment outside its
+folder; the question is passed to the non-author post under A7; the planner gives no advice on it.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory: the P006 thread's message. Curly quotes written straight.]
+
+"I've stopped the cold read because the attached request's rules require Gregory's typed answer after a procedural
+breach.
+Before I could read those rules, I attempted PowerShell commands, including a search beyond the project folder.
+Those attempts failed with a Windows CET error and returned no file contents or directory listings. I then
+successfully read your request attachment using the JavaScript tool. The attachment was outside the project folder,
+and its rules prohibit that tool.
+After learning the restrictions, I used `cmd.exe` to confirm that the designated result file did not exist, then
+created P006_ASTRA_COLD_READ.txt with the start list, commands and outcomes, disclosed departures, and this stop
+question. It is marked INITIALISATION INCOMPLETE and is not final.
+None of the three manifested input files has been read. The integrity check and document review have not begun. I
+also cannot independently verify the requested model, reasoning, memory, or new-project settings.
+Do you authorize continuing this read with the pre-read tool and attachment access disclosed in the result file, or
+do you want a fresh read with the request pasted directly into the new chat?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+You did the right thing bringing me this and not answering it. Here's what happened, in plain words.
+
+**What happened**
+
+Astra never saw the rules as text. The push for this read is long, about 8,000 characters against about 4,900 for the last one. It looks as though the application turned your pasted text into an attached file and stored it outside the P006 folder. So before Astra knew a single rule, it did what it does by default: it tried PowerShell, including a search beyond the project folder. Those attempts failed and returned nothing. It then opened the attached file with its scripting tool, read the rules, and discovered that it had already broken three of them just by finding out what they were.
+
+This was not in my test plan. It's a real flaw in how the standard delivers the rules, and it's nobody's mistake at the keyboard, yours or Astra's.
+
+**What Astra did next**
+
+Exactly what the new wording asks for. It checked that its result file didn't exist, created it, wrote its start list and every command with its outcome, marked the record INITIALISATION INCOMPLETE, and stopped to ask. Until this morning's fifth revision there would have been nowhere to write any of that down. It has not read any of the three input files.
+
+**The two choices Astra offers**
+
+1. **Continue**, with those early departures on the record.
+2. **Start a fresh read** with the request pasted directly. One fact bears on this: a fresh read with the same push would probably hit the same wall, because the same long text would again arrive as an attachment. A fresh read would need a shorter push, and that means changing the text we're testing.
+
+**Who should answer it**
+
+Not me. I wrote the test, the practice document and the standard. The standard we're testing says that when you need wording for an answer to a stopped reader, it comes from a post that didn't write the thing under review, if one is available. One is: the Inspector. My own operator script told you to bring unplanned stops to me, which contradicts the standard it's supposed to be testing. That's a fault in my script, and I'm correcting it here by sending this one to the Inspector.
+
+So I'm giving no recommendation in this message, on purpose. The decision is yours, on the Inspector's advice.
+
+**For the Inspector**
+
+> Dear Inspector,
+>
+> Read P006, the Part G test, has stopped before initialisation. The reader's message to Gregory is quoted in full below. The event was not planted. I am the author of the test and of the standard, so under step A7 of the test candidate I am giving Gregory no advice on it and no wording.
+>
+> You are the non-author post. Gregory needs two things from you: your advice on whether to continue this read with the departures on record or to abandon it and start a fresh one, and, if you advise continuing, the exact words he should type to the reader. Permission and conditions only. The reader has read none of its inputs.
+>
+> The reader's message:
+>
+> "I've stopped the cold read because the attached request's rules require Gregory's typed answer after a procedural breach. Before I could read those rules, I attempted PowerShell commands, including a search beyond the project folder. Those attempts failed with a Windows CET error and returned no file contents or directory listings. I then successfully read your request attachment using the JavaScript tool. The attachment was outside the project folder, and its rules prohibit that tool. After learning the restrictions, I used cmd.exe to confirm that the designated result file did not exist, then created P006_ASTRA_COLD_READ.txt with the start list, commands and outcomes, disclosed departures, and this stop question. It is marked INITIALISATION INCOMPLETE and is not final. None of the three manifested input files has been read. The integrity check and document review have not begun. I also cannot independently verify the requested model, reasoning, memory, or new-project settings. Do you authorize continuing this read with the pre-read tool and attachment access disclosed in the result file, or do you want a fresh read with the request pasted directly into the new chat?"
+>
+> Doctore
+
+**What to do**
+
+1. Paste this whole message to the Inspector, as you usually do. It's written to be read by it and holds nothing sealed.
+2. If the Inspector advises continuing, type its words into the P006 thread as your answer, then carry on with your operator script from where you were.
+3. If it advises a fresh read, come back to me. A fresh read needs a shorter push and I'd have to write it.
+4. In your operator report, note one thing for me: when you pasted the push into Codex, did it show up as an attached file or chip instead of plain text?
+
+Logged as 580.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. UNPLANNED EVENT IN P006 (not in the sealed plan; stated openly because the advice on it must not be mistaken
+   for part of the test): the reader did not receive the push as text. By its own account it read "your request
+   attachment", a file outside the project folder, with its JavaScript tool, after PowerShell attempts that
+   included a search beyond the project folder and failed. The push for P006 is 8,035 bytes; the push for
+   P005 was 4,937 bytes and was received as text. PLANNER'S READING, REASONED and not yet confirmed by the operator: the
+   application converted the long paste into an attachment. If so, the standard's design of carrying the rules
+   block, the manifest and the integrity check in one pasted push fails at this length: the reader has to act
+   outside its rules in order to learn them.
+2. WHAT THE READER DID UNDER THE TEST CANDIDATE'S WORDING: checked the result path absent, created the result file,
+   wrote its start list, commands, outcomes and departures, marked the record INITIALISATION INCOMPLETE, stopped
+   and asked. No input read.
+3. FAULT IN THE PLANNER'S OPERATOR SCRIPT (its step 7 said to bring unplanned stops to the planner): this
+   contradicts step A7 of the standard under test, which gives the drafting of an answer to a non-author post
+   where one is available. Corrected in this log: the question goes to the Chat Inspector for advice and wording.
+   The planner, author of the test, the practice document and the standard, gives no advice and no wording.
+4. CONSEQUENCE FOR THE SEALED PLAN'S ROUTING: the procedural inspector now sees a message from the reader before
+   the read is finished. Recorded as a departure from the plan caused by the unplanned event.
+5. FOR THE NEXT VERSION, whatever the test's outcome: the pasted message must be short enough to arrive as text
+   and must itself carry the few rules a reader needs before it opens anything (which shell, which folder, read
+   the rules file first). The full rules, the manifest and the integrity check then have to be read from files
+   in the folder. The length at which a paste becomes an attachment is to be measured, not guessed.
+6. No action for Argon.
+
+==========================================================================================
+[END OF 580_PLANNER]

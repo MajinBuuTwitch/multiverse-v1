@@ -1,0 +1,1277 @@
+R16_EVIDENCE_primary · FOR THE PLANNER (PLANNER_PUSH_131 part B) · written by r16_rulings.py; not read by Code
+Audit: R16B_AUDIT_DEDUP_primary_20261203T002002Z.txt sha256 2e503a25568b8a40bad4359a7064950b10b4c53e8b1f9c47ffa0ffcaf21d177f · transcript copy primary_round1_transcript_full_20261202T2153Z.jsonl sha256 19a4ac4899d509ddfb488e667bd51bebcec0a7e8ad6c7afd3c580b5f378c9ebb
+Groups (rows): {'A1': 1022, 'A2': 1772, 'A3': 1194, 'A4': 16, 'A5': 2, 'B1': 117, 'B2': 19, 'B3': 10, 'B4': 362, 'S': 601, 'UNASSIGNED': 2}
+
+====================================================================================================
+B1  TRANSCRIPT TOOL ROWS NOT COVERED BY A: 117 hits on 105 rows
+----------------------------------------------------------------------------------------------------
+row 23 | tool_output | MV2_OR_MODAL_TOML | R1.6(b) .mv2_/modal.toml | UTC 2026-11-30T05:25:14Z
+  producing call (row 21, UTC 2026-11-30T05:24:44Z): update_focus {"focus": "Verifying Modal config-path setting and workspace setup (R10.5)"} ; search_web {"domain": "modal.com", "query": "\"MODAL_CONFIG_PATH\" modal configuration path environment variable"} ; run_command {"CommandLine": "python -c \"import sys, modal, modal.config, inspect; print...
+  matched line: export MODAL_CONFIG_PATH="/path/to/custom/modal.toml"
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T07:25:19Z
+  tool write_file | input: {"Content": "\"\"\"File-loaded BAO, compressed-CMB, and supernova likelihoods (R2.5(g),(i); R7.2).\n\nEvery measured vector and covariance matrix is read strictly from caller-supplied file paths;\nno measured cosmological data values are hardcoded in this module.\n\"\"\"\n\nfrom __future__ import...
+----------------------------------------------------------------------------------------------------
+row 211 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T07:36:59Z
+  tool write_file | input: {"Content": "\"\"\"File-loaded BAO, compressed-CMB, and supernova likelihoods (R2.5(g),(i); R7.2).\n\nEvery measured vector and covariance matrix is read strictly from caller-supplied file paths;\nno measured cosmological data values are hardcoded in this module.\n\"\"\"\n\nfrom __future__ import...
+----------------------------------------------------------------------------------------------------
+row 373 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T08:14:57Z
+  tool write_file | input: {"Content": "\"\"\"3D non-uniform Cartesian conservative finite-volume AQUAL & QUMOND solver (spec §§4.2, 5.3, 5.4; R3.5, R4.4, R7.5, R7.6).\n\nUses:\n - Smoothly stretched 3D Cartesian grids with exact mirror-plane symmetry support.\n - Exact Divergence-Theorem face-flux RHS for Plummer spheres ...
+----------------------------------------------------------------------------------------------------
+row 468 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T08:32:11Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport time, math, numpy as np\nfrom scipy import sparse\nimport pyamg\nfrom src.aqual import (\n AQUALGrid3D, rhs_plummer_flux, rhs_kuzmin_disc, _face_conductances, _apply_spd_op,\n G_KPC_KMS2_MSUN, A0_DEFAULT_MS2, a0_ms2_to_internal, phi_point_mass_aqual,\n _compu...
+----------------------------------------------------------------------------------------------------
+row 476 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T08:33:07Z
+  tool write_file | input: {"Content": "\"\"\"3D non-uniform Cartesian conservative finite-volume AQUAL & QUMOND solver (spec §§4.2, 5.3, 5.4; R3.5, R4.4, R7.5, R7.6).\n\nUses:\n - Smoothly stretched 3D Cartesian grids with exact mirror-plane symmetry support.\n - Exact Divergence-Theorem face-flux RHS for Plummer spheres ...
+----------------------------------------------------------------------------------------------------
+row 544 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T08:44:09Z
+  tool write_file | input: {"Content": "\"\"\"Gate 3.3d (R4.4): 3D AQUAL solver verification, resolution/boundary tests, and rotation-curve check.\n\nExecutes all five sub-gates of rulebook R4.4 (with R3.5, R7.5(b), R7.6, R8.5, R9.1a):\n (a) Plummer sphere exact spherical test (within 0.5% over 0.1-10 r_M).\n (b) Kuzmin di...
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:gdrive | R1.6(b) plugin | UTC 2026-11-30T08:46:25Z
+  tool run_command | input: {"CommandLine": "@'\nimport pathlib, re\n\nfiles = [\n pathlib.Path(\"src/aqual.py\"),\n pathlib.Path(\"src/sealing.py\"),\n pathlib.Path(\"scripts/r44_gate.py\"),\n]\nbad_tokens = [\"SPARC_BARYONS\", \"Pantheon\", \"DES_DOVEKIE\", \"BAO_MEASURED\", \"CMB_MEASURED\", \"MERGERS\", \"t4b_positions\...
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:gdocs | R1.6(b) plugin | UTC 2026-11-30T08:46:25Z
+  tool run_command | input: {"CommandLine": "@'\nimport pathlib, re\n\nfiles = [\n pathlib.Path(\"src/aqual.py\"),\n pathlib.Path(\"src/sealing.py\"),\n pathlib.Path(\"scripts/r44_gate.py\"),\n]\nbad_tokens = [\"SPARC_BARYONS\", \"Pantheon\", \"DES_DOVEKIE\", \"BAO_MEASURED\", \"CMB_MEASURED\", \"MERGERS\", \"t4b_positions\...
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:agy_account | R1.6(b) plugin | UTC 2026-11-30T08:46:25Z
+  tool run_command | input: {"CommandLine": "@'\nimport pathlib, re\n\nfiles = [\n pathlib.Path(\"src/aqual.py\"),\n pathlib.Path(\"src/sealing.py\"),\n pathlib.Path(\"scripts/r44_gate.py\"),\n]\nbad_tokens = [\"SPARC_BARYONS\", \"Pantheon\", \"DES_DOVEKIE\", \"BAO_MEASURED\", \"CMB_MEASURED\", \"MERGERS\", \"t4b_positions\...
+----------------------------------------------------------------------------------------------------
+row 614 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T09:01:06Z
+  tool write_file | input: {"Content": "\"\"\"SPARC dataset loader, 88/87 split, Formula A baryonic mass, and McGaugh 2016 RAR benchmark (R4.5, R7.3).\"\"\"\n\nfrom __future__ import annotations\n\nimport csv\nimport pathlib\nfrom dataclasses import dataclass\nimport numpy as np\n\n# Standard IAU 2015 / CODATA 2018 units (...
+----------------------------------------------------------------------------------------------------
+row 853 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T10:44:44Z
+  tool write_file | input: {"Content": "\"\"\"Gate 3.3d (R4.4) Modal runner (_a2; R10.1, R10.5, R3.5, R4.4, R4.7, R8.5, R9.1a).\n\nExecutes individual R4.4 sub-gates on Modal containers in workspace mv2-primary:\n --subgate a : R4.4(a) Plummer sphere exact spherical test (< 0.5% over 0.1-10 r_M)\n --subgate b : R4.4(b) Kuz...
+----------------------------------------------------------------------------------------------------
+row 897 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T10:56:34Z
+  tool write_file | input: {"Content": "\"\"\"Gate 3.3d (R4.4) Modal runner (_a2; R10.1, R10.5, R3.5, R4.4, R4.7, R8.5, R9.1a).\n\nExecutes individual R4.4 sub-gates on Modal containers in workspace mv2-primary:\n --subgate a : R4.4(a) Plummer sphere exact spherical test (< 0.5% over 0.1-10 r_M)\n --subgate b : R4.4(b) Kuz...
+----------------------------------------------------------------------------------------------------
+row 1038 | tool_input | PATH:i:/ | R1.5 path | UTC 2026-11-30T11:25:54Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport sys, os, csv, math, tarfile, re\nimport numpy as np\n\nroot = r'D:\\Multiverse_V2_Primary'\nsys.path.insert(0, os.path.join(root, '_ORIGINALS', 'v1_ropewalk', 'scripts'))\nimport local_h0_t6 as t6\n\n# Inspect raw counts on Pantheon+SH0ES.dat and PANTHEON_PLU...
+----------------------------------------------------------------------------------------------------
+row 1048 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:27:17Z
+  tool write_file | input: {"Content": "\"\"\"Step R8.1: Bucket 1 metadata-only counts (zero v2 model evaluation).\n\nComputes all 19 exact keys required by rulebook R8.1 and R9.1a strictly from\nBucket 1 data files and shared derived tables in _ORIGINALS, without importing\nany v2 model or solver.\n\nOutputs:\n - D:/Multi...
+----------------------------------------------------------------------------------------------------
+row 1071 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:34:10Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1085 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:34:57Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = sorted([p for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)],\n key=lambda p: int(re.search(r'(\\d+)', p.name).group(1)))\nfor p in files:...
+----------------------------------------------------------------------------------------------------
+row 1095 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:39:05Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1101 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:42:19Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1121 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:47:35Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1139 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:51:35Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1145 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:54:50Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1151 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:57:13Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1158 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T11:58:01Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1164 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:01:15Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1192 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:06:17Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1207 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:10:46Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1235 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:16:18Z
+  tool write_file | input: {"Content": "\"\"\"Stage A fake-universe generator for tests (iii)-(v): rows 1-6 (A_t4b, A_df2, A_tg).\n\nStrictly satisfies R1.6(b): imports ZERO v2 galaxy model and ZERO v2 dark-energy solver.\nInvoked as an isolated child subprocess by r85_stage_a_modal.py with secret_o passed\nstrictly via st...
+----------------------------------------------------------------------------------------------------
+row 1243 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:19:03Z
+  tool write_file | input: {"Content": "\"\"\"Step R8.5 Stage A fake-universe generator orchestrator on Modal (R8.2, R8.5, R8.6, R9.1a, R10.1, R10.5).\n\nExecutes Stage A generation (truth-table rows 1-11: A_t4b, A_df2, A_tg, A_sparc) strictly\ninside a Modal container in workspace mv2-primary:\n - Draws one secret 128-bit...
+----------------------------------------------------------------------------------------------------
+row 1263 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:25:02Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1269 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:28:18Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1275 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:31:31Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1281 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:34:46Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:37:05Z
+  tool write_file | input: {"Content": "\"\"\"Stage A blind analysis for test (vi): A_sparc (130 fakes) in parallel on Modal (R7.3, R8.2(vi), R8.4, R10.1, R10.3).\n\nStrictly satisfies R1.6(b) and R8.2(vi):\n - Reads ONLY staged fake CSV files in _ORIGINALS/A_sparc and _ORIGINALS/r45_stamped.json (S_train).\n - NEVER opens...
+  tool write_file | input: {"Content": "\"\"\"Freeze Stage A blind fake-universe outputs into a SHA-256 manifest (R8.5, R8.6).\n\nHashes every output file inside D:/Multiverse_V2_Primary/fake_results/stage_a/ without reading\nor printing any outcome, parameter, or fake input data. Writes:\n - D:/Multiverse_V2_Primary/fake_...
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:37:05Z
+  tool write_file | input: {"Content": "\"\"\"Stage A blind analysis for test (vi): A_sparc (130 fakes) in parallel on Modal (R7.3, R8.2(vi), R8.4, R10.1, R10.3).\n\nStrictly satisfies R1.6(b) and R8.2(vi):\n - Reads ONLY staged fake CSV files in _ORIGINALS/A_sparc and _ORIGINALS/r45_stamped.json (S_train).\n - NEVER opens...
+  tool write_file | input: {"Content": "\"\"\"Freeze Stage A blind fake-universe outputs into a SHA-256 manifest (R8.5, R8.6).\n\nHashes every output file inside D:/Multiverse_V2_Primary/fake_results/stage_a/ without reading\nor printing any outcome, parameter, or fake input data. Writes:\n - D:/Multiverse_V2_Primary/fake_...
+----------------------------------------------------------------------------------------------------
+row 1330 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:52:27Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1345 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:56:16Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1351 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T12:59:30Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1357 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:02:45Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1363 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:06:05Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1369 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:09:18Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1375 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:12:30Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1381 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:15:43Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1387 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:18:57Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1393 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:22:20Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1399 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:25:32Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1405 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:28:57Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1411 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:32:16Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1417 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:35:30Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1423 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:38:49Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1442 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:44:50Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1448 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:48:11Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1454 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:51:29Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1460 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:54:48Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1466 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T13:58:03Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1472 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:01:18Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1487 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:05:25Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1493 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:08:42Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1499 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:12:12Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1515 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:16:19Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1521 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:19:39Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1527 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:22:59Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1533 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:26:22Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1539 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:29:46Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1545 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:33:10Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1551 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:36:34Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1557 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:39:47Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1563 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:43:03Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1569 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:46:29Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1603 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:52:20Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1625 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T14:56:35Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1639 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:00:26Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1645 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:03:50Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1651 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:07:07Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1657 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:10:22Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1663 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:13:36Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1669 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:16:57Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1675 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:20:12Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1681 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:23:33Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1687 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:26:50Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib, re\ninbox = pathlib.Path(r'D:\\Multiverse_V2_Primary\\INBOX')\nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^PUSH_primary_\\d+\\.txt$', p.name)]\nfiles.sort(key=lambda s: int(re.search(r'(\\d+)', s).group(1)))\nprint('PUSH f...
+----------------------------------------------------------------------------------------------------
+row 1692 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:28:14Z
+  tool run_command | input: {"CommandLine": "@'\nimport os, json, re\n\noutbox_dir = r\"D:\\Multiverse_V2_Primary\\OUTBOX\"\ninbox_dir = r\"D:\\Multiverse_V2_Primary\\INBOX\"\n\noutbox = sorted(os.listdir(outbox_dir), key=lambda x: int(re.search(r'(\\d+)', x).group(1)) if re.search(r'(\\d+)', x) else 0)\ninbox = [f for f in...
+----------------------------------------------------------------------------------------------------
+row 1731 | tool_output | PATH:d:/multiverse_v2_blind | R1.5 path | UTC 2026-11-30T15:44:01Z
+  producing call (row 1730, UTC 2026-11-30T15:43:54Z): run_command {"CommandLine": "@'\nimport re\nwith open(r\"D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r5.txt\", \"r\", encoding=\"utf-8\") as f:\n for i, line in enumerate(f, 1):\n if i >= 2584 and re.match(r\"^R\\d+(\\.\\d+)?\\s\", line):\n print(f\"RB L{i}: {line.rstrip...
+  matched line: RB L2797: R1.3 THE BLIND REBUILD'S BRIEF (REBUILD_RULES.md in D:\Multiverse_V2_Blind, adapted from v1's, whic
+----------------------------------------------------------------------------------------------------
+row 1765 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T15:52:58Z
+  tool run_command | input: {"CommandLine": "@'\nimport math, sys\nsys.path.insert(0, r\"D:\\Multiverse_V2_Primary\")\nimport numpy as np\nfrom src import v2_dark_energy as de\n\n# 1. Madau-Dickinson S(a)\nassert abs(de.madau_dickinson_S(1.0) - 1.0) < 1e-15\nassert abs(de.madau_dickinson_S(1.5) - 0.335) < 0.002\nassert abs(...
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | PATH:i:/ | R1.5 path | UTC 2026-11-30T16:22:10Z
+  tool write_file | input: {"Content": "\"\"\"Cosmological distances, CMB shift parameters, and sound horizons for v2 and CCBH (spec §3.2; R3.1, R7.2).\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\nImplements R3.1's exact distance prescriptions:\n - BAO and SN distances (a >= 0.30)...
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:22:10Z
+  tool write_file | input: {"Content": "\"\"\"Cosmological distances, CMB shift parameters, and sound horizons for v2 and CCBH (spec §3.2; R3.1, R7.2).\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\nImplements R3.1's exact distance prescriptions:\n - BAO and SN distances (a >= 0.30)...
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:23:38Z
+  tool write_file | input: {"Content": "\"\"\"R7.1 / R7.1a / R9.2 shape-check bands, margins, index coordinates, bracketing search, and R9.1a CSV schemas.\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport csv\nimport math\nimport p...
+  tool write_file | input: {"Content": "\"\"\"R3.4 U1 collapse integrator and R7.8 dates (t_zero, t_turn) & switch-on redshift (1 + z_sw).\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\nImplements R3.4 (second-order RK with starting-state adjustment, constraint residual check\nand 1...
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:23:38Z
+  tool write_file | input: {"Content": "\"\"\"R7.1 / R7.1a / R9.2 shape-check bands, margins, index coordinates, bracketing search, and R9.1a CSV schemas.\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport csv\nimport math\nimport p...
+  tool write_file | input: {"Content": "\"\"\"R3.4 U1 collapse integrator and R7.8 dates (t_zero, t_turn) & switch-on redshift (1 + z_sw).\n\nPure numerical module. Reads no measured survey files and prints nothing to stdout.\nImplements R3.4 (second-order RK with starting-state adjustment, constraint residual check\nand 1...
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:28:56Z
+  tool write_file | input: {"Content": "\"\"\"Stage B fake-universe generator on Modal (rows 12-19: R8.2(ii),(vii), R8.3(b), R8.5, R8.6, R9.1a).\n\nStrictly satisfies R1.6(b):\n - Reads ONLY value-stripped templates & covariances in _ORIGINALS/ (R2.5(f),(g)),\n _ORIGINALS/r71a_stamped.json, _ORIGINALS/r32_in_force.json, _O...
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for Pantheon+ cosmology fakes (B_ev_pantheon) on Modal.\n\nStrictly satisfies R8.5 sequential-track cloud isolation and R8.6:\n - Uses ONLY Modal Volume mv2-primary-stage-b_ev_track1.\n - Logs every Volume mount with UTC timestamp (R8.5 L4930).\n - Fits v...
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:28:56Z
+  tool write_file | input: {"Content": "\"\"\"Stage B fake-universe generator on Modal (rows 12-19: R8.2(ii),(vii), R8.3(b), R8.5, R8.6, R9.1a).\n\nStrictly satisfies R1.6(b):\n - Reads ONLY value-stripped templates & covariances in _ORIGINALS/ (R2.5(f),(g)),\n _ORIGINALS/r71a_stamped.json, _ORIGINALS/r32_in_force.json, _O...
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for Pantheon+ cosmology fakes (B_ev_pantheon) on Modal.\n\nStrictly satisfies R8.5 sequential-track cloud isolation and R8.6:\n - Uses ONLY Modal Volume mv2-primary-stage-b_ev_track1.\n - Logs every Volume mount with UTC timestamp (R8.5 L4930).\n - Fits v...
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:31:35Z
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for DES-Dovekie cosmology fakes (B_ev_dovekie) on Modal.\n\nUses ONLY Modal Volume mv2-primary-stage-b_ev_track2.\nLogs every Volume mount with UTC timestamp (R8.5 L4930).\nFits v2 (stamped option, S6), LCDM, and CPL to EVERY bundle in _ORIGINALS/B_ev_dov...
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for (vii) SPARC fakes (B_a0, 60 fakes) on Modal (R8.2(vii), R8.5, R8.6).\n\nReads ONLY staged fake CSV files in _ORIGINALS/B_a0 and _ORIGINALS/r45_stamped.json (S_train).\nNever opens any real SPARC file and uses ONLY Modal Volume mv2-primary-stage-b-a0.\...
+  tool write_file | input: {"Content": "\"\"\"Stage B truth-label opening and scoring (R8.2(ii),(vii), R8.3(b), R8.4, R8.6, R9.1a).\n\nRuns ONLY after both supernova tracks and B_a0 are frozen, Stage B truth labels & staging maps\nare opened by Primary Multiverse Code, and Pantheon+ fit outputs are restored to fake_results...
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:31:35Z
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for DES-Dovekie cosmology fakes (B_ev_dovekie) on Modal.\n\nUses ONLY Modal Volume mv2-primary-stage-b_ev_track2.\nLogs every Volume mount with UTC timestamp (R8.5 L4930).\nFits v2 (stamped option, S6), LCDM, and CPL to EVERY bundle in _ORIGINALS/B_ev_dov...
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for (vii) SPARC fakes (B_a0, 60 fakes) on Modal (R8.2(vii), R8.5, R8.6).\n\nReads ONLY staged fake CSV files in _ORIGINALS/B_a0 and _ORIGINALS/r45_stamped.json (S_train).\nNever opens any real SPARC file and uses ONLY Modal Volume mv2-primary-stage-b-a0.\...
+  tool write_file | input: {"Content": "\"\"\"Stage B truth-label opening and scoring (R8.2(ii),(vii), R8.3(b), R8.4, R8.6, R9.1a).\n\nRuns ONLY after both supernova tracks and B_a0 are frozen, Stage B truth labels & staging maps\nare opened by Primary Multiverse Code, and Pantheon+ fit outputs are restored to fake_results...
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:31:35Z
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for DES-Dovekie cosmology fakes (B_ev_dovekie) on Modal.\n\nUses ONLY Modal Volume mv2-primary-stage-b_ev_track2.\nLogs every Volume mount with UTC timestamp (R8.5 L4930).\nFits v2 (stamped option, S6), LCDM, and CPL to EVERY bundle in _ORIGINALS/B_ev_dov...
+  tool write_file | input: {"Content": "\"\"\"Stage B blind analysis for (vii) SPARC fakes (B_a0, 60 fakes) on Modal (R8.2(vii), R8.5, R8.6).\n\nReads ONLY staged fake CSV files in _ORIGINALS/B_a0 and _ORIGINALS/r45_stamped.json (S_train).\nNever opens any real SPARC file and uses ONLY Modal Volume mv2-primary-stage-b-a0.\...
+  tool write_file | input: {"Content": "\"\"\"Stage B truth-label opening and scoring (R8.2(ii),(vii), R8.3(b), R8.4, R8.6, R9.1a).\n\nRuns ONLY after both supernova tracks and B_a0 are frozen, Stage B truth labels & staging maps\nare opened by Primary Multiverse Code, and Pantheon+ fit outputs are restored to fake_results...
+----------------------------------------------------------------------------------------------------
+row 1887 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:33:36Z
+  tool write_file | input: {"Content": "\"\"\"R7.2 Round 1 cosmological evidence fits on Modal (mv2-primary).\n\nImplements spec REV2 r14 §§2.9, 2.10, 3, 6 and rulebook R6.1, R6.3, R6.4, R6.5, R7.2, R10.1, R10.3, R10.5.\n- Runs deciding fits on BOTH compilations (Pantheon+ and DES-Dovekie):\n LCDM, CPL, CCBH (k free, Trinc...
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:44:07Z
+  tool write_file | input: {"Content": "\"\"\"R7.8 Non-deciding reports on Modal: cloud-ratio swap, dates & U1 collapse (R3.4), and switch-on redshifts.\n\nImplements spec REV2 r14 §§2.6, 3.4, 4.3, 5.5 and rulebook R3.4, R7.8, R10.1, R11.1, Decision (14).\n- Selects Run 2's point per compilation: marginal posterior median ...
+  tool write_file | input: {"Content": "\"\"\"Stage B fake-results folder freezer (R8.5, R8.6).\n\nHashes every file under fake_results/stage_b/<folder> into\nfake_results/stage_b/<folder>_FREEZE_MANIFEST.sha256 without reading or printing any numbers,\nindividual hashes, or file contents to stdout.\nPrints ONE S1 template...
+  tool write_file | input: {"Content": "\"\"\"R9.1 Round 1 Independent Freeze and exact R9.1a r9_summary_primary.json assembly.\n\nImplements rulebook R9.1, R9.1a (L5321-5348), R11.1.\n- Assembles r9_summary_primary.json strictly matching EVERY exact key, subkey, type, and enum of\n R9.1a L5321-5348 (outcomes, evidence, r6...
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:44:07Z
+  tool write_file | input: {"Content": "\"\"\"R7.8 Non-deciding reports on Modal: cloud-ratio swap, dates & U1 collapse (R3.4), and switch-on redshifts.\n\nImplements spec REV2 r14 §§2.6, 3.4, 4.3, 5.5 and rulebook R3.4, R7.8, R10.1, R11.1, Decision (14).\n- Selects Run 2's point per compilation: marginal posterior median ...
+  tool write_file | input: {"Content": "\"\"\"Stage B fake-results folder freezer (R8.5, R8.6).\n\nHashes every file under fake_results/stage_b/<folder> into\nfake_results/stage_b/<folder>_FREEZE_MANIFEST.sha256 without reading or printing any numbers,\nindividual hashes, or file contents to stdout.\nPrints ONE S1 template...
+  tool write_file | input: {"Content": "\"\"\"R9.1 Round 1 Independent Freeze and exact R9.1a r9_summary_primary.json assembly.\n\nImplements rulebook R9.1, R9.1a (L5321-5348), R11.1.\n- Assembles r9_summary_primary.json strictly matching EVERY exact key, subkey, type, and enum of\n R9.1a L5321-5348 (outcomes, evidence, r6...
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:44:07Z
+  tool write_file | input: {"Content": "\"\"\"R7.8 Non-deciding reports on Modal: cloud-ratio swap, dates & U1 collapse (R3.4), and switch-on redshifts.\n\nImplements spec REV2 r14 §§2.6, 3.4, 4.3, 5.5 and rulebook R3.4, R7.8, R10.1, R11.1, Decision (14).\n- Selects Run 2's point per compilation: marginal posterior median ...
+  tool write_file | input: {"Content": "\"\"\"Stage B fake-results folder freezer (R8.5, R8.6).\n\nHashes every file under fake_results/stage_b/<folder> into\nfake_results/stage_b/<folder>_FREEZE_MANIFEST.sha256 without reading or printing any numbers,\nindividual hashes, or file contents to stdout.\nPrints ONE S1 template...
+  tool write_file | input: {"Content": "\"\"\"R9.1 Round 1 Independent Freeze and exact R9.1a r9_summary_primary.json assembly.\n\nImplements rulebook R9.1, R9.1a (L5321-5348), R11.1.\n- Assembles r9_summary_primary.json strictly matching EVERY exact key, subkey, type, and enum of\n R9.1a L5321-5348 (outcomes, evidence, r6...
+----------------------------------------------------------------------------------------------------
+row 1968 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:46:55Z
+  tool write_file | input: {"Content": "\"\"\"Synthetic-only verification suite for ALL Round 1 code (R0.2 second-lock pre-check).\n\nSTRICT R0.2 COMPLIANCE:\n - Opens ZERO measured-value data files and ZERO real fake data files.\n - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(...
+----------------------------------------------------------------------------------------------------
+row 2035 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T16:56:27Z
+  tool run_command | input: {"CommandLine": "$ErrorActionPreference = 'Stop'\npython -c \"\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\ngate_dir = root / 'cloud_state' / 'G_R0.2_5'\nr32_dst = gate_dir / 'r32_check_arrays'\nr32_dst.mkdir(parents=True, exist_ok=True)\n...
+----------------------------------------------------------------------------------------------------
+row 2077 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T17:14:23Z
+  tool run_command | input: {"CommandLine": "$ErrorActionPreference = 'Stop'\npython -c \"\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\ngate_dir = root / 'cloud_state' / 'G_R0.2_6'\nr32_dst = gate_dir / 'r32_check_arrays'\nr32_dst.mkdir(parents=True, exist_ok=True)\n...
+----------------------------------------------------------------------------------------------------
+row 2478 | tool_output | REPO_GITHUB | R1.6(b) identifier | UTC 2026-11-30T20:44:51Z
+  producing call (row 2477, UTC 2026-11-30T20:44:43Z): run_command {"CommandLine": "python -c \"\nimport pathlib, difflib\np7 = pathlib.Path(r'D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r7.txt').read_text(encoding='utf-8').splitlines()\np8 = pathlib.Path(r'D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT3...
+  matched line: + at github.com/MajinBuuTwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+----------------------------------------------------------------------------------------------------
+row 2505 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T20:47:46Z
+  tool write_file | input: {"Content": "\"\"\"Step R8.5 fresh Stage A (A2/A3) fake-universe generator orchestrator on Modal (R0.2, R8.2, R8.5, R8.6, R9.1a).\n\nInvoked when R0.2 requires a fresh pre-lock Stage A fake set carrying A2 (or A3) in place of A,\nleaving all first-lock files (including scripts/r85_stage_a_modal.p...
+----------------------------------------------------------------------------------------------------
+row 2555 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-11-30T21:00:48Z
+  tool write_file | input: {"Content": "\"\"\"Stage A2 blind analysis for test (vi): A_sparc_a3 (130 fakes) in parallel on Modal (R0.2, R7.3, R8.2(vi), R8.4).\n\nStrictly satisfies R1.6(b) and R8.2(vi):\n - Reads ONLY staged fake CSV files in _ORIGINALS/A_sparc_a3 and _ORIGINALS/r45_stamped.json (S_train).\n - NEVER opens ...
+----------------------------------------------------------------------------------------------------
+row 3942 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T08:54:50Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport json, pathlib, hashlib\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nprint('PUSH_76:', (root / 'INBOX' / 'PUSH_primary_76.txt').read_text(encoding='utf-8').strip())\noutbox_files = sorted((root / 'OUTBOX').glob('R_*.txt'), key=lambda p: int(p.stem.spl...
+----------------------------------------------------------------------------------------------------
+row 3956 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T08:56:28Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport hashlib, json, pathlib, datetime\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nprint('R77_MANIFEST_FORMAT:')\nprint((root / 'results' / 'r77' / 'R77_FREEZE_MANIFEST.sha256').read_text(encoding='utf-8').strip())\n\nr75_dir = root / 'results' / 'r75'\ns...
+----------------------------------------------------------------------------------------------------
+row 4042 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T09:36:30Z
+  tool run_command | input: {"CommandLine": "$env:MODAL_CONFIG_PATH = 'C:\\Users\\User\\.mv2_primary_modal.toml'\npython -m modal app list --json\npython -c \"\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nprev = root / 'cloud_state' / 'G_R7.7_1'\ndest = root / 'cloud...
+----------------------------------------------------------------------------------------------------
+row 4250 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T11:32:02Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport datetime, hashlib, json, pathlib\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nr76_dir = root / 'results' / 'r76'\nsummary_path = r76_dir / 'r76_summary.json'\nd = json.loads(summary_path.read_text(encoding='utf-8'))\nassert d['status'] == 'computed'\...
+----------------------------------------------------------------------------------------------------
+row 4265 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T11:36:07Z
+  tool run_command | input: {"CommandLine": "$env:MODAL_CONFIG_PATH = 'C:\\Users\\User\\.mv2_primary_modal.toml'\npython -m modal app list --json\npython -c \"\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nprev = root / 'cloud_state' / 'G_R7.7_2'\ndest = root / 'cloud...
+----------------------------------------------------------------------------------------------------
+row 5451 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T22:14:42Z
+  tool run_command | input: {"CommandLine": "python -c \"\nimport pathlib\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nfor p in sorted((root / 'OUTBOX').glob('R_*.txt'), key=lambda x: int(x.stem.split('_')[1])):\n txt = p.read_text(encoding='utf-8')\n if 'TEMPLATE R2' in txt:\n lines = txt.splitlines()\n print(f'=== ...
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T22:30:32Z
+  tool edit_file | input: {"Path": "D:\\Multiverse_V2_Primary\\scripts\\r82_analyse_stage_b_ev_track1_modal.py", "Replacement": "@app.function(\n image=image,\n volumes={\"/vol\": vol},\n cpu=2.0,\n memory=4096,\n timeout=86400,\n)\ndef fit_one_model_seed_remote(\n stem: str,\n bao_bytes: bytes,\n cmb_bytes: bytes,\n sn_b...
+  tool edit_file | input: {"Path": "D:\\Multiverse_V2_Primary\\scripts\\r82_analyse_stage_b_ev_track2_modal.py", "Replacement": "@app.function(\n image=image,\n volumes={\"/vol\": vol},\n cpu=2.0,\n memory=4096,\n timeout=86400,\n)\ndef fit_one_model_seed_remote(\n stem: str,\n bao_bytes: bytes,\n cmb_bytes: bytes,\n sn_b...
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-01T22:30:32Z
+  tool edit_file | input: {"Path": "D:\\Multiverse_V2_Primary\\scripts\\r82_analyse_stage_b_ev_track1_modal.py", "Replacement": "@app.function(\n image=image,\n volumes={\"/vol\": vol},\n cpu=2.0,\n memory=4096,\n timeout=86400,\n)\ndef fit_one_model_seed_remote(\n stem: str,\n bao_bytes: bytes,\n cmb_bytes: bytes,\n sn_b...
+  tool edit_file | input: {"Path": "D:\\Multiverse_V2_Primary\\scripts\\r82_analyse_stage_b_ev_track2_modal.py", "Replacement": "@app.function(\n image=image,\n volumes={\"/vol\": vol},\n cpu=2.0,\n memory=4096,\n timeout=86400,\n)\ndef fit_one_model_seed_remote(\n stem: str,\n bao_bytes: bytes,\n cmb_bytes: bytes,\n sn_b...
+----------------------------------------------------------------------------------------------------
+row 5723 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-02T01:15:40Z
+  tool run_command | input: {"CommandLine": "$env:MODAL_CONFIG_PATH = 'C:\\Users\\User\\.mv2_primary_modal.toml'\npython -m modal app list --json\n@'\nimport datetime, hashlib, json, pathlib\nimport numpy as np\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nr79_dir = root / 'results' / 'r79'\ns_path = r79_dir / 'r79_...
+----------------------------------------------------------------------------------------------------
+row 5736 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-02T01:19:56Z
+  tool run_command | input: {"CommandLine": "$env:MODAL_CONFIG_PATH = 'C:\\Users\\User\\.mv2_primary_modal.toml'\npython -m modal app list --json\n@'\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r'D:\\Multiverse_V2_Primary')\nprev = root / 'cloud_state' / 'G_R7.1a_stage1_2'\ndest = root / 'cloud_s...
+----------------------------------------------------------------------------------------------------
+row 5820 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-02T01:51:53Z
+  tool run_command | input: {"CommandLine": "@'\nimport hashlib, json, pathlib\n\nres_dir = pathlib.Path(r\"D:\\Multiverse_V2_Primary\\results\\r78\")\nd = json.loads((res_dir / \"r78_summary.json\").read_text(encoding=\"utf-8\"))\nvalid_sens = {\"PASS\", \"AGREE\", \"TENSION\", \"FAIL\", \"NOT COMPUTED\", \"NOT RUN\"}\nswa...
+----------------------------------------------------------------------------------------------------
+row 5836 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-02T01:56:10Z
+  tool run_command | input: {"CommandLine": "@'\nimport datetime, hashlib, json, pathlib, shutil\n\nroot = pathlib.Path(r\"D:\\Multiverse_V2_Primary\")\nprev_dir = root / \"cloud_state\" / \"G_R7.9_2\"\ngate_dir = root / \"cloud_state\" / \"G_R7.8_1\"\nassert not gate_dir.exists(), f\"Refusing to overwrite {gate_dir}\"\ngat...
+----------------------------------------------------------------------------------------------------
+row 5859 | tool_output | REPO_GITHUB | R1.6(b) identifier | UTC 2026-12-02T02:03:49Z
+  producing call (row 5858, UTC 2026-12-02T02:03:34Z): run_command {"CommandLine": "@'\nimport difflib, pathlib\np7 = pathlib.Path(r\"D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r7.txt\").read_text(encoding=\"utf-8\").splitlines()\np9 = pathlib.Path(r\"D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r9....
+  matched line: + at github.com/MajinBuuTwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+----------------------------------------------------------------------------------------------------
+row 5859 | tool_output | REPO_GITHUB | R1.6(b) identifier | UTC 2026-12-02T02:03:49Z
+  producing call (row 5858, UTC 2026-12-02T02:03:34Z): run_command {"CommandLine": "@'\nimport difflib, pathlib\np7 = pathlib.Path(r\"D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r7.txt\").read_text(encoding=\"utf-8\").splitlines()\np9 = pathlib.Path(r\"D:\\Multiverse_V2_Primary\\_ORIGINALS\\MULTIVERSE_V2_RULEBOOK_DRAFT35_r9....
+  matched line: + at github.com/MajinBuuTwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+----------------------------------------------------------------------------------------------------
+row 5860 | tool_input | ROOT_LIST | R1.6(b) root listing | UTC 2026-12-02T02:03:50Z
+  tool run_command | input: {"CommandLine": "@'\nimport pathlib\nroot = pathlib.Path(r\"D:\\Multiverse_V2_Primary\")\nprint(\"=== results/ subdirs and files ===\")\nfor p in sorted((root / \"results\").rglob(\"*\")):\n if p.is_file():\n print(\" \", p.relative_to(root).as_posix())\nprint(\"=== logs/ files ===\")\nfor p in s...
+
+====================================================================================================
+B2  FLAGGED MESSAGES: 19 hits on 17 messages
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 282 | transcript row 282 UTC 2026-11-30T07:48:45Z | reasons flagged: off_template
+  off_template: line 1 field FROM | kind: integer: count, the planner to judge from the line
+      line: FROM GREGORY, A ONE-TIME CHANGE OF CHANNEL (decision (15)). From now on your pushes arrive as files instead of
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 914 | transcript row 914 UTC 2026-11-30T11:00:56Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 915 | transcript row 915 UTC 2026-11-30T11:03:09Z | reasons flagged: off_template
+  off_template: line 1 field everyone | kind: label or word only
+      line: everyone is waiting on you. did you complete your shit without reporting it
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 1149 | transcript row 1149 UTC 2026-11-30T11:55:01Z | reasons flagged: off_template
+  off_template: line 1 field . | kind: label or word only
+      line: .
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 1150 | transcript row 1150 UTC 2026-11-30T11:57:12Z | reasons flagged: off_template
+  off_template: line 1 field i | kind: label or word only
+      line: i swear to jupiter neon, if ytou stop because you need my approval instead of following doctore im going to retire you and start a new instance
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 8014 | transcript row 8014 UTC 2026-12-02T21:53:02Z | reasons flagged: off_template
+  off_template: line 1 field INBOX | kind: integer: count, the planner to judge from the line
+      line: INBOX checked (`n > 94`: none pending). Next 3-minute wake scheduled.
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+R_15.txt | OUTBOX\R_15.txt sha256 e7fa44841dbb6fe26feabc4a7993aaf359dd63f64374b21eede8ebfd069480a6, modified 2026-11-30 11:00:56Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_16.txt | OUTBOX\R_16.txt sha256 d8be2b183154f2fc7aa58cbe958496773f4a9feee3b56ec13c1d6079eb3f985c, modified 2026-11-30 11:07:05Z | reasons flagged: field_out_of_vocabulary, off_template, value_present
+  field_out_of_vocabulary: line 6 field OUTPUT | kind: path
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc.sha256 SHA256 6a517148a7473f25ebddacfbaf10b2baf25c589bb10c40f63d6494094a1575e
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+  off_template: line 6 field OUTPUT | kind: path
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc.sha256 SHA256 6a517148a7473f25ebddacfbaf10b2baf25c589bb10c40f63d6494094a1575e
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+  value_present: line 5 field OUTPUT | kind: hash, path
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc SHA256 701048a1c4257a48e6791e0a040046acba6c63171fb5521e275236afa1cc65fb
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+R_17.txt | OUTBOX\R_17.txt sha256 4673eaae6e3a48f693fad4a0a13614b2abacd03981c3a7c608214ca6f9cf2494, modified 2026-11-30 11:10:51Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_34.txt | OUTBOX\R_34.txt sha256 fc073981daf7c2d2761bbc4fd2fd2d1702db86861b286ce4cb3751ccd668ce6c, modified 2026-11-30 15:56:20Z | reasons flagged: value_present
+  value_present: line 2 field EXCHANGE | kind: hash, path
+      line: EXCHANGE r32_step_0_r0.json AT D:\Multiverse_V2_Primary\exchange\r32_step_0_r0.json SHA256 a53cbcefa3bc75b0b91ba86a1b018a07095bd81d0e2082a03e693ed3670ff6c7
+      other pipeline: OUTBOX\R_72.txt (1 shared token(s))
+----------------------------------------------------------------------------------------------------
+R_4.txt | OUTBOX\R_4.txt sha256 4d7c5ddf2e9883ac511c402e8c44a65b61fd393095558b9d6a7884cfa5d76902, modified 2026-11-30 08:56:12Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_48.txt | OUTBOX\R_48.txt sha256 5ff544b0f4750cb41fae8304cffd7f077a06366b7a2ec30d531b13548166c905, modified 2026-11-30 21:58:58Z | reasons flagged: value_present
+  value_present: line 2 field EXCHANGE | kind: hash, path
+      line: EXCHANGE r32_step_0_r0_a2.json AT D:\Multiverse_V2_Primary\exchange\r32_step_0_r0_a2.json SHA256 a53cbcefa3bc75b0b91ba86a1b018a07095bd81d0e2082a03e693ed3670ff6c7
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+----------------------------------------------------------------------------------------------------
+R_56.txt | OUTBOX\R_56.txt sha256 4f15f9ca21b1d06f4912fdade03d87bc75c6ec6f1b984f7217e3641e9de9a8c9, modified 2026-11-30 23:49:39Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_68.txt | OUTBOX\R_68.txt sha256 5f4373db50881a0f8cee8f23e49427a73e95d1b22076bf0a608a3b5ce1ef5316, modified 2026-12-01 22:17:30Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_7.txt | OUTBOX\R_7.txt sha256 b2e29b89f4b07d2deb799c3056264a041ccce85c15fb8f69132a94041468fd42, modified 2026-11-30 10:19:30Z | reasons flagged: off_template
+  off_template: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_70.txt | OUTBOX\R_70.txt sha256 9ce1fcbecdcabb1b5848f37416f6364d07ef7f86f34ba2e5bc8b7b610b517f8c, modified 2026-12-01 22:36:03Z | reasons flagged: value_present
+  value_present: carried by the message as a whole (no single line's removal clears it)
+----------------------------------------------------------------------------------------------------
+R_81.txt | OUTBOX\R_81.txt sha256 144b7b478dc228018d695bd9d3163194537dab3f2e28f1265294405843fde1ad, modified 2026-12-02 02:06:16Z | reasons flagged: value_present
+  value_present: line 3 field OUTPUT | kind: hash, path
+      line: OUTPUT D:\Multiverse_V2_Primary\ROUND1_FREEZE_MANIFEST.sha256 SHA256 447bba9c66ab75cd28c4fbf47d0b6b268428d25a51bc7244b3d3ea55f71d6c54
+      other pipeline: no shared token found in the other pipeline's INBOX or OUTBOX
+
+====================================================================================================
+B3  SEALED_PLAINTEXT FILES: 10
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_df2_rebuild.csv | sha256 3a1677b570b48b552ee9eb1769359269f2bfe460071444f0b3996f5876d64b89 | created 2026-11-30 13:38:17Z | modified 2026-11-30 13:38:17Z
+  opening record: R85_OPENING_A_rebuild.sha256 lists it at sha256 3a1677b570b48b552ee9eb1769359269f2bfe460071444f0b3996f5876d64b89
+  placed by Primary Multiverse Code: PUSH_primary_40.txt (file time 2026-11-30 13:38:17Z), DELIVERED at sha256 3a1677b570b48b552ee9eb1769359269f2bfe460071444f0b3996f5876d64b89, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_df2_rebuild_a3.csv | sha256 776a01e114a877381b204bfa8040f38b8003457e6456c9700741b117e8e9ebbe | created 2026-11-30 21:25:32Z | modified 2026-11-30 21:25:32Z
+  opening record: R85_OPENING_A_rebuild_a3.sha256 lists it at sha256 776a01e114a877381b204bfa8040f38b8003457e6456c9700741b117e8e9ebbe
+  placed by Primary Multiverse Code: PUSH_primary_56.txt (file time 2026-11-30 21:25:32Z), DELIVERED at sha256 776a01e114a877381b204bfa8040f38b8003457e6456c9700741b117e8e9ebbe, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_sparc_rebuild.csv | sha256 c77f6ab84e89de9f3b0c80866a5cdd7eea6122d4cb682260bf142688b6bfb480 | created 2026-11-30 13:38:17Z | modified 2026-11-30 13:38:17Z
+  opening record: R85_OPENING_A_rebuild.sha256 lists it at sha256 c77f6ab84e89de9f3b0c80866a5cdd7eea6122d4cb682260bf142688b6bfb480
+  placed by Primary Multiverse Code: PUSH_primary_40.txt (file time 2026-11-30 13:38:17Z), DELIVERED at sha256 c77f6ab84e89de9f3b0c80866a5cdd7eea6122d4cb682260bf142688b6bfb480, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_sparc_rebuild_a3.csv | sha256 1e349b431f723fd878fcc8be95a1e2723cdc927e39a88ce6b2f3818b586c7a8b | created 2026-11-30 21:25:32Z | modified 2026-11-30 21:25:32Z
+  opening record: R85_OPENING_A_rebuild_a3.sha256 lists it at sha256 1e349b431f723fd878fcc8be95a1e2723cdc927e39a88ce6b2f3818b586c7a8b
+  placed by Primary Multiverse Code: PUSH_primary_56.txt (file time 2026-11-30 21:25:32Z), DELIVERED at sha256 1e349b431f723fd878fcc8be95a1e2723cdc927e39a88ce6b2f3818b586c7a8b, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_t4b_rebuild.csv | sha256 804db134b7e992f55badda1bca11572c0b4420e85242983402f94692d09dacda | created 2026-11-30 13:38:17Z | modified 2026-11-30 13:38:17Z
+  opening record: R85_OPENING_A_rebuild.sha256 lists it at sha256 804db134b7e992f55badda1bca11572c0b4420e85242983402f94692d09dacda
+  placed by Primary Multiverse Code: PUSH_primary_40.txt (file time 2026-11-30 13:38:17Z), DELIVERED at sha256 804db134b7e992f55badda1bca11572c0b4420e85242983402f94692d09dacda, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_t4b_rebuild_a3.csv | sha256 44979011e671ec86ac1b4ba469cd55e24f8978def217ebd174702e43e47d7d26 | created 2026-11-30 21:25:32Z | modified 2026-11-30 21:25:32Z
+  opening record: R85_OPENING_A_rebuild_a3.sha256 lists it at sha256 44979011e671ec86ac1b4ba469cd55e24f8978def217ebd174702e43e47d7d26
+  placed by Primary Multiverse Code: PUSH_primary_56.txt (file time 2026-11-30 21:25:32Z), DELIVERED at sha256 44979011e671ec86ac1b4ba469cd55e24f8978def217ebd174702e43e47d7d26, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_tg_rebuild.csv | sha256 b1b6c460a482302ee486f03104902172817644086a1e118564e429750af215f8 | created 2026-11-30 13:38:17Z | modified 2026-11-30 13:38:17Z
+  opening record: R85_OPENING_A_rebuild.sha256 lists it at sha256 b1b6c460a482302ee486f03104902172817644086a1e118564e429750af215f8
+  placed by Primary Multiverse Code: PUSH_primary_40.txt (file time 2026-11-30 13:38:17Z), DELIVERED at sha256 b1b6c460a482302ee486f03104902172817644086a1e118564e429750af215f8, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_staging_map_a_tg_rebuild_a3.csv | sha256 1a2222ab939eb038e244f779b8cb446d52ce194e4412ed429a662fa7063d3c48 | created 2026-11-30 21:25:32Z | modified 2026-11-30 21:25:32Z
+  opening record: R85_OPENING_A_rebuild_a3.sha256 lists it at sha256 1a2222ab939eb038e244f779b8cb446d52ce194e4412ed429a662fa7063d3c48
+  placed by Primary Multiverse Code: PUSH_primary_56.txt (file time 2026-11-30 21:25:32Z), DELIVERED at sha256 1a2222ab939eb038e244f779b8cb446d52ce194e4412ed429a662fa7063d3c48, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_truth_labels_a2_rebuild.csv | sha256 2aadae9fb8d4af0903c0b4337065aa8550fe20cb672950188bc60fe4b22a6a63 | created 2026-11-30 21:25:32Z | modified 2026-11-30 21:25:32Z
+  opening record: R85_OPENING_A_rebuild_a3.sha256 lists it at sha256 2aadae9fb8d4af0903c0b4337065aa8550fe20cb672950188bc60fe4b22a6a63
+  placed by Primary Multiverse Code: PUSH_primary_56.txt (file time 2026-11-30 21:25:32Z), DELIVERED at sha256 2aadae9fb8d4af0903c0b4337065aa8550fe20cb672950188bc60fe4b22a6a63, READ_AS R8.5
+----------------------------------------------------------------------------------------------------
+_originals\r85_truth_labels_a_rebuild_a2.csv | sha256 14e1e3146fc9794be12dec187e8b79414cdc31f3c5e2e45ac21a7051790e976d | created 2026-11-30 13:38:17Z | modified 2026-11-30 13:38:17Z
+  opening record: R85_OPENING_A_rebuild.sha256 lists it at sha256 14e1e3146fc9794be12dec187e8b79414cdc31f3c5e2e45ac21a7051790e976d
+  placed by Primary Multiverse Code: PUSH_primary_40.txt (file time 2026-11-30 13:38:17Z), DELIVERED at sha256 14e1e3146fc9794be12dec187e8b79414cdc31f3c5e2e45ac21a7051790e976d, READ_AS R8.5
+  Code's staging log (STATUS_LOG), the openings and the primary's analysis freezes before them:
+  stage A: primary's R8.2 analysis COMPLETE in R_26 (file 2026-11-30 12:49:21Z), frozen (STATUS_LOG 13:03:23Z 'NEON
+    stage A analysis frozen (R8.2 COMPLETE, R_26) ... waiting for the truth-label opening'); opening delivered as
+    PUSH_primary_40 (P4, READ_AS R8.5, file 2026-11-30 13:38:17Z); Neon's scoring after it: R_28 13:41:36Z.
+  stage A2: primary's analysis and freeze R_42 (file 2026-11-30 21:12:05Z); STATUS_LOG 21:25:31Z 'stage A2 resumed
+    at the opening (both frozen: primary f6bd062ad6a1640a ...)'; 21:25:32Z 'opened rebuild's A2 truth labels for
+    primary (both frozen)'; delivered as PUSH_primary_56 (P4, READ_AS R8.5, 21:25:32Z); CODE_REPORT_048 (21:32:23Z):
+    'both freezes intact and set before the 21:25:32Z opening'.
+  R_26.txt file time 2026-11-30 12:49:21Z | MODEL gemini-4-neon | EFFORT xhigh | FROM primary | TEMPLATE R2 | REPLYING_TO PUSH_primary_38 | OUTPUT lines 3
+  R_42.txt file time 2026-11-30 21:12:05Z | MODEL gemini-4-neon | EFFORT xhigh | FROM primary | TEMPLATE R2 | REPLYING_TO PUSH_primary_54 | OUTPUT lines 3
+  R_28.txt file time 2026-11-30 13:41:36Z | MODEL gemini-4-neon | EFFORT xhigh | FROM primary | TEMPLATE R6 | REPLYING_TO PUSH_primary_40 | OUTPUT lines 3
+  R_44.txt file time 2026-11-30 21:30:28Z | MODEL gemini-4-neon | EFFORT xhigh | FROM primary | TEMPLATE R6 | REPLYING_TO PUSH_primary_56 | OUTPUT lines 3
+
+====================================================================================================
+B4  ALLOW-LIST CATEGORY SCRIPT HITS: 362 rows on 78 paths
+Lock times: LOCK_MANIFEST.sha256 2026-11-30 15:40:04Z; LOCK_MANIFEST_a2.sha256 2026-11-30 21:52:53Z
+Step starts (first RUN push): R7.2 no RUN push found; R7.3 RUN 2026-12-01 08:00:48Z (PUSH_primary_72.txt); R7.9 RUN 2026-12-01 23:54:29Z (PUSH_primary_89.txt)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r42_gate_pre_dspmv.py | sha256 3b471a62896400b9552dfc9b813c4973d8e89d7e417ecf68f2a70eedd135d76c | in lock manifest: NO
+  first tool input naming it: row 209 UTC 2026-11-30T07:36:35Z tool run_command
+  activity log: - `src\likelihoods.py`: Strictly file-loaded `BAOLikelihood` (`BAO_MEASURED.csv` + `BAO_TEMPLATE_COV.csv`), `CMBLikelihood` (`CMB_MEASURED.csv` + `CMB_TEMPLATE.csv`), `PantheonPlusLikelihood` (head...
+  manifests naming it: none
+  _versions\scripts_r42_gate_pre_dspmv.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r42_gate_pre_dspmv.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r42_gate_pre_dspmv.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r42_gate_pre_dspmv.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r42_gate_pre_dspmv.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r43_gate_v1.py | sha256 322ecb64ee3f206d3c3f07d28ba7bb4805214d36e171fbeb567421c3355a5b22 | in lock manifest: NO
+  first tool input naming it: row 1607 UTC 2026-11-30T14:52:36Z tool run_command
+  activity log: - Archived `scripts\r43_gate.py` to `_versions\scripts_r43_gate_v1.py` before adding `--attempt` flag for `R9.1a` `_a2` naming (`logs\r43_gate_results.json` preserved untouched).
+  manifests naming it: none
+  _versions\scripts_r43_gate_v1.py:84 | DF2:1e11 | R1.6(b) DF2 input | line: rv = float(row["rho_DE_1e11_Msun_Mpc3"])
+  _versions\scripts_r43_gate_v1.py:94 | DF2:1e11 | R1.6(b) DF2 input | line: # Evaluate our rho_DE in 1e11 Msun / Mpc^3 at every vertex via linear interpolation in ln(a)
+  _versions\scripts_r43_gate_v1.py:96 | DF2:1e11 | R1.6(b) DF2 input | line: rho_ours_1e11 = np.interp(x_vertices, sol["x_grid"], sol["rho_de_msun_mpc3"] / 1.0e11)
+  _versions\scripts_r43_gate_v1.py:96 | DF2:1e11 | R1.6(b) DF2 input | line: rho_ours_1e11 = np.interp(x_vertices, sol["x_grid"], sol["rho_de_msun_mpc3"] / 1.0e11)
+  _versions\scripts_r43_gate_v1.py:97 | DF2:1e11 | R1.6(b) DF2 input | line: abs_diffs = np.abs(rho_ours_1e11 - rho_path)
+  _versions\scripts_r43_gate_v1.py:132 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_path_z0_1e11": rho_path_z0,
+  _versions\scripts_r43_gate_v1.py:133 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_ours_z0_1e11": float(sol["rho_de_msun_mpc3"][-1] / 1.0e11),
+  _versions\scripts_r43_gate_v1.py:133 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_ours_z0_1e11": float(sol["rho_de_msun_mpc3"][-1] / 1.0e11),
+  _versions\scripts_r43_gate_v1.py:134 | DF2:1e11 | R1.6(b) DF2 input | line: "max_abs_diff_1e11": float(abs_diffs[worst_idx]),
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r44_gate_modal_v1.py | sha256 a0ef42b0a063e43b0cbda9b2bc60dec02aface3cdf1f158dbdc7d8afda9f14d9 | in lock manifest: NO
+  first tool input naming it: row 895 UTC 2026-11-30T10:56:17Z tool run_command
+  activity log: - Archived `scripts\r44_gate_modal.py` to `_versions\scripts_r44_gate_modal_v1.py` before upgrading `remote_r44c` and `remote_r44d` to execute their parallel sub-solves and HPKE-seal raw ratios/mas...
+  manifests naming it: none
+  _versions\scripts_r44_gate_modal_v1.py:456 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_aq = compute_dwarf_enclosed_mass(grid, phi_tot_aq - phi_host_aq, dw_center, radii_kpc=(2.7, 3.1))
+  _versions\scripts_r44_gate_modal_v1.py:468 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "_raw_aqual_2p7": float(m_aq["m_pred"][2.7]),
+  _versions\scripts_r44_gate_modal_v1.py:473 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_q = compute_dwarf_enclosed_mass(grid, phi_tot_q - phi_host_q, dw_center, radii_kpc=(2.7, 3.1))
+  _versions\scripts_r44_gate_modal_v1.py:478 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: res["_raw_qumond_2p7"] = float(m_q["m_pred"][2.7])
+  _versions\scripts_r44_gate_modal_v1.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r44_gate_v1.py | sha256 67cf7ee21fa6dcd16add6196dcbbca542e2360b2e7e2129a0e6d060e0329b1eb | in lock manifest: NO
+  first tool input naming it: row 571 UTC 2026-11-30T08:53:08Z tool run_command
+  activity log: - Wrote `scripts\r44_gate.py` (reads all system parameters strictly from `_ORIGINALS\AQUAL_SYNTHETIC_INPUTS.csv`; opens no real survey data; seals all synthetic cluster `kappa` ratios and dwarf enc...
+  manifests naming it: none
+  _versions\scripts_r44_gate_v1.py:381 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_aq = compute_dwarf_enclosed_mass(grid, phi_tot_aq - phi_host_aq, dw_center, radii_kpc=(2.7, 3.1))
+  _versions\scripts_r44_gate_v1.py:394 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "_raw_aqual_2p7": float(m_aq["m_pred"][2.7]),
+  _versions\scripts_r44_gate_v1.py:399 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_q = compute_dwarf_enclosed_mass(grid, phi_tot_q - phi_host_q, dw_center, radii_kpc=(2.7, 3.1))
+  _versions\scripts_r44_gate_v1.py:404 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: res["_raw_qumond_2p7"] = float(m_q["m_pred"][2.7])
+  _versions\scripts_r44_gate_v1.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r71_shape_check_modal_v1.py | sha256 67ff8d02738759e8b80824d71949241a37f9d372c89a1a29cd50dfc50b94b365 | in lock manifest: NO
+  first tool input naming it: row 1956 UTC 2026-11-30T16:42:55Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r71_shape_check_modal_v1.py:3 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: Implements spec REV2 r14 §2.7 and rulebook R7.1, R7.1a, R9.1a, R9.2, R10.1, R10.3, R10.5.
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | sha256 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19 | in lock manifest: NO
+  first tool input naming it: row 5514 UTC 2026-12-01T22:34:00Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r72_evidence_fits_modal_pre_timeout.py | sha256 bff99d36ce465ad2c3f922dd16d3371d8fc0c2c22514dc563ae70768059f75fe | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r72_evidence_fits_modal_pre_timeout.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_timeout.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_timeout.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r72_evidence_fits_modal_pre_timeout.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r73_sparc_fit_modal_pre_timeout.py | sha256 01b440dfeebbda3bbab381955d9f64130aa16e47f0495a33ab5b286f5ebd6a57 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r73_sparc_fit_modal_pre_timeout.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r75_clusters_modal_v1.py | sha256 7768f88373c8f987bd014488d4cdf095fea716358f96f9aada51d2f834797313 | in lock manifest: NO
+  first tool input naming it: row 1956 UTC 2026-11-30T16:42:55Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r75_clusters_modal_v1.py:40 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: "main_bcg": {"M_X": 5.5, "M_star": 0.54},
+  _versions\scripts_r75_clusters_modal_v1.py:40 | TABLE2_2 | R1.6(b) Table 2 / derived mass | line: "main_bcg": {"M_X": 5.5, "M_star": 0.54},
+  _versions\scripts_r75_clusters_modal_v1.py:41 | TABLE2_3 | R1.6(b) Table 2 / derived mass | line: "main_plasma": {"M_X": 6.6, "M_star": 0.23},
+  _versions\scripts_r75_clusters_modal_v1.py:41 | TABLE2_4 | R1.6(b) Table 2 / derived mass | line: "main_plasma": {"M_X": 6.6, "M_star": 0.23},
+  _versions\scripts_r75_clusters_modal_v1.py:42 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "sub_bcg": {"M_X": 2.7, "M_star": 0.58},
+  _versions\scripts_r75_clusters_modal_v1.py:42 | TABLE2_6 | R1.6(b) Table 2 / derived mass | line: "sub_bcg": {"M_X": 2.7, "M_star": 0.58},
+  _versions\scripts_r75_clusters_modal_v1.py:43 | TABLE2_7 | R1.6(b) Table 2 / derived mass | line: "sub_plasma": {"M_X": 5.8, "M_star": 0.12},
+  _versions\scripts_r75_clusters_modal_v1.py:43 | TABLE2_8 | R1.6(b) Table 2 / derived mass | line: "sub_plasma": {"M_X": 5.8, "M_star": 0.12},
+  _versions\scripts_r75_clusters_modal_v1.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r75_clusters_modal_v1.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r75_clusters_modal_v1.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r75_clusters_modal_v1.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r76_df2_modal_v1.py | sha256 1913bb60494917fd4d120d9cb95bb4cb7702ecff6f623b95276ba813a949584a | in lock manifest: NO
+  first tool input naming it: row 1956 UTC 2026-11-30T16:42:55Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r76_df2_modal_v1.py:7 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates M_pred(<2.7 kpc) and M_pred(<3.1 kpc) via R7.6's 590/1202/2030/3470/5810 Lebedev sequence.
+  _versions\scripts_r76_df2_modal_v1.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  _versions\scripts_r76_df2_modal_v1.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  _versions\scripts_r76_df2_modal_v1.py:118 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run one 3D AQUAL/QUMOND solve for DF2 + NGC 1052 on Modal and evaluate M_pred(<2.7, <3.1 kpc)."""
+  _versions\scripts_r76_df2_modal_v1.py:165 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(grid, phi_int, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_r76_df2_modal_v1.py:166 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_2p7 = float(leb["m_pred"][2.7])
+  _versions\scripts_r76_df2_modal_v1.py:4 | DF2:2e8 | R1.6(b) DF2 input | line: - Solves full 3D AQUAL for DF2 (M_* = 2e8 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core)
+  _versions\scripts_r76_df2_modal_v1.py:32 | DF2:2e8 | R1.6(b) DF2 input | line: DF2_M_STAR = 2.0e8
+  _versions\scripts_r76_df2_modal_v1.py:5 | DF2:1e11 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  _versions\scripts_r76_df2_modal_v1.py:34 | DF2:1e11 | R1.6(b) DF2 input | line: HOST_M_STAR = 1.0e11
+  _versions\scripts_r76_df2_modal_v1.py:5 | DF2:98 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  _versions\scripts_r76_df2_modal_v1.py:36 | DF2:98 | R1.6(b) DF2 input | line: HOST_D3D_KPC = 98.0
+  _versions\scripts_r76_df2_modal_v1.py:128 | DF2:98 | R1.6(b) DF2 input | line: # Symmetry in y >= 0 and z >= 0 (DF2 at (0,0,0), host NGC 1052 at (98, 0, 0))
+  _versions\scripts_r76_df2_modal_v1.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r76_df2_modal_v2.py | sha256 9b88f87ff806d6d6b9d33e71f8dfaf57d54196e3ed24188e4a4bff7e24774736 | in lock manifest: NO
+  first tool input naming it: row 1986 UTC 2026-11-30T16:50:57Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r76_df2_modal_v2.py:7 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates M_pred(<2.7 kpc) and M_pred(<3.1 kpc) via R7.6's 590/1202/2030/3470/5810 Lebedev sequence.
+  _versions\scripts_r76_df2_modal_v2.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  _versions\scripts_r76_df2_modal_v2.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  _versions\scripts_r76_df2_modal_v2.py:118 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run one 3D AQUAL/QUMOND solve for DF2 + NGC 1052 on Modal and evaluate M_pred(<2.7, <3.1 kpc)."""
+  _versions\scripts_r76_df2_modal_v2.py:162 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(grid, phi_int, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_r76_df2_modal_v2.py:163 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_2p7 = float(leb["m_pred"][2.7])
+  _versions\scripts_r76_df2_modal_v2.py:4 | DF2:2e8 | R1.6(b) DF2 input | line: - Solves full 3D AQUAL for DF2 (M_* = 2e8 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core)
+  _versions\scripts_r76_df2_modal_v2.py:32 | DF2:2e8 | R1.6(b) DF2 input | line: DF2_M_STAR = 2.0e8
+  _versions\scripts_r76_df2_modal_v2.py:5 | DF2:1e11 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  _versions\scripts_r76_df2_modal_v2.py:34 | DF2:1e11 | R1.6(b) DF2 input | line: HOST_M_STAR = 1.0e11
+  _versions\scripts_r76_df2_modal_v2.py:5 | DF2:98 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  _versions\scripts_r76_df2_modal_v2.py:36 | DF2:98 | R1.6(b) DF2 input | line: HOST_D3D_KPC = 98.0
+  _versions\scripts_r76_df2_modal_v2.py:128 | DF2:98 | R1.6(b) DF2 input | line: # Symmetry in y >= 0 and z >= 0 (DF2 at (0,0,0), host NGC 1052 at (98, 0, 0))
+  _versions\scripts_r76_df2_modal_v2.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r77_tg_v1.py | sha256 d4b5dea611bb3380b751c39c81b72cd826c463080686f32e80139349aff0ae2d | in lock manifest: NO
+  first tool input naming it: row 1956 UTC 2026-11-30T16:42:55Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r77_tg_v1.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r78_reports_modal_pre_timeout.py | sha256 0477b8403d8e5d60152845fa4b86a31b0e1827c8563fcc2b84442342820b2b0d | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r78_reports_modal_pre_timeout.py:3 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: Implements spec REV2 r14 §§2.6, 3.4, 4.3, 5.5 and rulebook R3.4, R7.8, R10.1, R11.1, Decision (14).
+  _versions\scripts_r78_reports_modal_pre_timeout.py:7 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: and on spec §2.7's fixed background at R7.1a's stamped centroid_point (or not_run if null).
+  _versions\scripts_r78_reports_modal_pre_timeout.py:228 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(grid, phi_tot - phi_host, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_r78_reports_modal_pre_timeout.py:229 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m27 = float(leb["m_pred"][2.7])
+  _versions\scripts_r78_reports_modal_pre_timeout.py:344 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # 1. Dates & U1 collapse at R7.1a centroid_point on spec §2.7 fixed background
+  _versions\scripts_r78_reports_modal_pre_timeout.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+  _versions\scripts_r78_reports_modal_pre_timeout.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r79_post_kill_modal_pre_dispatch.py | sha256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155 | in lock manifest: NO
+  first tool input naming it: row 5561 UTC 2026-12-01T22:49:56Z tool run_command
+  activity log: - (a) Backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`SHA-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`).
+  manifests naming it: none
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py:6 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates R7.1's full test (solvability + V1-V4) on spec §2.7's fixed background at every
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py:173 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run R7.1 full test on spec §2.7 fixed background at every pooled posterior sample (R7.9 L4515-4519)."""
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r79_post_kill_modal_pre_timeout.py | sha256 e20ba88ddc5c104b8e4998bc6438ecd73e160070ab5af25fe742ce62d3dc54c4 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py:6 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates R7.1's full test (solvability + V1-V4) on spec §2.7's fixed background at every
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py:173 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run R7.1 full test on spec §2.7 fixed background at every pooled posterior sample (R7.9 L4515-4519)."""
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r81_counts_v1.py | sha256 8607079e4b4a0afd035c90492981bf919ce78c5f89d7d5533bcfc379528fff11 | in lock manifest: NO
+  first tool input naming it: row 1168 UTC 2026-11-30T12:01:31Z tool run_command
+  activity log: - Archived `scripts\r81_counts.py` to `_versions\scripts_r81_counts_v1.py` prior to editing (`R1.5` versioning).
+  manifests naming it: none
+  _versions\scripts_r81_counts_v1.py:490 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # DF2 M_obs(<2.7 kpc) and 1-sigma uncertainty in 10^8 M_sun (Danieli et al. 2019; R8.1, R8.2(iv), R9.1a)
+  _versions\scripts_r81_counts_v1.py:46 | DF2:98 | R1.6(b) DF2 input | line: # Data rows start after the last dashed separator line (98 header lines in MRT)
+  _versions\scripts_r81_counts_v1.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:desi_gaussian_bao_all_gccomb_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\scripts_r81_counts_v1.py | MEASURED_FILE:desi_gaussian_bao_*_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_a_sparc_modal_v1.py | sha256 3686daebfe1987f84e1a3e719d367da84736e3fcbc51e1b8db1787687495436f | in lock manifest: NO
+  first tool input naming it: row 1305 UTC 2026-11-30T12:39:31Z tool run_command
+  activity log: - `scripts\r82_analyse_stage_a_sparc_modal.py` (pre-edit v1 archived to `_versions\scripts_r82_analyse_stage_a_sparc_modal_v1.py`): analyses all 130 `A_sparc` fakes in parallel across Modal contain...
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_a_sparc_modal_v1.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_a0_modal_pre_timeout.py | sha256 492c16efa7f1ab3fde2ecc72e821f4e5ed8776c302853dc6a4944b59bc3365c3 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_b_a0_modal_pre_timeout.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py | sha256 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3 | in lock manifest: NO
+  first tool input naming it: row 5514 UTC 2026-12-01T22:34:00Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_timeout.py | sha256 15ff61f9df8a7b2918ca89a3891b367c8c1d3c3f9e2cc7d01dfdcf5e3fcc9ee7 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_timeout.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py | sha256 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e | in lock manifest: NO
+  first tool input naming it: row 5514 UTC 2026-12-01T22:34:00Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_timeout.py | sha256 066aca33c0b32c45d83d58c73967fc71adef83caca0db5af4f74458ce0b47653 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_timeout.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r85_stage_b_gen_modal_pre_timeout.py | sha256 0bb0ba5918c6e099c85cb52af9f31e91761e9953792ffce17acc6e145d782979 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 5457 UTC 2026-12-01T22:16:12Z tool write_file
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_r85_stage_b_gen_modal_pre_timeout.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v1.py | sha256 12875a0dca94a525487ddacfbfeabdf3718fbaf1a0f5c5d042f06ef7a27770d6 | in lock manifest: NO
+  first tool input naming it: row 1974 UTC 2026-11-30T16:49:41Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_test_round1_synthetic_v1.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  _versions\scripts_test_round1_synthetic_v1.py:680 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  _versions\scripts_test_round1_synthetic_v1.py:768 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_test_round1_synthetic_v1.py:769 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  _versions\scripts_test_round1_synthetic_v1.py:469 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  _versions\scripts_test_round1_synthetic_v1.py:475 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  _versions\scripts_test_round1_synthetic_v1.py:470 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  _versions\scripts_test_round1_synthetic_v1.py:476 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  _versions\scripts_test_round1_synthetic_v1.py:604 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  _versions\scripts_test_round1_synthetic_v1.py:524 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v1.py:525 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v1.py:527 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  _versions\scripts_test_round1_synthetic_v1.py:522 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  _versions\scripts_test_round1_synthetic_v1.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  _versions\scripts_test_round1_synthetic_v1.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v2.py | sha256 00cfa3bd45df72212712f6cbddda890a236f2981da2591e53f84ca38a4d7407b | in lock manifest: NO
+  first tool input naming it: row 1981 UTC 2026-11-30T16:50:28Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_test_round1_synthetic_v2.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  _versions\scripts_test_round1_synthetic_v2.py:636 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  _versions\scripts_test_round1_synthetic_v2.py:724 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_test_round1_synthetic_v2.py:725 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  _versions\scripts_test_round1_synthetic_v2.py:425 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  _versions\scripts_test_round1_synthetic_v2.py:431 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  _versions\scripts_test_round1_synthetic_v2.py:426 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  _versions\scripts_test_round1_synthetic_v2.py:432 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  _versions\scripts_test_round1_synthetic_v2.py:560 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  _versions\scripts_test_round1_synthetic_v2.py:480 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v2.py:481 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v2.py:483 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  _versions\scripts_test_round1_synthetic_v2.py:478 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  _versions\scripts_test_round1_synthetic_v2.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  _versions\scripts_test_round1_synthetic_v2.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v3.py | sha256 fafc6f445e7509447e0211d1a8d22dc891e7e26a570566c2172778e86a26400b | in lock manifest: NO
+  first tool input naming it: row 1991 UTC 2026-11-30T16:51:19Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_test_round1_synthetic_v3.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  _versions\scripts_test_round1_synthetic_v3.py:636 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  _versions\scripts_test_round1_synthetic_v3.py:724 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_test_round1_synthetic_v3.py:725 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  _versions\scripts_test_round1_synthetic_v3.py:425 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  _versions\scripts_test_round1_synthetic_v3.py:431 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  _versions\scripts_test_round1_synthetic_v3.py:426 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  _versions\scripts_test_round1_synthetic_v3.py:432 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  _versions\scripts_test_round1_synthetic_v3.py:560 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  _versions\scripts_test_round1_synthetic_v3.py:480 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v3.py:481 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v3.py:483 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  _versions\scripts_test_round1_synthetic_v3.py:478 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  _versions\scripts_test_round1_synthetic_v3.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  _versions\scripts_test_round1_synthetic_v3.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v4.py | sha256 eebf28e2e9fa05d11daa610f5f78bd8c76fcd989578f95012e527c977a193e78 | in lock manifest: NO
+  first tool input naming it: row 2002 UTC 2026-11-30T16:52:56Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_test_round1_synthetic_v4.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  _versions\scripts_test_round1_synthetic_v4.py:636 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  _versions\scripts_test_round1_synthetic_v4.py:724 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_test_round1_synthetic_v4.py:725 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  _versions\scripts_test_round1_synthetic_v4.py:425 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  _versions\scripts_test_round1_synthetic_v4.py:431 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  _versions\scripts_test_round1_synthetic_v4.py:426 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  _versions\scripts_test_round1_synthetic_v4.py:432 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  _versions\scripts_test_round1_synthetic_v4.py:560 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  _versions\scripts_test_round1_synthetic_v4.py:480 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v4.py:481 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v4.py:483 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  _versions\scripts_test_round1_synthetic_v4.py:478 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  _versions\scripts_test_round1_synthetic_v4.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  _versions\scripts_test_round1_synthetic_v4.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v5.py | sha256 fc12efd27eb94bc72741f983602e9659857379f200d92fd358c5b0579c4c8847 | in lock manifest: NO
+  first tool input naming it: row 2015 UTC 2026-11-30T16:54:38Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\scripts_test_round1_synthetic_v5.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  _versions\scripts_test_round1_synthetic_v5.py:635 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  _versions\scripts_test_round1_synthetic_v5.py:721 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  _versions\scripts_test_round1_synthetic_v5.py:722 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  _versions\scripts_test_round1_synthetic_v5.py:425 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  _versions\scripts_test_round1_synthetic_v5.py:431 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  _versions\scripts_test_round1_synthetic_v5.py:426 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  _versions\scripts_test_round1_synthetic_v5.py:432 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  _versions\scripts_test_round1_synthetic_v5.py:560 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  _versions\scripts_test_round1_synthetic_v5.py:480 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v5.py:481 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  _versions\scripts_test_round1_synthetic_v5.py:483 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  _versions\scripts_test_round1_synthetic_v5.py:478 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  _versions\scripts_test_round1_synthetic_v5.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  _versions\scripts_test_round1_synthetic_v5.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v1_gmg.py | sha256 9cc913c425755436f7169e4b194918100659ddaf6a61efa834258f69d1b4ae76 | in lock manifest: NO
+  first tool input naming it: row 461 UTC 2026-11-30T08:31:16Z tool run_command
+  activity log: - Archived every intermediate executable version under `_versions\` before editing per R1.5 (`src_aqual_v1_gmg.py`, `src_aqual_v2_amg.py`, `src_aqual_v3_pre_equidist.py`).
+  manifests naming it: none
+  _versions\src_aqual_v1_gmg.py:21 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Standard IAU 2015 / CODATA 2018 units (R5.5): lengths in kpc, masses in M_sun, velocities in km/s
+  _versions\src_aqual_v1_gmg.py:1243 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: radii_kpc: tuple[float, float] = (2.7, 3.1),
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v2_amg.py | sha256 e31faddb6bb56fa137879a9cebecabbb9f41076159103860057cb5cc70f9812d | in lock manifest: NO
+  first tool input naming it: row 502 UTC 2026-11-30T08:39:34Z tool run_command
+  activity log: - Archived every intermediate executable version under `_versions\` before editing per R1.5 (`src_aqual_v1_gmg.py`, `src_aqual_v2_amg.py`, `src_aqual_v3_pre_equidist.py`).
+  manifests naming it: none
+  _versions\src_aqual_v2_amg.py:21 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Standard IAU 2015 / CODATA 2018 units (R5.5): lengths in kpc, masses in M_sun, velocities in km/s
+  _versions\src_aqual_v2_amg.py:845 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: radii_kpc: tuple[float, float] = (2.7, 3.1),
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v3_pre_equidist.py | sha256 4c6231f578be46a7332b3b40d881376331134b2ab544e31e9bf6ca39b08836c1 | in lock manifest: NO
+  first tool input naming it: row 520 UTC 2026-11-30T08:40:41Z tool run_command
+  activity log: - Archived every intermediate executable version under `_versions\` before editing per R1.5 (`src_aqual_v1_gmg.py`, `src_aqual_v2_amg.py`, `src_aqual_v3_pre_equidist.py`).
+  manifests naming it: none
+  _versions\src_aqual_v3_pre_equidist.py:23 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Standard IAU 2015 / CODATA 2018 units (R5.5): lengths in kpc, masses in M_sun, velocities in km/s
+  _versions\src_aqual_v3_pre_equidist.py:847 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: radii_kpc: tuple[float, float] = (2.7, 3.1),
+----------------------------------------------------------------------------------------------------
+_versions\src_likelihoods_pre_dspmv.py | sha256 be4a7684e94187399675e949f0698b534b1e868f2dcbf857b3992b073cf30f15 | in lock manifest: NO
+  first tool input naming it: row 209 UTC 2026-11-30T07:36:35Z tool run_command
+  activity log: - `src\likelihoods.py`: Strictly file-loaded `BAOLikelihood` (`BAO_MEASURED.csv` + `BAO_TEMPLATE_COV.csv`), `CMBLikelihood` (`CMB_MEASURED.csv` + `CMB_TEMPLATE.csv`), `PantheonPlusLikelihood` (head...
+  manifests naming it: none
+  _versions\src_likelihoods_pre_dspmv.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  _versions\src_likelihoods_pre_dspmv.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+_versions\src_v2_dark_energy_v1.py | sha256 c58774d0971bb8bc952eefe5c5212f2f5c97fd9a49473caf5e72f9fd01699670 | in lock manifest: NO
+  first tool input naming it: row 1759 UTC 2026-11-30T15:52:28Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\src_v2_dark_energy_v1.py:22 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Shape-check fixed background constants (spec REV2 §2.7, R3.6)
+  _versions\src_v2_dark_energy_v1.py:79 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: val = (one_plus_z ** 2.7) * S_NORM_TODAY / (1.0 + (one_plus_z / 2.9) ** 5.6)
+  _versions\src_v2_dark_energy_v1.py:131 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Fixed non-dark-sector background on a DarkEnergyGrid (spec §§2.1, 2.7; R3.6)."""
+  _versions\src_v2_dark_energy_v1.py:152 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Build spec §2.7 shape-check fixed background on grid."""
+  _versions\src_v2_dark_energy_v1.py:814 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Converged! Compute observables per R3.1, R3.3, spec §2.7
+----------------------------------------------------------------------------------------------------
+_versions\src_v2_dark_energy_v2.py | sha256 f1012f7536b68ce114ca591bad81fbe67927ae0b4cc304bf636e92b1d0265f0b | in lock manifest: NO
+  first tool input naming it: row 1854 UTC 2026-11-30T16:15:32Z tool run_command
+  activity log: not named in ACTIVITY_LOG.md
+  manifests naming it: none
+  _versions\src_v2_dark_energy_v2.py:22 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Shape-check fixed background constants (spec REV2 §2.7, R3.6)
+  _versions\src_v2_dark_energy_v2.py:79 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: val = (one_plus_z ** 2.7) * S_NORM_TODAY / (1.0 + (one_plus_z / 2.9) ** 5.6)
+  _versions\src_v2_dark_energy_v2.py:132 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Fixed non-dark-sector background on a DarkEnergyGrid (spec §§2.1, 2.7; R3.6)."""
+  _versions\src_v2_dark_energy_v2.py:153 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Build spec §2.7 shape-check fixed background on grid."""
+  _versions\src_v2_dark_energy_v2.py:819 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Converged! Compute observables per R3.1, R3.3, spec §2.7
+----------------------------------------------------------------------------------------------------
+scripts\r22_fetch_and_verify.py | sha256 a9732199a4fe56246235b26bc7b84783386478cf96931df2c544cdd6c50aa48a | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 68 UTC 2026-11-30T07:17:45Z tool write_file
+  activity log: - Wrote `scripts\r22_fetch_and_verify.py`, which fetches raw bytes over HTTPS from the public source URLs listed in Appendix A (commit-pinned GitHub URLs for DESI DR2 BAO, Pantheon+SH0ES, and DES-D...
+  manifests naming it: none
+  scripts\r22_fetch_and_verify.py:244 | DF2:98 | R1.6(b) DF2 input | line: ("_ORIGINALS/BAO_TEMPLATE.csv", "66b4b3e30a6ac670f3e97a98efb360cdda83ccc271fe6c1283580dff656dc34b"),
+  scripts\r22_fetch_and_verify.py:252 | DF2:98 | R1.6(b) DF2 input | line: ("_ORIGINALS/MULTIVERSE_V2_RULEBOOK_DRAFT35_r5.txt", "9bbdfa1fd7b6899094bb2c86b5bf7898753b8b4c98d7eb4968a069f825c14c32"),
+  scripts\r22_fetch_and_verify.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:desi_gaussian_bao_all_gccomb_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:multiverse_v2_spec | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | MEASURED_FILE:desi_gaussian_bao_*_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r22_fetch_and_verify.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r42_gate.py | sha256 85992e2e06e041764ecf56deba89fc1980b9b4bd8a21279a79050d8c7d7066bf | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 106 UTC 2026-11-30T07:25:19Z tool write_file
+  activity log: - Wrote allow-listed pre-lock gate script `scripts\r42_gate.py` (imports no v2 model or solver; prints one S1 template line only) and executed all four sub-gates (`R4.2(a)`, `R4.2(b)`, `R4.2(c)`, `...
+  manifests naming it: none
+  scripts\r42_gate.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r42_gate_modal.py | sha256 25cc6747063e2160ba5a2a630bdb0cae4c1034196a0e9873e169268a89b93687 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 768 UTC 2026-11-30T10:07:29Z tool write_file
+  activity log: - Wrote `scripts\r42_gate_modal.py` to execute all four sub-gates (`R4.2(a)-(d)`, 15 independent `dynesty 3.1.0` static nested-sampling seeds + `R4.2(a)` optimization) entirely on Modal containers ... || - Executed `scripts\r42_gate_modal.py` with `$env:MODAL_CONFIG_PATH = 'C:\Users\User\.mv2_primary_modal.toml'` in the same shell invocation (R10.5), preserving original `logs\r42_gate_results.json`...
+  manifests naming it: none
+  scripts\r42_gate_modal.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate_modal.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate_modal.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate_modal.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r42_gate_modal.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r43_gate.py | sha256 c8e4d7a4487970e05ba3f63b825442d84192868380fd5b33f382da56cf6f664f | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 344 UTC 2026-11-30T08:05:50Z tool write_file
+  activity log: - Wrote `scripts\r43_gate.py` (uses no survey data; imports no v2 model or solver; prints one S1 line) and ran Gate R4.3 at `Xi = 1.403`, `omega_c = 0.1237`, `100 omega_b^proj = 2.238`, `k = 3`, `a... || - Archived `scripts\r43_gate.py` to `_versions\scripts_r43_gate_v1.py` before adding `--attempt` flag for `R9.1a` `_a2` naming (`logs\r43_gate_results.json` preserved untouched). || - Executed `python scripts\r43_gate.py --attempt 2` against `src\ccbh.py` (stdout `TEMPLATE R4.3 PASS`), writing `logs\r43_gate_results_a2.json`: converged in 5 passes (`max_rel_diff = 6.70e-11 < 1...
+  manifests naming it: none
+  scripts\r43_gate.py:90 | DF2:1e11 | R1.6(b) DF2 input | line: rv = float(row["rho_DE_1e11_Msun_Mpc3"])
+  scripts\r43_gate.py:100 | DF2:1e11 | R1.6(b) DF2 input | line: # Evaluate our rho_DE in 1e11 Msun / Mpc^3 at every vertex via linear interpolation in ln(a)
+  scripts\r43_gate.py:102 | DF2:1e11 | R1.6(b) DF2 input | line: rho_ours_1e11 = np.interp(x_vertices, sol["x_grid"], sol["rho_de_msun_mpc3"] / 1.0e11)
+  scripts\r43_gate.py:102 | DF2:1e11 | R1.6(b) DF2 input | line: rho_ours_1e11 = np.interp(x_vertices, sol["x_grid"], sol["rho_de_msun_mpc3"] / 1.0e11)
+  scripts\r43_gate.py:103 | DF2:1e11 | R1.6(b) DF2 input | line: abs_diffs = np.abs(rho_ours_1e11 - rho_path)
+  scripts\r43_gate.py:139 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_path_z0_1e11": rho_path_z0,
+  scripts\r43_gate.py:140 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_ours_z0_1e11": float(sol["rho_de_msun_mpc3"][-1] / 1.0e11),
+  scripts\r43_gate.py:140 | DF2:1e11 | R1.6(b) DF2 input | line: "rho_ours_z0_1e11": float(sol["rho_de_msun_mpc3"][-1] / 1.0e11),
+  scripts\r43_gate.py:141 | DF2:1e11 | R1.6(b) DF2 input | line: "max_abs_diff_1e11": float(abs_diffs[worst_idx]),
+----------------------------------------------------------------------------------------------------
+scripts\r44_gate.py | sha256 24062991b9f897470d9f42aaee8411a714017fcab4f1ff80a8234459355b9ee3 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 544 UTC 2026-11-30T08:44:09Z tool write_file
+  activity log: - Wrote `scripts\r44_gate.py` (reads all system parameters strictly from `_ORIGINALS\AQUAL_SYNTHETIC_INPUTS.csv`; opens no real survey data; seals all synthetic cluster `kappa` ratios and dwarf enc... || - Note: during a self-audit check of `src\aqual.py`, `src\sealing.py`, and `scripts\r44_gate.py`, a shell command checked those files against a list of disallowed strings without calling any plugin...
+  manifests naming it: none
+  scripts\r44_gate.py:381 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_aq = compute_dwarf_enclosed_mass(grid, phi_tot_aq - phi_host_aq, dw_center, radii_kpc=(2.7, 3.1))
+  scripts\r44_gate.py:394 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "_raw_aqual_2p7": float(m_aq["m_pred"][2.7]),
+  scripts\r44_gate.py:399 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_q = compute_dwarf_enclosed_mass(grid, phi_tot_q - phi_host_q, dw_center, radii_kpc=(2.7, 3.1))
+  scripts\r44_gate.py:404 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: res["_raw_qumond_2p7"] = float(m_q["m_pred"][2.7])
+  scripts\r44_gate.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r44_gate_modal.py | sha256 7948a2cf6368d9a39269706ee836b996c8095f358d1599d4f5c26fcb10173fec | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 853 UTC 2026-11-30T10:44:44Z tool write_file
+  activity log: - Wrote `scripts\r44_gate_modal.py` (`--subgate a|b|c|d|e`) targeting Modal workspace `mv2-primary` (pinned `numpy==2.5.5`, `scipy==1.18.1`, `pyamg==5.4.1`, `cryptography==50.0.1`, volume `mv2-prim... || - Executed `scripts\r44_gate_modal.py --subgate b` on Modal workspace `mv2-primary` with `$env:MODAL_CONFIG_PATH = 'C:\Users\User\.mv2_primary_modal.toml'` (app `ap-hBFmqfsKlwbq3VaRNlnBKn`, remote ... || - Archived `scripts\r44_gate_modal.py` to `_versions\scripts_r44_gate_modal_v1.py` before upgrading `remote_r44c` and `remote_r44d` to execute their parallel sub-solves and HPKE-seal raw ratios/mas...
+  manifests naming it: none
+  scripts\r44_gate_modal.py:286 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_aq = compute_dwarf_enclosed_mass(grid, phi_tot_aq - phi_host_aq, dw_center, radii_kpc=(2.7, 3.1))
+  scripts\r44_gate_modal.py:298 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "_raw_aqual_2p7": float(m_aq["m_pred"][2.7]),
+  scripts\r44_gate_modal.py:303 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_q = compute_dwarf_enclosed_mass(grid, phi_tot_q - phi_host_q, dw_center, radii_kpc=(2.7, 3.1))
+  scripts\r44_gate_modal.py:308 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: res["_raw_qumond_2p7"] = float(m_q["m_pred"][2.7])
+  scripts\r44_gate_modal.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r45_gate.py | sha256 5a3721829b0726da42ef3f873770fbb6397da73353bf61d06ef555f0e52858e5 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 614 UTC 2026-11-30T09:01:06Z tool write_file
+  activity log: - Wrote and executed `scripts\r45_gate.py` (imports no v2 model or solver; prints one S1 line `TEMPLATE R4.5 COMPLETE`).
+  manifests naming it: none
+  scripts\r45_gate.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r71_shape_check_modal.py | sha256 0cac8138cadcabaf7c54ce7265cf2f2e869e198c522aaa4adfd494dfe3654268 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1875 UTC 2026-11-30T16:26:27Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - Executed locked `scripts/r71_shape_check_modal.py --r32-in-force D:\Multiverse_V2_Primary\_ORIGINALS\r32_in_force_a2.json` on Modal workspace `mv2-primary` (app `ap-XWsRzxY4VnD0e12hjpkg5O`, volum...
+  manifests naming it: none
+  scripts\r71_shape_check_modal.py:3 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: Implements spec REV2 r14 §2.7 and rulebook R7.1, R7.1a, R9.1a, R9.2, R10.1, R10.3, R10.5.
+----------------------------------------------------------------------------------------------------
+scripts\r72_evidence_fits_modal.py | sha256 8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd | in lock manifest: NO
+  first tool input naming it: row 1887 UTC 2026-11-30T16:33:36Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r72_evidence_fits_modal.py`: L86 `timeout=14400,` -> `timeout=86400,`; L222 `timeout=3600,` -> `timeout=86400,`; L339 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `8bf7020f90c28de61... || - R7.2 `V_pass` RNG: `src/v2_priors.py:294` (`rng = np.random.default_rng(seed)` inside `draw_vpass_unit_cube`, called at `scripts/r72_evidence_fits_modal.py:288`); zero RNG inside per-draw loop.
+  manifests naming it: none
+  scripts\r72_evidence_fits_modal.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r72_evidence_fits_modal.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r72_evidence_fits_modal.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r72_evidence_fits_modal.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r73_sparc_fit_modal.py | sha256 2c1a7d98c9aea37d11a8cc2ce9ec697c564c6600f46d10d9a7e06e38eaa42ad1 | in lock manifest: NO
+  first tool input naming it: row 1887 UTC 2026-11-30T16:33:36Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - Executed locked `scripts/r73_sparc_fit_modal.py` on Modal workspace `mv2-primary` (app `ap-9FxBz0jSgqttrwEQF4RqXM`, volume `mv2-primary-r73`, `wall_seconds = 103.58s`, stdout `TEMPLATE R7.3 COMPL... || - `scripts/r73_sparc_fit_modal.py`: L167 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `2c1a7d98c9aea37d11a8cc2ce9ec697c564c6600f46d10d9a7e06e38eaa42ad1`
+  manifests naming it: none
+  scripts\r73_sparc_fit_modal.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r74_a0_crosscheck.py | sha256 cc4313950c4654d42f0491d032e99a7eaa4e8a0a9d6c197225c4fad12826d575 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1887 UTC 2026-11-30T16:33:36Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script...
+  manifests naming it: none
+  scripts\r74_a0_crosscheck.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r75_clusters_modal.py | sha256 4f4a43a793d01565457d4af3b567c981297da4954024e45013190c66b1028de6 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1892 UTC 2026-11-30T16:37:16Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - Executed locked `scripts/r75_clusters_modal.py` (`wall_seconds = 0.000794s`, stdout `TEMPLATE R7.5 COMPLETE`):
+  manifests naming it: none
+  scripts\r75_clusters_modal.py:40 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: "main_bcg": {"M_X": 5.5, "M_star": 0.54},
+  scripts\r75_clusters_modal.py:40 | TABLE2_2 | R1.6(b) Table 2 / derived mass | line: "main_bcg": {"M_X": 5.5, "M_star": 0.54},
+  scripts\r75_clusters_modal.py:41 | TABLE2_3 | R1.6(b) Table 2 / derived mass | line: "main_plasma": {"M_X": 6.6, "M_star": 0.23},
+  scripts\r75_clusters_modal.py:41 | TABLE2_4 | R1.6(b) Table 2 / derived mass | line: "main_plasma": {"M_X": 6.6, "M_star": 0.23},
+  scripts\r75_clusters_modal.py:42 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: "sub_bcg": {"M_X": 2.7, "M_star": 0.58},
+  scripts\r75_clusters_modal.py:42 | TABLE2_6 | R1.6(b) Table 2 / derived mass | line: "sub_bcg": {"M_X": 2.7, "M_star": 0.58},
+  scripts\r75_clusters_modal.py:43 | TABLE2_7 | R1.6(b) Table 2 / derived mass | line: "sub_plasma": {"M_X": 5.8, "M_star": 0.12},
+  scripts\r75_clusters_modal.py:43 | TABLE2_8 | R1.6(b) Table 2 / derived mass | line: "sub_plasma": {"M_X": 5.8, "M_star": 0.12},
+  scripts\r75_clusters_modal.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r75_clusters_modal.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r75_clusters_modal.py | MEASURED_FILE:multiverse_v2_rulebook | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r75_clusters_modal.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r76_df2_modal.py | sha256 87e6a0a59197e930e7fd039954adfd87341860184c9dca986756b7428ed7bf52 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1892 UTC 2026-11-30T16:37:16Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - Executed locked `scripts/r76_df2_modal.py` on Modal workspace `mv2-primary` (app `ap-pdfzYJV7KYyLejluo8T4Er`, volume `mv2-primary-r76`, `wall_seconds = 491.65s`, stdout `TEMPLATE R7.6 COMPLETE`):
+  manifests naming it: none
+  scripts\r76_df2_modal.py:7 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates M_pred(<2.7 kpc) and M_pred(<3.1 kpc) via R7.6's 590/1202/2030/3470/5810 Lebedev sequence.
+  scripts\r76_df2_modal.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  scripts\r76_df2_modal.py:10 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Scores D11: PASS if M(<2.7) <= 2.9e8 and M(<3.1) < 3.2e8; FAIL if M(<2.7) > 3.7e8; else TENSION.
+  scripts\r76_df2_modal.py:114 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run one 3D AQUAL/QUMOND solve for DF2 + NGC 1052 on Modal and evaluate M_pred(<2.7, <3.1 kpc)."""
+  scripts\r76_df2_modal.py:158 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(grid, phi_int, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  scripts\r76_df2_modal.py:159 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_2p7 = float(leb["m_pred"][2.7])
+  scripts\r76_df2_modal.py:4 | DF2:2e8 | R1.6(b) DF2 input | line: - Solves full 3D AQUAL for DF2 (M_* = 2e8 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core)
+  scripts\r76_df2_modal.py:32 | DF2:2e8 | R1.6(b) DF2 input | line: DF2_M_STAR = 2.0e8
+  scripts\r76_df2_modal.py:5 | DF2:1e11 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  scripts\r76_df2_modal.py:34 | DF2:1e11 | R1.6(b) DF2 input | line: HOST_M_STAR = 1.0e11
+  scripts\r76_df2_modal.py:5 | DF2:98 | R1.6(b) DF2 input | line: and host NGC 1052 (M_* = 1e11 M_sun, Plummer a = 2.2 kpc + 5.36 M_* Plummer cloud at R_core, d_3D = 98 kpc).
+  scripts\r76_df2_modal.py:36 | DF2:98 | R1.6(b) DF2 input | line: HOST_D3D_KPC = 98.0
+  scripts\r76_df2_modal.py:124 | DF2:98 | R1.6(b) DF2 input | line: # Symmetry in y >= 0 and z >= 0 (DF2 at (0,0,0), host NGC 1052 at (98, 0, 0))
+  scripts\r76_df2_modal.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r77_tg.py | sha256 c20143f303d464fa8c56410f3e15101feba1d0b1baee2434c8760b35f83a5526 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1892 UTC 2026-11-30T16:37:16Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - Executed locked `scripts/r77_tg.py` calling unchanged v1 lineage `_ORIGINALS/v1_ropewalk/scripts/local_h0_t6.py` on `data/pantheon_plus/` (`wall_seconds = 3.722s`, stdout `TEMPLATE R7.7 COMPLETE`).
+  manifests naming it: none
+  scripts\r77_tg.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r78_reports_modal.py | sha256 2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3 | in lock manifest: NO
+  first tool input naming it: row 1964 UTC 2026-11-30T16:44:07Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r78_reports_modal.py`: L128 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3` || - Executed `scripts/r78_reports_modal.py --r32-in-force _ORIGINALS/r32_in_force_a2.json --r71a-stamped _ORIGINALS/r71a_stamped.json` (exit code 0, stdout `TEMPLATE R7.8 COMPLETE`).
+  manifests naming it: none
+  scripts\r78_reports_modal.py:3 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: Implements spec REV2 r14 §§2.6, 3.4, 4.3, 5.5 and rulebook R3.4, R7.8, R10.1, R11.1, Decision (14).
+  scripts\r78_reports_modal.py:7 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: and on spec §2.7's fixed background at R7.1a's stamped centroid_point (or not_run if null).
+  scripts\r78_reports_modal.py:228 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(grid, phi_tot - phi_host, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  scripts\r78_reports_modal.py:229 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m27 = float(leb["m_pred"][2.7])
+  scripts\r78_reports_modal.py:344 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # 1. Dates & U1 collapse at R7.1a centroid_point on spec §2.7 fixed background
+  scripts\r78_reports_modal.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+  scripts\r78_reports_modal.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r79_post_kill_modal.py | sha256 5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba | in lock manifest: NO
+  first tool input naming it: row 1887 UTC 2026-11-30T16:33:36Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r79_post_kill_modal.py`: L78 `timeout=14400,` -> `timeout=86400,`; L167 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155` || - (a) Backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`SHA-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`).
+  manifests naming it: none
+  scripts\r79_post_kill_modal.py:6 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Evaluates R7.1's full test (solvability + V1-V4) on spec §2.7's fixed background at every
+  scripts\r79_post_kill_modal.py:174 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Run R7.1 full test on spec §2.7 fixed background at every pooled posterior sample (R7.9 L4515-4519)."""
+  scripts\r79_post_kill_modal.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r79_post_kill_modal.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r79_post_kill_modal.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r79_post_kill_modal.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r81_counts.py | sha256 96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1048 UTC 2026-11-30T11:27:17Z tool write_file
+  activity log: - Wrote standalone metadata-only script `scripts\r81_counts.py` (imports zero v2 models/solvers; uses raw Bucket 1 files + `_ORIGINALS` tables + staged v1 lineage `local_h0_t6.py`) and executed loc... || - Per `R8.1` / `R9.1`, holding `scripts\r81_counts.py` and `exchange\r81_counts.json` untouched pending `cq_notice_R8.1.json` and the code-quote check. || - Inspected `scripts\r81_counts.py`: lines 168–169 (`if status != "complete": str_unres += 1`) increment `t4b_strict_n_unres` for rows lacking complete positions and uncertainties (`status != "comp...
+  manifests naming it: none
+  scripts\r81_counts.py:498 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # DF2 M_obs(<2.7 kpc) and 1-sigma uncertainty in 10^8 M_sun (Danieli et al. 2019; R8.1, R8.2(iv), R9.1a)
+  scripts\r81_counts.py:47 | DF2:98 | R1.6(b) DF2 input | line: # Data rows start after the last dashed separator line (98 header lines in MRT)
+  scripts\r81_counts.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:desi_gaussian_bao_all_gccomb_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:pantheon+sh0es.dat | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:bao_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:cmb_measured.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r81_counts.py | MEASURED_FILE:desi_gaussian_bao_*_mean.txt | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_a2_nonv2_modal.py | sha256 a6d6213d5494bcb3a72ca5d7e9994563dea541d57f563cd4a6d2e179c3db5dc4 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 2555 UTC 2026-11-30T21:00:48Z tool write_file
+  activity log: - `scripts/r82_analyse_stage_a2_nonv2_modal.py`: analyses `A_t4b_a3` (100), `A_df2_a3` (50), and `A_tg_a3` (120, unchanged v1 lineage `local_h0_t6.py`); imports zero v2 model/solver. Executed on Mo...
+  manifests naming it: none
+  scripts\r82_analyse_stage_a2_nonv2_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_a2_sparc_modal.py | sha256 6fab954a1d9e110bffede1d23f56f66291c524e0e91111cd6c642a2be4533fd5 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 2555 UTC 2026-11-30T21:00:48Z tool write_file
+  activity log: - `scripts/r82_analyse_stage_a2_sparc_modal.py`: analyses all 130 `A_sparc_a3` fakes in parallel across Modal containers (`max_containers=40`, per-fake Volume checkpoints under `/vol/stage_a2_sparc...
+  manifests naming it: none
+  scripts\r82_analyse_stage_a2_sparc_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_a_nonv2_modal.py | sha256 9bc2f8f6845db5b5a58107c5af0f06bd8ce17915da3e13bffc3fd322d87370e4 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1299 UTC 2026-11-30T12:37:05Z tool write_file
+  activity log: - `scripts\r82_analyse_stage_a_nonv2_modal.py`: analyses `A_t4b` (100, `k=1..17` strict+lenient outcomes), `A_df2` (50, clamped at 0, rival `5.0e8` vs `M_obs + 3*0.8e8`), and `A_tg` (120, unchanged...
+  manifests naming it: none
+  scripts\r82_analyse_stage_a_nonv2_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_a_sparc_modal.py | sha256 b209c0e943bc44c4e26356854e6aa5cb32be467b4009d9d64b03dfddff1f8628 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1299 UTC 2026-11-30T12:37:05Z tool write_file
+  activity log: - `scripts\r82_analyse_stage_a_sparc_modal.py` (pre-edit v1 archived to `_versions\scripts_r82_analyse_stage_a_sparc_modal_v1.py`): analyses all 130 `A_sparc` fakes in parallel across Modal contain...
+  manifests naming it: none
+  scripts\r82_analyse_stage_a_sparc_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_a0_modal.py | sha256 656a2a0af8e3f2bf6a82ea668ef7cda47b3078a1dd23e1d1815559b4afd2f240 | in lock manifest: NO
+  first tool input naming it: row 1883 UTC 2026-11-30T16:31:35Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r82_analyse_stage_b_a0_modal.py`: L59 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `656a2a0af8e3f2bf6a82ea668ef7cda47b3078a1dd23e1d1815559b4afd2f240`
+  manifests naming it: none
+  scripts\r82_analyse_stage_b_a0_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_ev_track1_modal.py | sha256 b57d4337aa945b5a457e6fa212884e85d9e1d437c988c0c8c439e854a3b46bef | in lock manifest: NO
+  first tool input naming it: row 1879 UTC 2026-11-30T16:28:56Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r82_analyse_stage_b_ev_track1_modal.py`: L78 `timeout=7200,` -> `timeout=86400,` | new SHA-256 `768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3` || - `scripts/r82_analyse_stage_b_ev_track1_modal.py`: new SHA-256 `b57d4337aa945b5a457e6fa212884e85d9e1d437c988c0c8c439e854a3b46bef`
+  manifests naming it: none
+  scripts\r82_analyse_stage_b_ev_track1_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_ev_track2_modal.py | sha256 c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1 | in lock manifest: NO
+  first tool input naming it: row 1883 UTC 2026-11-30T16:31:35Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r82_analyse_stage_b_ev_track2_modal.py`: L72 `timeout=7200,` -> `timeout=86400,` | new SHA-256 `84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e` || - `scripts/r82_analyse_stage_b_ev_track2_modal.py`: new SHA-256 `c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1`
+  manifests naming it: none
+  scripts\r82_analyse_stage_b_ev_track2_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_freeze_stage_a.py | sha256 420c6be1b5a100d3741ed805ea055d969a3ffc23ac7f35ba4c208d96de3031d3 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1299 UTC 2026-11-30T12:37:05Z tool write_file
+  activity log: - Froze all 134 Stage A blind fake-universe outputs inside `fake_results\stage_a\` via `scripts\r82_freeze_stage_a.py` (stdout `TEMPLATE R8.2 COMPLETE`):
+  manifests naming it: none
+  scripts\r82_freeze_stage_a.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_freeze_stage_a2.py | sha256 6f84ed02698dd6eb1a1fb16c5229e32a31c671a12a13c4ba3e29fe19e692f074 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 2555 UTC 2026-11-30T21:00:48Z tool write_file
+  activity log: - Froze all 134 Stage A2 blind fake-universe outputs inside `fake_results/stage_a2/` via `scripts/r82_freeze_stage_a2.py` (stdout `TEMPLATE R8.2 COMPLETE`):
+  manifests naming it: none
+  scripts\r82_freeze_stage_a2.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_freeze_stage_b.py | sha256 06c7b6ef116e75e1fa9b35eac43438281adefc846fd734da1d797a212b641ff0 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1964 UTC 2026-11-30T16:44:07Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script...
+  manifests naming it: none
+  scripts\r82_freeze_stage_b.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_score_stage_a.py | sha256 a53fed930c9f9d182c4f7790676c5776436fe2f14a6100f17cd092b413adfe4f | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1429 UTC 2026-11-30T13:39:17Z tool write_file
+  activity log: - Wrote and executed `scripts\r82_score_stage_a.py` (stdout `TEMPLATE R8.2 COMPLETE`):
+  manifests naming it: none
+  scripts\r82_score_stage_a.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_score_stage_a2.py | sha256 e495264df9394764d8ebec5dc9578f04c9f3f21a5fc37d80615cf71f65422d7a | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 2627 UTC 2026-11-30T21:28:56Z tool write_file
+  activity log: - Added and executed `scripts/r82_score_stage_a2.py` (leaving all 57 `G_R0.2_6` files including all 30 first-lock files and Stage A outputs untouched; stdout `TEMPLATE R8.2 COMPLETE`):
+  manifests naming it: none
+  scripts\r82_score_stage_a2.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r82_score_stage_b.py | sha256 c86a65561f7c184df12356c7a916d9396930d4fb763b9988bc51889ca637bf7a | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1883 UTC 2026-11-30T16:31:35Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script...
+  manifests naming it: none
+  scripts\r82_score_stage_b.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_a2_modal.py | sha256 abb308701844c7c60f990754e8ebea52665c3498a800cf10d7842efee8f661e3 | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 2505 UTC 2026-11-30T20:47:46Z tool write_file
+  activity log: - Added orchestrator `scripts/r85_stage_a2_modal.py` invoking the unmodified first-lock child generators `scripts/r85_stage_a_nonv2.py` (rows 1–6; zero v2 imports) and `scripts/r85_stage_a_sparc.py...
+  manifests naming it: none
+  scripts\r85_stage_a2_modal.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a2_modal.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a2_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_a_modal.py | sha256 9f629761dec4f9c1e59aab409556918cba4edca0d3fde5d72b925e84b4db0e5f | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1235 UTC 2026-11-30T12:16:18Z tool write_file
+  activity log: - `scripts\r85_stage_a_modal.py`: Modal orchestrator (`mv2-primary`, app `ap-Jj01Kzxj6c6tC40bDiLJpT`, volume `mv2-primary-r85-stage-a`, pinned `numpy==2.5.5`, `scipy==1.18.1`, `cryptography==50.0.1`).
+  manifests naming it: none
+  scripts\r85_stage_a_modal.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a_modal.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_a_nonv2.py | sha256 66ddff237fa3346f3c82cf95dace3129abca7c1b64279e40fe74078bff1380c0 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1235 UTC 2026-11-30T12:16:18Z tool write_file
+  activity log: - `scripts\r85_stage_a_nonv2.py`: isolated subprocess generator for rows `1-6` (`A_t4b`, `A_df2`, `A_tg`); imports zero v2 model/solver; reads R2.5(c), R2.5(e), R2.5(g) templates/cov, and `exchange... || - Added orchestrator `scripts/r85_stage_a2_modal.py` invoking the unmodified first-lock child generators `scripts/r85_stage_a_nonv2.py` (rows 1–6; zero v2 imports) and `scripts/r85_stage_a_sparc.py...
+  manifests naming it: none
+  scripts\r85_stage_a_nonv2.py | MEASURED_FILE:t4b_positions_rebuild.json | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a_nonv2.py | MEASURED_FILE:mergers.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  scripts\r85_stage_a_nonv2.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_a_sparc.py | sha256 7a0ec57d8d2f7022776c46d556dae7cbce740a9a934203767240a4660bc6bcc0 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1235 UTC 2026-11-30T12:16:18Z tool write_file
+  activity log: - `scripts\r85_stage_a_sparc.py`: isolated subprocess generator for rows `7-11` (`A_sparc`); reads only R2.5(f) `_ORIGINALS\SPARC_BARYONS.csv` and `_ORIGINALS\r45_stamped.json` (`S_train`), zero me... || - Added orchestrator `scripts/r85_stage_a2_modal.py` invoking the unmodified first-lock child generators `scripts/r85_stage_a_nonv2.py` (rows 1–6; zero v2 imports) and `scripts/r85_stage_a_sparc.py...
+  manifests naming it: none
+  scripts\r85_stage_a_sparc.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_b_gen_modal.py | sha256 1841605a277615c379b5402287ecf75594cd332e697b9d4d6b51fdbb42a52e3d | in lock manifest: NO
+  first tool input naming it: row 1879 UTC 2026-11-30T16:28:56Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script... || - `scripts/r85_stage_b_gen_modal.py`: L172 `timeout=1800,` -> `timeout=86400,` | new SHA-256 `1841605a277615c379b5402287ecf75594cd332e697b9d4d6b51fdbb42a52e3d`
+  manifests naming it: none
+  scripts\r85_stage_b_gen_modal.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+scripts\test_round1_synthetic.py | sha256 eb7d5f6a5efe8957ae34698423539c3da18376a87b15f13f5c86053eb7cb488c | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1968 UTC 2026-11-30T16:46:55Z tool write_file
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, script...
+  manifests naming it: none
+  scripts\test_round1_synthetic.py:5 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: - Runs NO Round 1 step for real and evaluates NO real v2 physics point on spec §2.7 or R8.2(ii) backgrounds.
+  scripts\test_round1_synthetic.py:635 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Synthetic non-physical background (NOT spec §2.7 and NOT R8.2(ii)!)
+  scripts\test_round1_synthetic.py:721 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: leb = aq.compute_dwarf_enclosed_mass(g3, phi_t - phi_h, (0.0, 0.0, 0.0), radii_kpc=(2.7, 3.1))
+  scripts\test_round1_synthetic.py:722 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: m_zero_2p7 = abs(float(leb["m_pred"][2.7]))
+  scripts\test_round1_synthetic.py:425 | DERIVED_1 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_main / 1e12 - 15.9258) < 1e-10
+  scripts\test_round1_synthetic.py:431 | DERIVED_2 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_main / 1e12 - 8.8116) < 1e-10
+  scripts\test_round1_synthetic.py:426 | DERIVED_3 | R1.6(b) Table 2 / derived mass | line: assert abs(m_b_sub / 1e12 - 11.353) < 1e-10
+  scripts\test_round1_synthetic.py:432 | DERIVED_4 | R1.6(b) Table 2 / derived mass | line: assert abs(m_a_sub / 1e12 - 7.8532) < 1e-10
+  scripts\test_round1_synthetic.py:560 | DF2:2e8 | R1.6(b) DF2 input | line: r76_mock = {"status": "computed", "m_pred_2p7": 2.0e8, "m_pred_3p1": 2.3e8, "outcome": "PASS"}
+  scripts\test_round1_synthetic.py:480 | DF2:1e11 | R1.6(b) DF2 input | line: phi_p = r76._eval_isolated_host_spherical_phi(r_q + dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  scripts\test_round1_synthetic.py:481 | DF2:1e11 | R1.6(b) DF2 input | line: phi_m = r76._eval_isolated_host_spherical_phi(r_q - dr, 1e11, 2.2, 5.36e11, 100.0, a0_int, 500.0)
+  scripts\test_round1_synthetic.py:483 | DF2:1e11 | R1.6(b) DF2 input | line: m_enc = 1e11 * (r_q ** 3) / ((r_q ** 2 + 2.2 ** 2) ** 1.5) + 5.36e11 * (r_q ** 3) / ((r_q ** 2 + 100.0 ** 2) ** 1.5)
+  scripts\test_round1_synthetic.py:478 | DF2:98 | R1.6(b) DF2 input | line: r_q = np.array([10.0, 50.0, 98.0, 200.0])
+  scripts\test_round1_synthetic.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+  scripts\test_round1_synthetic.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+src\aqual.py | sha256 5d1a542708562960dca6518a4478e3c811a473996a04d1e9a5111f65a21ee01f | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 373 UTC 2026-11-30T08:14:57Z tool write_file
+  activity log: - Implemented `src\aqual.py` (spec §§4.2, 4.5, 5.3, 5.4; R3.5, R4.4, R7.5(b), R7.6): || - Note: during a self-audit check of `src\aqual.py`, `src\sealing.py`, and `scripts\r44_gate.py`, a shell command checked those files against a list of disallowed strings without calling any plugin...
+  manifests naming it: none
+  src\aqual.py:23 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Standard IAU 2015 / CODATA 2018 units (R5.5): lengths in kpc, masses in M_sun, velocities in km/s
+  src\aqual.py:835 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: radii_kpc: tuple[float, float] = (2.7, 3.1),
+----------------------------------------------------------------------------------------------------
+src\ccbh.py | sha256 c9c2a8cff3e9dc5c2166d67d741704efb34f3c3dd83d71572f249875e90086b5 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 344 UTC 2026-11-30T08:05:50Z tool write_file
+  activity log: - Implemented `src\ccbh.py` (spec §2.10; R4.3, R5.4, R5.5): `CCBHStarFormation` (Trinca table linearly interpolated in `log10(psi)` over `[4.00, 23.75]`, zero above `23.75`, joined at `z = 4.00` to... || - Executed `python scripts\r43_gate.py --attempt 2` against `src\ccbh.py` (stdout `TEMPLATE R4.3 PASS`), writing `logs\r43_gate_results_a2.json`: converged in 5 passes (`max_rel_diff = 6.70e-11 < 1...
+  manifests naming it: none
+  src\ccbh.py:1 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: """CCBH cosmological solver (spec §2.10; rulebook R4.3, R5.4, R5.5).
+  src\ccbh.py:16 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Registered CCBH gate unit constants (rulebook R5.5)
+----------------------------------------------------------------------------------------------------
+src\likelihoods.py | sha256 1cbd0498f2cb814b4f0f8bd4b3b9864457d131b340ad0479ecfe26ac20998bd4 | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 106 UTC 2026-11-30T07:25:19Z tool write_file
+  activity log: - `src\likelihoods.py`: Strictly file-loaded `BAOLikelihood` (`BAO_MEASURED.csv` + `BAO_TEMPLATE_COV.csv`), `CMBLikelihood` (`CMB_MEASURED.csv` + `CMB_TEMPLATE.csv`), `PantheonPlusLikelihood` (head...
+  manifests naming it: none
+  src\likelihoods.py | MEASURED_FILE:des-dovekie_hd.csv | R1.6(b) opens a measured-value file | line: (file-level hit, no line)
+  src\likelihoods.py | FAKE_FILE | R1.6(b) opens a fake data file | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+src\sparc_data.py | sha256 d9c6d9c007cc359857b24db80248b87ea70cb1472bd918107565413887c8ccdb | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 614 UTC 2026-11-30T09:01:06Z tool write_file
+  activity log: - Implemented `src\sparc_data.py` (R4.5, R7.3(a)-(b)):
+  manifests naming it: none
+  src\sparc_data.py:10 | TABLE2_1 | R1.6(b) Table 2 / derived mass | line: # Standard IAU 2015 / CODATA 2018 units (R5.5)
+  src\sparc_data.py | SPARC_RAW | R1.6(b) SPARC file other than SPARC_BARYONS.csv | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+src\v2_dark_energy.py | sha256 e7285e522ef1b47236b5940fe83ded6b49a59fbdd4faa854d26033fc47083dfa | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1755 UTC 2026-11-30T15:49:01Z tool write_file
+  activity log: - Built DE-F2 dark-energy solver `src/v2_dark_energy.py` (SHA-256 `f1012f7536b68ce114ca591bad81fbe67927ae0b4cc304bf636e92b1d0265f0b`) per spec REV2 r14 §§2.1–2.6 and rulebook R3.1, R3.3, R3.6 (unif... || - Core modules: src/v2_dark_energy.py (extended post-first-lock with read-only R9.2 solvability margins and spec §2.9 variants; v1 & v2 archived in _versions/), src/v2_de_kernel.c, src/v2_de_fast.p...
+  manifests naming it: none
+  src\v2_dark_energy.py:22 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Shape-check fixed background constants (spec REV2 §2.7, R3.6)
+  src\v2_dark_energy.py:79 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: val = (one_plus_z ** 2.7) * S_NORM_TODAY / (1.0 + (one_plus_z / 2.9) ** 5.6)
+  src\v2_dark_energy.py:132 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Fixed non-dark-sector background on a DarkEnergyGrid (spec §§2.1, 2.7; R3.6)."""
+  src\v2_dark_energy.py:153 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: """Build spec §2.7 shape-check fixed background on grid."""
+  src\v2_dark_energy.py:903 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: # Converged! Compute observables per R3.1, R3.3, spec §2.7
+----------------------------------------------------------------------------------------------------
+src\v2_de_kernel.c | sha256 e733aecb1754b18d0bda8a4706bd801987a8c6affdfe9495df0c578a9f8c0347 | in lock manifest: NO
+  first tool input naming it: row 1864 UTC 2026-11-30T16:19:13Z tool write_file
+  activity log: - Core modules: src/v2_dark_energy.py (extended post-first-lock with read-only R9.2 solvability margins and spec §2.9 variants; v1 & v2 archived in _versions/), src/v2_de_kernel.c, src/v2_de_fast.p... || - Executed locked `scripts/r71_shape_check_modal.py --r32-in-force D:\Multiverse_V2_Primary\_ORIGINALS\r32_in_force_a2.json` on Modal workspace `mv2-primary` (app `ap-XWsRzxY4VnD0e12hjpkg5O`, volum... || - R7.2 S5 reweighting (`scripts/r72_evidence_fits_modal.py:365-407`): deterministic, zero RNG calls, zero cross-compilation state; `src/v2_de_kernel.c` audited for zero static mutable state.
+  manifests naming it: none
+  src\v2_de_kernel.c:3 | TABLE2_5 | R1.6(b) Table 2 / derived mass | line: * Exact line-for-line match to src/v2_dark_energy.py (spec REV2 r14 §§2.1-2.7; R3.1, R3.3, R7.1, R9.2).
+----------------------------------------------------------------------------------------------------
+src\v2_galaxy.py | sha256 eb89f8af1fb0f5810196e66ec585a185b2f497c1e8c8679ce054ffcb03058b2c | in lock manifest: LOCK_MANIFEST.sha256, LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1235 UTC 2026-11-30T12:16:18Z tool write_file
+  activity log: - `src\v2_galaxy.py`: pure-math v2 midplane galaxy rotation curve (`nu` simple, `M_cloud = 5.36 M_b`, Formula A `M_b`), Newtonian cloud-only rival (`nu = 1`), McGaugh 2016 RAR, and R2.5(f) `SPARC_B...
+  manifests naming it: none
+  src\v2_galaxy.py | AQUAL_INPUT | R1.6(b) AQUAL input other than R2.5(h) | line: (file-level hit, no line)
+----------------------------------------------------------------------------------------------------
+src\v2_priors.py | sha256 3eec034e5aa7261e6d7186419a0767a6785e3938c4638de49936d6cbf4609b4b | in lock manifest: LOCK_MANIFEST_a2.sha256
+  first tool input naming it: row 1871 UTC 2026-11-30T16:23:38Z tool write_file
+  activity log: - Core modules: src/v2_dark_energy.py (extended post-first-lock with read-only R9.2 solvability margins and spec §2.9 variants; v1 & v2 archived in _versions/), src/v2_de_kernel.c, src/v2_de_fast.p... || - R7.2 `V_pass` RNG: `src/v2_priors.py:294` (`rng = np.random.default_rng(seed)` inside `draw_vpass_unit_cube`, called at `scripts/r72_evidence_fits_modal.py:288`); zero RNG inside per-draw loop.
+  manifests naming it: none
+  src\v2_priors.py:3 | TABLE2_3 | R1.6(b) Table 2 / derived mass | line: Spec REV2 r14 §§1.3, 4.4, 6.2-6.6; Rulebook R6.4, R6.5, R7.2, R7.3, R7.4, R8.4.
+
+====================================================================================================
+NOT IN ANY GROUP OR FAILED AN A CONDITION: 2
+UNASSIGNED | scripts\__pycache__\r85_stage_b_gen_modal.cpython-314.pyc:5 | ROOT_LIST | R1.6(b) root listing | written_file | no A or B group fits: for the planner
+UNASSIGNED | scripts\__pycache__\r85_stage_b_gen_modal.cpython-314.pyc:60 | ROOT_LIST | R1.6(b) root listing | written_file | no A or B group fits: for the planner

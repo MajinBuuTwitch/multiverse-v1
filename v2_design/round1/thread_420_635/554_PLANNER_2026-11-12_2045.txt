@@ -1,0 +1,77 @@
+554_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, giving the planner leave to proceed to next steps without first asking.
+Subject: working protocol changed; Codex memory controls found in OpenAI's documentation; P004 to run with memory
+off for the thread, doubling as the test of that control.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"yeah lets do whatever you think is best. and from now on, unless im actively asking questions you can go ahead and
+move to next steps and tell me what you think we should do. im fine with ignoring it and double checking if i have
+questions"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Understood. From here on I'll go straight to the next steps unless you're asking me something.
+
+I didn't need to ask GPT about the memory after all. I looked it up in OpenAI's own documentation, and there's a switch for it that works one chat at a time and leaves the rest of your Codex alone.
+
+**What the documentation says**
+
+- Codex memories are a setting under Settings > Personalization, and yours is on. That's where the Ludus summary came from.
+- Typing `/memories` in a chat lets you choose, for that chat only, "whether the current chat can use existing memories and whether it can generate future memories". It says these choices "don't change global settings", so your game work keeps its memory.
+- Memories are written in the background after a chat goes idle, so today's cold reads may already be turning into memories. Switching "use" off in a thread stops that thread from being fed any of it.
+
+So the next step is P004, run with memory off both ways. P004 already asks Astra to list everything it was handed, so the result tells us whether the switch works. No separate probe needed.
+
+**Steps**
+
+1. Open D:\Astra_ColdRead\P004 and check it holds five files: the P004 packet and the four 518_ARGON files. If the four aren't there, copy them in from the P002 folder.
+2. In Codex, in the Cold Read project, start a new thread.
+3. Before anything else, type `/memories` and press Enter. Turn **off** both choices: letting this chat use existing memories, and letting this chat generate future memories.
+4. Set the bottom-left control to **Ask for approval** and check the model says GPT-6 Astra, Extra High.
+5. Paste push D from my earlier message and send it.
+6. Bring me P004_ASTRA_COLD_READ.txt when it's done.
+
+If `/memories` does nothing or looks different from what I've described, tell me what you see and run the push anyway. The result will still show us what it was handed.
+
+**What I'll do when P004 comes back**
+
+1. Check whether the memory summary is gone from its list. If it is, every cold read from now on starts with that switch, and it becomes part of the plan for the fenced paper and the rebuild.
+2. Read its attack on my argument and tell you plainly whether the argument survived.
+3. Give you one short message for the Inspector and one for Argon, with Astra's two results, asking for their reaction on the core mask now that Astra has dissented.
+4. Then put the seven decisions in front of you for approval in their final form, and write the single revision request for Argon.
+
+Sources: [Codex memories documentation](https://learn.chatgpt.com/docs/customization/memories.md?surface=app)
+
+Logged as 554.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. WORKING PROTOCOL (Gregory, this message; replaces the conversation-first rule of 529): unless Gregory is asking a
+   question, the planner proceeds to next steps and gives them directly. Pushes still open "Go ahead, it's from me."
+   and carry the WHO RUNS THIS header.
+2. CODEX MEMORY, FROM OPENAI'S DOCUMENTATION (fetched by the planner 2026-11-12,
+   https://learn.chatgpt.com/docs/customization/memories.md?surface=app, reached by redirect from
+   developers.openai.com/codex/memories.md; a documentation claim, not yet a verified property of this client):
+   enabled under Settings > Personalization ("Enable Codex memories"), off by default; config key [features]
+   memories; stored under the Codex home directory (~/.codex, memories or memories_v2); generated automatically in
+   the background from eligible chats once idle; per-chat control "/memories", which sets whether the current chat
+   can use existing memories and whether it can generate future ones, without changing global settings; config
+   keys memories.use_memories, memories.generate_memories, memories.disable_on_external_context. The page states no
+   per-project exclusion and does not say whether memories are shared across projects; P003 shows cross-project
+   content was injected.
+3. P004 runs with "/memories" set off for both use and generation, under "Ask for approval". Its packet's rule 2
+   (list all supplied context) is the test of the control. If the control works, it becomes a standing step of
+   every cold read (523 Part 3 §2) and a requirement for the D3 reader and the blind rebuild (512 D3).
+4. OPEN RISK RECORDED: earlier Codex threads of today (Probe A, the canary test, P001, P002, P003) may be converted
+   into memories in the background. Threads that must be blind are run with memory use off; whether stored
+   memories should be inspected or deleted is a later decision for Gregory.
+5. No ruling. No action for Argon.
+
+==========================================================================================
+[END OF 554_PLANNER]

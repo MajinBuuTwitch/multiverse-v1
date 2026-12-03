@@ -1,0 +1,444 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+518_ARGON · 2026-11-12_0325 (Part 2 of 4 — Sections S3–S5: Plasma Estimators, Variant Table & Qualification)
+Replies to: 517_PLANNER_2026-11-12_0930.txt (Part 3 §2 S3–S5), under 493_PLANNER_2026-11-09_1550.txt (Part 3 §1 Q2, §3–§4)
+and 507_PLANNER_2026-11-11_0640.txt (Part 3 §1, §3–§4)
+Subject: Standalone Stage 1 halo-fit specification for Test T-d1 — Part 2: hybrid (p1) and shear-only (p2) plasma
+estimators with specialist-review assumption flags, complete variant table, and three-part qualification rules.
+==========================================================================================
+
+SECTION S3 · PLASMA ESTIMATORS (`p1` HYBRID AND `p2` SHEAR-ONLY) AND FLAGGED ASSUMPTIONS
+==========================================================================================
+
+Context (`493_PLANNER_2026-11-09_1550.txt` lines 133–136, 171–176; `507_PLANNER_2026-11-11_0640.txt` lines 53–56;
+`517_PLANNER_2026-11-12_0930.txt` lines 93–101):
+In C06 p. L111 (`1e0657.emapj.tex` lines 325–326), `"The mean \kappa for each plasma cloud is the excess \kappa after
+subtracting off the values for both peaks"`, while C06 Entry 3 (`CLOWE_CORRESPONDENCE.txt` line 93) recalls fitting two
+circular NFW haloes directly to the shear catalogue without specifying how the plasma residual was extracted (Entry 4 asked
+this directly on 2026-11-09, `lines 122–123`; no reply arrived by 2026-11-11, `507_PLANNER` line 44). Below we specify
+both `p1` (hybrid map residual with explicit mass-sheet gauge alignment) and `p2` (shear-only residual aperture
+densitometry) in complete standalone detail, followed in `S3(c)` by an explicit itemised register of every physical and
+statistical assumption for Claude Fable 5.2's sealed milestone review (`507_PLANNER` Part 3 §4(a)).
+
+------------------------------------------------------------------------------------------
+S3(a) · Estimator `p1` (Hybrid): Self-Contained 2D Convergence Reconstruction, Mass-Sheet
+        Gauge Alignment to the Fitted NFW Model, Aperture Integration, and Synthetic Check
+------------------------------------------------------------------------------------------
+1. **Self-Contained Finite-Field Nonlinear Convergence Reconstruction $\mathcal{R}(\mathcal{C};\, \hat{\theta}^*)$:**
+   Given a galaxy catalogue $\mathcal{C} = \{(x_m, y_m, g_{1,m}, g_{2,m}, w_m, \Sigma_{\text{crit},m}^{-1})\}_{m=1}^{M_{\text{gal}}}$
+   on the $N_x \times N_y = 590 \times 586$ parent grid ($h \equiv \Delta x_\kappa = 15.67408846\,\text{kpc/pix}$; cell
+   centres $(x_I, y_J) = (h\,I, h\,J)$ for $I \in \{1,\dots,590\}$, $J \in \{1,\dots,586\}$, `S1.3`–`S1.5`) and the
+   converged `A1` NFW parameter vector $\hat{\theta}^* = (\log_{10}\hat{M}_{200,1}^*, \hat{c}_{200,1}^*, \log_{10}\hat{M}_{200,2}^*, \hat{c}_{200,2}^*)$
+   from Section `S2`:
+   - **Active reconstruction sample $\mathcal{M}_{\text{rec}}$:** Include all galaxies $m$ with $b_m = \Sigma_{\text{crit},m}^{-1}/\Sigma_{\text{crit,ref}}^{-1} > 0.10$
+     that lie outside the strong-lensing core mask $\mathcal{M}_{\text{mask}}$ (`K6`, open per Section `S8` and parameterised
+     by core-excision radii $(R_{\text{mask},1}, R_{\text{mask},2})$ around the two BCGs; galaxies in $\mathcal{M}_{\text{mask}}$
+     or with $b_m \le 0.10$ receive weight $0$).
+   - **Step R1 — Spatially Varying Gaussian Smoothing Matrix $\mathbf{W}_{\text{S0}}$ (`1e0657.release1.README` lines 14–16;
+     `1e0657.emapj.tex` Table 1 lines 149–158; restated in full from `458_ARGON_2026-11-09_0335.txt` lines 366–376):**
+     For each parent-grid cell $p_{IJ} = (x_I, y_J)$, let $R_1(p_{IJ})$ and $R_2(p_{IJ})$ be its Euclidean distances (in kpc)
+     to `Main cluster BCG` and `Subcluster BCG`. With ACS half-width $R_{\text{ACS}} = 450.0\,\text{kpc}$, transition width
+     $\Delta_{\text{tr}} = 100.0\,\text{kpc}$, and $(\sigma_1, \sigma_2, \sigma_{\text{out}}) = (45.0,\, 35.0,\, 70.0)\,\text{kpc}$:
+     $$v_1(p_{IJ}) = \frac{1}{2}\operatorname{erfc}\!\left(\frac{R_1(p_{IJ}) - R_{\text{ACS}}}{\Delta_{\text{tr}}}\right), \qquad
+       v_2(p_{IJ}) = \frac{1}{2}\operatorname{erfc}\!\left(\frac{R_2(p_{IJ}) - R_{\text{ACS}}}{\Delta_{\text{tr}}}\right),$$
+     $$\sigma_{\text{S0}}(p_{IJ}) = \frac{v_1(p_{IJ})\,\sigma_1 + v_2(p_{IJ})\,\sigma_2 + \bigl(1 - \max[v_1(p_{IJ}), v_2(p_{IJ})]\bigr)\,\sigma_{\text{out}}}{v_1(p_{IJ}) + v_2(p_{IJ}) + \bigl(1 - \max[v_1(p_{IJ}), v_2(p_{IJ})]\bigr)}.$$
+     Assemble the row-normalised sparse gridding operator $\mathbf{W}_{\text{S0}} \in \mathbb{R}^{(590\cdot 586) \times |\mathcal{M}_{\text{rec}}|}$
+     using the Stage-2-selected weights $\tilde{w}_m^{\text{sel}}$ (`S2(e)`/`S7`) and exact Gaussian kernel truncated at
+     $5\,\sigma_{\text{S0}}(p_{IJ})$ (if $< 3$ galaxies fall within $5\,\sigma_{\text{S0}}(p_{IJ})$ near an extreme corner,
+     expand untapered to include all $m \in \mathcal{M}_{\text{rec}}$):
+     $$H_{IJ,m} = \frac{\tilde{w}_m^{\text{sel}}\,K_{\text{S0}}(p_{IJ} - p_m)}{\sum_{k \in \mathcal{M}_{\text{rec}}} \tilde{w}_k^{\text{sel}}\,K_{\text{S0}}(p_{IJ} - p_k)}, \qquad
+       K_{\text{S0}}(p_{IJ} - p_m) = \exp\!\left(-\frac{\|p_{IJ} - p_m\|^2}{2\,\sigma_{\text{S0}}(p_{IJ})^2}\right).$$
+   - **Step R2 — Exact Per-Galaxy Nonlinear Fixed-Point Loop (`R4-gal`, $N_{\text{iter}} = 6$ iterations; `V4` in `S7`):**
+     Precompute the sparse bilinear interpolation matrix $\mathbf{P}_{\text{interp}} \in \mathbb{R}^{|\mathcal{M}_{\text{rec}}| \times (590\cdot 586)}$
+     mapping cell-centred parent-grid fields $\kappa(I, J)$ to galaxy coordinates $(x_m, y_m)$ (clamped to boundary cells if
+     outside $[1, 590] \times [1, 586]$). Initialise $\kappa^{(0)}(I, J) \equiv \kappa_{\text{NFW,tot}}(x_I, y_J;\, \hat{\theta}^*)$
+     (capped at $0.80$ inside cores). For iteration $t = 1, 2, \dots, 6$:
+     1. Interpolate $\kappa_m^{(t-1)} = \min\bigl(0.90,\, (\mathbf{P}_{\text{interp}}\kappa^{(t-1)})_m\bigr)$ at each $m \in \mathcal{M}_{\text{rec}}$,
+        and convert galaxy $m$'s measured reduced shear $(g_{1,m}, g_{2,m})$ to the $z = 1$ reference plane via the exact
+        per-galaxy nonlinear identity (`491_ARGON_2026-11-09_1130_P2.txt` line 210):
+        $$\hat{g}_{a,\text{ref},m}^{(t)} = \frac{1 - b_m\,\kappa_m^{(t-1)}}{b_m\bigl(1 - \kappa_m^{(t-1)}\bigr)}\,g_{a,m}, \qquad a \in \{1, 2\}.$$
+     2. Smooth onto the $590 \times 586$ parent grid: $\bar{\mathbf{g}}_{a,\text{ref}}^{\text{raw},(t)} = \mathbf{W}_{\text{S0}}\,\hat{\mathbf{g}}_{a,\text{ref}}^{(t)}$.
+   - **Step R3 — Regularisation Cap (`K14`):**
+     At each cell $(I, J)$, set $|\bar{g}_{\text{raw}}| = \sqrt{(\bar{g}_{1,\text{ref}}^{\text{raw},(t)})^2 + (\bar{g}_{2,\text{ref}}^{\text{raw},(t)})^2}$
+     and enforce $\bar{g}_{a,\text{ref}}^{(t)}(I, J) = \bar{g}_{a,\text{ref}}^{\text{raw},(t)}(I, J)\,\min\bigl(1,\, g_{\max}/|\bar{g}_{\text{raw}}|\bigr)$
+     with $g_{\max} \equiv 0.85$ (logging pixel cap counts; invalidated if swapping $g_{\max} \in \{0.80, 0.95\}$ shifts
+     $R_i$ by $> \tau_{R,i}/5$ or changes `K7(b)`'s verdict class, `474_ARGON_2026-11-09_1005_P3.txt` lines 290–299).
+   - **Step R4 — Finite-Field Kaiser (1995) Log-Convergence PDE Solved via Exact 2D `DCT-II` Neumann Poisson Solver:**
+     Using our canonical shear sign (`S2(b).1`), compute $(\partial_x\bar{g}_a, \partial_y\bar{g}_a)$ by second-order central
+     finite differences in the interior ($2 \le I \le 589$, $2 \le J \le 585$) and second-order one-sided differences on the
+     edges, form at every cell $(I, J)$:
+     $$\begin{pmatrix} u_{x,IJ} \\ u_{y,IJ} \end{pmatrix} = -\frac{1}{1 - (\bar{g}_{1,\text{ref},IJ}^{(t)})^2 - (\bar{g}_{2,\text{ref},IJ}^{(t)})^2}
+       \begin{pmatrix} 1 - \bar{g}_{1,\text{ref},IJ}^{(t)} & -\bar{g}_{2,\text{ref},IJ}^{(t)} \\ -\bar{g}_{2,\text{ref},IJ}^{(t)} & 1 + \bar{g}_{1,\text{ref},IJ}^{(t)} \end{pmatrix}
+       \begin{pmatrix} \partial_x\bar{g}_{1,\text{ref},IJ}^{(t)} + \partial_y\bar{g}_{2,\text{ref},IJ}^{(t)} \\ \partial_x\bar{g}_{2,\text{ref},IJ}^{(t)} - \partial_y\bar{g}_{1,\text{ref},IJ}^{(t)} \end{pmatrix},$$
+     define staggered interior face fluxes $F_{x,I+1/2,J} = \frac{1}{2}(u_{x,I,J} + u_{x,I+1,J})$ ($1 \le I \le 589$) and
+     $F_{y,I,J+1/2} = \frac{1}{2}(u_{y,I,J} + u_{y,I,J+1})$ ($1 \le J \le 585$) with zero exterior ghost fluxes
+     $F_{x,1/2,J} = F_{x,590+1/2,J} = F_{y,I,1/2} = F_{y,I,586+1/2} = 0$, and form the exact zero-sum discrete divergence
+     $f_{IJ} = h^{-1}(F_{x,I+1/2,J} - F_{x,I-1/2,J} + F_{y,I,J+1/2} - F_{y,I,J-1/2})$ (enforcing $\tilde{f}_{IJ} = f_{IJ} - \bar{f}$).
+     Invert $\Delta_h^{\text{Neu}}\ell^{(t)} = \tilde{f}$ via orthonormal 2D Type-II Discrete Cosine Transform
+     (`scipy.fft.dctn(..., type=2, norm='ortho')` and `idctn`):
+     $$\hat{\ell}_{0,0}^{(t)} = 0, \qquad
+       \hat{\ell}_{k_x,k_y}^{(t)} = \frac{\hat{\tilde{f}}_{k_x,k_y}}{-\frac{4}{h^2}\!\left[\sin^2\!\left(\frac{\pi k_x}{2\cdot 590}\right) + \sin^2\!\left(\frac{\pi k_y}{2\cdot 586}\right)\right]} \quad \text{for } (k_x, k_y) \ne (0, 0).$$
+   - **Step R5 — Explicit Mass-Sheet Gauge Alignment to the Two Fitted NFW Haloes (Applied at Each Iteration $t = 1,\dots,6$):**
+     See Subsection `2` immediately below to obtain $\kappa^{(t)}(I, J)$; after $t = 6$, set
+     $\kappa_{\text{rec,aligned}}(I, J) \equiv \kappa^{(6)}(I, J)$.
+
+2. **Exact Mass-Sheet Gauge Alignment Rule (`517_PLANNER` lines 94–96):**
+   - **Physical basis:** Integrating $\nabla\ln(1 - \kappa) = \vec{u}(\vec{g})$ leaves one exact global multiplicative
+     mass-sheet constant $\lambda > 0$: $1 - \kappa_{\text{rec}}^{(\lambda)}(I, J) = \lambda\,\exp\bigl(\ell(I, J)\bigr)$.
+     Because `A1`'s fitted NFW model $\kappa_{\text{NFW,tot}}(x, y;\, \hat{\theta}^*) \equiv \kappa_{\text{ref},1}(R_1;\, \hat{\theta}_1^*) + \kappa_{\text{ref},2}(R_2;\, \hat{\theta}_2^*)$
+     is non-zero in the cluster outskirts ($\sim +0.008$ at $r \approx 3\text{–}4\text{ Mpc}$, matching `1e0657.release1.README`
+     lines 22–24 `"underestimate the true kappa by ~0.008 ... kappa_true = 0.992*kappa_obs + 0.008"`), normalising $\kappa_{\text{rec}}$
+     to zero at the boundary would bias $\bar{\kappa}_{\text{plas},i}$ downward by $\approx -0.007$ ($35\%$ of Subcluster
+     plasma's $0.02$).
+   - **Alignment domain $\mathcal{G}_{\text{align}}$ (100% unclipped $360^\circ$ outer halo-wing annulus):**
+     Define the alignment annulus centred on the WFI parent-grid midpoint $(I_0, J_0) = (295.5, 293.5)$:
+     $$\mathcal{G}_{\text{align}} \equiv \Bigl\{(I, J) \in \{1,\dots,590\}\times\{1,\dots,586\} :\; 2,500.0\,\text{kpc} \le h\sqrt{(I - 295.5)^2 + (J - 293.5)^2} \le 4,000.0\,\text{kpc}\Bigr\}.$$
+     *Proof of zero clipping and core separation:* The parent grid has half-widths $295\,h = 4,623.86\,\text{kpc}$ (EW) and
+     $293\,h = 4,592.51\,\text{kpc}$ (NS), so $R_{\text{grid}} \le 4,000.0\,\text{kpc}$ stays **$\ge 592.5\,\text{kpc}$
+     (`37.8` pixels) inside all four parent-grid boundaries** (zero clipping, zero partial annulus), while its inner radius
+     $2,500.0\,\text{kpc}$ lies $> 1,600\,\text{kpc}$ outside both BCGs and $> 1,700\,\text{kpc}$ outside both central X-ray
+     plasma peaks.
+   - **Exact Jensen-free mass-sheet gauge constant $\lambda^*$:**
+     Evaluate the `S0`-smoothed two-halo NFW convergence $\kappa_{\text{NFW,S0}}(I, J;\, \hat{\theta}^*)$ on $\mathcal{G}_{\text{align}}$
+     (using the same Gaussian smoothing width $\sigma_{\text{S0}}(p_{IJ}) = 70.0\,\text{kpc}$ on $\mathcal{G}_{\text{align}}$;
+     at $R \ge 1,600\,\text{kpc}$, $|\kappa_{\text{NFW,S0}} - \kappa_{\text{NFW,tot}}| < 10^{-5}$). Enforce exact equality
+     of arithmetic mean convergence on $\mathcal{G}_{\text{align}}$:
+     $$\operatorname{mean}_{(I,J) \in \mathcal{G}_{\text{align}}}\!\bigl[\kappa_{\text{rec}}^{(\lambda^*)}(I, J)\bigr]
+       = \bar{\kappa}_{\text{NFW},\mathcal{G}}(\hat{\theta}^*) \equiv \frac{1}{|\mathcal{G}_{\text{align}}|} \sum_{(I,J) \in \mathcal{G}_{\text{align}}} \kappa_{\text{NFW,S0}}(I, J;\, \hat{\theta}^*),$$
+     which uniquely fixes:
+     $$\lambda^*(\hat{\theta}^*) = \frac{1 - \bar{\kappa}_{\text{NFW},\mathcal{G}}(\hat{\theta}^*)}{\dfrac{1}{|\mathcal{G}_{\text{align}}|} \sum_{(I',J') \in \mathcal{G}_{\text{align}}} \exp\bigl(\ell(I', J')\bigr)},$$
+     $$\kappa_{\text{rec,aligned}}(I, J) = 1 - \lambda^*(\hat{\theta}^*)\,\exp\bigl(\ell(I, J)\bigr).$$
+     *(Dividing by the arithmetic mean of $\exp(\ell)$ rather than exponentiating the mean of $\ell$ eliminates the
+     $-\frac{1}{2}\sigma_\ell^2 \approx -0.005$ Jensen bias identically to machine precision.)*
+
+3. **Plasma Aperture Subtraction and Subpixel Quadrature (`p1` Output $\bar{\kappa}_{\text{plas},i}^{(p1)}$):**
+   Around each published plasma centre $(x_{\text{plas},i}, y_{\text{plas},i})$ ($i \in \{1, 2\}$, `S1.5`), subdivide every
+   coarse parent-grid pixel $(I, J)$ intersecting $R_{\text{plas},i} \le 100.0 + h\sqrt{2}\,\text{kpc}$ into a $10 \times 10$
+   uniform subpixel mesh $(x_{I,u}, y_{J,v})$ ($\Delta_{\text{sub}} = 1.5674\,\text{kpc}$). For each subpixel $(I, u; J, v)$
+   whose centre lies inside the circular aperture $\text{Ap}_{\text{plas},i} = \{\|(x, y) - (x_{\text{plas},i}, y_{\text{plas},i})\| \le 100.0\,\text{kpc}\}$,
+   bilinearly interpolate $\kappa_{\text{rec,aligned}}(x_{I,u}, y_{J,v})$ from the $590 \times 586$ grid, subtract the exact
+   analytic two-halo NFW convergence at $(x_{I,u}, y_{J,v})$, and average over all $N_{\text{sub},i}$ interior subpixels:
+   $$\bar{\kappa}_{\text{plas},i}^{(p1)} = \frac{1}{N_{\text{sub},i}} \sum_{(I,u;J,v) \in \text{Ap}_{\text{plas},i}}
+     \Bigl[\kappa_{\text{rec,aligned}}(x_{I,u}, y_{J,v}) - \kappa_{\text{ref},1}\!\bigl(R_1(x_{I,u}, y_{J,v});\, \hat{\theta}_1^*\bigr) - \kappa_{\text{ref},2}\!\bigl(R_2(x_{I,u}, y_{J,v});\, \hat{\theta}_2^*\bigr)\Bigr].$$
+   Negative values $\bar{\kappa}_{\text{plas},i}^{(p1)} < 0$ are never clamped (`471_ARGON_2026-11-09_0535.txt` lines 366–369).
+
+4. **Pre-Stated Synthetic Test `GT-p1` Checking Gauge Alignment (`517_PLANNER` lines 95–96):**
+   Executed in Stage 2 before any observational shear or pixel value is read:
+   - **`GT-p1a` (Exact MST Invariance & Zero-Jensen Check):** On noiseless and noisy ($1,000$-draw) 2-NFW + C06-plasma
+     synthetic fields transformed by an exact external mass sheet $1 - \kappa \mapsto \lambda_{\text{ext}}(1 - \kappa)$ with
+     $\lambda_{\text{ext}} \in \{0.985, 1.000, 1.010\}$ (`\kappa_{\text{ext}} \in \{+0.015, 0, -0.010\}`):
+     1. With $\hat{\theta} = \theta_{\text{true}}$ and $\lambda_{\text{ext}} = 1$, verify
+        $\bigl|\operatorname{mean}_{\mathcal{G}_{\text{align}}}[\kappa_{\text{rec,aligned}} - \kappa_{\text{NFW,S0}}]\bigr| \le 10^{-14}$
+        and noisy ensemble mean shift $|\mathbb{E}[\operatorname{mean}_{\mathcal{G}_{\text{align}}}\kappa_{\text{rec,aligned}}] - \bar{\kappa}_{\text{NFW},\mathcal{G}}| \le 10^{-14}$.
+     2. End-to-end (`A1` fit $\hat{\theta}^*$ + alignment + aperture average): verify on $\lambda_{\text{ext}} = 1.000$ that
+        $\bigl|\bar{\kappa}_{\text{plas},i}^{(p1)} - \bar{\kappa}_{\text{plas,S0},i}^{\text{true}}\bigr| \le \tau_{\kappa,\text{plas},i}$
+        ($0.0065$ main, $0.0048$ subcluster; derived in `S5(ii)`), and record the exact sheet-leakage slope
+        $\partial R_i^{(p1)}/\partial\kappa_{\text{ext}}$ across $\lambda_{\text{ext}} \in \{0.985, 1.010\}$.
+   - **`GT-p1b` (Alignment-Annulus Stability):** Shift $\mathcal{G}_{\text{align}}$ across $[2000, 3500]\,\text{kpc}$,
+     $[2500, 4000]\,\text{kpc}$, and $[3000, 4200]\,\text{kpc}$; require $|\Delta\bar{\kappa}_{\text{plas},i}^{(p1)}| \le 0.0020$
+     and $|\Delta R_i^{(p1)}| \le \tau_{R,i}/5$ ($0.0036$ main, $0.0048$ subcluster).
+
+------------------------------------------------------------------------------------------
+S3(b) · Estimator `p2` (Shear-Only): Residual Aperture Densitometry ($\zeta_c$), Outer
+        Reference Condition, Pre-Stated Synthetic Test, and Removal Rule
+------------------------------------------------------------------------------------------
+1. **NFW-Demodulated Per-Galaxy Residual Shear at the $z = 1$ Reference Plane:**
+   Given the converged `A1` NFW fit $\hat{\theta}^*$, for each galaxy $m$ with $b_m > 0.10$ and outside both $100.0\,\text{kpc}$
+   BCG strong-lensing cores ($R_{1,m} \ge 100.0\,\text{kpc}$ and $R_{2,m} \ge 100.0\,\text{kpc}$), let
+   $\kappa_{\text{NFW,tot},m}(\hat{\theta}^*) = \kappa_{\text{ref},1}(R_{1,m}; \hat{\theta}_1^*) + \kappa_{\text{ref},2}(R_{2,m}; \hat{\theta}_2^*)$
+   and $\vec{g}_{\text{mod},m}(\hat{\theta}^*)$ be the fitted two-halo convergence and reduced shear (`S2(b).2`). Because
+   $\vec{g}_m - \vec{g}_{\text{mod},m} = b_m(\vec{\gamma}_{\text{res},m} + \vec{g}_{\text{mod},m}\kappa_{\text{res},m})/(1 - b_m\kappa_{\text{NFW,tot},m}) + \mathcal{O}(\kappa_{\text{res}}^2)$,
+   demodulate by $(1 - b_m\kappa_{\text{NFW,tot},m})/b_m$ to obtain galaxy $m$'s $z = 1$ residual shear vector:
+   $$\hat{\vec{\gamma}}_{\text{res,ref},m}(\hat{\theta}^*) \equiv \frac{1 - b_m\,\kappa_{\text{NFW,tot},m}(\hat{\theta}^*)}{b_m}\Bigl(\vec{g}_m - \vec{g}_{\text{mod},m}(\hat{\theta}^*)\Bigr).$$
+
+2. **Aperture-Densitometry $\zeta_c$-Statistic and Explicit Outer Reference Condition (`ORC-p2`):**
+   Following Fahlman et al. (1994, *ApJ*, 437, 56), Clowe et al. (2000, *ApJ*, 539, 540), and Okabe & Umetsu (2008, *PASJ*,
+   60, 345; `okabe_umetsu2008_pdftext.txt` Eqs. 12–15, lines 572–615, and Eqs. A13–A15, lines 1841–1845), around each plasma
+   centre $(x_{\text{plas},i}, y_{\text{plas},i})$ ($i \in \{1, 2\}$), define for each active galaxy $m$ ($b_m > 0.10$,
+   $R_{1,m} \ge 100.0\,\text{kpc}$, $R_{2,m} \ge 100.0\,\text{kpc}$):
+   $$R_{\text{plas},i,m} = \sqrt{(x_m - x_{\text{plas},i})^2 + (y_m - y_{\text{plas},i})^2}, \qquad
+     \psi_{i,m} = \operatorname{atan2}(y_m - y_{\text{plas},i},\; x_m - x_{\text{plas},i}),$$
+   $$\hat{\gamma}_{+,\text{res},i,m} = -\Bigl(\hat{\gamma}_{\text{res,ref},1,m}\cos 2\psi_{i,m} + \hat{\gamma}_{\text{res,ref},2,m}\sin 2\psi_{i,m}\Bigr).$$
+   - **Outer Reference Condition (`ORC-p2`):**
+     Set the aperture radius $R_{\text{ap}} = 100.0\,\text{kpc}$ and the outer background control annulus around
+     $(x_{\text{plas},i}, y_{\text{plas},i})$ to:
+     $$R_{\text{inn}} \equiv 1,500.0\,\text{kpc}, \qquad R_{\text{out}} \equiv 3,300.0\,\text{kpc},$$
+     under the **identifying outer reference assumption**:
+     $$\bar{\kappa}_{\text{res},i}\bigl(1,500.0\,\text{kpc} < R_{\text{plas},i} < 3,300.0\,\text{kpc}\bigr) = 0.$$
+     *Why $[1500, 3300]\,\text{kpc}$:* The nearest WFI parent-grid edge (West, $I = 590.5$) sits at $3,897.4\,\text{kpc}$ from
+     `Main plasma` and $3,563.7\,\text{kpc}$ from `Subcluster plasma`, so $R_{\text{out}} = 3,300.0\,\text{kpc}$ keeps every
+     ring a complete $360^\circ$ unclipped circle inside the WFI field (essential because $\frac{d\bar{\kappa}}{d\ln R} = -2\langle\gamma_+\rangle$
+     requires full $2\pi$ azimuthal coverage), while $R_{\text{inn}} = 1,500.0\,\text{kpc}$ sits $> 1,150\,\text{kpc}$ clear
+     of both central shocked plasma clouds (`334.65 kpc` apart).
+   - **Discretised logarithmic radial-bin quadrature (`okabe_umetsu2008_pdftext.txt` Eqs. 13 & 15):**
+     Partition $[R_{\text{ap}}, R_{\text{inn}}] = [100.0, 1500.0]\,\text{kpc}$ into $N_{\text{int}} = 16$ equal logarithmic
+     bins $[r_{k-1}, r_k)$ and $[R_{\text{inn}}, R_{\text{out}}] = [1500.0, 3300.0]\,\text{kpc}$ into $N_{\text{ref}} = 8$
+     equal logarithmic bins $[r_{k-1}, r_k)$ ($k = 17, \dots, 24$; merging any bin with $< 5$ galaxies into its outer
+     neighbour). Using the Stage-2-selected weights $\tilde{w}_m^{\text{sel}}$ (`S2(e)`), compute the weighted tangential
+     average in each bin $\mathcal{S}_{i,k}$:
+     $$\langle\hat{\gamma}_{+,\text{res},i}\rangle_k = \frac{\sum_{m \in \mathcal{S}_{i,k}} \tilde{w}_m^{\text{sel}}\,\hat{\gamma}_{+,\text{res},i,m}}{\sum_{m \in \mathcal{S}_{i,k}} \tilde{w}_m^{\text{sel}}},$$
+     *(Logarithmic-bin averaging normalises out the $5.8\times$ radial density jump between HST/ACS and WFI imaging sets,
+     unlike an unbinned $1/R^2$ sum)*, and evaluate:
+     $$\bar{\kappa}_{\text{plas},i}^{(p2)} \equiv \hat{\zeta}_{c,i}(100.0;\, 1500.0, 3300.0)
+       = 2\sum_{k=1}^{N_{\text{int}}{}'} \langle\hat{\gamma}_{+,\text{res},i}\rangle_k\,\ln\!\left(\frac{r_k}{r_{k-1}}\right)
+       + \frac{2}{1 - (R_{\text{inn}}/R_{\text{out}})^2}\sum_{k'=N_{\text{int}}'+1}^{N_{\text{tot}}'} \langle\hat{\gamma}_{+,\text{res},i}\rangle_{k'}\,\ln\!\left(\frac{r_{k'}}{r_{k'-1}}\right).$$
+
+3. **Pre-Stated Synthetic Test `GT-p2`, Tolerance, and Automatic Removal Rule (`493_PLANNER` lines 174–176; `517_PLANNER`
+   lines 98–99):**
+   - **Target Table 2 quantity:** Unsmoothed true excess mean convergence inside the $100.0\,\text{kpc}$ plasma aperture,
+     $\bar{\kappa}_{\text{plas,true},i} \equiv \operatorname{mean}_{\text{Ap}_{\text{plas},i}}\bigl[\kappa_{\text{true,ref}} - \kappa_{\text{NFW,tot}}(\theta_{\text{BCG}})\bigr]$,
+     and corresponding ratio $R_{\text{true},i} = \bar{\kappa}_{\text{plas,true},i} / \bar{\kappa}_{\text{BCG,true},i}$.
+   - **Pre-stated tolerance (derived from need in `S5(ii)`):**
+     $$\bigl|\bar{\kappa}_{\text{plas},i}^{(p2)} - \bar{\kappa}_{\text{plas,true},i}\bigr| \le \tau_{\kappa,\text{plas},i} \quad (\tau_{\kappa,\text{plas},1} = \mathbf{0.0065},\; \tau_{\kappa,\text{plas},2} = \mathbf{0.0048}),$$
+     $$\bigl|R_i^{(p2)} - R_{\text{true},i}\bigr| \le \tau_{R,i} \quad (\tau_{R,1} = \mathbf{0.018},\; \tau_{R,2} = \mathbf{0.024}).$$
+   - **Pre-stated test battery (`GT-p2`, run in Stage 2 across `SD0`–`SD9`, Section `S6`):**
+     1. **Noiseless recovery across compact, bridge,diffuse-ICM, and extended-wing cases (`SD0`–`SD9`):** `p2` must satisfy
+        both tolerances above on **every** noiseless synthetic configuration where $\bar{\kappa}_{\text{plas,true},i}$ is
+        defined (including `SD5_Bridge` with realistic diffuse ICM + shock bridge and `SD9_ExtendedWing` with an external
+        sheet $\kappa_{\text{ext}} = +0.008$ and shallow outer convergence tail), plus pair-difference accuracy $\le \tau_{R,i}/2$
+        (`Q2`) and cross-morphology spread $\max - \min \le \tau_{R,i}$ (`Q2'`).
+     2. **Noisy-ensemble median bias check ($N_{\text{ens}} = 4,000$ shape-noise draws on `SD1`, `SD3`, `SD5`):**
+        $\bigl|\operatorname{med}(\hat{R}_i^{(p2)}) - R_{\text{true},i}\bigr| + 1.96\,\text{SE}_{\text{med}} \le \tau_{R,i}$,
+        where $\text{SE}_{\text{med}}$ is estimated by $1,000$ bootstrap resamples of the $4,000$ draws (`K10`).
+   - **Mandatory Removal Rule (`493_PLANNER` lines 175–176; `517_PLANNER` line 99):**
+     If `p2` violates either Condition 1 or Condition 2 in Stage 2 (as expected analytically whenever
+     $\bar{\kappa}_{\text{res}}(1500 < R < 3300\,\text{kpc}) \ne 0$ or BCG-core excision in $R_{\text{plas},i} \in [94, 309]\,\text{kpc}$
+     breaks $360^\circ$ azimuthal symmetry), **`p2` is declared disqualified and every `(*, *, *, p2)` variant is permanently
+     removed before Stage 3**.
+
+------------------------------------------------------------------------------------------
+S3(c) · Complete Register of Assumptions in `p1` and `p2` Flagged for Specialist Sealed
+        Review at the Stage 1 Freeze (`507_PLANNER` §3 & §4(a); `517_PLANNER` lines 100–101)
+------------------------------------------------------------------------------------------
+Per `517_PLANNER_2026-11-12_0930.txt` lines 100–101, **every** physical, geometric, and statistical assumption entering `p1`
+and `p2` is flagged explicitly below for Claude Fable 5.2's sealed milestone review:
+
+- **Assumptions in `p1` (Hybrid Map-Residual Plasma Estimator):**
+  * **`A-p1.1` (Outer Halo Dominance on $\mathcal{G}_{\text{align}}$):** Assumes that averaged over the unclipped outer
+    annulus $R_{\text{grid}} \in [2500, 4000]\,\text{kpc}$, the true total convergence equals the sum of the two shear-fitted
+    NFW wings $\bar{\kappa}_{\text{NFW},\mathcal{G}}(\hat{\theta}^*)$ (i.e. any diffuse outer gas at $2.5\text{–}4.0\,\text{Mpc}$
+    traces the NFW halo profile already absorbed into $\hat{\theta}^*$, with zero unmodelled external cosmic-shear sheet
+    $\kappa_{\text{ext}}$ beyond that absorbed in C06's $\pm 0.01$ mass-sheet error budget).
+  * **`A-p1.2` (NFW Absorption of Plasma Shear During Simultaneous Halo Fit):** Because `A1` fits the two BCG-centred NFW
+    haloes to the **unsubtracted** shear field on $[100\,\text{kpc}, R_{\max}]$ without knowing the plasma mass in advance,
+    the plasma clouds at $R_{\text{BCG}} \approx 194\text{–}209\,\text{kpc}$ pull $\hat{M}_{200,i}^*$ slightly upward and
+    $\hat{c}_{200,i}^*$ slightly downward (quantified directly on `SD0` vs. `SD1`–`SD3` in `GT-p1`).
+  * **`A-p1.3` (`K6` Core-Mask Interpolation Across Nearby BCGs in $\mathcal{R}$):** `Subcluster plasma`'s $100\,\text{kpc}$
+    aperture edge reaches $94.07\,\text{kpc}$ from `Subcluster BCG` (`Main plasma` reaches $109.39\,\text{kpc}$ from
+    `Main BCG`). Excising strong-lensing galaxies inside $\mathcal{M}_{\text{mask}}$ (`K6`) around the BCGs causes finite-field
+    smoothing/interpolation in $\kappa_{\text{rec,aligned}}$ near the BCG-facing edge of $\text{Ap}_{\text{plas},i}$, while
+    the subtracted NFW profile $\kappa_{\text{ref},i}(R_i; \hat{\theta}_i^*)$ is unmasked and analytic.
+  * **`A-p1.4` (`S0` Smoothing Attenuation of Compact Plasma Clouds vs. Historical Estimand Equivalence):** Reconstructing
+    $\kappa_{\text{rec,aligned}}$ with C06's variable Gaussian smoothing ($\sigma \approx 35\,\text{kpc}$ subcluster,
+    $45\,\text{kpc}$ main) attenuates a compact ($a_{\text{gas}} = 50\,\text{kpc}$) plasma peak's $100\,\text{kpc}$ aperture
+    mean by $\sim 12\%$–$18\%$ relative to **unsmoothed** 3D-projected mass, whereas $\bar{\kappa}_{\text{BCG},i}$ from `S2(g)`
+    is unsmoothed. In `K7(b)` (applying `p1` identically to `C_obs` and `C_v2`) this operator attenuation is symmetric; in
+    `K7(a)` (comparing against C06's fixed journal lines), unbiasedness holds **iff** C06 Table 2's plasma $\bar{\kappa}$ was
+    itself measured on C06's `35–45 kpc`-smoothed reconstruction (`1e0657.emapj.tex` lines 325–326; see `S11`).
+  * **`A-p1.5` (Homogeneous Neumann Outer Flux Transfer in `DCT-II`):** Setting exterior ghost fluxes to zero transfers
+    $\vec{n}\cdot\vec{u}|_{\partial\Omega}$ to boundary divergence cells; tested analytically in `UT3` (`S10`) to confirm
+    central cutout error $\le 0.0020$.
+  * **`A-p1.6` (Step R3 Cap $|\bar{g}| \le 0.85$):** Assumes subcritical smoothed reduced shear outside $\mathcal{M}_{\text{mask}}$,
+    enforced by `K14`'s hard invalidation gate (`S3(a).1`).
+  * **`A-p1.7` (Long-Range Non-NFW Wings in Modified Gravity):** In Stage 4 (`v2` AQUAL), effective convergence decays more
+    slowly ($\propto R^{-1}$ out to the external-field/box scale) than NFW ($\propto R^{-2}$ to $R^{-3}$); aligning
+    $\kappa_{\text{rec}}$ to the fitted NFW wing on $[2500, 4000]\,\text{kpc}$ sets the common operator gauge `Reading B_NFW`
+    tested in `SD9_ExtendedWing`.
+
+- **Assumptions in `p2` (Shear-Only Residual Aperture-Densitometry Estimator):**
+  * **`A-p2.1` (Fundamental Mass-Sheet Non-Identifiability / Zero-Annulus Assumption `ORC-p2`):** Pure shear densitometry
+    $\zeta_c(100;\, 1500, 3300)$ **cannot** measure absolute $\bar{\kappa}_{\text{plas},i}(<100\,\text{kpc})$; it measures
+    $\bar{\kappa}_{\text{res},i}(<100\,\text{kpc}) - \bar{\kappa}_{\text{res},i}(1500 < R < 3300\,\text{kpc})$. It equals
+    Table 2's quantity **only** if $\bar{\kappa}_{\text{res},i}(1500 < R < 3300\,\text{kpc}) \equiv 0$ (violated by any
+    unabsorbed external sheet $\kappa_{\text{ext}}$, large-scale filament, or non-NFW $R^{-1}$ tail).
+  * **`A-p2.2` (Linearised Residual Reduced-Shear Demodulation):** Neglects the cross-term
+    $\vec{g}_{\text{mod},m}\,\kappa_{\text{res},m} / [1 - b_m(\kappa_{\text{NFW}} + \kappa_{\text{res}})]$ at $R_{\text{plas},i} \ge 100\,\text{kpc}$
+    (order $|\vec{g}_{\text{NFW}}\kappa_{\text{res}}| \lesssim 0.15 \times 0.04 \approx 0.006$ near the BCG-facing arc).
+  * **`A-p2.3` (Azimuthal Hole Bias from BCG Strong-Lensing Core Excision):** Excising $R_{1,m} < 100\,\text{kpc}$ and
+    $R_{2,m} < 100\,\text{kpc}$ removes a $\sim 55^\circ$–$62^\circ$ azimuthal wedge from the inner $\zeta_c$ rings
+    $R_{\text{plas},i} \in [94, 309]\,\text{kpc}$. Because Gauss's theorem requires a complete $2\pi$ azimuthal integral,
+    any quadrupole/dipole asymmetry in $\gamma_{+,\text{res}}$ around the excised wedge biases $\hat{\zeta}_{c,i}$.
+  * **`A-p2.4` (Companion-Plasma Non-Cancellation in $[100, 1500]\,\text{kpc}$):**Wait—by Gauss's theorem, a $2\pi$ integral
+    of $\gamma_+$ correctly measures enclosed mass inside $100\,\text{kpc}$ *even when an external mass (`companion plasma` at
+    $334.65\,\text{kpc}$) sits inside $[100, 1500]\,\text{kpc}$*, **provided** the radial sampling across the $334.65\,\text{kpc}$
+    ring is dense and azimuthally uniform! On discrete finite bins with spatially varying ACS/WFI galaxy density, companion
+    plasma shear only approximately cancels across bin boundaries (tested directly by `GT-p2`).
+  * **`A-p2.5` (Elevated Unsmoothed Shot-Noise Variance):** Without `p1`'s `35–45 kpc` spatial smoothing, $\hat{\zeta}_{c,i}(100\,\text{kpc})$
+    has analytical shape-noise RMS $\sigma(\hat{\zeta}_c) \approx \sigma_{g,\text{ref}}\sqrt{2/N_{\text{ap}}} \approx 0.075$–$0.095$
+    ($24$–$39$ ACS galaxies per $0.448\,\text{arcmin}^2$ aperture), exceeding C06 Table 2's total published uncertainty
+    $\pm 0.06$ and inflating ratio scatter in `K7(b)`.
+  * **`A-p2.6` (NFW Absorption of Plasma Shear):** Same simultaneous-fit coupling as `A-p1.2`.
+  * **`A-p2.7` (Sparse Inner-Ring Discretisation Bias):** Finite logarithmic bin widths $\Delta\ln r \approx 0.169$ across
+    steep $1/R^2$ tangential shear profiles introduce $\mathcal{O}((\Delta\ln r)^2/12) \approx 0.24\%$ quadrature truncation.
+
+==========================================================================================
+SECTION S4 · COMPLETE `A1` VARIANT TABLE AND `A2` MAP-FIT FAMILY CITATION
+==========================================================================================
+
+1. **Exhaustive `A1` Combinatorial Grid Across `f ∈ {f1, f2}`, `c ∈ {c1, c2}`, `r ∈ {r1, r2}`, `p ∈ {p1, p2}` (`16` Slots):**
+
+| Slot | Tuple `(f, c, r, p)` | Variant ID | Stage 1 Specification Status and Exact Reason (`517_PLANNER` lines 102–103) |
+| :--- | :--- | :--- | :--- |
+| `1` | `(f1, c1, r1, p1)` | **`A1-V1`** | **ACTIVE (enters Stage 2):** Per-galaxy 2-comp $\chi^2$, free $c$, union $\mathcal{A}_1 \cup \mathcal{A}_2$, hybrid plasma `p1`. |
+| `2` | `(f1, c1, r2, p1)` | **`A1-V2`** | **ACTIVE (enters Stage 2):** Per-galaxy 2-comp $\chi^2$, free $c$, joint per-halo $\mathcal{A}_1 \cap \mathcal{A}_2$, hybrid plasma `p1`. |
+| `3` | `(f2, c1, r1, p1)` | *Redundant* | **REDUNDANT WITH `A1-V3` / IMPOSSIBLE BEYOND $R_{\max,2}$:** In `f2`, binning BCG 1 on $\mathcal{A}_1$ and BCG 2 on $\mathcal{A}_2$ (`A1-V3`) already uses galaxy union $\mathcal{A}_1 \cup \mathcal{A}_2$; extending BCG 2's bins past $R_{\max,2} = 3,371.03\,\text{kpc}$ to $4,086.78\,\text{kpc}$ crosses the Western data edge (`I > 590.5`), violating `"out to the nearest edge of the data"` (`CLOWE_CORRESPONDENCE.txt` line 93). |
+| `4` | `(f2, c1, r2, p1)` | **`A1-V3`** | **ACTIVE (enters Stage 2):** Joint 2-BCG binned $g_+$ $\chi^2$ with cross-halo $\mathbf{C}_{f2}$, free $c$, per-halo $(\mathcal{A}_1, \mathcal{A}_2)$, hybrid plasma `p1`. |
+| `5` | `(f1, c1, r1, p2)` | **`A1-V4`** | **ACTIVE (conditional on `GT-p2` in Stage 2):** Same halo fit as `A1-V1`, shear-only plasma `p2` (`S3(b)`). |
+| `6` | `(f1, c1, r2, p2)` | **`A1-V5`** | **ACTIVE (conditional on `GT-p2` in Stage 2):** Same halo fit as `A1-V2`, shear-only plasma `p2` (`S3(b)`). |
+| `7` | `(f2, c1, r1, p2)` | *Redundant* | **REDUNDANT WITH `A1-V6` / IMPOSSIBLE BEYOND $R_{\max,2}$:** Identical `f2` vs. `r1`/`r2` geometry as Slot `3`. |
+| `8` | `(f2, c1, r2, p2)` | **`A1-V6`** | **ACTIVE (conditional on `GT-p2` in Stage 2):** Same halo fit as `A1-V3`, shear-only plasma `p2` (`S3(b)`). |
+| `9–16` | `(*, c2, *, *)` (8 slots) | *Removed* | **REMOVED AT STAGE 1 SPECIFICATION (`S2(c)`, per `493_PLANNER` Part 3 §2 & `517_PLANNER` lines 84–85):** No pre-2006 $c(M, z)$ relation is cited by C06, present in Bucket 1 local papers, or non-arbitrarily justifiable for a $4700\,\text{km}\,\text{s}^{-1}$ cluster merger or a non-$\Lambda\text{CDM}$ gravity test. |
+
+   *(Summary of `A1` computational efficiency: `A1-V1` and `A1-V4` share the identical NFW fit; `A1-V2` and `A1-V5` share
+   the identical NFW fit; `A1-V3` and `A1-V6` share the identical NFW fit. Thus the 6 active `A1` variants require only **3**
+   distinct simultaneous NFW optimisations per catalogue.)*
+
+2. **Registration Citation for Map-Fit Family `A2` (Unchanged; Not Respecified Per `517_PLANNER` Lines 103–104):**
+   Per `493_PLANNER_2026-11-09_1550.txt` line 177 (`"A2 MAP-FIT FAMILY: the registered reconstruction operators (the paper's
+   'to the reconstruction'), unchanged"`) and `517_PLANNER_2026-11-12_0930.txt` lines 103–104 (`"cite where it is registered
+   and do not respecify it"`), `A2` is registered at:
+   - `D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`, Rule `R7.5(b)`, lines `1680–1696`;
+   - `D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt`, Section `5.3`, lines `588–594`; and
+   - Candidate map-fit operators `C1, C2, C3, C4', C5` in `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\471_ARGON_2026-11-09_0535.txt`
+     Section `3.3` (`lines 343–363`), as revised in `474_ARGON_2026-11-09_1005_P1.txt`–`_P4.txt` and replacement sections
+     `V1`–`V6` of `491_ARGON_2026-11-09_1130_P1.txt`–`_P3.txt`.
+
+==========================================================================================
+SECTION S5 · THREE-CRITERION QUALIFICATION FRAMEWORK (TOLERANCES DERIVED FROM NEED)
+==========================================================================================
+
+Foundational principles (`493_PLANNER_2026-11-09_1550.txt` lines 144–147, 180–188; `507_PLANNER_2026-11-11_0640.txt` lines
+45–47; `517_PLANNER_2026-11-12_0930.txt` lines 105–110):
+- All candidate variants are specified and synthetically qualified (`S5(ii)`, Stage 2) **before** any observational shear
+  value or map pixel is read (`Stage 3`).
+- **Published C06 error bars ($\pm 0.06$, $+0.09/-0.08$, $+0.12/-0.10$) are NOT an implementation tolerance** (`493_PLANNER`
+  lines 144–145: $\bar{\kappa}_{\text{plas},1} = 0.05 \pm 0.06$ spans $[-0.01, +0.11]$, a $0.33$ swing in $R_1$).
+- **Zero dependence on `v2`:** Every tolerance below is derived from the width of the journal `PASS`–`FAIL` transition zone
+  ($\Delta_{\text{PF},1} \equiv 0.41 - 0.32 = 0.09$; $\Delta_{\text{PF},2} \equiv 0.46 - 0.34 = 0.12$, `423_PLANNER` line 97)
+  and C06's Table 2 scales; **no tolerance or selection rule is ever chosen or adjusted by its effect on `v2`'s verdict**.
+
+------------------------------------------------------------------------------------------
+S5(i) · Criterion (i): Statistical Compatibility with C06 Table 2 on Historical Data (Stage 3)
+------------------------------------------------------------------------------------------
+- **Purpose and what it bounds:** Evaluated in Stage 3 on C06's own released historical data (`1e0657.release1.shear.dat` for
+  each `S5(ii)`-qualified `A1` variant; `1e0657.release1.kappa.fits` for each `S5(ii)`-qualified `A2` variant) to verify
+  historical statistical compatibility with C06 Table 2 (`0.36 ± 0.06, 0.05 ± 0.06, 0.20 ± 0.05, 0.02 ± 0.06`, `1e0657.emapj.tex`
+  lines 279–282) and journal p. L111 (`0.14 +0.09/-0.08`, `0.10 +0.12/-0.10`, `423_PLANNER` lines 83–87).
+- **Why correlations matter and how they are incorporated (`517_PLANNER` line 106):**
+  1. **Shared-galaxy correlation:** Both `A1` and C06's published analysis operate on the **same** background galaxy sample
+     `1e0657.release1.shear.dat`, so intrinsic galaxy shape noise is shared rather than independent ($\sigma_{\text{diff}} \ne \sqrt{2}\,\sigma_{\text{C06}}$).
+     Only unrecorded historical pipeline choices, Table 2's $0.01$ rounding, and mass-sheet convention differences separate
+     a faithful historical operator from Table 2.
+  2. **Cross-aperture and NFW-subtraction correlation:** C06 Entry 3 (`CLOWE_CORRESPONDENCE.txt` line 93) states `"The quoted
+     errors on kappabar include the mass-sheet degeneracy uncertainty"`, and the journal ratio errors ($+0.09, +0.12$) are
+     $> 2\times$ tighter than naive independent propagation of Table 2's errors ($0.168, 0.300$; `423_PLANNER` lines 101–102),
+     proving strong correlation across the four apertures. For each `A1` variant in Stage 3, we run $B_{\text{hist}} = 500$
+     galaxy-bootstrap resamples of `1e0657.release1.shear.dat` (`PCG64` seed `20263001`, matching C06 `1e0657.emapj.tex`
+     lines 249–252) to obtain the empirical $4 \times 4$ correlation matrix $\mathbf{R}_{\text{boot}}^{(4)}$ of
+     $\hat{\boldsymbol{\kappa}} = (\bar{\kappa}_{\text{BCG},1}, \bar{\kappa}_{\text{plas},1}, \bar{\kappa}_{\text{BCG},2}, \bar{\kappa}_{\text{plas},2})^\top$,
+     scale $\mathbf{R}_{\text{boot}}^{(4)}$ to C06's published marginal standard errors $\boldsymbol{\sigma}_{\text{C06}} = (0.06, 0.06, 0.05, 0.06)^\top$
+     via $\mathbf{\Sigma}_{\text{C06,corr}} = \operatorname{diag}(\boldsymbol{\sigma}_{\text{C06}})\,\mathbf{R}_{\text{boot}}^{(4)}\,\operatorname{diag}(\boldsymbol{\sigma}_{\text{C06}}) + \frac{(0.01)^2}{12}\mathbf{I}_4$
+     (regularising any eigenvalue $< 0.05\,\sigma_{\min}^2$ to $0.05\,\sigma_{\min}^2$).
+- **Pass criteria for `S5(i)`:**
+  * **For `A1` variants (on `1e0657.release1.shear.dat`):** Must satisfy **all three** conditions simultaneously:
+    1. *Marginal $1.0\sigma$ Table 2 window on all four $\bar{\kappa}_a$:*
+       $\bar{\kappa}_{\text{BCG},1}^{\text{obs}} \in [0.30,\, 0.42]$,
+       $\bar{\kappa}_{\text{plas},1}^{\text{obs}} \in [-0.01,\, 0.11]$,
+       $\bar{\kappa}_{\text{BCG},2}^{\text{obs}} \in [0.15,\, 0.25]$,
+       $\bar{\kappa}_{\text{plas},2}^{\text{obs}} \in [-0.04,\, 0.08]$;
+    2. *Marginal $1.0\sigma_{\text{jour}}$ window on both component ratios (allowing unclamped negative noise around $0.10 - 0.10 = 0.00$):*
+       $R_1^{\text{obs}} \in [0.05,\, 0.23]$ (`|R_1 - 0.14| <= 0.09`) and $R_2^{\text{obs}} \in [-0.02,\, 0.22]$ (`|R_2 - 0.10| <= 0.12`);
+    3. *Correlated 4-aperture Mahalanobis check ($95\%$ $\chi^2_4$ bound):*
+       $Q_{\text{hist}}^2 \equiv (\hat{\boldsymbol{\kappa}}^{\text{obs}} - \boldsymbol{\kappa}_{\text{C06}})^\top \mathbf{\Sigma}_{\text{C06,corr}}^{-1} (\hat{\boldsymbol{\kappa}}^{\text{obs}} - \boldsymbol{\kappa}_{\text{C06}}) \le \chi^2_{4,\,0.95} = \mathbf{9.488}$.
+  * **For `A2` variants (directly on `1e0657.release1.kappa.fits`, zero re-gridding uncertainty):** Must satisfy the
+    pre-registered `Gate 3a` intervals (`474_ARGON_2026-11-09_1005_P2.txt` lines 224–228):
+    $\bar{\kappa}_{\text{BCG},1} \in [0.3430, 0.3770]$, $\bar{\kappa}_{\text{plas},1} \in [0.0385, 0.0615]$,
+    $\bar{\kappa}_{\text{BCG},2} \in [0.1850, 0.2150]$, $\bar{\kappa}_{\text{plas},2} \in [0.0102, 0.0298]$,
+    $R_1 \in [0.1053, 0.1729]$, $R_2 \in [0.0492, 0.1522]$.
+
+------------------------------------------------------------------------------------------
+S5(ii) · Criterion (ii): Numerical Qualification on Synthetic Catalogues (Stage 2)
+------------------------------------------------------------------------------------------
+- **Derivation of `A1` tolerances from decision need (`493_PLANNER` lines 146–147; `517_PLANNER` lines 105, 107):**
+  At the `T-d1` decision boundary, the width between `PASS` and `FAIL` is $\Delta_{\text{PF},1} = 0.09$ (`0.32` to `0.41`)
+  and $\Delta_{\text{PF},2} = 0.12$ (`0.34` to `0.46`). Requiring total systematic numerical bias in $R_i$ to be at most
+  **$\frac{1}{5}\Delta_{\text{PF},i}$** fixes the ratio budgets:
+  $$\tau_{R,1} \equiv \frac{0.09}{5} = \mathbf{0.018}, \qquad \tau_{R,2} \equiv \frac{0.12}{5} = \mathbf{0.024}.$$
+  Because a new NFW + plasma procedure could pass a ratio check at $R \approx 0.12$ by cancelling biases in $\bar{\kappa}_{\text{plas},i}$
+  and $\bar{\kappa}_{\text{BCG},i}$ that then fail to cancel at $R_{\text{FAIL}} = (0.41, 0.46)$ (`493_PLANNER` lines 146–147),
+  we propagate $\hat{R}_i - R_i \approx \frac{\Delta\bar{\kappa}_{\text{plas},i}}{\bar{\kappa}_{\text{BCG},i}} - R_i\frac{\Delta\bar{\kappa}_{\text{BCG},i}}{\bar{\kappa}_{\text{BCG},i}}$
+  at $R_i = R_{\text{FAIL},i}$ and allocate separate component budgets:
+  1. **Relative BCG-halo recovery tolerance (from $R_{\text{FAIL},i}\,|\Delta\bar{\kappa}_{\text{BCG},i}|/\bar{\kappa}_{\text{BCG},i} \le \tau_{R,i}/2$):**
+     $$\tau_{\text{rel,BCG},1} \equiv \frac{0.009}{0.41} = \mathbf{0.0220} \;\; (2.20\%), \qquad
+       \tau_{\text{rel,BCG},2} \equiv \frac{0.012}{0.46} = \mathbf{0.0261} \;\; (2.61\%).$$
+  2. **Absolute plasma-aperture recovery tolerance (at C06's $\bar{\kappa}_{\text{BCG}}^{\text{C06}} = (0.36, 0.20)$,
+     $\tau_{\kappa,\text{plas},i} \equiv \bar{\kappa}_{\text{BCG},i}^{\text{C06}}\,\tau_{R,i}$):**
+     $$\tau_{\kappa,\text{plas},1} = 0.36 \times 0.018 = \mathbf{0.0065}, \qquad
+       \tau_{\kappa,\text{plas},2} = 0.20 \times 0.024 = \mathbf{0.0048}.$$
+
+- **Complete Stage 2 Synthetic Qualification Gate Battery for Each `A1` Variant (Evaluated on Development Suite `SD0`–`SD9`
+  and Blind Fresh-Agent Holdout Suite `SH1`–`SH6`, Section `S6`):**
+  1. **Gate `Q1-NFW` (Noiseless Component & Ratio Recovery on On-Model 2-NFW + Plasma Suites `SD0`–`SD3`, `SH1`–`SH2`):**
+     Bounds finite-catalogue sampling, optimiser, NFW-plasma fit coupling (`A-p1.2`/`A-p2.6`), and plasma estimator bias:
+     $$\frac{|\hat{\bar{\kappa}}_{\text{BCG},i} - \bar{\kappa}_{\text{BCG,true},i}|}{\bar{\kappa}_{\text{BCG,true},i}} \le \tau_{\text{rel,BCG},i}, \qquad
+       \bigl|\hat{\bar{\kappa}}_{\text{plas},i} - \bar{\kappa}_{\text{plas,target},i}\bigr| \le \tau_{\kappa,\text{plas},i}, \qquad
+       \bigl|\hat{R}_i - R_{\text{target},i}\bigr| \le \tau_{R,i},$$
+     where for `p2` $\bar{\kappa}_{\text{plas,target},i} = \bar{\kappa}_{\text{plas,true},i}$ (unsmoothed), and for `p1`
+     $\bar{\kappa}_{\text{plas,target},i} = \bar{\kappa}_{\text{plas,S0},i}$ (`p1`'s defined `S0`-smoothed plasma estimand;
+     the unsmoothed smoothing-attenuation offset $\bar{\kappa}_{\text{plas,S0},i} - \bar{\kappa}_{\text{plas,true},i}$ is
+     also tabulated across $a_{\text{gas}} \in \{25, 50, 100\}\,\text{kpc}$ per `A-p1.4`).
+  2. **Gate `Q1-OffModel` (Noiseless Operator Sampling Fidelity on Off-Model Haloes `SD4`–`SD9`, `SH3`–`SH6`):**
+     Let $O_{\text{cont}}(m)$ be the exact continuum limit of the `A1` variant on dense noiseless fine-grid shears ($10^5$
+     uniform points). On every off-model map (including zero-plasma asymmetric null maps per `K9`, `474_ARGON_P2` lines
+     270–280), finite-catalogue sampling bias must satisfy $\bigl|R_i(\mathcal{C}_m^{\text{clean}}) - R_i(O_{\text{cont}}(m))\bigr| \le \tau_{R,i}$,
+     while both the Reading A false-plasma attribution on null maps and the functional-form extrapolation shift
+     $R_i(O_{\text{cont}}(m)) - R_{i,\text{Reading-A}}(m)$ are reported in full.
+  3. **Gate `Q2` (Matched Gas-Pair Differential Recovery on `SD1`–`SD3` and Line-Gap Pairs `SD7`–`SD8`):**
+     For every matched pair $(m_A, m_B)$ differing by injected plasma amplitude (including `SD8` spanning the exact
+     $0.09 / 0.12$ journal `PASS`–`FAIL` gap), $\bigl|(\hat{R}_i(m_B) - \hat{R}_i(m_A)) - (R_{\text{target},i}(m_B) - R_{\text{target},i}(m_A))\bigr| \le \tau_{R,i}/2$
+     ($\mathbf{0.009}$ main, $\mathbf{0.012}$ subcluster).
+  4. **Gate `Q2'` (Cross-Morphology Bias Spread Across All Maps in Suite; `474_ARGON_P2` lines 291–295):**
+     Across all maps $m$ in the suite, $\max_m b_i(m) - \min_m b_i(m) \le \tau_{R,i}$ ($b_i(m) \equiv \hat{R}_i(\mathcal{C}_m^{\text{clean}}) - R_{\text{target},i}(m)$).
+  5. **Gate `Q_noisy` (Noisy-Ensemble Median Bias with Estimation Uncertainty Counted; `474_ARGON_P2` lines 292–294, 309–313):**
+     Sized from need (`475_PLANNER` C4: $\text{SE}_{\text{med}} \approx 1.2533\,\sigma_R/\sqrt{N_{\text{ens}}} \le \tau_{R,i}/4$
+     at propagated $\sigma_R = (0.168, 0.301)$ requires $\ge 2,175$ and $\ge 3,925$ draws), we run **$N_{\text{ens}} = 4,000$
+     independent noisy shape-noise realisations** on representative pairs (`SD1`, `SD3`, `SD5`, `SD8`) with $1,000$-draw
+     bootstrap $\text{SE}_{\text{med}}$, requiring:
+     $$\bigl|\operatorname{med}(\hat{R}_i) - R_{\text{target},i}\bigr| + 1.96\,\text{SE}_{\text{med}} \le \tau_{R,i}.$$
+     *(A point estimate just under $\tau_{R,i}$ whose upper $95\%$ confidence limit exceeds $\tau_{R,i}$ is a **FAIL**.)*
+  6. **Calibration Validity Gates `K5(i)` and `K5(ii)` (`WeakSub_Cal`):** Stated in full in Section `S7.1`.
+
+------------------------------------------------------------------------------------------
+S5(iii) · Criterion (iii): Cross-Method Agreement on the Historical Data Product (Stage 3)
+------------------------------------------------------------------------------------------
+- **Qualified Historical Candidate Set $\mathcal{Q}_{\text{hist}}$ (`493_PLANNER` lines 183–187; `507_PLANNER` lines 45–47):**
+  Let $\mathcal{Q}_{A1}$ be all `A1` variants passing `S5(ii)` and `S5(i)` (evaluated on `1e0657.release1.shear.dat`), and
+  let $\mathcal{Q}_{A2}$ be all `A2` variants passing `S5(ii)` and `S5(i)` (evaluated on `1e0657.release1.kappa.fits`), with
+  $\mathcal{Q}_{\text{hist}} \equiv \mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$ (**never** evaluated on `v2` before selection).
+- **Need-derived intra-product and cross-product tolerances:**
+  1. **Intra-product cross-method tolerance (on the identical historical data file — `shear.dat` within $\mathcal{Q}_{A1}$,
+     and `kappa.fits` within $\mathcal{Q}_{A2}$):**
+     Because variants on the **same** file share identical input numbers, methodological disagreement must not exceed
+     $\frac{1}{5}\Delta_{\text{PF},i} = \tau_{R,i}$:
+     $$\max_{u,v \in \mathcal{Q}_{A1}}\bigl|R_{i,u}^{\text{obs}} - R_{i,v}^{\text{obs}}\bigr| \le \tau_{\text{intra},i}, \qquad
+       \max_{u,v \in \mathcal{Q}_{A2}}\bigl|R_{i,u}^{\text{obs}} - R_{i,v}^{\text{obs}}\bigr| \le \tau_{\text{intra},i}, \qquad
+       (\tau_{\text{intra},1} = \mathbf{0.018},\; \tau_{\text{intra},2} = \mathbf{0.024}).$$
+  2. **Cross-family tolerance across $\mathcal{Q}_{\text{hist}} = \mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$ (when both
+     $\mathcal{Q}_{A1} \ne \emptyset$ and $\mathcal{Q}_{A2} \ne \emptyset$ in the absence of an author reply):**
+     Because `1e0657.release1.kappa.fits` incorporates unrecorded `IMCAT` smoothing/crop flags from truncated Card 7 relative
+     to `shear.dat`, total pairwise spread across all surviving historical interpretations must not exceed
+     $\frac{1}{3}\Delta_{\text{PF},i}$:
+     $$\max_{u,v \in \mathcal{Q}_{\text{hist}}}\bigl|R_{i,u}^{\text{obs}} - R_{i,v}^{\text{obs}}\bigr| \le \tau_{\text{cross},i} \qquad
+       (\tau_{\text{cross},1} \equiv \mathbf{0.030},\; \tau_{\text{cross},2} \equiv \mathbf{0.040}).$$
+- **Outcome Rule (`507_PLANNER` lines 45–47; `517_PLANNER` lines 120–122):**
+  * If $\mathcal{Q}_{\text{hist}} = \emptyset$, OR if any intra-product or cross-family spread above is exceeded on **either**
+    $R_1$ or $R_2$, **`T-d1` is automatically stamped `REPORTED-ONLY` at the end of Stage 3** (before Stage 4 opens `v2`).
+  * If `S5(iii)` passes (all qualified historical variants agree within tolerance on both ratios), the primary operator for
+    Stage 4 (`K7(a)` and `K7(b)`) follows the pre-fixed deterministic tie-break priority `A1-V1 -> A1-V3 -> A1-V2 -> A1-V4 -> A1-V6 -> A1-V5 -> A2-C1`
+    (first surviving member of $\mathcal{Q}_{\text{hist}}$), and in Stage 4 **every** surviving member of $\mathcal{Q}_{\text{hist}}$
+    is also checked under the unanimity gate (`S8`): if any two members of $\mathcal{Q}_{\text{hist}}$ yield different
+    3-way verdict classes (`PASS` / `TENSION` / `FAIL`) on `v2`, `T-d1` is likewise `REPORTED-ONLY`.
+
+==========================================================================================
+END OF PART 2 OF 4 (`518_ARGON_2026-11-12_0325_P2.txt`) — CONTINUES IN PART 3 (`_P3.txt`: SECTIONS S6–S7)
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+==========================================================================================

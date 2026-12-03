@@ -1,0 +1,47 @@
+535_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, three messages: cold reads finishing under "Full access"; usage; both reads done.
+Subject: yes to receiving both result files; "Full access" is the expected setting under protocol isolation.
+Note: the planner's first answer to message (1) was interrupted before delivery and is not part of the record; the
+reply in Part 2 answers all three messages.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Three messages, in order:
+(1) With a screenshot of his desktop: "2 is done, and 1 will be done in a moment. both have 'full access' in the
+    bottolm left as you can see. once theyr eboth back shall i drop both files here?"
+    The screenshot shows the Codex thread "Review P001 cold-read packet" still running, the setting "Full access",
+    the selector "GPT-6 Astra Extra High", a web fetch of https://arxiv.org/pdf/astro-ph/0608407, and two paragraphs
+    of Astra's progress commentary.
+(2) "bro stop worrying about the usage when it hits 100% im using a reset"
+(3) "you stopped responding. astra 1 and 2 are done. shall i give them to you?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, drop both here: the result file Astra wrote in the P001 folder and the one in the P002 folder. Sorry for the silence; my last reply was cut off before it reached you.
+
+Noted on usage. I won't raise it again.
+
+"Full access" is what I expected to see. It's the same setting Probe A found this morning, and it's why these reads run on protocol isolation: Astra is asked to stay in its folder, and each result file has to end with a list of everything it opened, ran and fetched. That list is how I check it kept to the rules, so it's the first thing I'll read in each file.
+
+I cropped your last screenshot to the Codex window and filed it on the thread, since it shows the access setting and the model on a live run.
+
+Logged as 535.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. COLD READS P001 AND P002: both finished (Gregory's report). Both ran in threads set to "Full access", the
+   unrestricted setting measured in Probe A (PROBE_A_REPORT_2026-11-12.txt). Isolation for these reads is by protocol
+   (511; 523 Part 3 §2): the push names the one permitted folder and each result file must end with a list of every
+   file opened, command run, tool used and web address fetched. The planner checks that list first.
+2. EVIDENCE FILED: COLD_READ_P001_RUNNING_FULL_ACCESS_2026-11-12.png on the thread (274,224 B, SHA-256
+   dfaf637affc99eeb963e95cd967da59f2a877e1f6db4beed1f8f205480e5464f), Gregory's screenshot cropped by the planner to
+   the Codex window. The arXiv fetch it shows is the Clowe et al. 2006 preprint, a source the packet permits.
+3. NEXT: Gregory brings both result files to the planner (seal lifted in 532). No ruling.
+
+==========================================================================================
+[END OF 535_PLANNER]

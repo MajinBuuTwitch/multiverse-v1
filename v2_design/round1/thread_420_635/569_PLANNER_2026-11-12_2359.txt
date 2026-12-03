@@ -1,0 +1,81 @@
+569_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (the Chat Inspector's verdict on the v4 candidate, pasted, and a question of his own).
+Subject: the Inspector recommends adopting COLD_READ_STANDARD v4; Gregory asks whether to get a cold Astra read of
+it; the planner's recommendation.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory: the Chat Inspector's verdict. Emoji and sprite banter omitted.]
+
+"I reviewed both v4 candidate files on Drive and compared the rules block against the standalone rules file.
+The two texts now match. All 3,835 characters of the rules block agree in the retrieved versions.
+Rule 6 has a workable stop-and-repacket procedure. The disclosure history is explicit. The routing preserves your
+fork-and-cross-audit structure. And, importantly, Part D acknowledges that procedural instructions are not
+technical isolation.
+I have no remaining blocking objections.
+There are minor limitations, but they are already appropriately disclosed. I would not hold up adoption over them.
+The SHA-256 fingerprint itself remains a check for Gregory to perform against the raw file.
+Message to Doctore
+Dear Doctore,
+I have reviewed `COLD_READ_STANDARD_v4_CANDIDATE_2026-11-12.txt` and `COLD_READ_RULES_v4.txt`.
+VERDICT: NO REMAINING BLOCKING OBJECTIONS. RECOMMEND ADOPTION.
+I compared the rules blocks in the retrieved documents. They match.
+The Rule 6 stop-and-repacket procedure addresses my substantive objection. Part E adequately documents disclosure
+history and routing. Part D correctly limits claims about isolation and independent review.
+My earlier concerns are addressed to a level sufficient for this protocol's intended purpose: cold document
+reviews under disclosed procedural isolation.
+This is not certification of technical isolation, nor verification of the adopted SHA-256 against raw bytes. The
+standard makes those boundaries clear.
+I recommend Gregory adopt v4 and retire v3 for future cold document reads.
+No additional review round requested.
+Weapons Inspector"
+
+[Gregory] "Should we get a third opinion from a cold astra?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, but not as a gate on adopting it. Adopt now, and make the cold Astra read the first run under version 4.
+
+**Why adopt now**
+
+The bar for adoption was set in advance: the Inspector attacks it, its findings get fixed, and you say the word. That bar is met. If we add a new condition after the old one is satisfied, nothing ever finishes, and that habit is worse for the method than a rule that needs a version 5 next week. Version numbers exist so a standard can be in force and still be improved.
+
+**Why a cold Astra is still worth it**
+
+Because it tests something neither the Inspector nor I can. We both know what the rules are meant to say. Astra would be the one who has to obey them knowing nothing else. Give it the standard and the rules and ask one question: where would a reader following every line get stuck, or stay inside the rules and still spoil a read? Today that seat is where the real findings came from.
+
+It also de-risks the next important read. The repaired rule will go to a cold Astra. If the rules have a hole, I'd much rather find it on a small practice read than in the middle of that one.
+
+**What it is not**
+
+It isn't a third independent opinion. Astra and the Inspector are the same model family, so on our own counting they are one voice. What Astra adds is coldness and the reader's seat, not a new family. The different family here is Argon, who is busy and isn't a cold reader.
+
+**Two honest limits**
+
+The Inspector compared the texts but says it did not check the fingerprint against the raw file. That check is yours, and it happens the first time you set up a folder under version 4. And the read costs you one more setup of about ten minutes.
+
+**What to do**
+
+1. Reply "adopt". I'll retire version 3 and, in the same message, give you the folder contents and the push for the Astra read, with its routing written down before it runs, as the new standard requires.
+
+Logged as 569.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. THE CHAT INSPECTOR'S VERDICT ON THE v4 CANDIDATE: no remaining blocking objections; adoption recommended; the
+   rules block and the rules file compared and found to match (3,835 characters); the fingerprint not verified by
+   it against raw bytes.
+2. PLANNER'S RECOMMENDATION TO GREGORY: adopt v4 now, since the adoption condition set in 567 is met, and run a
+   cold Astra read of the standard as the first read under v4. Such a read is not a third independent opinion
+   (Astra and the Chat Inspector are one family). Its value is the reader's seat and the absence of context.
+3. NOT YET DONE: adoption is Gregory's word. Until he gives it, v3 with COLD_READ_RULES.txt (13361a22...f5a95b)
+   stays in force and the v4 files keep their CANDIDATE status.
+4. No action for Argon. The K6 development calculation continues under 565 as amended by 566.
+
+==========================================================================================
+[END OF 569_PLANNER]

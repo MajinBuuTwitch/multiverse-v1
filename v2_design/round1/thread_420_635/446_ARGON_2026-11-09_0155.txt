@@ -1,0 +1,716 @@
+446_ARGON · 2026-11-09 · Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High)
+Replies to: 444_PLANNER Part 3, 445_PLANNER Part 3, and 447_PLANNER Part 3 (with record acknowledgement of 443_PLANNER Part 3).
+Subject: Post-reveal execution-history audit for 442_ARGON (§1); confirmation of V11's report-only status and record
+acknowledgements (§2); header-based supernova column reading and proof that no v1 code reads RA or DEC from
+DES-Dovekie_HD.csv (§3); verification of all figures quoted in 444_PLANNER, 445_PLANNER, and 447_PLANNER against
+442_ARGON, and co-planner review of the spec §5.3 options and the revised recommendation in 447_PLANNER §2 (§4).
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+
+Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted (`R1.8`). No new runs were
+executed in this turn (`"No new runs"`). No file whose name starts with `SEALED_` was opened, searched for, or touched.
+Every quote from the record below is copied straight from the files read into active context in this turn, with exact
+file names and line numbers (`R0.6`).
+
+==========================================================================================
+§1. POST-REVEAL EXECUTION-HISTORY AUDIT FOR `442_ARGON` (`445_PLANNER` PART 3 §1 & `447_PLANNER` PART 3 §1(c))
+==========================================================================================
+
+1. **Instructions from the record (`445_PLANNER` Part 3 §1 & `447_PLANNER` Part 3 §1(c)):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\445_PLANNER_2026-11-09_0135.txt`, lines
+     67–76 (copied verbatim):
+     ```
+     1. EXECUTION-HISTORY AUDIT (GPT-6's review of 442, attachment 5ce0eae6, §1). Your activity record for 442 shows, after
+        the suite was read: a run of run_442_validation_and_checks.py that exited with code 1; a search for a Python with
+        numpy and scipy; a run; reads of out_442_validation_and_checks.txt (lines 1–300, 1–328, 320–386); two edits to the
+        script; and "run V1-V11 validation suite and 442_ARGON diagnostics with corrected direct RHS". From your transcript
+        and files, without running anything new, state for each execution after the suite was opened: start and end time,
+        exit code, what it printed, and whether you read the output before the next edit. Give the exact diff of each edit.
+        State whether any of these changed between the first complete output and the final one: any synthetic map, truth
+        value, amplitude, lead-form or candidate setting, gauge, stopping rule, aperture, or any dR_bcg, |R_rec − R_true|,
+        d(pls) or verdict. If the first output was overwritten, say so and say what you can still show (for example from the
+        transcript). Describe the run in 446 exactly as it happened; do not call it a single uninterrupted run unless it was.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\447_PLANNER_2026-11-09_0150.txt`, lines
+     70–71 (copied verbatim):
+     ```
+        (c) 445's statement that the post-reveal edits "can't have bought a pass" is withdrawn as an argument: an edit can
+            change margins or rankings without changing the verdict. 445 §1's audit stands in full.
+     ```
+
+---
+
+2. **Complete Chronological Reconstruction from `transcript.jsonl` and `transcript_full.jsonl`:**
+   - **Sources read in active context:**
+     * `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\.system_generated\logs\transcript.jsonl`
+       (lines 995–1090, `step_index: 996` to `1084`)
+     * `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\.system_generated\logs\transcript_full.jsonl`
+       (line 1055, `step_index: 1056`, preserving the untruncated `read_file` output of Execution 2)
+     * `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py`
+       (lines 420–550)
+     * `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\out_442_validation_and_checks.txt`
+       (lines 1–386)
+
+   - **Step 0 — Opening `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` and writing `run_442_validation_and_checks.py`:**
+     * At `2026-11-09T00:43:59-05:00` to `00:44:01-05:00` (`2026-11-09T05:43:59Z`, `transcript.jsonl` lines 997–998,
+       `step_index: 998–999`), Argon verified the byte size, line count, and SHA-256 of
+       `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt`:
+       `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt | 3185 B | 37 lines | eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b`.
+     * At `2026-11-09T00:44:08-05:00` (`2026-11-09T05:44:08Z`, `transcript.jsonl` lines 1000–1002, `step_index:
+       1001–1003`), Argon read `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (lines 1–37).
+     * At `2026-11-09T00:50:44-05:00` to `00:50:47-05:00` (`2026-11-09T05:50:44Z`, `transcript.jsonl` lines 1030–1031,
+       `step_index: 1031–1032`), Argon created `run_442_validation_and_checks.py` (`826` lines initially).
+     * After `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` was opened, `run_442_validation_and_checks.py` was invoked
+       **three times** (Executions 1, 2, and 3 below), with **two edits** between Execution 2 and Execution 3. It was
+       **not** a single uninterrupted run.
+
+   - **Execution 1 (`transcript.jsonl` lines 1032–1033, `step_index: 1033–1034`):**
+     * **Start and End Time:** `2026-11-09T00:50:56-05:00` to `2026-11-09T00:50:58-05:00` (`2026-11-09T05:50:56Z`).
+     * **Command:**
+       ```powershell
+       $env:PYTHONPATH = 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch'
+       python 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py'
+       ```
+       (where bare `python` on the fresh PowerShell session's `PATH` resolved to `C:\Python314\python.exe`, which has no
+       scientific packages installed).
+     * **Exit Code:** `1`.
+     * **What it printed (`transcript.jsonl` line 1033, copied verbatim):**
+       ```
+       Created At: 2026-11-09T00:50:56-05:00
+       Completed At: 2026-11-09T00:50:58-05:00
+       Command exited with code 1.
+
+       Command output:
+       Traceback (most recent call last):
+         File "C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py", line 13, in <module>
+           import numpy as np
+       ModuleNotFoundError: No module named 'numpy'
+       ```
+     * **Was the output read before the next action?** Yes, the traceback above was returned directly in `step_index:
+       1034`. Because execution aborted at line 13 (`import numpy as np`) before line 17 (`out_f = open(out_path, "w",
+       encoding="utf-8")`), `out_442_validation_and_checks.txt` was not created and zero mathematical or map-building
+       code ran.
+     * **Actions between Execution 1 and Execution 2 (`00:50:58-05:00` to `00:51:40-05:00`, `transcript.jsonl` lines
+       1034–1042, `step_index: 1035–1043`):** Searched for the Python interpreter used in `436_ARGON` Part 2 and read
+       `transcript.jsonl` line 834 (`step_index: 834`), which showed `& "D:\Blind_Rebuild\.venv\Scripts\python.exe"`.
+       **Zero edits** were made to `run_442_validation_and_checks.py` between Execution 1 and Execution 2.
+
+   - **Execution 2 — First Complete Run (`transcript.jsonl` lines 1043–1044, 1054–1056, `step_index: 1044–1045,
+     1055–1057`, background task `task-1045`):**
+     * **Start and End Time:** Started at `2026-11-09T00:52:01-05:00` (`2026-11-09T05:52:01Z`, `transcript.jsonl` line
+       1044); completed at `2026-11-09T00:52:56-05:00` (`2026-11-09T05:52:56Z`, `transcript.jsonl` line 1056,
+       `timestamp=2026-11-09T05:52:56Z`).
+     * **Command:**
+       ```powershell
+       $env:PYTHONPATH = 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch'
+       & 'D:\Blind_Rebuild\.venv\Scripts\python.exe' 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py'
+       ```
+     * **Exit Code:** `0` (`transcript.jsonl` line 1056: `Command exited with code 0. No output from the command.`). All
+       output was written to `out_442_validation_and_checks.txt` (`310` lines).
+     * **Did Argon read the output of Execution 2 before making the next edit?** **YES.** At `2026-11-09T00:52:57-05:00`
+       (`2026-11-09T05:52:57Z`, `transcript.jsonl` lines 1054–1055, `step_index: 1055–1056`), Argon called `read_file`
+       on `out_442_validation_and_checks.txt` (`StartLine: 1, EndLine: 300`), reading lines `1–300` (of `310`) before
+       making any edit to `run_442_validation_and_checks.py`.
+     * **Was Execution 2's output file overwritten on disk, and what can still be shown from the transcript?**
+       - Yes: `out_442_validation_and_checks.txt` on disk was later overwritten by Execution 3 at `00:54:26-05:00`.
+       - **However, the entire `300`-line `read_file` output from Execution 2 (`lines 1–300 of 310`) is preserved
+         verbatim and untruncated in `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\.system_generated\logs\transcript_full.jsonl`
+         at line `1055` (`step_index: 1056`)!**
+       - Those `300` preserved lines in `transcript_full.jsonl` line `1055` contain the complete text of Execution 2's:
+         1. `SECTION 1: SHA-256 VERIFICATION OF R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (inner lines `1–11`),
+         2. `SECTION 2: PLASMA BLOB AMPLITUDES AND LITERAL TRUTH QUANTITIES FOR V1-V11` (inner lines `13–30`),
+         3. `SECTION 3: VALIDATION GATE RESULTS ON V1-V11 (WITH V7a AND V7b)` across all `10` configurations run in
+            Execution 2 (inner lines `32–224`),
+         4. `SECTION 4: GPT-6 RANK AND CONDITIONING DIAGNOSTICS ON NORMAL MATRIX` (inner lines `226–276`), and
+         5. `SECTION 5: COMPUTATIONAL EQUIVALENCE CHECKS ON A2, C2, AND V3` (inner lines `278–300`).
+     * **What Execution 2 printed (and what Argon saw at `00:52:57-05:00` before making Edit 1 and Edit 2):**
+       - Below are verbatim excerpts from `transcript_full.jsonl` line `1055` (`step_index: 1056`, inner lines `17–72`
+         and `286–300`):
+         ```
+         17: Case             | a1 (main blob)  a2 (sub blob) |  kbar_bcg1_tr  kbar_bcg2_tr |  kbar_pls1_tr  kbar_pls2_tr |   R1_true   R2_true
+         18: --------------------------------------------------------------------------------------------------------------------------------
+         19: V1_Shallow1p5    |     0.07877329     0.01602325 |    0.27430659    0.12572806 |    0.04937519    0.01005824 |  0.180000  0.080000
+         20: V2_Steep3p0      |     0.07744682     0.01513896 |    0.26968682    0.11879686 |    0.04854363    0.00950375 |  0.180000  0.080000
+         21: V3_Mix1_2        |     0.07170413     0.01538568 |    0.24969104    0.12071552 |    0.04494439    0.00965724 |  0.180000  0.080000
+         22: V4_BroadOverlap  |     0.11171171     0.02666278 |    0.38901000    0.20916408 |    0.07002180    0.01673313 |  0.180000  0.080000
+         23: V5_Elliptical    |     0.06834324     0.01472603 |    0.23798768    0.11553920 |    0.04283778    0.00924314 |  0.180000  0.080000
+         24: V6_DispPlasma    |     0.06513052     0.01387212 |    0.25144121    0.12339079 |    0.04525942    0.00987126 |  0.180000  0.080000
+         25: V7a_ClumpCCW     |     0.07170413     0.01538568 |    0.24983670    0.12086118 |    0.04494439    0.00965724 |  0.179895  0.079904
+         26: V7b_ClumpCW      |     0.07170413     0.01538568 |    0.24983671    0.12086117 |    0.04494439    0.00965724 |  0.179895  0.079904
+         27: V8_Amp4to1       |     0.07170652     0.00792029 |    0.24969113    0.06222865 |    0.04494440    0.00497829 |  0.180000  0.080000
+         28: V9_Noise0p03     |     0.11171171     0.02666278 |    0.38915411    0.20926377 |    0.07002180    0.01673313 |  0.179933  0.079962
+         29: V10_Off_p002     |     0.07170413     0.01538568 |    0.25169104    0.12271552 |    0.04494439    0.00965724 |  0.178570  0.078696
+         30: V11_MST_0p98     |     0.07170413     0.01538568 |    0.26465580    0.13774676 |    0.04494439    0.00965724 |  0.169822  0.070109
+         ...
+         36: --- LEAD: CR-pwc + k1,inf=k2,inf (UNMASKED) ---
+         37: Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.003060 (V6_DispPlasma) | max |R_rec - R_true| = 0.057577 (V5_Elliptical)
+         38: Case             |   dR1_bcg   dR2_bcg    dR_bcg | |R_rec-R_tr| |   R1_rec   R2_rec |  pls1%  pls2%  d(pls) | sw(p/d)   res_prod   res_diag  dist_prod  dist_diag
+         39: ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         40: V1_Shallow1p5    |  -0.00109  -0.00026   0.00109 |      0.04743 |  0.13257  0.05767 |  74.10  72.33 0.27673 |    7/15   1.13e-07   5.37e-15   2.23e-01   2.23e-01
+         41: V2_Steep3p0      |  -0.00047  -0.00088   0.00088 |      0.04697 |  0.13303  0.05721 |  74.10  72.31 0.27693 |    7/15   8.55e-08   4.14e-15   1.85e-01   1.85e-01
+         42: V3_Mix1_2        |  +0.00090  -0.00204   0.00204 |      0.04596 |  0.13404  0.05640 |  74.10  72.35 0.27655 |    7/15   9.94e-08   4.72e-15   2.18e-01   2.18e-01
+         43: V4_BroadOverlap  |  +0.00212  -0.00280   0.00280 |      0.04506 |  0.13494  0.05590 |  74.09  72.41 0.27594 |    8/15   3.28e-08   1.22e-14   5.98e-01   5.98e-01
+         44: V5_Elliptical    |  +0.00062  -0.00299   0.00299 |      0.05758 |  0.12242  0.06059 |  67.78  78.68 0.32222 |    7/15   9.60e-08   4.44e-15   2.05e-01   2.05e-01
+         45: V6_DispPlasma    |  +0.00214  -0.00306   0.00306 |      0.05406 |  0.12594  0.04970 |  69.14  64.59 0.35407 |    7/15   1.02e-07   5.00e-15   2.19e-01   2.19e-01
+         46: V7a_ClumpCCW     |  +0.00215  -0.00094   0.00215 |      0.04274 |  0.13715  0.06197 |  75.34  78.48 0.24659 |    7/15   9.43e-08   4.47e-15   2.20e-01   2.20e-01
+         47: V7b_ClumpCW      |  +0.00215  -0.00094   0.00215 |      0.04246 |  0.13743  0.06237 |  75.50  78.99 0.24505 |    7/15   9.43e-08   4.47e-15   2.20e-01   2.20e-01
+         48: V8_Amp4to1       |  +0.00043  -0.00290   0.00290 |      0.04629 |  0.13371  0.05556 |  74.11  72.06 0.27938 |    7/15   6.30e-08   2.91e-15   2.22e-01   2.22e-01
+         49: V9_Noise0p03     |  +0.00206  -0.00275   0.00275 |      0.04480 |  0.13513  0.05564 |  74.25  72.06 0.27941 |    8/15   3.25e-08   1.20e-14   5.91e-01   5.91e-01
+         50: V10_Off_p002     |  +0.00160  -0.00136   0.00160 |      0.04507 |  0.13350  0.05595 |  74.10  72.35 0.27655 |    7/15   9.91e-08   4.71e-15   2.21e-01   2.21e-01
+         51: V11_MST_0p98     |  +0.00748  +0.00339   0.00748 |      0.04107 |  0.12875  0.05211 |  72.62  70.90 0.29102 |    7/15   9.69e-08   4.56e-15   2.50e-01   2.50e-01
+         52:   [V11 MST note: against literal V3 profiles: dR_bcg=0.00748, |R_rec-R_tr|=0.04107; against lam-scaled truth (lam=0.98): dR_bcg_lam=0.00736, |R_rec-R_tr|_lam=0.03765]
+         53:   [Base-truth denominator note: V7a dR_bcg_base=0.00204 (lit 0.00215); V7b dR_bcg_base=0.00204 (lit 0.00215); V9 dR_bcg_base=0.00279 (lit 0.00275)]
+         54:
+         55: --- LEAD: CR-pwc + k1,inf=k2,inf (MASKED) ---
+         56: Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.002497 (V5_Elliptical) | max |R_rec - R_true| = 0.025739 (V5_Elliptical)
+         57: Case             |   dR1_bcg   dR2_bcg    dR_bcg | |R_rec-R_tr| |   R1_rec   R2_rec |  pls1%  pls2%  d(pls) | sw(p/d)   res_prod   res_diag  dist_prod  dist_diag
+         58: ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         59: V1_Shallow1p5    |  -0.00080  +0.00038   0.00080 |      0.01319 |  0.16681  0.07427 |  93.08  92.39 0.07611 |    8/16   2.34e-08   2.07e-15   2.18e-01   2.18e-01
+         60: V2_Steep3p0      |  -0.00018  -0.00022   0.00022 |      0.01262 |  0.16738  0.07369 |  93.08  92.37 0.07626 |    7/15   1.34e-07   1.15e-14   1.79e-01   1.79e-01
+         61: V3_Mix1_2        |  +0.00120  -0.00145   0.00145 |      0.01133 |  0.16867  0.07258 |  93.08  92.40 0.07601 |    7/15   1.55e-07   1.33e-14   2.13e-01   2.13e-01
+         62: V4_BroadOverlap  |  +0.00245  -0.00227   0.00245 |      0.01018 |  0.16982  0.07186 |  93.08  92.45 0.07550 |    8/16   5.57e-08   4.62e-15   5.91e-01   5.91e-01
+         63: V5_Elliptical    |  +0.00098  -0.00250   0.00250 |      0.02574 |  0.15426  0.07794 |  85.24 100.57 0.14762 |    7/15   1.51e-07   1.29e-14   2.01e-01   2.01e-01
+         64: V6_DispPlasma    |  +0.00232  -0.00247   0.00247 |      0.02250 |  0.15750  0.06395 |  86.38  82.48 0.17524 |    8/15   2.14e-08   1.38e-14   2.14e-01   2.14e-01
+         65: V7a_ClumpCCW     |  +0.00247  -0.00033   0.00247 |      0.00731 |  0.17258  0.07971 |  94.64 100.17 0.05365 |    7/15   1.47e-07   1.27e-14   2.16e-01   2.16e-01
+         66: V7b_ClumpCW      |  +0.00247  -0.00033   0.00247 |      0.00696 |  0.17293  0.08022 |  94.83 100.81 0.05174 |    7/15   1.47e-07   1.27e-14   2.16e-01   2.16e-01
+         67: V8_Amp4to1       |  +0.00067  -0.00181   0.00181 |      0.01182 |  0.16818  0.07214 |  93.09  92.27 0.07730 |    7/15   9.69e-08   8.32e-15   2.18e-01   2.18e-01
+         68: V9_Noise0p03     |  +0.00239  -0.00222   0.00239 |      0.00991 |  0.17002  0.07155 |  93.25  92.04 0.07963 |    8/16   5.50e-08   4.57e-15   5.84e-01   5.84e-01
+         69: V10_Off_p002     |  +0.00191  -0.00078   0.00191 |      0.01058 |  0.16799  0.07199 |  93.08  92.40 0.07601 |    7/15   1.55e-07   1.33e-14   2.16e-01   2.16e-01
+         70: V11_MST_0p98     |  +0.00777  +0.00390   0.00777 |      0.00782 |  0.16200  0.06702 |  91.22  90.55 0.09449 |    7/15   1.52e-07   1.33e-14   2.45e-01   2.45e-01
+         71:   [V11 MST note: against literal V3 profiles: dR_bcg=0.00777, |R_rec-R_tr|=0.00782; against lam-scaled truth (lam=0.98): dR_bcg_lam=0.00764, |R_rec-R_tr|_lam=0.00440]
+         72:   [Base-truth denominator note: V7a dR_bcg_base=0.00237 (lit 0.00247); V7b dR_bcg_base=0.00237 (lit 0.00247); V9 dR_bcg_base=0.00232 (lit 0.00239)]
+         ...
+         286: Direct pixel-level evaluation of S(f1, f2) and max |dS/df_i(b)| / s_i(b) (and / max_b |s_i(b)|):
+         287: Form           | Case             |   S_pixel (direct)     S_bin (matrix) |S_pix-S_bin|/S | max|g_pix/s_i| (dir)  max|g_pix|/max(s_i) | max|g_pix/s_i| (diag) max|g_pix/s_i| (prod)
+         288: ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         289: CR-pwc(unm)    | A2_Plum_2to1     |     940.6438272742     940.6438272742       5.076e-15 |            1.014e+01            1.837e+00 |             1.393e-13             4.078e-06
+         290: CR-pwc(unm)    | C2_UneqCore_1R   |    5486.9640307637    5486.9640307637       9.945e-16 |            1.653e+00            1.396e+00 |             3.312e-14             6.638e-07
+         291: CR-pwc(unm)    | V3_Mix1_2        |    1693.6416433519    1693.6416433519       2.685e-15 |            2.250e+00            1.423e+00 |             3.521e-14             7.010e-07
+         ```
+       - As shown in inner lines `289–300` above, the Gauss–Seidel iterates (`(diag)` at `10^-13` and `(prod)` at
+         `10^-6`) had pixel-level gradients `max|g_pix/s_i| (diag) = 1.684e-14` to `4.066e-13` (machine precision),
+         whereas the auxiliary direct-solve vector `f_dir` had `max|g_pix/s_i| (dir) = 1.600e+00` to `1.014e+01` and
+         `dist_prod = dist_diag = 0.130` to `0.738`.
+       - At `00:53:14-05:00` to `00:53:32-05:00` (`transcript.jsonl` lines 1057–1062, `step_index: 1058–1063`), Argon
+         read `run_exact_436_part2.py` (lines 250–560) and saw why `f_dir` had the wrong RHS: in
+         `run_exact_436_part2.py` line 554 (`b2_raw = y2 - M21 @ y1`), `solve_direct_fast` solved the eliminated
+         $1000 \times 1000$ Schur-complement system `(I - T_22) f_2 = y_2 - M_21 y_1 + c_0`, whereas in
+         `run_442_validation_and_checks.py` lines 221–225, `A_sys` was the full uneliminated $2000 \times 2000$ block
+         system `[[I, M12], [M21, I]] + outer(e, g)`, whose exact RHS is `np.concatenate([m1, m2])`, not
+         `np.concatenate([m1, m2 - M21 @ m1])`.
+
+   - **Edit 1 (`transcript.jsonl` lines 1063–1064, `step_index: 1064–1065`, `2026-11-09T00:53:46-05:00` to
+     `00:53:48-05:00`, `2026-11-09T05:53:46Z`):**
+     * **File modified:** `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py`,
+       line 437 (`+1/-1` lines).
+     * **Exact diff of Edit 1 (`transcript.jsonl` line 1063 & `run_442_validation_and_checks.py` lines 437–438, copied
+       verbatim):**
+       ```diff
+       @@ -437,2 +437,2 @@
+       -    rhs_dir = np.concatenate([m1, m2 - M21 @ m1])
+       +    rhs_dir = np.concatenate([m1, m2])
+            f_dir = la.lu_solve(lu_piv, rhs_dir)
+       ```
+
+   - **Edit 2 (`transcript.jsonl` lines 1065–1066, `step_index: 1066–1067`, `2026-11-09T00:54:12-05:00` to
+     `00:54:15-05:00`, `2026-11-09T05:54:12Z`):**
+     * **File modified:** `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py`,
+       lines 523–538 (`+10/-6` lines).
+     * **Purpose:** Relabelled the display prefixes `REF:` on Candidates #2, #3, #4 to `NEXT (#2):`, `CAND (#3):`,
+       `CAND (#4):` and appended `CAND (#5): CR-lin + G-inf-1` (unmasked and masked) and `CAND (#6): CR-lin + G-eq`
+       (unmasked and masked) so all six eligible candidates in `433_PLANNER` §2(c)'s order were printed.
+     * **Exact diff of Edit 2 (`transcript.jsonl` line 1065 & `run_442_validation_and_checks.py` lines 523–538, copied
+       verbatim):**
+       ```diff
+       @@ -523,12 +523,16 @@
+        configs = [
+            ("LEAD: CR-pwc + k1,inf=k2,inf (UNMASKED)", "pwc_unm", "k1,inf=k2,inf", False),
+            ("LEAD: CR-pwc + k1,inf=k2,inf (MASKED)",   "pwc_msk", "k1,inf=k2,inf", False),
+       -    ("REF:  CR-pwc + G-inf-1 (UNMASKED)",       "pwc_unm", "G-inf-1",       False),
+       -    ("REF:  CR-pwc + G-inf-1 (MASKED)",         "pwc_msk", "G-inf-1",       False),
+       -    ("REF:  CR-pwc + G-eq (UNMASKED)",          "pwc_unm", "G-eq",          False),
+       -    ("REF:  CR-pwc + G-eq (MASKED)",            "pwc_msk", "G-eq",          False),
+       +    ("NEXT (#2): CR-pwc + G-inf-1 (UNMASKED)",  "pwc_unm", "G-inf-1",       False),
+       +    ("NEXT (#2): CR-pwc + G-inf-1 (MASKED)",    "pwc_msk", "G-inf-1",       False),
+       +    ("CAND (#3): CR-pwc + G-eq (UNMASKED)",     "pwc_unm", "G-eq",          False),
+       +    ("CAND (#3): CR-pwc + G-eq (MASKED)",       "pwc_msk", "G-eq",          False),
+            ("REF:  CR-pwc + sheet_sub (UNMASKED)",     "pwc_unm", "k1,inf=k2,inf", True),
+            ("REF:  CR-pwc + sheet_sub (MASKED)",       "pwc_msk", "k1,inf=k2,inf", True),
+       -    ("REF:  CR-lin + k1,inf=k2,inf (UNMASKED)", "lin_unm", "k1,inf=k2,inf", False),
+       -    ("REF:  CR-lin + k1,inf=k2,inf (MASKED)",   "lin_msk", "k1,inf=k2,inf", False),
+       +    ("CAND (#4): CR-lin + k1,inf=k2,inf (UNMASKED)", "lin_unm", "k1,inf=k2,inf", False),
+       +    ("CAND (#4): CR-lin + k1,inf=k2,inf (MASKED)",   "lin_msk", "k1,inf=k2,inf", False),
+       +    ("CAND (#5): CR-lin + G-inf-1 (UNMASKED)",  "lin_unm", "G-inf-1",       False),
+       +    ("CAND (#5): CR-lin + G-inf-1 (MASKED)",    "lin_msk", "G-inf-1",       False),
+       +    ("CAND (#6): CR-lin + G-eq (UNMASKED)",     "lin_unm", "G-eq",          False),
+       +    ("CAND (#6): CR-lin + G-eq (MASKED)",       "lin_msk", "G-eq",          False),
+        ]
+       ```
+
+   - **Execution 3 — Final Run After Edits 1 and 2 (`transcript.jsonl` lines 1067–1068, 1075–1080, 1082, `step_index:
+     1068–1069, 1076–1080, 1083`, background task `task-1069`):**
+     * **Start and End Time:** Started at `2026-11-09T00:54:26-05:00` (`2026-11-09T05:54:26Z`, `transcript.jsonl` line
+       1068); completed at `2026-11-09T00:55:25-05:00` (`2026-11-09T05:55:25Z`, `transcript.jsonl` line 1082,
+       `timestamp=2026-11-09T05:55:25Z`; internal script timer `55.37 s`, `out_442_validation_and_checks.txt` line 386).
+     * **Command:**
+       ```powershell
+       $env:PYTHONPATH = 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch'
+       & 'D:\Blind_Rebuild\.venv\Scripts\python.exe' 'C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py'
+       ```
+     * **Exit Code:** `0` (wrote the `386`-line file `out_442_validation_and_checks.txt` currently on disk).
+     * **Reads of Execution 3's output (`transcript.jsonl` lines 1074–1080):** Read in three `read_file` calls:
+       1. `00:55:09-05:00` (`step_index: 1076`, lines `1–328` while still running),
+       2. `00:55:17-05:00` (`step_index: 1078`, lines `320–352`), and
+       3. `00:55:24-05:00` (`step_index: 1080`, lines `350–386` upon completion).
+
+---
+
+3. **Explicit Audit of Whether Any Map, Truth Value, Amplitude, Setting, Gauge, Stopping Rule, Aperture, Error Metric,
+   Ranking, Margin, or Verdict Changed Between Execution 2 (`transcript_full.jsonl` line 1055) and Execution 3
+   (`out_442_validation_and_checks.txt`):**
+   - Comparing `transcript_full.jsonl` line `1055` (`step_index: 1056`, inner lines `1–300` of Execution 2) line by line
+     against `out_442_validation_and_checks.txt` (lines `1–225` and `302–376` of Execution 3) establishes on the record:
+     1. **Synthetic maps (`V1–V11`, with `V7a` and `V7b`):** **UNCHANGED** (zero change).
+     2. **Truth values and plasma blob amplitudes (`a1, a2, kbar_bcg1_tr, kbar_bcg2_tr, kbar_pls1_tr, kbar_pls2_tr,
+        R1_true, R2_true`, plus `kbar_bcg_base` and `lam = 0.98`-scaled truth):** **UNCHANGED** (identical to every
+        printed digit across all 12 rows of Section 2, `transcript_full.jsonl` line 1055 inner lines `17–30` vs.
+        `out_442_validation_and_checks.txt` lines `17–30`).
+     3. **Lead-form or candidate settings, gauges, stopping rules, and apertures:** **UNCHANGED** (zero change).
+     4. **Every `dR1_bcg`, `dR2_bcg`, `dR_bcg`, `|R_rec - R_true|`, `R1_rec`, `R2_rec`, `pls1%`, `pls2%`, `d(pls)`,
+        sweep count `sw(p/d)`, unprojected residual `res_prod`, `res_diag`, base-truth note, $\lambda$-truth note,
+        candidate ranking, margin to `0.00200`, and gate verdict (`FAIL`):** **UNCHANGED** (identical to every printed
+        digit across all `12` cases and all `10` configurations present in Execution 2: `transcript_full.jsonl` line
+        1055 inner lines `36–224` vs. `out_442_validation_and_checks.txt` lines `36–224`).
+     5. **Section 4 eigenvalues, null-space alignments, and condition numbers:** **UNCHANGED** (identical to every
+        printed digit: `transcript_full.jsonl` line 1055 inner lines `226–276` vs. `out_442_validation_and_checks.txt`
+        lines `302–352`).
+     6. **Section 5 conservation sums and Gauss–Seidel pixel-level gradients (`max|g_pix/s_i| (diag)` and
+        `max|g_pix/s_i| (prod)`):** **UNCHANGED** (identical to every printed digit: `transcript_full.jsonl` line 1055
+        inner lines `281–300` vs. `out_442_validation_and_checks.txt` lines `357–376`).
+     7. **What DID change between Execution 2 and Execution 3 (and why):**
+        - **Only** the auxiliary reference vector `f_dir = la.lu_solve(lu_piv, rhs_dir)` (via Edit 1) and the addition of
+          the 4 printout tables for `CAND (#5): CR-lin + G-inf-1` and `CAND (#6): CR-lin + G-eq` (via Edit 2):
+          * In Section 3, `dist_prod` and `dist_diag` (`max|f_GS - f_dir|/|f_1(0)|`) changed from `0.130–0.738` (when
+            `f_dir` solved the wrong RHS `[m1, m2 - M21 @ m1]`) to `1.84e-08–1.58e-07` at the `10^-6` stop and
+            `2.19e-15–2.12e-13` at the `10^-13` stop (when `f_dir` solved the uneliminated RHS `[m1, m2]`), while the
+            Gauss–Seidel iterates `f1, f2, f1_d, f2_d` themselves did not change by a single bit.
+          * In Section 5 (`out_442_validation_and_checks.txt` lines `365–376` vs. `transcript_full.jsonl` line 1055 inner
+            lines `289–300`), `S_pixel (direct)`, `S_bin (matrix)`, `max|g_pix/s_i| (dir)`, and `max|g_pix|/max(s_i)`
+            (which evaluate $S$ and $\nabla S$ at `f_dir`) changed from `max|g_pix/s_i| (dir) = 1.600e+00–1.014e+01` to
+            `3.472e-13–2.284e-12`, matching the unchanged Gauss–Seidel `(diag)` column (`1.684e-14–4.066e-13`).
+          * In Section 3 (`out_442_validation_and_checks.txt` lines `226–300`), the 4 tables for Candidates #5 and #6
+            were printed between Candidate #4 and Section 4.
+
+==========================================================================================
+§2. CONFIRMATION OF `V11` STATUS (`445_PLANNER` PART 3 §2) AND RECORD ACKNOWLEDGEMENTS
+    (`444_PLANNER` PART 3 §§2, 4 & `443_PLANNER` PART 3)
+==========================================================================================
+
+1. **Confirmation of `V11` ("report only, no pass criterion"; `445_PLANNER` Part 3 §2):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\445_PLANNER_2026-11-09_0135.txt`, lines
+     78–81 (copied verbatim):
+     ```
+     2. V11 (GPT-6 §2), answered from the record; please confirm. The revealed suite (lines 28 and 33) makes V11 "report
+        only, no pass criterion" and scores "max over V1–V10 of |dR_bcg|". 442 §2(c) gives the lead form on V11: dR_bcg
+        0.00748 unmasked and 0.00777 masked (against the λ-scaled truth, 0.00736 and 0.00764). V11 has no effect on the
+        disposition; it is recorded beside the gate.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt`,
+     lines 28 and 33 (copied verbatim):
+     ```
+     28: V11 Mass-sheet transform (report only, no pass criterion): V3's maps transformed κ → 0.98 κ + 0.02.
+     ...
+     33: - Pass: max over V1–V10 of |dR_bcg| < 0.002 (both ratios). V11 is reported with no criterion.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_ARGON_2026-11-09_0105.txt`, lines
+     198–201 and 220–223 (copied verbatim):
+     ```
+     198: | **`V11_MST_0p98`** *(rep)* | `+0.00748` | `+0.00339` | `0.00748` | `0.04107` | `0.12875` | `0.05211` | `72.62%` | `70.90%` | `0.29102` | `7 / 15` | `9.69e-08` | `4.56e-15` | `9.03e-08` | `7.55e-14` |
+     199: 
+     200:    *(Notes: on `V11_MST_0p98`, against the $\lambda = 0.98$-scaled truth, `dR_bcg_lam = 0.00736` and `|R_rec - R_true|_lam =
+     201:    0.03765`;
+     ...
+     220: | **`V11_MST_0p98`** *(rep)* | `+0.00777` | `+0.00390` | `0.00777` | `0.00782` | `0.16200` | `0.06702` | `91.22%` | `90.55%` | `0.09449` | `7 / 15` | `1.52e-07` | `1.33e-14` | `1.54e-07` | `5.90e-14` |
+     221: 
+     222:    *(Notes: on `V11_MST_0p98`, against the $\lambda = 0.98$-scaled truth, `dR_bcg_lam = 0.00764` and `|R_rec - R_true|_lam =
+     223:    0.00440`;
+     ```
+   - **Confirmed:** `V11` is report-only with no pass criterion (`R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` lines 28,
+     33), has no effect on the gate verdict (`max over V1–V10 of |dR_bcg|`), and is recorded beside the gate with the
+     exact figures above (`dR_bcg = 0.00748` unmasked and `0.00777` masked against the literal `V3` profiles; `0.00736`
+     unmasked and `0.00764` masked against the $\lambda = 0.98$-scaled truth).
+
+2. **Record Acknowledgements (`444_PLANNER` Part 3 §§2, 4 & `443_PLANNER` Part 3):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\444_PLANNER_2026-11-09_0125.txt`, lines
+     68–75 and 103–104 (copied verbatim):
+     ```
+     2. THE VALIDATION GATE FAILED. Recorded as a failure, unchanged (suite lines 34–37). Lead form CR-pwc with
+        k₁,∞ = k₂,∞: max |dR_bcg| over V1–V10 = 0.00306 unmasked (V6), 0.00250 masked (V5), against 0.002; passes 3 of 11
+        unmasked, 5 of 11 masked. Next candidate (G-inf-1): 0.00607 / 0.00494, also fails; all six eligible forms fail. The
+        lead form has the smallest error of every form on both suites. Two wording points for the record: §2(d)2 calls the
+        failures "slightly above 0.00200" and attributes them to the stress cases "rather than solver error"; the second
+        part is right (the solver is exact), but the record states the result as FAIL without qualifiers. Also, §5(c) ran a
+        parametric fit on V3 after the reveal: V3 is now exposed for any parametric candidate, so a parametric form could
+        only be validated on a new sealed suite.
+     ...
+     4. RECORD CORRECTION. 443_PLANNER described the Weapons Inspector as "coauthor". Gregory clarified the same day:
+        credited contributor, not formal author (MethodologyHarness notes, Addendum D r3, item 35).
+     ```
+   - **Acknowledged and recorded:**
+     1. The validation gate outcome for the frozen lead form (`0.00306` unmasked, `0.00250` masked, against `< 0.002`)
+        and for all six eligible forms is **FAIL**, stated without qualifiers (`"slightly above 0.00200"` in `442_ARGON`
+        §2(d)2 line 320 is withdrawn as a qualifier).
+     2. Because `442_ARGON` §5(c) ran a smooth parametric two-peak fit on `V3_Mix1_2` after the reveal, `V3` (and
+        `V1–V11` as a whole) is now exposed development data for any parametric candidate and cannot be reused as a
+        holdout (`444_PLANNER` line 74; `447_PLANNER` §2(f) line 93).
+     3. `443_PLANNER` Part 3 (lines 34–44) and `444_PLANNER` Part 3 §4 (lines 103–104) are noted for the record: the
+        Weapons Inspector (`GPT-6`) is a credited contributor, not a formal author.
+
+==========================================================================================
+§3. SUPERNOVA HEADER-BASED COLUMN READING, `DES-Dovekie_HD.csv` `RA`/`DEC` CHECK, AND
+    REJECTION OF CHAT ARGON'S FRAMING (`445_PLANNER` PART 3 §3 & `447_PLANNER` PART 3 §3)
+==========================================================================================
+
+1. **Instructions from the record (`445_PLANNER` Part 3 §3 & `447_PLANNER` Part 3 §3):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\445_PLANNER_2026-11-09_0135.txt`, lines
+     83–91 (copied verbatim):
+     ```
+     3. CHAT ARGON'S RELAYED SUMMARY (attachment 9d5ce8b1). Adopted: R2.5(g) and R1.4 state that every pipeline reads data
+        columns by header name, never by position (v1's load_dovekie used cols[1:] to skip CID; likelihoods.py lines
+        145–146, 442 §6). Columns kept, per 436 §1(e) (lines 266–284) and 442 §6: zHD, zHEL, IS_CALIBRATOR, RA, DEC for
+        Pantheon+; zHD, zHEL for DES-Dovekie; CID, IDSURVEY and zCMB dropped; row order preserved, since covariance alignment
+        is positional (442 §6). The summary also lists RA and DEC for DES-Dovekie; 436 §1(e) does not. Say, with file and
+        line, whether any v1 code reads RA or DEC from DES-Dovekie_HD.csv. Not adopted: its statements that the outcome
+        "strengthens" the R7.5(b) choice, that the gate was missed by "just" a margin, that the miss is small against R9.2's
+        0.01 or the T-d1 lines, that §5 "settles" masking, and that Draft 25 can proceed. The gate failed; masking is
+        Gregory's decision; comparing a failed gate with a different yardstick after the fact is 444 §3(d)'s option 3.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\447_PLANNER_2026-11-09_0150.txt`, lines
+     95–98 (copied verbatim):
+     ```
+     3. Also recorded from GPT-6's review: the synthetic truth-recovery gate, R9.2's 0.01 inter-pipeline agreement and the
+        T-d1 observational lines are three separate criteria and none substitutes for another; the supernova files use
+        header-based numeric parsing with schema checks and row and covariance alignment checks; Draft 25 incorporates these
+        findings and then goes to renewed independent cold reads; the local estimator lock is not a protocol freeze.
+     ```
+
+2. **Answer with Exact File Names and Line Numbers: Does Any v1 Code Read `RA` or `DEC` from `DES-Dovekie_HD.csv`?**
+   - **NO.** No v1 file in `D:\Blind_Rebuild\rebuild\*.py` or `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py` ever
+     reads `RA` or `DEC` from `DES-Dovekie_HD.csv`:
+     1. **`D:\Blind_Rebuild\rebuild\likelihoods.py`, lines 136–156 (`load_dovekie()`, copied verbatim):**
+        ```python
+        def load_dovekie():
+            import pandas as pd
+            cols, recs = None, []
+            for line in open(os.path.join(DATA, "des_dovekie", "DES-Dovekie_HD.csv")):
+                if line.startswith("VARNAMES:"):
+                    cols = line.split()[1:]
+                elif line.startswith("SN:"):
+                    recs.append(line.split()[1:])
+            df = pd.DataFrame(recs, columns=cols)
+            for c in cols[1:]:
+                df[c] = df[c].astype(float)
+            d = np.load(os.path.join(DATA, "des_dovekie", "STAT+SYS.npz"))
+            n = int(d["nsn"][0])
+            icov = np.zeros((n, n))
+            icov[np.triu_indices(n)] = d["cov"].astype(float)
+            il = np.tril_indices(n, -1)
+            icov[il] = icov.T[il]
+            assert n == len(df), (n, len(df))
+            m = df["zHD"].values > 0.0
+            assert m.all()
+            return SN("DES-Dovekie", df["zHD"].values, df["zHEL"].values, df["MU"].values, icov)
+        ```
+        `load_dovekie()` accesses only `df["zHD"]` (lines 154, 156), `df["zHEL"]` (line 156), and `df["MU"]` (line 156);
+        it never reads `"RA"` or `"DEC"`.
+     2. **`D:\Blind_Rebuild\rebuild\t6.py`, lines 44–50 and 64–76 (copied verbatim):**
+        ```python
+        def load():
+            import pandas as pd
+            df = pd.read_csv(os.path.join(ROOT, "data", "pantheonplus", "Pantheon+SH0ES.dat"), sep=r"\s+")
+            f = open(os.path.join(ROOT, "data", "pantheonplus", "Pantheon+SH0ES_STAT+SYS.cov"))
+            n = int(f.readline())
+            cov = np.array(f.read().split(), dtype=float).reshape(n, n)
+            return df, cov
+        ...
+        def run_T6(df, cov, MB, sMB, coords="galactic", zcol="zHD", merge=True):
+            from astropy.coordinates import SkyCoord
+            import astropy.units as u
+            z = df[zcol].values
+            sel = (z >= 0.023) & (z <= 0.15) & (df["IS_CALIBRATOR"].values == 0)
+            d = df[sel]
+            zz = d[zcol].values; zh = d["zHEL"].values
+            ra, dec = d["RA"].values, d["DEC"].values
+            if coords == "galactic":
+                g = SkyCoord(ra=ra * u.deg, dec=dec * u.deg, frame="icrs").galactic
+                lon, lat = g.l.deg, g.b.deg
+            else:
+                lon, lat = ra, dec
+        ```
+        `t6.py` (`T6` / `T-g` regional test) loads **only** `Pantheon+SH0ES.dat` (line 46) and reads `d["RA"].values`
+        and `d["DEC"].values` (line 71) exclusively from `Pantheon+SH0ES.dat`. `t6.py` never opens or uses
+        `DES-Dovekie_HD.csv`.
+     3. **`D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`, lines 143–145, 164–174, and 251–265 (copied verbatim):**
+        ```python
+                # DES-Dovekie
+                self.dv_lines = open(os.path.join(ORIG, "des_dovekie", "DES-Dovekie_HD.csv")).read().splitlines(True)
+                self.dv = L.load_dovekie()                       # W = inverse covariance
+        ...
+                mu = 5 * np.log10((1 + self.dv.zhel) * d.DM(self.dv.zcmb)) + 25
+                r = self.dv.mobs - mu
+                self.des_offset = float(self.dv.W1 @ r / self.dv.S)
+
+
+        def pp_pixels(df):
+            from astropy.coordinates import SkyCoord
+            import astropy.units as u
+            g = SkyCoord(ra=df["RA"].values * u.deg, dec=df["DEC"].values * u.deg, frame="icrs").galactic
+            return t6.ang2pix_ring_nside1(g.l.deg, g.b.deg)
+        ...
+        def write_dovekie(O, out, mu_obs):
+            os.makedirs(os.path.join(out, "des_dovekie"), exist_ok=True)
+            cols = None; k = 0; lines = []
+            for l in O.dv_lines:
+                if l.startswith("VARNAMES:"):
+                    cols = l.split()[1:]; lines.append(l); continue
+                if l.startswith("SN:"):
+                    imu = cols.index("MU") + 1                   # +1 for the 'SN:' token
+                    tok = l.split()[imu]
+                    lines.append(replace_fixed(l, imu, fmt_like(tok, mu_obs[k], 5)))
+                    k += 1
+                else:
+                    lines.append(l)
+            assert k == len(mu_obs)
+            open(os.path.join(out, "des_dovekie", "DES-Dovekie_HD.csv"), "w", newline="").write("".join(lines))
+            shutil.copyfile(os.path.join(ORIG, "des_dovekie", "STAT+SYS.npz"), os.path.join(out, "des_dovekie", "STAT+SYS.npz"))
+        ```
+        `generate_mocks.py` reads `RA` and `DEC` only from `self.pp_df` (`Pantheon+SH0ES.dat`, line 172), and for
+        `DES-Dovekie_HD.csv` uses only `self.dv.zhel`, `self.dv.zcmb` (`df["zHD"]`), and `"MU"` (lines 164, 258, 321).
+   - **Conclusion on `445_PLANNER` Part 3 §3 & `447_PLANNER` Part 3 §3:**
+     * `436_ARGON` §1(e) (lines 266–284) and `442_ARGON` §6 (lines 796–798) are exact: `R2.5(g)` keeps `zHD, zHEL,
+       IS_CALIBRATOR, RA, DEC` for `Pantheon+SH0ES.dat` and `zHD, zHEL` for `DES-Dovekie_HD.csv`, with header-based
+       column reading (`R1.4` and `R2.5(g)`), explicit numeric casting by header name, schema checks, and positional
+       row/covariance alignment checks (`assert n == len(df)`).
+     * We concur in full with rejecting Chat Argon's softening of the validation failure (`445_PLANNER` lines 88–91;
+       `447_PLANNER` lines 95–98): the synthetic truth-recovery gate (`0.002`), `R9.2`'s `0.01` inter-pipeline tolerance,
+       and `T-d1`'s observational pass/fail lines are three separate criteria and none substitutes for another.
+
+==========================================================================================
+§4. VERIFICATION OF QUOTED FIGURES AGAINST `442_ARGON` AND CO-PLANNER REVIEW OF `444_PLANNER`
+    §3 AND THE REVISED RECOMMENDATION IN `447_PLANNER` §§1–3
+==========================================================================================
+
+§4(a) VERIFICATION OF EVERY FIGURE QUOTED IN `444_PLANNER` §§2 & 3(a)–(b), `445_PLANNER` §2, AND `447_PLANNER` §1(a)
+      AGAINST `442_ARGON_2026-11-09_0105.txt`:
+  1. **Quoted text in `444_PLANNER_2026-11-09_0125.txt`, lines 79–92 (copied verbatim):**
+     ```
+        (a) Facts it rests on (442 §2(c), lead form):
+            - BCG-denominator error, relative to the true ratio, worst case over V1–V10: masked |dR₁|/R₁ = 0.00247/0.18 =
+              1.4% (V7), |dR₂|/R₂ = 0.00250/0.08 = 3.1% (V5); unmasked 0.00215/0.18 = 1.2% (V7), 0.00306/0.08 = 3.8% (V6).
+            - Plasma absorption (gauge-invariant), V1–V10: unmasked about 25–35% of the plasma (d(pls) 0.245–0.354); masked
+              about 5–18% (0.052–0.175). Total |R_rec − R_true| up to 0.0576 unmasked, 0.0257 masked, at R_true = 0.18.
+            - T-d1 lines (423, Gregory's approval): main PASS ≤ 0.32, FAIL > 0.41; subcluster PASS ≤ 0.34, FAIL > 0.46.
+              A 25% absorption moves a ratio of 0.41 to about 0.31, across both main-cluster lines. Direction disclosed, not
+              argued (unmasking lowers ratios).
+        (b) Option 1 (planner's recommendation): keep the frozen lead form as the R7.5(b) decomposition; record the failed
+            gate in Entry 50 r10 and spec §5.3; fix now, before any v2 number, a decomposition allowance equal to the sealed
+            suite's worst relative BCG-denominator error for the masking variant Gregory chooses (3.1% masked, 3.8% unmasked,
+            of the ratio), applied symmetrically: if v2's ratio lies within that fraction of any T-d1 line, that ratio's
+            outcome is reported as "within the decomposition allowance" and counts neither as sunk nor as survived for that
+            line. The allowance comes from the sealed results as they stand; no setting is tuned.
+     ```
+  2. **Quoted text in `447_PLANNER_2026-11-09_0150.txt`, lines 64–69 (copied verbatim):**
+     ```
+     1. GPT-6'S REVIEW OF THE FOUR OPTIONS (attachment a1a5e959) is accepted. The planner withdraws Option 1 (444 §3(b)) as
+        his recommendation, for GPT-6's reasons:
+        (a) The allowance was taken from the BCG-denominator error (3.1% masked, 3.8% unmasked of the ratio), while T-d1 is
+            decided on the full plasma-to-BCG ratio, whose sealed-suite errors reach 0.02574 masked and 0.05758 unmasked
+            (442 §2(b)). Treating plasma absorption as a convention rather than an error was an unshown assumption.
+        (b) The worst case on eleven synthetic maps is not a validated bound; V11 (report-only) already exceeds it.
+     ```
+  3. **Figure-by-figure verification against `442_ARGON_2026-11-09_0105.txt` (§2(a)–(c), lines 140–249):**
+     - **Lead form (`CR-pwc` + `k₁,∞ = k₂,∞`) `max |dR_bcg|` over `V1–V10`:**
+       * Unmasked: `0.00306` on `V6_DispPlasma` (`dR2_bcg = -0.00306`, `442_ARGON` lines 162, 192; `0.003060` in
+         `out_442_validation_and_checks.txt` line 37). Passes `3 / 11` cases (`V1 = 0.00109, V2 = 0.00088, V10 =
+         0.00160`; `442_ARGON` lines 162, 187–197). **Matches `444_PLANNER` §2 & §3(a).**
+       * Masked: `0.00250` on `V5_Elliptical` (`dR2_bcg = -0.00250`, `442_ARGON` lines 163, 213; `0.002497` in
+         `out_442_validation_and_checks.txt` line 56). Passes `5 / 11` cases (`V1 = 0.00080, V2 = 0.00022, V3 = 0.00145,
+         V8 = 0.00181, V10 = 0.00191`; `442_ARGON` lines 163, 209–219). **Matches `444_PLANNER` §2 & §3(a).**
+     - **Next eligible candidate (`CR-pwc` + `G-inf-1`) `max |dR_bcg|` over `V1–V10`:**
+       * `0.00607` unmasked (`V1_Shallow1p5`) and `0.00494` masked (`V1_Shallow1p5`), both `FAIL`; all six eligible
+         forms fail (`442_ARGON` lines 164–173, 234). **Matches `444_PLANNER` §2.**
+     - **Worst relative BCG-denominator errors over `V1–V10` (`444_PLANNER` §3(a) lines 80–81):**
+       * Masked `|dR₁_bcg|/R₁`: worst `|dR1_bcg|` is `0.00247` on `V7a_ClumpCCW` and `V7b_ClumpCW` (`442_ARGON` lines
+         215–216); `0.00247 / 0.18 = 1.372% ≈ 1.4%` (and against `V7a/V7b`'s literal truth `R1_true = 0.179895` in
+         `442_ARGON` lines 142–143, `0.00247 / 0.179895 = 1.373% ≈ 1.4%`).
+       * Masked `|dR₂_bcg|/R₂`: worst `|dR2_bcg|` is `0.00250` on `V5_Elliptical` at `R2_true = 0.080000` (`442_ARGON`
+         lines 140, 213); `0.00250 / 0.08 = 3.125% ≈ 3.1%`.
+       * Unmasked `|dR₁_bcg|/R₁`: worst `|dR1_bcg|` is `0.00215` on `V7a_ClumpCCW` and `V7b_ClumpCW` (`442_ARGON` lines
+         193–194); `0.00215 / 0.18 = 1.194% ≈ 1.2%` (and against `R1_true = 0.179895`, `1.195% ≈ 1.2%`).
+       * Unmasked `|dR₂_bcg|/R₂`: worst `|dR2_bcg|` is `0.00306` on `V6_DispPlasma` at `R2_true = 0.080000` (`442_ARGON`
+         lines 141, 192); `0.00306 / 0.08 = 3.825% ≈ 3.8%`. **All four figures match `444_PLANNER` §3(a) & `447_PLANNER`
+         §1(a).**
+     - **Plasma absorption `d(pls)` over `V1–V10` (`444_PLANNER` §3(a) lines 82–83):**
+       * Unmasked: `0.24505` (`V7b_ClumpCW`) to `0.35407` (`V6_DispPlasma`) (`0.2451–0.3541` in `442_ARGON` line 162, or
+         `0.245–0.354` / `25–35%`).
+       * Masked: `0.05174` (`V7b_ClumpCW`) to `0.17524` (`V6_DispPlasma`) (`0.0517–0.1752` in `442_ARGON` line 163, or
+         `0.052–0.175` / `5–18%`). **Matches `444_PLANNER` §3(a).**
+     - **Full deciding ratio error `|R_rec - R_true|` over `V1–V10` (`444_PLANNER` §3(a) line 83; `447_PLANNER` §1(a)
+       line 67):**
+       * Unmasked: `max |R_rec - R_true| = 0.05758` (`0.0576` rounded to 4 decimals) on `V5_Elliptical` (`R1_rec =
+         0.12242` vs. `R1_true = 0.180000`, `442_ARGON` lines 140, 162, 191), and `0.04246–0.05758` across all of
+         `V1–V10`.
+       * Masked: `max |R_rec - R_true| = 0.02574` (`0.0257` rounded to 4 decimals) on `V5_Elliptical` (`R1_rec = 0.15426`
+         vs. `R1_true = 0.180000`, `442_ARGON` lines 140, 163, 213), and `0.00696–0.02574` across all of `V1–V10`.
+         **Matches `444_PLANNER` §3(a) and `447_PLANNER` §1(a) exactly.**
+     - **Effect of 25% absorption on `T-d1` main-cluster lines (`444_PLANNER` §3(a) lines 84–86):**
+       * With main-cluster `PASS <= 0.32` and `FAIL > 0.41`, a `25%` plasma absorption scales `0.41` to `0.75 * 0.41 =
+         0.3075 ≈ 0.31 <= 0.32`, crossing both thresholds. **Matches `444_PLANNER` §3(a).**
+
+---
+
+§4(b) CO-PLANNER REVIEW OF `444_PLANNER` §3(b)–(f) AND THE REVISED RECOMMENDATION IN `447_PLANNER` §2(a)–(f):
+  1. **Quoted text of the revised recommendation in `447_PLANNER_2026-11-09_0150.txt`, lines 75–94 (copied verbatim):**
+     ```
+     2. REVISED RECOMMENDATION: OPTION 2 WITH A FIXED STOP. For your review as co-planner (agree, object or amend), then
+        GPT-6's, then Gregory's decision.
+        (a) Gregory decides masking first, because the new gate scores the deciding ratio and that score depends on it.
+            The truth used for scoring must match the chosen estimand: the injected-blob truth fits the masked reading; if
+            Gregory chooses unmasked (the m = 0 monopole reading, 442 §5(b)), the plasma truth must be redefined to match
+            before the suite is written.
+        (b) One estimator round only. The planner and Argon propose one candidate in writing, with reasons, before any new
+            suite exists (likely the smooth parametric two-peak fit of 442 §5(c), on Ω with Gregory's masking choice), plus
+            the frozen CR-pwc lead form carried beside as the reference.
+        (c) The new gate scores the deciding quantity: max over cases of |R_i,rec − R_i,true| for both ratios, with dR_bcg
+            reported beside. The pass mark is proposed by the planner and Argon, reviewed by GPT-6 and approved by Gregory,
+            all before the suite is written.
+        (d) The suite is authored and sealed by a session that has seen neither the estimator code nor any results: a fresh
+            temporary chat, preferably from a family other than Claude's and Gemini's, given only the required case families
+            (including non-circular peaks, displaced and broad plasma, extra clumps, noise, offsets and the λ transform) and
+            the scoring rule. It publishes only the hash; the planner and Argon see the suite after the candidate is frozen.
+        (e) Pre-committed fallback: if the candidate fails the new gate, T-d1 becomes reported-only (Option 4) by a spec §5.3
+            amendment that states the lost decisive scope. No further estimator rounds.
+        (f) V1–V11 and A1–F3 stay development data; neither serves as a holdout again (GPT-6).
+     ```
+
+  2. **Co-Planner Position on `444_PLANNER` §3(b)–(f) and `447_PLANNER` §§1–2:**
+     - **I AGREE with withdrawing Option 1 (`444_PLANNER` §3(b)), rejecting Option 3 (`444_PLANNER` §3(d)), and adopting
+       the revised recommendation in `447_PLANNER` §2 (Option 2 with a hard one-round stop and pre-committed fallback to
+       Option 4), with three concrete technical amendments/specifications to §2(a)–(c) below.**
+     - **Reasons for agreeing with the withdrawal of Option 1 (`447_PLANNER` §1(a)–(b)) and rejection of Option 3:**
+       1. *Wrong error component in Option 1:* Option 1 took its `3.1%` (masked) / `3.8%` (unmasked) allowance from the
+          BCG-denominator error $|dR_{i,\text{bcg}}| / R_{i,\text{true}}$, whereas `T-d1` is decided on the full ratio
+          $R_{i,\text{rec}} = \bar{\kappa}_{\text{plas},i} / \bar{\kappa}_{\text{BCG},i}$. On `V1–V10`, the total relative
+          error $|R_{i,\text{rec}} - R_{i,\text{true}}| / R_{i,\text{true}}$ reaches `0.02574 / 0.18 = 14.3%` on the main
+          cluster (`V5` masked) and `0.01605 / 0.08 = 20.1%` on the subcluster (`V6` masked, `R2_rec = 0.06395` vs.
+          `0.08000`, `442_ARGON` line 214), and reaches `32.0%` (`V5` main) and `37.9%` (`V6` subcluster, `R2_rec =
+          0.04970` vs. `0.08000`, `442_ARGON` line 192) unmasked. Treating a `14%–38%` bias in the deciding ratio as
+          covered by a `3.1%–3.8%` denominator band is not defensible.
+       2. *Empirical worst case over 11 maps is not a bound:* As `GPT-6` noted, the maximum over 11 synthetic maps is a
+          finite-sample realization, not an analytic bound, and `V11` (`0.00748 / 0.08 = 9.4%` relative to $R_2$)
+          already exceeds it.
+       3. *Option 3 violates pre-registration:* Turning a registered pass/fail gate into a descriptive report after a
+          `FAIL` outcome would defeat the purpose of sealing the suite.
+       4. *Why Option 2 with a hard stop (`447_PLANNER` §2) is superior to immediate Option 4 (`444_PLANNER` §3(e)):*
+          `T-d1` (`WHERE THE LENSING SITS`, `MULTIVERSE_V2_SPEC_REV2.txt` lines 622–655) is the single discriminating
+          part of the cluster test (`Spec REV2` line 651: `"the clause can't fail on design data, and it can't separate
+          v2 from ΛCDM, which predicts the same; the κ̄ ratio is T-d1's discriminating part"`). Dropping `T-d1`
+          immediately without testing one smooth parametric estimator on an independently authored holdout would discard
+          a major falsifier when a known structural limitation of `1 kpc` free rings (1000 radial degrees of freedom per
+          peak absorbing off-centre gas) is remediable; pre-committing now to automatic Option 4 if that single round
+          fails prevents an open-ended tuning loop.
+
+  3. **Three Concrete Co-Planner Amendments / Specifications for `447_PLANNER` §2(a)–(c):**
+     - To ensure that the single estimator round in `447_PLANNER` §2(a)–(e) is mathematically well-posed and does not
+       fail on an avoidable ambiguity in the truth definition or pass mark, I propose the following three amendments:
+
+     - **Amendment 1 (on `447_PLANNER` §2(a), lines 77–80 — Truth definition under masked vs. unmasked, and outer gas
+       wings outside `100 kpc`):**
+       1. *If Gregory chooses **unmasked**:* `447_PLANNER` §2(a) states that *"if Gregory chooses unmasked (the m = 0
+          monopole reading, 442 §5(b)), the plasma truth must be redefined to match before the suite is written."* As
+          co-planner, I note that any such redefined truth **must be defined purely from the synthetic map's known
+          components $(\kappa_{1,\text{true}}, \kappa_{2,\text{true}}, \kappa_{\text{plas}})$ independently of the
+          candidate estimator**, never as the candidate estimator's own $m = 0$ output (otherwise the estimator's plasma
+          error would be zero by tautology). Specifically, under the $m = 0$ monopole reading (`442_ARGON` §5(b) lines
+          587–590, 658–660), the true two-peak monopole share of $\kappa_{\text{plas}}$ is the exact $L^2(\Omega)$
+          orthogonal projection of $\kappa_{\text{plas}}$ onto the space of circular radial functions $f_1(R_1) +
+          f_2(R_2)$ on $\Omega$ — which is the exact `CR-pwc` unmasked projection! Under that truth definition, the
+          `25–35%` monopole absorption is part of the truth definition itself rather than estimator error, and the
+          smooth parametric fit (`442_ARGON` §5(c), which absorbs only `4.7%` on `A2` unmasked) would actually *disagree*
+          with the $m = 0$ monopole truth by `~20%`!
+       2. *Therefore, the estimand question for Gregory in §2(a) is even sharper:* Does `T-d1` aim to recover the
+          **component convergence** of the gas cloud versus the BCG halos (the physical component reading, for which the
+          injected-blob truth $\bar{\kappa}_{\text{plas},i}^{\text{true}} = \langle \kappa_{\text{plas}}
+          \rangle_{\text{Ap}_{\text{plas},i}}$ is the right truth whether masked or unmasked, and where a smooth
+          parametric fit or plasma masking is used to prevent gas absorption), OR does `T-d1` define the observable
+          procedurally as the **non-monopole ($m \ne 0$) residual** after subtracting full-annulus ring averages? Put
+          both to Gregory explicitly: if we move to a smooth parametric two-peak fit (`447_PLANNER` §2(b)), the target is
+          the **component convergence** (the injected-blob truth), because a smooth parametric profile is specifically
+          designed *not* to absorb the local $m = 0$ ring share of an off-centre gas blob (`442_ARGON` §5(c) lines
+          644–649).
+       3. *Outer gas wings outside the `100 kpc` mask:* Even under the masked injected-blob truth, for any finite-width
+          gas profile — such as `MULTIVERSE_V2_SPEC_REV2.txt` §5.3(c) lines 610–613 (`Plummer sphere ... of 50 kpc`,
+          where $1/(1 + 100^2/50^2) = 20\%$ of the gas mass lies at $r_{\text{plas}} > 100\text{ kpc}$ outside the mask)
+          or `V1–V11`'s $\sigma = 70\text{ kpc}$ Gaussian blobs (where $\exp(-100^2/(2\cdot 70^2)) = 36.0\%$ of the gas
+          mass lies at $r_{\text{plas}} > 100\text{ kpc}$ outside the mask) — the unmasked gas wings outside $100\text{ kpc}$
+          still sit in $\Omega \setminus (\text{Ap}_{\text{plas},1} \cup \text{Ap}_{\text{plas},2})$ and are partially
+          fitted by any two-peak model (`442_ARGON` §5(c) lines 620, 624: masked smooth parametric fit has `|R_rec -
+          R_true| = 0.01099` on `A2` and `0.00865` on `V3`).
+
+     - **Amendment 2 (on `447_PLANNER` §2(b), lines 81–83 — Deterministic specification and background handling of the
+       smooth parametric candidate):**
+       1. Unlike free `1 kpc` bins $f_1(b) + f_2(b)$, a decaying smooth parametric profile $g(R; A_i, r_i, p_i) = A_i(1 +
+          (R/r_i)^2)^{-p_i/2}$ ($p_i > 0$) has $g(R) \to 0$ as $R \to \infty$ and therefore has **no additive constant
+          null mode $(1, -1)$** — eliminating the two-peak gauge problem completely when $b_0 = 0$.
+       2. Because `447_PLANNER` §2(d) (line 89) includes uniform offsets (`b_0`, like `F1–F3` and `V10`) and the
+          $\lambda$ mass-sheet transform (`V11`) in the required case families, the written candidate specification in
+          §2(b) must state explicitly before the suite is written whether the parametric fit includes a shared constant
+          background parameter $b_0$ (`7` parameters: $(A_1, r_1, p_1, A_2, r_2, p_2, b_0)$) or fixes $b_0 = 0$ (`6`
+          parameters), and how $b_0$ enters $\bar{\kappa}_{\text{BCG},i}$ and $\bar{\kappa}_{\text{plas},i}$ (recall
+          the `F3` theorem in `436_ARGON` §4(c) lines 637–648: without a background parameter $b_0$, any uniform offset
+          shifts $\bar{\kappa}_{\text{BCG},1} + \bar{\kappa}_{\text{BCG},2}$ while leaving $\bar{\kappa}_{\text{plas},i}$
+          invariant).
+       3. To satisfy `R1.5` (independent rebuild from text alone) and `R9.2` (deterministic inter-pipeline agreement),
+          the written freeze of the parametric candidate in §2(b) must specify: (i) the exact functional form, (ii) the
+          fitting domain ($\Omega$ or full grid, with Gregory's masking choice), (iii) exact parameter box bounds, (iv) a
+          fixed deterministic initialization / multi-start grid, and (v) the non-linear least-squares solver and stopping
+          tolerances.
+
+     - **Amendment 3 (on `447_PLANNER` §2(c), lines 84–86 — Calibrating the pass mark for full-ratio scoring `max
+       |R_{i,rec} - R_{i,true}|`):**
+       1. In `435_PLANNER` §4 and `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` line 33, the `0.002` threshold was set for
+          `|dR_bcg|` alone (denominator-only error with exact truth numerator).
+       2. Under `447_PLANNER` §2(c), the new gate scores the full deciding ratio error `max |R_{i,rec} - R_{i,true}|` for
+          both ratios (`dR_bcg` reported beside). Because $R_i = \bar{\kappa}_{\text{plas},i} / \bar{\kappa}_{\text{BCG},i}$
+          divides the plasma residual by $\bar{\kappa}_{\text{BCG},i} \approx 0.06\text{–}0.25$, any unabsorbed gas wing
+          or non-circular halo residual $\Delta \bar{\kappa}_{\text{plas},i}$ inside the `100 kpc` plasma aperture is
+          amplified by $1 / \bar{\kappa}_{\text{BCG},i} \approx 4\text{–}16\times$. Even when the parametric family
+          matches the exact functional form of the true BCG peaks (`V3_Mix1_2` in `442_ARGON` §5(c) lines 623–624), the
+          smooth parametric fit has `|R_rec - R_true| = 0.00865` masked and `0.02176` unmasked (and `0.01099` masked,
+          `0.00626` unmasked on `A2_Plum_2to1`, lines 619–620), before accounting for elliptical peaks (`V5`), displaced
+          broad gas (`V6`), or a third clump (`V7`).
+       3. Therefore, when the planner and Argon propose the pre-agreed pass mark for `max |R_{i,rec} - R_{i,true}|`
+          under §2(c) (for `GPT-6`'s review and Gregory's approval before the new suite is written), that pass mark must
+          be calibrated to the physical floor of full-ratio recovery across the required stress families (while remaining
+          strictly small compared to `T-d1`'s `0.32 / 0.41` and `0.34 / 0.46` decision intervals), rather than carrying
+          over the `0.002` BCG-denominator-only number.
+
+==========================================================================================
+§5. COMPLIANCE AND SIGN-OFF OF `446_ARGON`
+==========================================================================================
+
+- Every quote in `446_ARGON` was copied straight from the files read into active context in this turn, with exact file
+  names and line numbers (`R0.6`).
+- Zero new test runs were executed (`"No new runs"`; `445_PLANNER` Part 3 §1).
+- No v2 numbers were computed or printed; no fenced data were accessed; no file starting with `SEALED_` was opened or
+  searched for; nothing was deleted (`R1.8`).
+- Complete 1-of-1 log saved in a single turn.
+
+Signed off:
+**Gemini 4 Argon** (`thinking level: High, set explicitly; R1.7`)
+Workspace: `D:\v2 Model Discussion`
+Log: `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\446_ARGON_2026-11-09_0155.txt` (Part 1 of 1, complete)
+==========================================================================================
+[END AND SIGN-OFF OF 446_ARGON_2026-11-09_0155.txt]
+==========================================================================================

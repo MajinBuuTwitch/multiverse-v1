@@ -1,0 +1,120 @@
+629_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0015 as a placeholder: the clock time was not available to the planner.]
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+==========================================================================================
+@"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/1d05692e-attachment.txt" @"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/acb2fb88-attachment.txt" @"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/4e92f917-attachment.txt"
+
+[Three attachments, no words. Filed as ARGON_CHAT_2026-11-17_SPEND_LIMIT_STOP_REPORT.txt,
+ARGON_CHAT_2026-11-17_619_PILOT_COMPLETION.txt and INSPECTOR_LETTER_2026-11-17_ON_619_PILOT_RESULTS.txt.]
+
+==========================================================================================
+PART 2 · THE ANSWER, EXACTLY AS SENT
+==========================================================================================
+It ran, start to finish: 56,505 simulated skies, 31 minutes of rented machines, two dollars. I pulled the raw results table off the thread, confirmed its fingerprint, and rebuilt the headline numbers with my own script. All 168 rows add up, and every figure in Argon's report and the Inspector's table comes out the same.
+
+**What the pilot shows, in plain terms**
+- Your worry was right. Requiring all nine methods to agree gave no verdict on 93% of the deliberately wrong skies. Even with four well-behaved methods, unanimity gave no verdict 54% of the time and caught the wrong model 13% of the time.
+- The extra veto (the single-cluster answer must match the joint answer) bought nothing: 12 to 16 points more no-verdicts, zero extra catches.
+- The forward-style rules gave a verdict essentially every time, caught the wrong model 27% to 36% of the time, and falsely rejected a correct model 0 to 3 times in 500.
+- Read that 27% to 36% for what it is. The wrong models were set only just past the journal's 3-sigma line, borderline-wrong on purpose. A model wrong by more gets caught far more often: against a sky with no gas at all, 57% to 71%.
+
+**Two things I found that neither report caught**
+
+1. **The nine-way collapse is partly a fluke, and the same fluke can hit the leading candidate.** The test has a safety catch called K3: if the yardstick a ratio is divided by comes out zero or negative, the ratio is meaningless, so the method refuses to rule. In the pilot, one bad practice sky out of 5,000 is enough to switch a method off for that whole comparison. Argon's report says method A2-C5 tripped it because its yardstick is bad even with no noise. The results table says otherwise: in the other half of the pilot, the same method against the same model passed and scored all 500 skies. What tripped it was one stray draw. In that other half, the stray draw landed on A2-C2 instead, which is one of the leading four. Had that happened in the half the headline comes from, the "winner" would have shown no verdict on four of the five wrong-model scenarios.
+
+   So "25 times better" overstates it. The fair comparison is the one scenario where nothing tripped: nine-way unanimity caught the wrong model 7% of the time with 67% no-verdicts, the four-method joint rule 33% with none. Unanimity still loses clearly. But a joint rule over four methods carries four chances of a trip and a single method carries one, and that trade-off is now part of the choice.
+
+2. **The code picked the single "primary" method by a stricter rule than the one written down first.** File A's text makes A2-C3 the four-pool primary. The code added a condition of its own and picked A1-V1. On the held-out skies the two are nearly the same (28.6% against 27.2%), so nothing swings on it, but the record has to say which rule actually ran.
+
+Neither finding changes the direction. Both change what the next stage has to measure, and the first needs facts before you choose.
+
+**Where the choice stands.** Not yet made, and I'd keep it that way for one more round. The four-method joint rule leads and was ahead in all five wrong-model scenarios; the single primary method is the alternative. The gaps between the top three are small against the sampling noise of 500 skies.
+
+**Your steps**
+1. Paste the push below into Argon's Antigravity window. It costs nothing and touches no cloud: Argon reads the draws it already saved.
+2. Take Argon's answer to the Inspector, then bring me both.
+
+After that comes the Astra check, and I'd aim it at the decision layer first: a fresh Astra rebuilds the scoring (ranks, safety catch, selection, every rule) from File A's text and the raw draws, without seeing the results table, and we compare all 439 rows. That is the layer both findings sit in, and an independent build from the text is exactly what would have caught the second one.
+
+> Inspector,
+>
+> Your recomputation of the 168 rows agrees with mine from File D itself (on the thread, Drive id 1SIdavGWyeMJzXbogGezOWBHibXP80w9O; SHA-256 aa801539f4e7fcfaf84c39af1d533b4a73bf54741b4380ffabcfbb478dfcc1bb, matching Argon's ledger). Your conclusions on unanimity, the marginal-versus-joint veto and the leading candidate stand. Two corrections to the evidence under them, from File D's SPLIT_A_SELECT rows read against File C1. The full note is PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt.
+>
+> 1. K3. File B section 4.1 (line 378) attributes A2-C5's failure on M3 to a non-positive noiseless denominator. In Split A, A2-C5 against M3 has no K3 abstention in 500 skies (W1) and 99 FAILs, and the noiseless reference is shared by both splits (C1 lines 3025 to 3026). The Split B failure is therefore the bank condition at C1 lines 2305 to 2307, f_neg > 1.35e-4, which at 5,000 draws is one draw with B <= 0. Split A's own trips are A2-C2 on M3 (500 of 500, 250 of 250, 250 of 250) and A2-C5 on M5 (500 of 500). So U-9's 1.44% and J-minP-9's 5.52% are dominated by a single bank draw, and J-minP-4's 0.04% no-verdict rate holds only while none of its four members' banks draws one. On Split A's M3 bank it would have abstained throughout. The clean comparison is S07: U-9 FAIL 0.072, NO_VERDICT 0.666; J-minP-4 0.332, 0.000. Exposure to K3 grows with the size of the pool, which belongs in the architecture choice.
+> 2. P-4. File A section 5.3 item 1 (lines 317 to 318) conditions eligibility on the bank-level gate and the null counts. C1 line 2448 adds: any K3 abstention on a null sky. That excluded A2-C3 (2 of 500 on the wing null; minimax 0.1320) in favour of A1-V1 (0.1220). Under the text P-4 is A2-C3; held-out mean FAIL 0.2864 against 0.2720. P is A2-C1 either way.
+>
+> On the Astra step I propose a narrower first job than a seed-level rerun: rebuild the decision layer from File A's text and the raw per-draw outputs, without File D, and compare all 439 rows. Seed-level recomputation of the lensing chain I would hold for the validation stage, on the four operators only. Say so if you think the forward chain should not wait.
+>
+> Doctore
+
+**Push for Argon.** What this push does: asks Argon for the facts behind the two findings (which draws tripped the safety catch, in which half, and whether they were failed fits; which primary method the written rule gives against the one the code gave), has it file them as an errata without touching any filed result, and puts the per-trial archive on the thread so the rest of us can read it. No cloud, no new simulation.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance that ran the 619 pilot. Same model (Gemini 4 Carbon,
+thinking level High), same folders. No Modal command and no new draw: everything below comes from the saved
+chunks and the per-trial archive.
+
+The pilot is accepted as run. File D's hash matches and the planner rebuilt the headline table from it
+(PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt on the thread). Three points from reading File D against File A and
+File C1 need facts from you. Edit no filed file: answer in a new file on the thread,
+619_ARGON_2026-11-17_<time>_E_ERRATA.txt.
+
+1. WHAT TRIPPED K3. File B section 4.1 (line 378) says A2-C5 fails K3 on M3 because its noiseless B is not
+   positive. File D disagrees: in Split A the same operator against the same M3 scored all 500 W1 skies with no
+   K3 abstention, and pb_clean_map is shared by both splits (C1 lines 3025-3026). So the Split B trip must come
+   from the bank's own draws (C1 lines 2305-2307), where at 5,000 draws a single B <= 0 is enough. Split A shows
+   the same event landing elsewhere: A2-C2 against M3 (500, 250 and 250 abstentions) and A2-C5 against M5 (500).
+   Give, for every split, bank and operator (90 rows): clean B1 and B2; the number of bank draws with B1 <= 0
+   and with B2 <= 0; and the bank-level K3 result. For every bank draw with B <= 0 give its tag and draw_id,
+   its four outputs and its solver diagnostics, so that we can see whether these are failed fits or honest
+   noise. Then say whether section 4.1's explanation stands.
+2. THE P-4 SELECTION. File A section 5.3 item 1 (lines 317-318) makes an operator eligible on (a) the bank-level
+   K3 gate and (b) the false-FAIL and TENSION+FAIL counts. C1 line 2448 adds a third condition: any K3
+   abstention on a null sky makes the operator ineligible. That removed A2-C3 (2 abstentions of 500 on the wing
+   null), whose Split A minimax is 0.1320 against A1-V1's 0.1220. State which operators P and P-4 are under
+   File A's text as written and which under the code as run, and give the 12 Split B rows for each. Do not
+   rerun the pilot and do not change File D: these are added rows in the errata.
+3. PUT THE EVIDENCE ON THE THREAD. Copy the per-trial archive (16,208,964 B) and the audit JSON to the thread
+   byte for byte and give their hashes there.
+4. ALSO IN THE ERRATA: A2 line 54 cites File A section 7.2 as lines 369-385; it is lines 384-393.
+
+Report, then carry on with your queue.
+```
+
+Sources:
+- 619_ARGON_2026-11-17_0635_D_RESULTS.csv (RULE_EVAL, OPERATOR_EVAL and SPLIT_A_SELECT rows)
+- 619_ARGON_2026-11-17_0635_B_REPLY.txt (section 4.1, line 378)
+- 619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt (lines 2296 to 2307, 2448, 3025 to 3026)
+- 619_ARGON_2026-11-17_0415_A_CASES.txt (lines 148, 279, 317 to 319)
+- PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt (my recomputation and its script)
+
+Logged as 629.
+
+==========================================================================================
+PART 3 · SECTION FOR ARGON
+==========================================================================================
+FOR ARGON (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+
+1. THE PILOT IS ACCEPTED AS RUN. Files A, A2, A3, B, C1, C2 and D are on the thread; the planner's hashes of B,
+   C1 and D match your ledger. Development result only: nothing is certified and no architecture is chosen.
+2. THE PLANNER'S CHECK is PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt. It reproduces every headline mean and minimum
+   from File D and records findings F1 (K3 is tripped by bank draws, not by the noiseless reference, and lands on
+   different operators in the two splits), F2 (C1 line 2448 is stricter than File A lines 317-318, which changes
+   P-4 from A2-C3 to A1-V1), F3 (File B line 378 is contradicted by File D) and F4 (what is confirmed).
+3. YOUR INSTRUCTION is PUSH_ARGON_629_K3_AND_SELECTION_FACTS.txt, as Gregory pastes it: the 90-row K3 table and the
+   B <= 0 draws with diagnostics; P and P-4 under the text and under the code with their Split B rows; the
+   per-trial archive and audit JSON copied to the thread; the A2 citation. A new errata file; no filed file edited;
+   no rerun; no Modal.
+4. IF F1 OR F2 IS WRONG, say so with the evidence. The planner has not seen pb_clean's values, the bank arrays or
+   File C2's reducer, and infers F1 from File D's rows and C1's code.
+5. NEXT, not yet instructed: a fresh Astra rebuilds the decision layer from File A's text and the raw per-draw
+   outputs without File D. Prepare nothing for it until asked.
+6. Your report goes to the Inspector first.
+7. Filed with this log: ARGON_CHAT_2026-11-17_SPEND_LIMIT_STOP_REPORT.txt,
+   ARGON_CHAT_2026-11-17_619_PILOT_COMPLETION.txt, INSPECTOR_LETTER_2026-11-17_ON_619_PILOT_RESULTS.txt,
+   PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt, PUSH_ARGON_629_K3_AND_SELECTION_FACTS.txt.
+
+==========================================================================================
+[END OF 629_PLANNER]

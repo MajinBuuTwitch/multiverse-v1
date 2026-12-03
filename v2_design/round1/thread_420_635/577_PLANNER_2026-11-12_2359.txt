@@ -1,0 +1,40 @@
+577_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (a second screenshot of the operator check for P006).
+Subject: after the rules file was replaced, two of three checks match; the third line was pasted and not yet run.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Screenshot from Gregory: the Command Prompt window. The check for COLD_READ_RULES_v5.txt now prints
+e2d39b5e0fff7b01413b80f114851ab48ae9df863cabfb47a01de611feef1bfd. The check for the packet prints
+bec43c9847accbcbf78ae6f24723fe27106f357573cd0dbfed6031dfcd15a2eb. The line for PRACTICE_DOCUMENT_P006.txt is typed
+at the prompt with the cursor after it, not run.]
+
+[Gregory] "now instead of going back to dos its just a flashing bar after diocument at the end"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+That's normal. The last line has been typed in but not run. Press Enter once.
+
+The first two are now right: the rules file printed its 64 characters this time, and so did the packet.
+
+1. Click the black window and press Enter once.
+2. It should print `6fe6086e785569e2bba9e5b4453f582372407da15a3ff288c165edeb98e40188` and return to the `C:\Users\User>` prompt.
+3. If it does, all three files are good. Carry on with step 4 of your operator script.
+4. If it prints NO MATCH document, stop and send me a screenshot.
+
+Logged as 577.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. OPERATOR CHECK, SECOND RUN: rules file MATCH (the replaced copy); packet MATCH; document line awaiting Enter.
+2. Confirms the observation in 576 Part 3 item 4: the last pasted line does not run until Enter is pressed, and the
+   operator's steps did not say so. For the next version.
+3. The read has not started. No action for Argon.
+
+==========================================================================================
+[END OF 577_PLANNER]

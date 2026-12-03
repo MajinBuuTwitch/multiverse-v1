@@ -1,0 +1,357 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\635_ARGON_2026-11-17_2145.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+WORKING FOLDER: D:\v2 Model Discussion\OC_DEV_2026-11-17 (untouched in this turn)
+CLOUD VENUE (FOR PRICING ONLY — NOT INVOKED): Modal workspace mv2-dev (current spend cap $10.00)
+DATE: 2026-11-17
+REPLIES TO: 634_PLANNER_2026-11-17_0020.txt (PUSH_ARGON_634_VALIDATION_PROPOSAL.txt, lines 50-94 & Part 3 lines 106-125)
+MODE: WRITING ONLY — zero code written or executed, zero draws generated, zero Modal commands run.
+STANDING FENCES & STATUS:
+  - Untouched: clowe_release_2006 (every pixel and value), all SEALED_* files, sealed holdouts SH1-SH6, Bradac et al. 2006, and every v2 solve or number.
+  - Governance: Gregory's 634 decision (Part A = YES, Part B = Option 3 with the Inspector's four conditions in INSPECTOR_LETTER_2026-11-17_ON_633.txt) retires unanimity (U-9, U-4) and the marginal-versus-joint gate (MJ = ON) as deciders (retaining them as published diagnostics) and sends two candidates to validation under a pre-committed switch: primary candidate J-minP-4 (gate OFF, over Q_4 = {A2-C2, A2-C3, A1-V1, A1-V4}) and fallback candidate P-4 = A2-C3 (gate OFF). Making K7(b) the deciding classification of T-d1 remains proposed and NOT ratified; 518 is not amended.
+====================================================================================================
+
+EXECUTIVE SUMMARY OF PRICED TIERS (DETAILS IN ITEMS 1-9)
+====================================================================================================
+- **Candidate Switch (committed before any draw runs):**
+  1. Qualification Set (`Set Q`, `split_id = 3`) evaluates `J-minP-4` (`MJ = OFF`) and `A2-C3` (`MJ = OFF`) against pre-fixed numerical criteria. If `J-minP-4` passes all Qualification gates, `R* = J-minP-4`; else if `A2-C3` passes all Qualification gates on its own, `R* = A2-C3`; else **STOP -> `NO QUALIFIED DECIDER`**.
+  2. Reserved Confirmation Set (`Set C`, `split_id = 4`, strictly disjoint seeds, noisy base skies, and single-base `75,000`-draw banks) evaluates **only `R*`** against its pre-fixed Confirmation gates. If `R*` passes `Set C`, `R*` is the validated `K7(b)` candidate; if `R*` fails `Set C`, the result is **`NO QUALIFIED DECIDER` with no second hop**.
+- **Two Priced Validation Tiers on `mv2-dev` (`C = 40` containers, `1.0` physical core + `2.0 GiB` at `$0.063144`/container-h):**
+  * **Tier 1 — Minimum Adequate Tier (`10%` Unusable Bound in Confirmation):** `3,444,301` total draws (`45` independent single-base `75,000`-draw banks: `15` in `Set Q` + `30` in `Set C`; `20,000` `Set Q` null skies + `40,000` `Set C` null skies + `9,000` diagnostic/stress skies + `301` bench/clean draws) | `1,045.0` core-h | **`26.65 hours` wall-clock at `40` containers** | **`$65.98`** at budgeted 4-operator/`A2`-only speed (`$58.10` with Item 3's exact Hypergeometric half-bank screen; `$119.30` hard ceiling if zero 4-op speed-up over 9-op pilot).
+  * **Tier 2 — Recommended Tier (`5%` Unusable Bound in Confirmation + Paired Self-Extraction Proof):** `7,720,301` total draws (`92` independent single-base `75,000`-draw banks: `30` in `Set Q` + `62` in `Set C`; `20,000` `Set Q` null skies + `40,000` `Set C` null skies + `500` self-extracted `1,480`-draw null banks + `20,000` diagnostic/stress skies + `301` bench/clean draws) | `2,320.3` core-h | **`59.17 hours` wall-clock at `40` containers** | **`$146.51`** at budgeted 4-op/`A2`-only speed (`$135.40` with Hypergeometric screen; `+$0.84` optional toggle doubles `Set C` null skies to `40,000`/scenario to catch `1.5x` nominal `3 sigma` inflation at `82%` power; `$267.40` unreduced 9-op ceiling).
+
+
+====================================================================================================
+ITEM 1 · THE SAMPLING UNIT: REGISTERED K7(b) VS. PILOT N-LOO, AND EXCHANGEABILITY ACROSS BASES
+====================================================================================================
+
+1.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Registered `K7(b)` residual extraction and calibration (`518_ARGON_2026-11-12_0325_P3.txt` lines 200-220, 268-292):**
+  1. In the real Stage 4 test (`N = 75,000`, `518_P3` line 201), **one** observed shear catalogue `C_obs` supplies both the observed operator statistics `(P_{O,i,obs}, B_{O,i,obs})` and the heteroscedastic leave-one-out residual vector `eps_{res,m}^{LOO}(C_obs)` (`518_P3` lines 208-215) used to generate its own `75,000`-draw random-phase null bank around the tested model `M` (`518_P3` lines 218-220).
+  2. Registered Gate `K5(i)` (`518_P3` lines 221-230) explicitly recognized that different noisy base catalogues yield slightly different `N-LOO` critical values, requiring `K_base = 10` independent single-sky base catalogues to be checked against a `75,000`-draw fresh-noise oracle, while `K5(ii)` (`518_P3` lines 231-247) paired self-extracted `N-LOO` calibration (`Arm 2`, extracted from each synthetic observed sky `C_{obs,syn}^{(r)}`) directly against fresh-noise calibration (`Arm 1`) on `10,000` skies.
+- **What the `619` pilot's `N-LOO` construction shared with registered `K7(b)` (`619_ARGON_2026-11-17_0415_A_CASES.txt` [`File A`] lines 189-192; `619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt` [`File C1`] lines 859-901, 2193-2205, 2316-2326, 2382-2390):**
+  1. Identical active-galaxy cut (`b_m^{bin} > 0.10, R_{1,m} >= 100.0, R_{2,m} >= 100.0`, `File C1` line 487), identical adaptive kernel width `sigma_{S0}(p_m)` (`File C1` lines 781-789) truncated at `5 * sigma_{S0}(p_m)` with `k != m` (`File C1` lines 881-885), identical `b_m^{bin}`-matched leave-`m`-out subtraction and exact hat-matrix variance rescaling `sqrt(1 + sum_{k!=m} (W_tilde_{mk}^{(-m)})^2 (w_sel_m / w_sel_k))` (`File C1` lines 896-899), identical `|eps| <= 0.95` cap (`File C1` lines 2200-2201), identical i.i.d. uniform phase rotation `phi_m^{(b)} ~ Uniform[0, 2*pi)` and Mobius composition onto `g_{M,m}^{clean}` (`File C1` lines 2198-2203), and identical pole-free contrast ordering `B * P' - P * B' <= 0` with `C20` leave-one-out bank ranks (`File C1` lines 2316-2326).
+- **What the `619` pilot's construction did NOT share with registered `K7(b)` (`File A` lines 124-127, 324-348; `File C1` lines 2824, 2838-2847, 2935-2988):**
+  1. **Foreign bases instead of self-extraction:** No observed sky in `619` generated its own `N-LOO` bank. In `S03`-`S12` (`OBS_B3..B10`), `500` fresh noisy skies (`purpose_id = 5`, `File C1` lines 2981-3003) were scored against banks built from `5` separate foreign base catalogues (`purpose_id = 2, split_id = 2, draw_id = 6..10`, `File C1` lines 2840-2847). In `S01` and `S02` (`OBS_B1, OBS_B2`), the `500` observed draws were rotated from those same `5` foreign Split B bases (`100` draws per base, `File C1` lines 2969-2978), testing internal phase-rotation rank uniformity conditional on the `5`-base pool rather than fresh skies extracting their own residuals.
+  2. **Multi-base pooling inside each bank:** Each `5,000`-draw pilot bank pooled `1,000` draws from each of `5` independent noisy base skies (`File C1` lines 2940-2946), averaging down between-base quantile variance by a factor of `5` relative to a single-catalogue bank.
+  3. **Base truth fixed to `SD1` or `SD9` on wrong-model rows:** Banks `M1, M2, M3` extracted `N-LOO` residuals from `SD1` bases (`File C1` lines 2838, 2936) even when scoring `SD0`, `SD4`, or `SD5` skies (`S06, S08, S09`), whereas in the real test `eps_{res,m}^{LOO}` always comes from `C_obs`.
+  4. **Single `Mode D` galaxy geometry:** All bases and skies shared one `Mode D` galaxy layout `(x_m, y_m, b_m^{bin}, w_m)` (`M_rec = 20,924`, `File C1` lines 376-505, 2824), mirroring the fixed sky positions of the single real Bullet Cluster catalogue while `Mode L` stays unopened in Stage 1.
+- **Pilot empirical evidence on foreign-base vs. internal-bank behavior (`619_ARGON_2026-11-17_0635_B_REPLY.txt` [`File B`] lines 131, 150, 169; `619_ARGON_2026-11-17_0825_E_ERRATA.txt` [`File E`] lines 291-293):**
+  On `M1` (`5,000`-draw `5`-base Split B bank), scoring `500` internal `N-LOO` draws (`S01`) vs. `500` independent fresh-noise `SD1` skies (`S03`) yielded for `J-minP-4` (`OFF`): `FAIL` `1/500 = 0.0020 [0.0001, 0.0111]` (`S01`) vs. `0/500 = 0.0000 [0.0000, 0.0074]` (`S03`), and `T+F` `16/500 = 0.0320 [0.0184, 0.0514]` (`S01`) vs. `12/500 = 0.0240 [0.0125, 0.0415]` (`S03`); and for `A2-C3` (`OFF`): `FAIL` `1/500 = 0.0020` (`S01`) vs. `2/500 = 0.0040` (`S03`), and `T+F` `15/500 = 0.0300` (`S01`) vs. `9/500 = 0.0180` (`S03`).
+
+1.2. REASONED (Does a Validation Sky Need Its Own `75,000`-Draw Bank? How Exchangeability Is Measured)
+------------------------------------------------------------------------------------------------------
+- **Answer: A validation sky does NOT need its own `75,000`-draw bank (`20,000 x 75,000 = 1.50e9` draws `~ $31,500` per scenario), PROVIDED two structural corrections and two empirical exchangeability checks are built into the validation plan:**
+  1. **Why pilot `S01`/`S03` alone is NOT enough:** At `n = 500`, the binomial SE at `3 sigma` is `0.00164` (`121%` of `p_{3sig}`), and pooling `5` bases per bank suppressed `80%` of between-base variance `sigma_{base}^2`. Validation cannot assume exchangeability from `619`; it must measure it on **single-base** banks.
+  2. **Structural Correction 1 — Every `75,000`-draw validation bank MUST come from ONE noisy base sky:**
+     Each validation bank `b` (`b = 1..B`) is generated by `75,000` phase rotations of the `N-LOO` residual vector extracted from a **single** noisy base catalogue `C_{base}^{(b)}` (`1 base sky -> 1 bank of 75,000 draws`), matching the `1 catalogue -> 75,000 draws` geometry of the real test. **The true independent sampling unit is therefore one `(single-base catalogue C_{base}^{(b)}, its 75,000-draw bank B_b, and the cluster of m fresh skies scored against B_b)`.**
+  3. **Physical decomposition of why single-base banks concentrate tightly (`M_rec = 20,924`):**
+     Under an exact null (`T = M`), `eps_{res,m}^{LOO}(C_{base}^{(b)})` equals a variance-matched linear combination of zero-mean galaxy shape noise `eta` plus a deterministic curvature leakage term `Delta_{M,m}^{LOO} = g_{M,m}^{clean} - b_m sum_{k!=m} W_tilde_{mk}^{(-m)}(g_{M,k}^{clean}/b_k) = O(sigma_{S0}^2 nabla^2 g_M^{clean})` divided by the hat-matrix factor. `Delta_{M,m}^{LOO}` is **identical across every base sky of model `M`**, while the random noise-modulus sum across `M_eff ~ 2,000-4,000` weighted galaxies in the fitting/aperture footprints concentrates by the Law of Large Numbers at `delta_sigma / sigma ~ 1 / (2 * sqrt(M_eff)) ~ 0.8%-1.1%` from base to base. When `C_obs` supplies its *own* bank in the real test, `C_obs` and its bank share the exact ancillary modulus vector `{|eps_m|}`, removing even that `~1%` foreign-base modulus mismatch up to `O(1/N_{nb})` neighbor cross-terms (`N_{nb} ~ 60-250` galaxies within `5 * sigma_{S0}`).
+  4. **Quantitative Measurement A — Between-Base Critical-Value and Tail-Rate Spread vs. Monte Carlo Error (Both Tiers):**
+     Across the `B` independent single-base `75,000`-draw banks of each exact-null field (`B = 10` in Tier 1 Confirmation; `B = 20` in Tier 2 Confirmation):
+     - Let `q_hat_b(p_*)` be bank `b`'s empirical `p_*`-quantile (`a_{3sig} = 101`-st and `a_{2sig} = 1,706`-th order statistic of `u_{min,A2-C3}` for `A2-C3` and of `t_{minP-4}` for `J-minP-4`, and on the physical ratio scale `q_hat_{b,O,i}(p_*)` for each aperture `i in {1, 2}`).
+     - Compare the empirical between-base variance `s_{between}^2(p_*) = [1/(B-1)] sum_{b=1}^B (q_hat_b(p_*) - q_bar(p_*))^2` against the mean within-bank Maritz-Jarrett / order-statistic Monte Carlo variance `s_{MC}^2(p_*)` via the **variance-inflation ratio `F_{exch}(p_*) = s_{between}^2(p_*) / s_{MC}^2(p_*)`** and `I^2 = max(0, 1 - 1/F_{exch})`. Under exact exchangeability (`sigma_{base}^2 = 0`), `F_{exch} ~ F_{B-1, inf}` with `E[F_{exch}] = 1.0`.
+     - Simultaneously, score all `n = 20,000` fresh null skies against **every** bank `b = 1..B` (pure `searchsorted`/dot-product lookup on already-saved `pb` arrays: `< 5 s` locally, `$0.00` cloud cost) to obtain each bank's conditional rejection rate `alpha_hat_b(p_*)` on the common `20,000`-sky testbed, isolating `Var_b(P_b) = tau_*^2 = p_*(1-p_*)/75002 + sigma_{base,*}^2` and reporting `CV_{base,*_hat} = sigma_{base,*}_hat / p_*`.
+  5. **Quantitative Measurement B — Direct Sky-Paired Self-Extraction vs. Foreign-Base Check (Included in Tier 2 Recommended):**
+     To verify directly that self-extraction (`C_obs` building its own bank) introduces no hidden tail bias relative to foreign single-base scoring, Tier 2 takes `500` fresh null skies (`250 SD1` + `250 SD9`) and builds for **each** sky `r` its **own** single-sky `N-LOO` bank of `N_self = 1,480` draws (`2 / 1481 = 0.00135044`, within `0.04%` relative of `p_{3sig} = 0.00134990`; `33 / 1481 = 0.022282` near `p_{2sig}`). Each sky `r` is scored at the **exact same discrete bank size `N_self = 1,480`** against (Arm A) its own self-extracted bank and (Arm B) a `1,480`-draw slice of an independent foreign bank from `Set C` (`0` extra draws for Arm B). Because `N_self = 1,480` is identical in both arms, bank-size discreteness cancels identically to zero, and the sky-paired difference `Delta_p_r = p_{self,r} - p_{foreign,r}` and paired tail discordance (`McNemar` SE `sqrt((p_10 + p_01)/500) ~ 0.004` at `2 sigma`, `~ 0.0015` at `3 sigma`, as in `518_P3` lines 239-247) directly measure any self-extraction shift.
+
+
+====================================================================================================
+ITEM 2 · FALSE-ALARM CALIBRATION CORRECTED FOR DISCRETE RANKS, FINITE BANKS, AND BASE CLUSTERING
+====================================================================================================
+
+2.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Planner's unclustered i.i.d. starting numbers (`PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt` lines 6-16, 29-30, 38-50):**
+  With `p_{3sig} = norm.sf(3) = 0.0013498980316300933` and `p_{2sig} = norm.sf(2) = 0.022750131948179195`, assuming `n = 20,000` independent Bernoulli trials:
+  1. At `3 sigma`: `E[K] = 27.00`, `SD = 5.193`, 99th-percentile acceptance cutoff **`c = 40`** (`P(K > 40 | nominal) = 0.0072`; power `0.971` at `2.0x` nominal, `0.489` at `1.5x` nominal, `1.000` at `3.0x` nominal; `line 10`). For `n = 10,000`, `c = 23` (`P = 0.0061`, power `0.744` at `2.0x`; `line 9`).
+  2. At `2 sigma`: `E[K] = 455.00`, `SD = 21.087`, 99th-percentile acceptance cutoff **`c = 505`** (`P(K > 505 | nominal) = 0.0096`; power `0.997` at `1.25x` nominal, `1.000` at `1.5x` nominal; `line 16`). For `n = 10,000`, `c = 263` (`power 0.896` at `1.25x`; `line 15`).
+  3. Note `K1` (`lines 29-30`) records that trials sharing a base catalogue or bank are not independent.
+- **Discrete rank grid at `N_bank = 75,000` (`518_P3` lines 281-290; `File C1` lines 2386-2390, 2649):**
+  Monte Carlo `p`-values take values `(1 + k) / 75001` for `k in {0, 1, ..., 75000}`. Thus `(1 + k)/75001 <= p_{3sig} <=> 1 + k <= 101.2437 <=> 1 + k <= 101`, and `(1 + k)/75001 <= p_{2sig} <=> 1 + k <= 1706.2826 <=> 1 + k <= 1706`.
+
+2.2. REASONED (Exact Cluster-Inflation Formula and Corrected Calibration Pass Marks)
+------------------------------------------------------------------------------------
+- **Step 1 — Exact discrete nominal rates at `N_bank = 75,000`:**
+  For a continuous uniform test statistic ranked against `N_bank = 75,000` exchangeable draws:
+  * `mu_{3sig} = 101 / 75,001 = 0.0013466487` (`26.933` expected in `20,000` skies; `-0.24%` discretization shift from `26.998`);
+  * `mu_{2sig} = 1706 / 75,001 = 0.0227463634` (`454.927` expected in `20,000` skies; `-0.017%` discretization shift from `455.003`).
+- **Step 2 — Exact cluster Design Effect (`DEFF`) when `n = B * m` fresh skies are scored across `B` independent single-base `75,000`-draw banks (`m = n / B` skies per bank):**
+  Conditional on bank `b`, its `m` disjoint fresh null skies are i.i.d. `Bernoulli(P_b)`, where `P_b` varies across independent single-base banks `b = 1..B` with mean `mu_*` and total between-bank variance `tau_*^2 = mu_*(1 - mu_*)/75002 + sigma_{base,*}^2` (`mu_*(1 - mu_*)/75002` is the exact `Beta(a_*, 75001 - a_*)` finite-bank order-statistic variance even when `sigma_{base,*} = 0`, and `sigma_{base,*} = CV_{base,*} * mu_*` is excess base-to-base `N-LOO` threshold variation). By the Law of Total Variance across `B` independent banks (`K = sum_{b=1}^B K_b`):
+  ```
+  Var(K) = n * mu_* * (1 - mu_*) * DEFF_*,     DEFF_* = 1 + (m - 1) * rho_*,
+  where  rho_* = 1 / 75,002 + [mu_* / (1 - mu_*)] * CV_{base,*}^2.
+  ```
+  Evaluating `DEFF_*`, `SD(K)`, and the resulting 99th-percentile acceptance cutoff (`P(K > c | nominal) <= 0.01`) at `n = 20,000` demonstrates why **`B = 1` bank is invalid** while **`B = 10` or `B = 20` independent single-base banks restore near-binomial precision**:
+
+  | Design (`n = 20,000`) | Assumed `CV_base` | `3sig DEFF` | `3sig SD` | `3sig c_99` | `2sig DEFF` | `2sig SD` | `2sig c_99` | Fate of Planner's `(40, 505)` |
+  | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+  | Unclustered i.i.d. (`B=20000, m=1`) | `0` | `1.000` | `5.186` | `40` | `1.000` | `21.085` | `505` | Nominal `P(fail) = 0.7%, 1.0%` |
+  | **Single bank (`B=1, m=20000`)** | `0` (MC only) | `1.267` | `5.837` | `42` | `1.267` | `23.732` | `511` | `505` fails valid rule `1.7%` |
+  | **Single bank (`B=1, m=20000`)** | `0.10` (`3s`), `0.05` (`2s`) | `1.536` | `6.428` | `44` | `2.430` | `32.870` | `532` | **`505` fails valid rule `6.4%`!** |
+  | **Single bank (`B=1, m=20000`)** | `0.20` (`3s`), `0.10` (`2s`) | `2.345` | `7.940` | `48` | `5.922` | `51.312` | `575` | **`505` fails valid rule `16.4%`!** |
+  | **Tier 1 (`B=10` banks, `m=2000`)** | `0` (exact BetaBin) | `1.027` | `5.255` | **`41`** | `1.027` | `21.364` | **`506`** | `DEFF = 1.027`; `96.1%` power at `2x` |
+  | **Tier 1 (`B=10` banks, `m=2000`)** | `0.10` (`3s`), `0.05` (`2s`) | `1.054` | `5.323` | **`41`** | `1.143` | `22.542` | **`508`** | Small `+1 / +3` count shift |
+  | **Tier 2 (`B=20` banks, `m=1000`)** | `0` (exact BetaBin) | `1.013` | `5.220` | **`41`** | `1.013` | `21.225` | **`506`** | `DEFF = 1.013`; `96.1%` power at `2x` |
+  | **Tier 2 (`B=20` banks, `m=1000`)** | `0.10` (`3s`), `0.05` (`2s`) | `1.027` | `5.255` | **`41`** | `1.071` | `21.826` | **`507`** | Near-ideal i.i.d. efficiency |
+
+- **Step 3 — Pre-committed cluster-valid calibration criteria (including lower floor per `518`'s Symmetric-Consequence Rule, see Item 9.4):**
+  Because `PASS` (`p > p_{2sig}`) is also a substantive directional verdict in `518` (`518_P3` lines 259-262), calibration must guard both against **over-rejection** (false `FAIL`/`TENSION`) and against **pathological under-rejection** (false `PASS`), while accounting for finite-bank + base clustering:
+  1. **Confirmation Set (`Set C`, `n = 20,000` fresh skies per exact-null scenario across `B = 20` banks in Tier 2 [`m = 1,000`] or `B = 10` banks in Tier 1 [`m = 2,000`]), applied separately to BOTH exact-null scenarios `N1` (`SD1_T2_C06Gas` vs. `M1`) and `N2` (`SD9_Wing_C06Gas` vs. `M5`):**
+     - **`3 sigma` false-`FAIL` acceptance band:** **`14 <= K_{3sig} <= 41`** (`Beta-Binomial` upper false-fail risk `0.0052`, lower false-fail risk `0.0033`; `96.1%` power per scenario — **`99.85%` across `N1, N2`** — to reject a rule with `2.0x` nominal `3 sigma` false alarms `[E = 54]`, and `91%` power to reject severe `0.35x` under-rejection).
+     - **`2 sigma` false-(`TENSION + FAIL`) acceptance band:** **`401 <= K_{2sig} <= 508`** (`Tier 1`, `B = 10`) or **`402 <= K_{2sig} <= 507`** (`Tier 2`, `B = 20`), chosen at the exact `0.5%` lower / `99.2%` upper Beta-Binomial quantiles allowing physical `CV_{base,2sig} = 0.05` (`~1%` aperture noise-modulus spread across `20,924` galaxies), retaining **`99.5%` power per scenario** against `1.25x` nominal `[E = 569]` and **`> 99.9%` power** against `0.75x` nominal `[E = 341]`.
+     - **Empirical cluster-robust guard across the `B` independent banks:** For every rate `alpha_hat = K / n`, report **both** the unclustered Clopper-Pearson `95%` CI and the **cluster-robust `95%` CI `alpha_hat +/- t_{0.975, B-1} * SE_{cluster}`** where `SE_{cluster} = sqrt([1 / (B*(B-1))] * sum_{b=1}^B (K_b/m - alpha_hat)^2)`. Require `CV_{base,2sig}_hat <= 0.15` so no candidate passes by averaging wildly miscalibrated bases.
+  2. **Qualification Set (`Set Q`, `n = 10,000` fresh skies per exact-null scenario across `B = 10` banks in Tier 2 [`m = 1,000`] or `B = 5` banks in Tier 1 [`m = 2,000`]), applied to `N1` and `N2`:**
+     - **`3 sigma` band:** **`5 <= K_{3sig} <= 24`** (`Beta-Binomial` upper risk `0.0038`, lower risk `0.0049`; `70.5%` power per scenario / **`91.3%` across `N1, N2`** to filter out a `2.0x` nominal candidate before Confirmation).
+     - **`2 sigma` band:** **`190 <= K_{2sig} <= 266`** (`Beta-Binomial` upper risk `0.0068` at `CV_base = 0.05`; `88.1%` power per scenario / **`98.6%` across `N1, N2`** to filter out a `1.25x` nominal candidate).
+  3. **Family-wise false-disqualification risk across `N1` + `N2` and `2sig` + `3sig`:** Within one stage, testing `2` independent exact-null scenarios across `2` positively correlated thresholds gives a per-stage nominal false-disqualification probability of `~2.6%` (`~5.1%` end-to-end across `Set Q` + `Set C` combined for a strictly nominal rule).
+
+
+====================================================================================================
+ITEM 3 · PROBABILITY THAT THE DECIDER IS UNUSABLE AT FULL SIZE (75,000 DRAWS)
+====================================================================================================
+
+3.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Unchanged `K3` thresholds (`518_P3` lines 276-278; `File A` lines 277-280; `File C1` lines 2299-2307, 2374-2377; `634_PLANNER` line 76):**
+  1. **Noiseless reference check:** `B_{O,1}^{clean}(M) > 0.020` and `B_{O,2}^{clean}(M) > 0.020`.
+  2. **Bank-level sign-flip check at `N_bank = 75,000`:** `n_{O,i}^{neg} / 75,000 <= 1.35e-4` for both `i in {1, 2}`. Because `75,000 * 1.35e-4 = 10.125`, operator `O` passes bank-level `K3` at `75,000` draws **iff `n_{O,1}^{neg} <= 10` AND `n_{O,2}^{neg} <= 10`** (`<= 10` draws with `B <= 0` pass; `>= 11` draws fail).
+  3. **Per-sky observed denominator check:** `B_{O,1,obs} > 0.020` and `B_{O,2,obs} > 0.020`.
+- **Procedure-level unusability (`File A` line 303; `File C1` lines 2628, 2645; `INSPECTOR_LETTER_2026-11-17_ON_633.txt` line 51):**
+  * **`J-minP-4` (`MJ = OFF`):** Unusable on `(bank b, sky r)` iff **at least one** of `{A2-C2, A2-C3, A1-V1, A1-V4}` fails bank-level `K3` on bank `b` or fails `B_{O,i,obs} > 0.020` on sky `r`.
+  * **`P-4 = A2-C3` (`MJ = OFF`):** Unusable on `(bank b, sky r)` iff **`A2-C3`** fails bank-level `K3` on bank `b` or fails `B_{A2-C3,i,obs} > 0.020` on sky `r`.
+- **Exact analytic positivity of `A1-V1` and `A1-V4` (`518_P3` line 274; `File A` line 244; `File E` lines 95-139):**
+  On `B_{A1} = [12.5, 16.0] x [1.0, 20.0] x [12.5, 16.0] x [1.0, 20.0]`, NFW enclosed convergence satisfies `B_{A1,i}(theta) >= 0.01554 > 0` analytically for **every** `theta in B_{A1}`. Thus `n_{A1-V1,i}^{neg} == 0` and `n_{A1-V4,i}^{neg} == 0` identically on every bank of any size (`0 / 50,000` in `File E` lines 95-139).
+- **Pilot negative-denominator and per-sky abstention record (`File E` lines 47-139, 234, 298):**
+  Across `50,000` bank draws (`10` banks across `M1..M5`): `A2-C3` had **`0 / 50,000`** draws with `B <= 0` (`3 / 8,500 = 0.00035` per-sky `B_obs <= 0.020` abstentions across all Split A/B pools); `A2-C2` had **`1 / 50,000`** draws with `B <= 0` (`BANK_M3_A` `draw_id = 4896`, `B2 = -0.000395`; `p_hat = 2.0e-5`, `6.75x` below `1.35e-4`). Two of the three `B2 <= 0` events in `619` occurred on **`M3`** (`SD8_T2_Over3sig`) and one on **`M5`** (`SD9_Wing_C06Gas`).
+- **Planner's starting bank counts and 9-operator prices (`PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt` lines 19-25):**
+  `0` bank failures in **`59` banks** gives exact one-sided `95%` Clopper-Pearson upper bound `U_bank <= 0.0496 <= 0.05` (`4.425M` draws, `2,427` core-h, **`$153.26`** at the 9-op rate `$0.00003464/draw`); `0` bank failures in **`29` banks** gives `U_bank <= 0.0981 <= 0.10` (`2.175M` draws, `1,193` core-h, **`$75.33`** at the 9-op rate).
+
+3.2. REASONED (Combining Bank + Per-Sky Unusability, Which Null Fields, 4-Op Pricing, and Valid Cheaper Designs)
+----------------------------------------------------------------------------------------------------------------
+1. **Simultaneous `95%` confidence bound on TOTAL unusable probability `U_total` (Bank `K3` + Per-Sky `K3`):**
+   On an independent `(bank b, sky r)` pair, `U_total = 1 - (1 - U_bank)(1 - U_sky) <= U_bank + U_sky`. Because `U_sky` is measured across `40,000` Confirmation null skies (`20,000 N1 + 20,000 N2`, where pilot `U_sky ~ 0.0004`), capping per-sky `K3` abstentions at **`K_{sky,K3} <= 25` per `20,000` skies** bounds `U_sky <= 0.0021` at `99.5%` confidence (`beta.ppf(0.995, 26, 19975) = 0.00208`), while requiring **`0` bank failures in `62` independent single-base `75,000`-draw banks** bounds `U_bank <= 0.0479` at `95.5%` confidence (`0.9521^62 = 0.0477`, `(1 - 0.0479)^62 <= 0.045`). By exact union of failure events (`0.045 + 0.005 = 0.050`), **`0 / 62` bank failures + `K_{sky,K3} <= 25/20,000` establishes `U_total <= 0.050` with `>= 95.0%` joint confidence**! Likewise, **`0 / 30` bank failures (`U_bank <= 0.0977` at `95.5%` confidence) + `K_{sky,K3} <= 25/20,000` establishes `U_total <= 0.100` with `>= 95.0%` joint confidence**. (Standalone `59`-bank and `29`-bank prices are also given directly below.)
+2. **Which null fields the `75,000`-draw banks MUST use:**
+   Testing `K3` only on `M1` (`SD1_T2_C06Gas`) would miss the physical regime where `B2` is lowest: in `File E` (`lines 48, 66, 75, 84`), `A2-C2` noiseless `B2` drops from `+0.184665` (`M1`) and `+0.184266` (`M5`) to `+0.181845` (`M3 = SD8_T2_Over3sig`) and **`+0.181467` (`M4 = SD9_Wing_Over3sig`)** because `43%-48%` plasma-centred gas slightly increases wing/sheet subtraction at `BCG 2`, while `SD9`'s `1/R` wing + `kappa_ext = +0.008` MST widens `SD(B2)` from `0.0414` to `0.0436` (`File E` lines 148, 174). Since `v2`'s fenced prediction could lie near low-gas NFW (`M1`), outer-wing (`M5`), or high-plasma ratio (`M3`/`M4`), Confirmation's `75,000`-draw banks **must span all four null morphologies `{M1, M5, M3, M4}`** (`Tier 2 Set C`: `20 M1 + 20 M5 + 11 M3 + 10 M4 + 1 M2 = 62` banks; `Tier 1 Set C`: `10 M1 + 10 M5 + 5 M3 + 4 M4 + 1 M2 = 30` banks). *(See Item 9.3 on stratified-mixture vs. worst-morphology bounds.)*
+3. **Standalone `K3` bank pricing (`59`/`62` banks for `5%`, `29`/`30` banks for `10%`) and TWO valid cheaper designs (`K3` thresholds unchanged):**
+   * **Standalone price comparison (before sharing banks with Item 2):**
+     - **9-op pilot rate (`1.9747 s/draw`, `$2.598/bank`):** `59` banks = **`$153.26`** (`62` = `$161.06`); `29` banks = **`$75.33`** (`30` = `$77.93`).
+     - **4-op rate (`{A2-C2, A2-C3, A1-V1, A1-V4}`, `1.20 s/draw`, `$1.579/bank`):** `59` banks = **`$93.14`** (`62` = `$97.87`); `29` banks = **`$45.78`** (`30` = `$47.36`).
+   * **Valid Cheaper Design C1 (Adopted as Default in Tiers 1 & 2 — Zero Approximation, Exact Clopper-Pearson):**
+     1. **Bank sharing with Item 2:** The `40` (`Tier 2`) or `20` (`Tier 1`) single-base `75,000`-draw `M1` and `M5` banks built for Item 2's Confirmation calibration **already test `75,000`-draw `K3` on independent single bases**; zero duplicate `M1`/`M5` banks are needed.
+     2. **Exact analytical `A1` skip on dedicated `K3`-only banks (`A2`-only evaluation):** Because `B_{A1-V1,i}, B_{A1-V4,i} >= 0.01554 > 0` is an exact mathematical theorem everywhere on `B_{A1}` (`518_P3` line 274), `A1-V1` and `A1-V4` have **`0` negative-denominator draws on every bank without evaluating `f1`**. Therefore, on `K3`-dedicated high-plasma banks (`M3/M4` banks not needed to score `J-minP-4` wrong-model diagnostics), running **only `Steps R1-R4` + `A2-C2` + `A2-C3`** (`s_{A2only} = 0.75 worker-s/draw`, **`$0.9866` per `75,000`-draw bank**) yields **bit-for-bit the identical `75,000`-draw `K3` verdict for both `J-minP-4` and `A2-C3`**! Standalone cost for `59` `A2`-only banks = **`$58.21`** (`29` banks = **`$28.61`**) — a `2.63x` cost reduction with zero statistical or numerical approximation.
+   * **Valid Cheaper Design C2 (Optional Exact Distribution-Free Two-Stage Hypergeometric Half-Bank Screen — Zero Parametric Assumptions):**
+     On any `K3`-only bank `b`, fix all `75,000` phase seeds `1..75,000` in advance and evaluate the first `37,500` draws (`A2`-only):
+     - If `max_{O in {A2-C2, A2-C3}, i in {1,2}} n_{O,i}^{neg}(1..37500) <= 1`, stop on bank `b` (`PASS_SCREEN`);
+     - If `max n_{O,i}^{neg}(1..37500) >= 2`, evaluate draws `37,501..75,000` and apply the exact `75,000`-draw `K3` threshold (`<= 10`).
+     **Exact non-asymptotic validity proof:** Conditional on bank `b` truly failing `K3` at `75,000` draws (`K_{75000}(O*, i*) = k >= 11`), its `75,000` i.i.d. phase draws are exchangeable, so `K_{37500}(O*, i*) ~ Hypergeometric(75000, k, 37500)`. At the worst case `k = 11`:
+     `P(K_{37500} <= 1 | K_{75000} >= 11) <= P(Hyp(75000, 11, 37500) <= 1) < (1 + 11) * (1/2)^11 = 12 / 2048 = 0.005859`.
+     Hence every truly failing bank is caught with probability `>= 1 - 0.005859 = 0.994141` **regardless of base heterogeneity**. If `U_bank >= 0.050`, `P(0 failures in 59 two-stage banks) <= (1 - 0.050 * 0.994141)^59 = 0.04938 <= 0.050`; if `U_bank >= 0.100`, `P(0 failures in 29 two-stage banks) <= (1 - 0.100 * 0.994141)^29 = 0.0480 <= 0.050`! At the pilot rate `p_neg ~ 2e-5` (`0.75` expected in `37,500`), `82.7%` of banks stop at `37,500` draws, cutting `K3`-only cost by another `41%` (`59` banks = **`$34.15`**; `29` banks = **`$16.78`**). We budget Tiers 1 & 2 conservatively using **uncurtailed Design C1** (`100%` of `75,000` draws run on every bank) and offer Design C2 if Gregory prefers the extra savings.
+
+
+====================================================================================================
+ITEM 4 · SELECTION KEPT APART FROM CONFIRMATION: PRE-COMMITTED SWITCH AND SET SIZES
+====================================================================================================
+
+4.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Adopted Option 3 architecture and four Inspector conditions (`634_PLANNER` lines 18-21, 56-58, 77-79, 112-115; `INSPECTOR_LETTER_2026-11-17_ON_633.txt` lines 50-60):**
+  1. Pass/fail criteria are fixed as numbers beforehand.
+  2. Qualification (`Set Q`) applies the switch: pick `J-minP-4` (`MJ = OFF`) if `J-minP-4` qualifies; else pick `A2-C3` (`MJ = OFF`) if `A2-C3` qualifies on its own; else output **`NO QUALIFIED DECIDER`**.
+  3. Reserved Confirmation (`Set C`, strictly disjoint seeds, base catalogues, and `75,000`-draw banks) tests **only** the single rule `R*` selected by `Set Q`, by `R*`'s own stated criterion.
+  4. If `R*` fails `Set C`, the final outcome is **`NO QUALIFIED DECIDER`**, with **no second hop** back to the unchosen candidate and no improvised third rule.
+
+4.2. REASONED (Sizing Both Sets and End-to-End Operating Characteristics)
+-------------------------------------------------------------------------
+- **Why `Set C` carries the full target bank and sky counts while `Set Q` is sized at half-Confirmation scale:**
+  Because `Set C` evaluates **at most one rule `R*`** on completely fresh seeds, bases, and banks with zero post-confirmation fallback, `Set C` alone provides the unconditioned `95%` confidence bound on `U_total` and the `99%`-calibrated `2 sigma`/`3 sigma` validation test (`0` selection bias). `Set Q`'s statistical role is **protective screening**: it must have high power (`> 90%`) to stop a miscalibrated or `K3`-fragile `J-minP-4` *before* `Set C` so the switch routes cleanly to `A2-C3` rather than wasting `Set C`'s single no-hop confirmation test, while keeping `Set Q`'s false-rejection rate of a healthy `J-minP-4` below `~3%`.
+- **Exact Disjoint Set Sizes and Numerical Gate Table (Fixed Before Any Run):**
+
+  | Validation Component / Gate | Tier 1: Minimum Adequate (`10%` Bound) | Tier 2: Recommended (`5%` Bound) |
+  | :--- | :--- | :--- |
+  | **`Set Q` (`split_id = 3`) — Applies Switch** | **`15` single-base `75k` banks + `20,000` null skies** | **`30` single-base `75k` banks + `20,000` null skies** |
+  | `Set Q` Banks by Null Field | `5 M1 + 5 M5` (4-op) + `3 M3 + 2 M4` (`A2`-only) | `10 M1 + 10 M5` (4-op) + `5 M3 + 5 M4` (`A2`-only) |
+  | `Set Q` `N1` (`SD1 vs M1`) & `N2` (`SD9 vs M5`) | `10,000` skies each (`2,000`/bank) | `10,000` skies each (`1,000`/bank) |
+  | `Set Q` Gate Q1 (`3sig` `FAIL` band, each of `N1, N2`) | `5 <= K_{3sig} <= 24` | `5 <= K_{3sig} <= 24` |
+  | `Set Q` Gate Q2 (`2sig` `T+F` band, each of `N1, N2`) | `189 <= K_{2sig} <= 267` | `190 <= K_{2sig} <= 266` |
+  | `Set Q` Gate Q3 (`K3` bank + per-sky usability) | `0 / 15` bank fails AND `K_{sky,K3} <= 15 / 10,000` | `0 / 30` bank fails AND `K_{sky,K3} <= 15 / 10,000` |
+  | **`Set C` (`split_id = 4`) — Confirms `R*` Only** | **`30` single-base `75k` banks + `40,000` null skies** | **`62` single-base `75k` banks + `40,000` null skies** |
+  | `Set C` Banks by Null Field | `10 M1 + 10 M5 + 2 M3 + 1 M4 + 1 M2` (4-op) + `3 M3 + 3 M4` (`A2`-only) | `20 M1 + 20 M5 + 2 M3 + 2 M4 + 1 M2` (4-op) + `9 M3 + 8 M4` (`A2`-only) |
+  | `Set C` `N1` (`SD1 vs M1`) & `N2` (`SD9 vs M5`) | `20,000` skies each (`2,000`/bank) | `20,000` skies each (`1,000`/bank) |
+  | `Set C` Gate C1 (`3sig` `FAIL` band, each of `N1, N2`) | `14 <= K_{3sig} <= 41` (`96.1%` power vs `2x`) | `14 <= K_{3sig} <= 41` (`96.1%` power vs `2x`) |
+  | `Set C` Gate C2 (`2sig` `T+F` band, each of `N1, N2`) | `401 <= K_{2sig} <= 508` (`99.5%` power vs `1.25x`) | `402 <= K_{2sig} <= 507` (`99.6%` power vs `1.25x`) |
+  | `Set C` Gate C3 (`K3` bank + per-sky usability) | **`0 / 30` bank fails** + `K_{sky,K3} <= 25 / 20,000` (`U_tot <= 0.100`) | **`0 / 62` bank fails** + `K_{sky,K3} <= 25 / 20,000` (`U_tot <= 0.050`) |
+  | `Set C` Gate C4 (Cluster heterogeneity cap) | `CV_{base,2sig}_hat <= 0.15` on `N1` & `N2` | `CV_{base,2sig}_hat <= 0.15` on `N1` & `N2` |
+
+- **Strict Order of Sight (`File A2` Section 1(g) preserved):** `100%` of raw chunk `.npz` files for both `Set Q` and `Set C` are computed and SHA-256-verified on disk **before** Stage 5 runs. In Stage 5, Function 1 scores `Set Q` (`split_id = 3`) and writes the locked switch certificate (`R* in {J-minP-4, A2-C3, NONE}`); Function 2 then reads **only** `R*`'s column/operator slice on `Set C` (`split_id = 4`) to produce the unconditioned confirmation verdict (while full diagnostic tables are emitted separately as clearly labelled non-deciding diagnostic rows).
+
+
+====================================================================================================
+ITEM 5 · WHAT NEVER DECIDES, AND WHETHER S10 (DILUTION) & S11/S12 (CORRELATED NOISE) ARE CRITERIA OR REPORTS
+====================================================================================================
+
+5.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Excluded from all pass/fail and switch logic (`634_PLANNER` lines 80-82, 114-115; `INSPECTOR_LETTER_2026-11-17_ON_633.txt` lines 59-60, 71):**
+  Detection rates on wrong models (`S04`-`S09`), anything about `v2`'s prediction, and any observational value never enter `Set Q`'s switch or `Set C`'s confirmation gates. Wrong-model detection power is reported with exact two-sided `95%` Clopper-Pearson intervals (plus cluster-robust intervals when multiple banks are used).
+- **Standing status of `S11` and `S12` (`File A` line 167; `File B` lines 92, 385-388; `618_PLANNER_2026-11-17_0005.txt` lines 97-99):**
+  `S11` (`sigma_{kappa,corr} = 0.008`, `ell_{corr} = 300 kpc`) and `S12` (`sigma_{kappa,corr} = 0.016`, `ell_{corr} = 300 kpc`) add spatially correlated Gaussian E-mode convergence/shear **to the observed skies only**, leaving the `M1` `N-LOO` bank i.i.d. phase-rotated, under synthetic amplitude and scale assumptions (`File A` lines 168-180). `618` and `File A` explicitly stipulate: *"They are stress tests. They certify no noise model."*
+- **Definition and pilot outcome of `S10` (`File A` line 162; `File B` lines 302, 386; `File E` lines 300, 377; `518_P3` line 295):**
+  `S10_DILUTION_Z_MISMATCH` (`SD6_RadialZDilution`) lenses observed skies with unbinned `b_m^{true}` and sets `b_m^{obs} = 0` with core-concentrated probability `P_{dil}(p_m) = 0.12 * exp(-min(R_{1,m}, R_{2,m}) / 250.0 kpc)` while the catalogue reports `Mode D`'s 12-quantile binned `b_m^{bin}`. At `n = 500` in `619`, `J-minP-4` (`OFF`) gave `0/500` `FAIL` and `11/500` (`0.0220`) `T+F`; `A2-C3` (`OFF`) gave `2/500` (`0.0040`) `FAIL` and `15/500` (`0.0300`) `T+F`.
+
+5.2. REASONED (Both Correlated-Noise `S11-S13` AND Redshift-Dilution `S10` Should Be PUBLISHED REPORTS, Not Switch Criteria)
+----------------------------------------------------------------------------------------------------------------------------
+1. **Why correlated-noise cases (`S11`, `S12`, plus an added `ell_{corr} = 75 kpc` aperture-scale case `S13`) MUST be REPORTS, not pass/fail criteria:**
+   - **Mathematically non-null:** Injecting extra variance `sigma_{ap,corr}^2 > 0` into observed skies while the `N-LOO` bank rotates independent galaxy phases violates the null noise model by construction, making the true rejection probability strictly exceed `p_*` (`alpha(sigma_corr) > alpha(0)`) for **every** consistent test. At `n = 20,000`, an exact-null cutoff (`<= 41` or `<= 507`) would penalize whichever candidate has higher genuine sensitivity to physical mass contrasts (`J-minP-4` detects unmodelled aperture convergence sooner than a noisier estimator for the exact same reason it detects wrong models sooner).
+   - **Invented dial:** Neither `sigma_{kappa,corr} in {0.008, 0.016}` nor `ell_{corr} = 300 kpc` is derived from `clowe_release_2006`; turning an uncalibrated stress dial into a pass/fail gate would make `NO QUALIFIED DECIDER` an artifact of an arbitrary dial setting.
+   - **Added value as a report in Tier 2:** Because `File B` line 387 showed that `ell_{corr} = 300 kpc` largely cancels across the `189-213 kpc` BCG-plasma separation via local wing/sheet subtraction, Tier 2 adds **`S13_STRESS_CORR_008_L075`** (`sigma_{kappa,corr} = 0.008`, `ell_{corr} = 75.0 kpc`, coherent across one `100 kpc` aperture without cancelling across `200 kpc`) at `n = 2,000` skies (`95%` CI half-width `+/- 0.0067` at `2 sigma`), publishing an honest stress-sensitivity curve without corrupting the switch.
+2. **Why redshift-dilution (`S10`) SHOULD ALSO BE A PUBLISHED REPORT, not a switch criterion:**
+   - `S10`'s `0.12 * exp(-min R_i / 250 kpc)` interloper spike is **not** an exact null: it imposes a radially varying `5%-8%` core shear suppression (`R ~ 100-350 kpc` vs. `R > 500 kpc`) under an invented `Mode D` spatial dilution law (`File A` line 162), whereas real-catalogue redshift/weight sensitivity is governed by Stage 2 `S7.3` (`518_P3` lines 295-310) once `Mode L` positions and `Col 6` values enter Stage 2.
+   - At `n = 20,000`, even a `+0.003` (`+0.3%`) `2 sigma` shift caused by `12%` unmodelled core interlopers (`+60` counts) would trip an exact-null gate (`515 > 507`) and favor whichever candidate is *less* sensitive to inner radial shear structure, violating Condition 4 (`INSPECTOR_LETTER_2026-11-17_ON_633.txt` line 59: off-null behavior must not steer the switch). Reporting `S10` on `1,000` (`Tier 1`) or `2,000` (`Tier 2`) skies with exact `95%` Clopper-Pearson intervals documents `Mode D` dilution sensitivity transparently while keeping the switch strictly on true exact nulls (`N1, N2`).
+
+
+====================================================================================================
+ITEM 6 · THE SPECIFICATION'S THREE REPAIRS BEFORE CODE OR RUN
+====================================================================================================
+
+6.1. KNOWN (Facts With File and Line Citations)
+-----------------------------------------------
+- **Stage 4 borderline band (`518_P3` lines 201-205; `File A` lines 291, 415; `File C1` lines 84-85, 2556-2557, 2582, 2651; `PLANNER_COMPARISON_OF_R001_WITH_619_2026-11-17.txt` `J7` lines 44-45):**
+  `File A` named `k_stage4_borderline` (`line 415`) and referenced the Stage 4 band (`line 291`) without printing its formula, causing `R001` to leave the column blank (`J7`). `File C1` (`lines 84-85, 2556-2557`) implemented the registered `518_P3` (`lines 203-204`, citing `474_ARGON_P1` lines 301-324) `95%` binomial Monte Carlo band at `N = 75,000`: `p_* +/- 1.96 * sqrt(p_* * (1 - p_*) / 75,000)`.
+- **Per-draw solver diagnostics and `Step R2` cap hits (`File A2` `619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt` line 49; `File C1` lines 1370-1375, 2263; `File E` lines 158, 392; `INSPECTOR_LETTER_2026-11-17_ON_619_FILE_E.txt` Qualification 1):**
+  `File A2` line 49 stated that chunk `.npz` files retained solver diagnostics, which `File C2` omitted because `File C1` line 2263 returned only `pb` (`File E` line 392). On `BANK_M3_A` `draw_id = 4896`, `Step R2` exited at the `t_max = 10` cap with `||kappa^(10) - kappa^(9)||_inf = 5.138e-6 > 1.0e-6` (`File E` line 158).
+- **Operator selection code (`File C1` lines 2394-2495, specifically line 2448; `634_PLANNER` lines 55-58, 83-84; `PLANNER_COMPARISON_OF_R001_WITH_619` `J3, J8` lines 33-36, 46-47):**
+  `File C1` line 2448 added an unstated Split A observed-sky `K3` filter that diverted `P-4` from `A2-C3` to `A1-V1`. Under `634`, the four-operator pool `Q_4 = [A2-C2, A2-C3, A1-V1, A1-V4]` and the single-operator candidate `A2-C3` are fixed beforehand.
+
+6.2. REASONED (Exact Text and Schema Repairs in the Validation Specification `File V_A`)
+----------------------------------------------------------------------------------------
+1. **Explicit Stage 4 Borderline Formula in `File V_A`:**
+   With `p_{3sig} = norm.sf(3) = 0.0013498980316300933`, `p_{2sig} = norm.sf(2) = 0.022750131948179195`, and `N_{S4} = 75,000` (which matches validation `N_bank = 75,000` identically), define:
+   ```
+   Delta_{3sig} = 1.96 * sqrt(p_{3sig} * (1 - p_{3sig}) / 75000) = 0.0002630519  ->  [0.00108685, 0.00161295]
+   Delta_{2sig} = 1.96 * sqrt(p_{2sig} * (1 - p_{2sig}) / 75000) = 0.0010668443  ->  [0.02168329, 0.02381698]
+   ```
+   A `K3`-passing observed sky `r` increments `k_stage4_borderline` (diagnostic counter only; never alters `PASS`, `TENSION`, `FAIL`, or `NO_VERDICT`) iff its deciding `p`-value (`p_{J,omn}` for `J-minP-4`; `p_{MC,A2-C3,joint}` for `A2-C3`) satisfies `|p - p_{3sig}| <= Delta_{3sig}` or `|p - p_{2sig}| <= Delta_{2sig}`.
+2. **Mandatory Per-Draw Solver Diagnostics Persisted in Every Chunk `.npz` (`+6 KB` compressed per `32`-draw chunk):**
+   Every worker chunk returns and writes into `<chunk_id>.npz`, alongside `pb` (`float64`, shape `(B, 4, 4)` on full 4-op chunks or `(B, 2, 4)` on `A2`-only `K3` chunks), `draw_ids`, `seed_tuples`, `aux_seeds`, and `base_ids`:
+   - `r2_iters` (`uint8`, `(B,)`), `r2_final_diff` (`float32`, `(B,)`), and `r2_cap_hit` (`bool`, `(B,)`, `True` iff `r2_iters == 10` and `r2_final_diff > 1.0e-6`);
+   - `a2_theta` (`float32`, `(B, 2, 6)` for `[A2-C2, A2-C3]`), `a2_b0` (`float32`, `(B,)` for `A2-C3`), `a2_nit` (`uint16`, `(B, 2)`), `a2_success` (`bool`, `(B, 2)`), `a2_bound_mask` (`uint8`, `(B, 2)`, 6-bit mask of active box bounds on `B_{A2}`);
+   - on 4-op chunks: `f1_theta` (`float32`, `(B, 4)` shared by `A1-V1` and `A1-V4`), `f1_nit` (`uint16`, `(B,)`), `f1_success` (`bool`, `(B,)`), `f1_nm_used` (`bool`, `(B,)`, `Nelder-Mead` fallback flag), `f1_bound_mask` (`uint8`, `(B,)`, 4-bit mask on `B_{A1}`).
+   Stage 5 pre-reduction integrity checks (`Section 1(f)` of `File A2`) assert that all diagnostic keys exist in `100%` of chunks, and the validation report tabulates `r2_cap_hit` rates, non-convergence/fallback counts, and box-boundary hit rates across every bank and scenario, explicitly cross-tabulating whether any `B <= 0` draw or `3 sigma` tail event had `r2_cap_hit == True` or `success == False`.
+3. **Fixed Operator Axis, Zero Operator-Selection Code:**
+   Axis 1 of 4-op `pb` is frozen to `OP_NAMES_4 = ('A2-C2', 'A2-C3', 'A1-V1', 'A1-V4')` (`A2`-only chunks hold `('A2-C2', 'A2-C3')`). All Split A operator-selection logic (`select_primary_on_split_a`, `File C1` lines 2394-2495) and all retired operators (`A2-C1, A2-C4', A2-C5, A1-V3, A1-V6`) are absent from the validation codebase.
+
+
+====================================================================================================
+ITEM 7 · THE FORWARD CHAIN: WHAT A FRESH ASTRA NEEDS TO RECOMPUTE FROM SEED, SAMPLE, AND TOLERANCE
+====================================================================================================
+
+7.1. KNOWN (Is `File A` Alone Enough? NO — Exact Discrepancies Between `File A` and `File C1`)
+----------------------------------------------------------------------------------------------
+A line-by-line audit of `File A` (`619_ARGON_2026-11-17_0415_A_CASES.txt`) against `File C1` (`619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt`) establishes that **`File A` alone is NOT sufficient** for a clean-room Astra to replay draws from seed to tight numerical tolerance, for four concrete reasons:
+1. **`Mode D` `SeedSequence` key contradiction inside `File A` (`FATAL` to seed replay):**
+   `File A` line 105 prints `SeedSequence([20261117, 1, 1, 0, 0])` for redshifts and line 111 prints `SeedSequence([20261117, 1, 2, 0, 0])` for `sigma_meas`, whereas `File A` Section 2.2 line 123 specifies `purpose_id = 1, split_id = 0, bank_or_pool_id in {0, 1, 2}`. `File C1` (`lines 385, 452, 477`) called `make_rng(1, 0, 0, 0)`, `make_rng(1, 0, 1, 0)`, and `make_rng(1, 0, 2, 0)` (following line 123). Using line 105/111 instead of line 123 changes every galaxy redshift `b_m^{bin}`, active-sample membership `M_rec`, and weight `w_m`.
+2. **Unspecified `PCG64` call order, vectorisation shape, and `N-LOO` base-index mapping (`FATAL` to stream alignment):**
+   - In `build_mode_d_catalogue` (`File C1` lines 386-480): `(x_c, y_c)` use two separate 1D `rng_pos.uniform(..., size=n_cand)` calls (`lines 387-388`, not one `(n_cand, 2)` call); star-mask centres use scalar `rng_pos.uniform` inside a `while len < 12` rejection loop (`lines 406-410`); layer detections draw five full `rng_pos.random(mgal)` vectors *before* masking by footprint (`lines 432-436`), with zero-detection fallback priority `ACS_sub > ACS_main > Mag > WFI` (`lines 441-449`, excluding `VLT`); redshifts draw `rng_z.gamma(2.0, 1.0, size=mgal)` and `rng_z.uniform(0.05, 0.35, size=mgal)` for *all* `mgal` galaxies before `np.where(is_interloper, ...)` (`lines 453-458`), sort `z_hat` via `np.argsort(..., kind="mergesort")`, and partition via `np.array_split(..., 12)` (`lines 470-473`); `sigma_meas` draws one `(mgal, 5)` array `rng_w.uniform(ln 0.06, ln 0.26, size=(mgal, 5))` (`line 478`).
+   - In `_draw_fresh_eta` (`File C1` lines 2163-2165): fresh shape noise calls `rng.normal(0.0, sig_scaled)` twice (`e1` then `e2`), not `size=(m_rec, 2)`.
+   - In `619` pilot banks (`File C1` lines 2940-2946): `base_col = min(4, (draw_id - 1) // 1000)` (contiguous `1,000`-draw blocks per base, whereas `BENCH` line 2892 used `(draw_id - 1) % 5`). `File A` line 125 did not state block vs. round-robin order.
+3. **`SD4` and `SD5` fine-grid shear solver (`File A` lines 156, 159 vs. `File C1` lines 567-604, 687-693):**
+   `File A` line 156 states `2048 x 2048` periodic spectral KS FFT + bilinear interpolation, whereas `File C1` (`lines 567-604`, to pass `UT2`'s `5e-4` free-space Plummer gate) applied radial taper `0.5 * erfc((r_mid - 7200.0) / 300.0)`, `2x` zero-padding (`4096 x 4096`) with Vico-Greengard-Ferrando truncated Green's kernel `1 - 2 * J_1(k * 16000.0) / (k * 16000.0)`, and `order = 5` spline `map_coordinates(..., mode="nearest")`, plus a `401 x 401` Cartesian mesh on `[-100, 100]^2` for `SD4`'s isolated `100 kpc` disc scaling (`lines 687-693`). *(Analytic models `M1..M5` and `SD0` — including pilot draws `4896, 4712, 2894` — do not use this FFT grid.)*
+4. **Implicit operator discretization and constant details (`File C1` lines 60, 921-993, 1058-1070, 1192-1200, 1385-1399, 1440-1476, 1666-1678, 1775-1795):**
+   - Exact float64 gravitational constant `G_AST = 4.3009172706e-6 kpc M_sun^-1 (km/s)^2` (`File C1` line 60, inherited from `518_P1`, not reprinted in `File A` line 108).
+   - `Step R5` (`A1-V1` `p1`, `File C1` lines 925-936, 965-993, 1672-1678): `70 kpc` Gaussian kernel truncated at `5 * 70 = 350 kpc` (`47 x 47` pixel stencil normalised to unit sum); `10 x 10` subpixel centres `((0..9) + 0.5)/10 - 0.5` inside `R_{plas,i} <= 100 kpc`, with `exp(ell*)` bilinearly interpolated from parent pixels (`clip(x/h - 1, 0, NX - 1 - 1e-7)`) and `kappa_NFW` evaluated analytically at each subpixel centre.
+   - `Sobol` and multi-start details: `scipy.stats.qmc.Sobol(d=4, scramble=True, rng=Generator(PCG64(SeedSequence(...))))` (`scipy 1.18.1`), pre-screen clipping of `(a1, a2)` to `[0.01, 2.00]` and `b0` to `[-0.10, +0.10]` before ranking SSE (`lines 1441-1475`), greedy `pick_top3_distinct` with fallback backfill (`lines 1385-1399`), and `A1` `Nelder-Mead` fallback condition `(not ro.success) and (ro.fun >= best_f1_val)` (`line 1783`).
+- **Environment lesson from `R001` (`PLANNER_COMPARISON_OF_R001_WITH_619` `J9` lines 49-51):** Astra's guarded `.codex` Python launcher in `R001` did not have `numpy` or `scipy` installed; forward-chain replay (`PCG64`, `qmc.Sobol`, `dctn`, `L-BFGS-B`) **requires** `numpy` and `scipy` in Astra's sandboxed Python environment.
+- **Measured cross-machine differences (`File B` lines 54-64; `File E` lines 157, 183, 209):** Between Windows local and Linux Modal (`Python 3.14`, `numpy 2.5.5`, `scipy 1.18.1`), max `|Modal - Local|` across `32` draws on the four validation operators was `1.054e-8` (`A2-C2`), `1.381e-8` (`A2-C3`), and `6.382e-8` (`A1-V1, A1-V4`), and on pilot draws `4896, 4712, 2894` was `1.649e-8`, `1.367e-8`, and `1.609e-9`.
+
+7.2. REASONED (Self-Contained Forward Specification, 40-Draw Verification Sample, and Tolerance)
+------------------------------------------------------------------------------------------------
+1. **What a fresh Astra receives (zero Argon code shared):**
+   - **Validation Specification `File V_A`**, resolving every item in `7.1` above in one self-contained text (exact float64 constants, ordered `PCG64` call table, single-base `N-LOO` mapping, exact `4096` Vico-Greengard `SD4/SD5` kernel, exact `Step R1-R5`, `Sobol`, and `L-BFGS-B` equations; note `C06` scale calibration in `File V_A` specifies direct per-galaxy `brentq(..., xtol=1e-13)` on 64-pt Gauss-Laguerre, which agrees with `File C1`'s spline accelerator to `< 2e-14` without needing spline code);
+   - **A guarded local Python environment providing `Python 3.14.x`, `numpy==2.5.5`, and `scipy==1.18.1`** (so `PCG64`, `qmc.Sobol` Owen scramble, and `L-BFGS-B` match);
+   - **A results-blind `40`-draw seed manifest** (Astra commits its `40 x 4 x 4 = 640` `(P1, B1, P2, B2)` numbers *before* comparing against Argon's archive, matching `R001`'s blind-commit protocol).
+2. **The 40-Draw Forward-Chain Sample (Explicitly Including Pilot Draws `4896`, `4712`, and `2894`):**
+   - **Group 1 (`5` noiseless clean-field draws):** `M1, M2, M3, M4, M5` clean references — isolates `Mode D` galaxy generation + clean lens models + `Steps R1-R5` + `Sobol` + `L-BFGS-B` before any noise or `N-LOO` extraction.
+   - **Group 2 (`3` mandatory extreme-tail `619` pilot bank draws, `KNOWN` `File E` lines 140-215):**
+     * `BANK_M3_A` `draw_id = 4896` (`seed [20261117, 3, 1, 3, 4896]`, `SD1_A` `base_col = 4` -> base seed `[20261117, 2, 1, 1, 5]`): tests `Step R2` `t_max = 10` cap hit (`5.138e-6`), `A2-C2` negative `B2 = -0.000395`, `A2-C3` interior `b0_hat = -0.087753` (`B2 = +0.001051`), and `A1-V1/V4` `B2 = +0.063821`;
+     * `BANK_M5_A` `draw_id = 4712` (`seed [20261117, 3, 1, 5, 4712]`, `SD9_A` `base_col = 4` -> base seed `[20261117, 2, 1, 2, 5]`): tests `SD9` `1/R` wing + `kappa_ext = +0.008` MST and `-4 sigma` BCG-2 noise (`A2-C2 B2 = +0.008409`, `A2-C3 B2 = +0.012583`);
+     * `BANK_M3_B` `draw_id = 2894` (`seed [20261117, 3, 2, 3, 2894]`, `SD1_B` `base_col = 2` -> base seed `[20261117, 2, 2, 1, 8]`): tests Split B `N-LOO` base extraction, `rc2 = 500.0` box-bound hit, and `A2-C3` `b0_hat = -0.100000` clip (`B2 = +0.111668`).
+   - **Group 3 (`16` Confirmation single-base bank draws):** `4` draws each from one `Set C` `M1`, `M5`, `M3`, and `M4` bank (`draw_id = 1`, `1` near-`3 sigma`-threshold draw, `1` `Step R2` cap-hit draw if any occurs [else minimum-`B2` draw], and `draw_id = 75000`).
+   - **Group 4 (`16` outer observed-sky draws across all forward sky modes):** `4` fresh `SD1`, `4` fresh `SD9`, `2` `SD0`, `2` `SD4` (elliptical cored), `2` `SD5` (Mach-3 shock + bridge), `1` `SD6` (redshift dilution), and `1` `STRESS_CORR` sky.
+3. **Pre-Committed Forward-Chain Acceptance Tolerances (`File A2` line 75 justified for clean-room code):**
+   Because an independent clean-room implementation may sum `W_S0` / `N-LOO` / `chi^2_{f1}` in a different floating-point associativity order (`~1e-13` rounding), shifting a borderline draw across `||Delta kappa||_inf = 1e-6` by `1` `Step R2` sweep (`~3e-7`) or shifting `L-BFGS-B` termination inside its `ftol = 1e-12` concentration stopping ball (`|Delta c_200| ~ 5e-4 -> |Delta B|, |Delta P| <= 1e-4`, `File A2` line 75), Astra's replay passes iff:
+   - **Catalogue gate:** Exact integer match on `(M_gal, M_rec)` and `max(|Delta x_m|, |Delta y_m|, |Delta b_m^{bin}|, |Delta w_m|) <= 1.0e-12`;
+   - **Operator output gate (`640` scalars across `40` draws x `4` ops x `4` cols):** **`max |Delta P_{O,i}|, max |Delta B_{O,i}| <= 2.5e-4`** (`< 1/19` of `518`'s tightest `0.0048` tolerance) **AND `median |Delta| <= 1.0e-6`** (verifying 6-to-8-digit match on ordinary draws while allowing `ftol`/`Step R2` boundary tolerance on extreme draws).
+
+
+====================================================================================================
+ITEM 8 · PRICE AND TIME ON mv2-dev: PER-DRAW COST, TIER 1 (MINIMUM) VS. TIER 2 (RECOMMENDED)
+====================================================================================================
+
+8.1. KNOWN (Modal `mv2-dev` Rates, Container Grant, Pilot Timing, and Active Spend Limit)
+-----------------------------------------------------------------------------------------
+- **Modal `mv2-dev` unit billing (`File A2` lines 55, 59; `File A3` line 1; `File B` lines 51, 66-67; `PLANNER_SIZING` lines 22, 31-33):**
+  1. Container configuration: `1.0` physical core (`$0.04716`/core-h = `$0.0000131`/s) + `2.0 GiB` RAM (`2 * $0.007992`/GiB-h = `$0.00000444`/s) = **`$0.063144` per container-hour** = **`$0.00001754` per worker-second**.
+  2. Granted concurrency on `mv2-dev`: **`C = 40` concurrent containers** (`File A3` line 1; `File B` line 66).
+  3. Measured 9-operator pilot compute speed (`File B` line 51): `s_{9op} = 1.9747 worker-s/draw` (`$0.000034636/draw` = `$34.64 / 10^6 draws` = `$2.598 / 75k bank`).
+  4. Active workspace cap (`634_PLANNER` line 90; `File B` line 67): **`mv2-dev` workspace spend limit is currently `$10.00`** (`~$2.00` consumed in `619`); Gregory raises it only after approving a tier, and per `625` Item 3 Argon never modifies any limit and halts cleanly on checkpoints if a limit is reached.
+
+8.2. REASONED (4-Operator & `A2`-Only Per-Draw Speeds, Full Tier Breakdowns, and What Each Establishes)
+-------------------------------------------------------------------------------------------------------
+1. **Per-draw speed & cost when ONLY `{A2-C2, A2-C3, A1-V1, A1-V4}` (or `A2`-only `K3`) run:**
+   In `File C1` (`lines 1718-1850`), each `1.9747 s` 9-operator draw executed shared `Steps R1-R4` (`~0.35 s`) + `4` 6D `A2` `L-BFGS-B` fits (`~0.76 s`) + `A1` `f1` 4D `L-BFGS-B` fit on `20,924` galaxies (`~0.58 s`, shared by `A1-V1` & `A1-V4`) + `A1` `f2` 4D `L-BFGS-B` fit (`~0.28 s`, shared by `A1-V3` & `A1-V6`). Dropping `A2-C1`, `A2-C4'`, `A2-C5`, and `f2` (`A1-V3, A1-V6`) cuts per-draw optimization work by `~40%`:
+   - **Full 4-operator draw (`[A2-C2, A2-C3, A1-V1, A1-V4]`):** budgeted at **`s_{4op} = 1.20 worker-s/draw`** -> **`$0.00002105 / draw`** (`$21.05 / 10^6 draws`, **`$1.5786` per `75,000`-draw bank**; `117,647 draws/h` at `40` containers with `1.02` scheduling factor).
+   - **`A2`-only `K3` bank draw (`Steps R1-R4 + [A2-C2, A2-C3]`, Item 3 Design C1):** budgeted at **`s_{A2only} = 0.75 worker-s/draw`** -> **`$0.00001316 / draw`** (`$13.16 / 10^6 draws`, **`$0.9866` per `75,000`-draw bank**; `188,235 draws/h` at `40` containers).
+   *(A mandatory pre-run `256`-draw benchmark on `mv2-dev` measures `s_{4op}` and `s_{A2only}` before launching main chunks and enforces a hard cost gate at `1.15x` the approved tier price.)*
+
+2. **Complete Draw, Wall-Clock (`C = 40`), and Dollar Breakdown for Both Tiers:**
+
+   | Workstream | Tier 1: Minimum Adequate (`10%` `K3` Bound) | Tier 2: Recommended (`5%` `K3` Bound + Self-Bank) |
+   | :--- | :--- | :--- |
+   | **1. `Set Q` 4-op Null Banks (`75k` each)** | `10` banks (`5 M1, 5 M5`) = `750,000` | `20` banks (`10 M1, 10 M5`) = `1,500,000` |
+   | **2. `Set Q` 4-op Outer Null Skies** | `10k N1 + 10k N2` = `20,000` | `10k N1 + 10k N2` = `20,000` |
+   | **3. `Set Q` `A2`-only `K3` Banks (`75k`)** | `5` banks (`3 M3, 2 M4`) = `375,000` | `10` banks (`5 M3, 5 M4`) = `750,000` |
+   | **4. `Set C` 4-op Banks (`75k` each)** | `24` banks (`10 M1, 10 M5, 2 M3, 1 M4, 1 M2`) = `1,800,000` | `45` banks (`20 M1, 20 M5, 2 M3, 2 M4, 1 M2`) = `3,375,000` |
+   | **5. `Set C` 4-op Outer Null Skies** | `20k N1 + 20k N2` = `40,000` | `20k N1 + 20k N2` = `40,000` |
+   | **6. `Set C` `A2`-only `K3` Banks (`75k`)** | `6` banks (`3 M3, 3 M4`) = `450,000` | `17` banks (`9 M3, 8 M4`) = `1,275,000` |
+   | **7. Paired Self-Extracted `N-LOO` Check** | *(omitted in Tier 1)* = `0` | `500` skies x `1,480` draws = `740,000` (4-op) |
+   | **8. Reports (`S04-S12[+S13]`) + Bench/Clean** | `9` pools x `1,000` + `301` = `9,301` (4-op) | `10` pools x `2,000` + `301` = `20,301` (4-op) |
+   | **Total 4-Operator Draws (`1.20 s/draw`)** | **`2,619,301`** (`873.10` core-h, **`$55.13`**) | **`5,695,301`** (`1,898.43` core-h, **`$119.87`**) |
+   | **Total `A2`-Only Draws (`0.75 s/draw`)** | **`825,000`** (`171.88` core-h, **`$10.85`**) | **`2,025,000`** (`421.88` core-h, **`$26.64`**) |
+   | **GRAND TOTAL DRAWS & FULL `75k` BANKS** | **`3,444,301` draws (`45` banks: `15 Q + 30 C`)** | **`7,720,301` draws (`92` banks: `30 Q + 62 C`)** |
+   | **Total Core-Hours (`1 core + 2 GiB`)** | **`1,044.98` container-hours** | **`2,320.31` container-hours** |
+   | **Wall-Clock Time at `C = 40` Containers** | **`26.65 hours` (`~1.11 days`, chunk-resumable)** | **`59.17 hours` (`~2.47 days`, chunk-resumable)** |
+   | **PROJECTED MODAL COST (Budgeted 4-Op)** | **`$65.98`** (`$58.10` w/ Hypergeom C2 screen) | **`$146.51`** (`$135.40` w/ Hypergeom C2 screen) |
+   | *(Unreduced `1.9747 s/draw` 9-Op Ceiling)* | *(`$119.30` if 0% speed-up over 9-op pilot)* | *(`$267.40` if 0% speed-up over 9-op pilot)* |
+   | **Recommended `mv2-dev` Cap Setting** | **`$90` workspace limit** (hard script stop `$80`) | **`$185` workspace limit** (hard script stop `$175`) |
+
+3. **What Each Tier CAN and CANNOT Establish:**
+   - **Tier 1 (Minimum Adequate, `$65.98`, `26.7 h`):**
+     * **CAN establish:** (i) Unconditioned Confirmation of the chosen rule `R*` (`no selection bias, zero second hop`) ruling out `>= 2.0x` nominal `3 sigma` false alarms at `96.1%` power per null (`99.85%` across `N1, N2`) and `>= 1.25x` nominal `2 sigma` false alarms at `99.5%` power; (ii) simultaneous `95%`-confidence upper bound **`U_total <= 10.0%`** (`0/30` single-base `75k` banks across `M1, M5, M3, M4` + per-sky `K3`) on decider unusability; (iii) between-base exchangeability variance `F_{exch}` across `10` banks per null (`df = 9`); (iv) `40`-draw forward-chain replay sample for fresh Astra.
+     * **CANNOT establish:** Cannot bound `U_total` at `<= 5%` (`only <= 10%`); cannot directly measure self-extracted (`1 sky -> its own bank`) vs. foreign-base `N-LOO` rank shift (`relies on between-base exchangeability + analytic hat-matrix argument`); cannot reliably detect `1.5x` nominal `3 sigma` false-alarm inflation (`~47%` power at `n = 20,000`); and cannot bound `U_bank <= 10%` *within each individual null morphology separately* (`10` banks per `M1`, `10` per `M5`, `9` across `M3/M4` -> per-morphology `95%` bound `~26%-28%`).
+   - **Tier 2 (Recommended, `$146.51`, `59.2 h`):**
+     * **CAN establish:** Everything in Tier 1, **plus**: (i) simultaneous `95%`-confidence upper bound **`U_total <= 5.0%`** (`0/62` single-base `75k` banks + per-sky `K3`) across `{M1, M5, M3, M4}` and `<= 13.9%` within each individual morphology (`20 M1, 20 M5, 21 M3/M4`); (ii) direct sky-paired empirical verification (`500` skies x `1,480` self-bank draws) that self-extracted `N-LOO` matches foreign-base scoring with zero discreteness confounding; (iii) twice the precision on `F_{exch}` (`20` banks/null, `df = 19`, `DEFF = 1.013`); (iv) `2,000`-sky stress curves including aperture-scale `ell_{corr} = 75 kpc` (`S13`).
+     * **CANNOT establish (without cheap add-ons noted in Item 9):** At `n = 20,000` `Set C` skies/null, power against `1.5x` nominal `3 sigma` inflation (`alpha = 0.00202`, i.e. `2.87 sigma`) is `~48%` (**solved for `+$0.84` in Item 9.4**); `U_bank <= 5%` holds on the `62`-bank stratified morphology mixture rather than `<= 5%` on `M3/M4` alone (**solvable for `+$37.50` in Item 9.3**); and **neither** Tier 1 nor Tier 2 tests unopened `clowe_release_2006` `Mode L` positions/weights (`Stage 2 S7.3`), real LSS/PSF spatial covariance, `K6` observational core-mask closure (`D3`), or any `v2` physics (`518` remains unratified for `K7(b)` as decider).
+
+
+====================================================================================================
+ITEM 9 · FIVE POINTS IN THE STARTING ASSUMPTIONS OF 634 THAT ARGON THINKS ARE WRONG OR INCOMPLETE
+====================================================================================================
+
+REASONED (Backed by `KNOWN` citations from `PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt`, `518_P3`, and `File E`)
+------------------------------------------------------------------------------------------------------------------
+1. **Multi-base bank pooling (`File A` line 125) must NOT carry over to validation:**
+   If validation built `75,000`-draw banks from `5` bases x `15,000` draws (as the pilot built `5,000`-draw banks from `5` bases x `1,000` draws), between-base variance `sigma_{base}^2` would be artificially damped by `5x`, hiding base non-exchangeability in Item 1 and understating `K3` bank-failure risk in Item 3 relative to the real single-catalogue test. Tiers 1 & 2 fix this by enforcing **strictly `1` base sky -> `1` `75,000`-draw bank**.
+2. **Pricing `59` banks once (`$153`, `634_PLANNER` lines 28, 74) collides with disjoint Selection + Confirmation (`Item 4`):**
+   If `Set C` must confirm `U_bank <= 5%` at `95%` confidence *independently* of `Set Q` (`INSPECTOR_LETTER_2026-11-17_ON_633.txt` line 53), `59` total banks split `29 + 30` would only prove `<= 9.5%` in Confirmation, **not** `5%`! `Set C` *alone* requires `59` (`62` with per-sky union) disjoint banks on top of `Set Q`'s screening banks (`92` banks total in Tier 2, which Tier 2 brings back down to `$146.51` only via 4-op pruning + `A2`-only `K3` banks).
+3. **`59` (`62`) Confirmation banks across `{M1, M5, M3, M4}` bound the *mixture* at `5%`, NOT the worst single null model at `5%`:**
+   In `File E` (`lines 66, 75, 140-215`), high-plasma models `M3/M4` have the lowest `B2` (`+0.1815` vs `+0.1847`). Splitting `62` `Set C` banks as `20 M1 + 20 M5 + 21 M3/M4 + 1 M2` gives `1 - 0.05^(1/21) = 13.3%` `95%` upper bound on `M3/M4` alone. Nobody should read `0/62` across four models as proving `<= 5%` *in the worst null morphology*. **Explicit `+$37.50` Upgrade Option:** adding `38` more `A2`-only `M3/M4` banks in `Set C` (`2,850,000` `A2`-only draws = `+$37.49`, `+15.1 h` at `40` containers -> `$184.00` total) gives `59` high-plasma `M3/M4` banks *alone* (`<= 5%` worst-morphology bound) in addition to `40` `M1/M5` banks!
+4. **Two flaws in the Planner's calibration counts (`20,000` skies, `<= 40`, `<= 505`, `PLANNER_SIZING` lines 10, 16):**
+   - **(a) Missing lower floor violates `518`'s Symmetric-Consequence Rule (`518_P3` lines 193-195, 259-262):** Because `PASS` (`p > p_{2sig}`) is a directional verdict in `T-d1`, a one-sided upper check (`K <= 40`, `K <= 505`) would pass a severely under-rejecting rule (`e.g. alpha_{2sig} = 0.004`, like `U-4` in `File B` line 123) that awards false `PASS`es! Item 2 restores two-sided acceptance bands (`14..41` at `3 sigma`, `402..507` at `2 sigma`).
+   - **(b) Stopping at `20,000` outer skies leaves a `51%` blind spot at `1.5x` nominal `3 sigma` (`PLANNER_SIZING` line 10) even though outer skies cost almost nothing compared to banks:** Once `Set C`'s `20` `M1` and `20` `M5` banks (`3,000,000` draws = `$63.14`) are paid for, `20,000` outer skies per null scenario cost only **`$0.42` (`42 cents`)**! **Explicit `+$0.84` Upgrade Toggle (Strongly Recommended if Tier 2 is chosen):** doubling `Set C` outer null skies from `20,000` to **`40,000` per scenario** (`2,000` skies/bank across `20` banks; `DEFF_{3sig} = 1.027` at `CV_base = 0`, `1.054` at `CV_base = 0.10`; band `34 <= K_{3sig} <= 73`, `822 <= K_{2sig} <= 986`) adds only `40,000` draws = **`+$0.84` and `+20 minutes`**, lifting power to catch a `1.5x` nominal `3 sigma` inflation from **`48.9%` to `82.0%`**!
+5. **Inherited hair-trigger bank-veto reading of `K3` (`File A` line 279 vs. `518_P3` line 278 — noted without changing `K3`):**
+   We obey `634_PLANNER` line 76 (`K3`'s thresholds do not change) strictly throughout Tiers 1 & 2. For the Inspector's awareness only: `518_P3` line 278 originally specified that when `n_{O,i}^{neg} > 0`, simulated ranks are bracketed via `u_{O,i}^{(b)} in {1/(N+1), 1}` and stamped `REPORTED-ONLY` *if those bounds straddle `p_{2sig}` or `p_{3sig}`* (`<= 0.03%` of observed skies at `11/75,000`), whereas `File A` line 279 turned `n^{neg}/N > 1.35e-4` (`>= 11/75,000`) into a `100%`-sky bank kill-switch across all members of `J-minP-4`. Even under `File A`'s stricter kill-switch (`kept unchanged here`), at `N = 75,000` (`cap = 10` draws vs. pilot expectation `~0.85` draws for `A2-C2` and `~0` for `A2-C3`) both candidates have an order-of-magnitude safety margin that Tiers 1 & 2 test directly without softening `K3`.
+
+====================================================================================================
+[END OF 635_ARGON_2026-11-17_2145.txt]

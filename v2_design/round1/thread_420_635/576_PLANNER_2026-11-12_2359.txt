@@ -1,0 +1,59 @@
+576_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (a screenshot of his operator check for P006, and one word).
+Subject: the operator's check finds the rules file in the P006 folder does not match the manifest; the read is not
+started; a matching copy supplied.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Screenshot from Gregory: a Command Prompt window. The check for COLD_READ_RULES_v5.txt printed "NO MATCH rules". The
+check for GPT_PACKET_575_COLD_READ_P006.txt printed bec43c9847accbcbf78ae6f24723fe27106f357573cd0dbfed6031dfcd15a2eb.
+The line for PRACTICE_DOCUMENT_P006.txt had been pasted and not yet run.]
+
+[Gregory] "good?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+No, not yet. And stopping to ask was exactly the right thing to do.
+
+What your screen shows:
+
+1. **Rules file: NO MATCH.** The copy in your P006 folder is not the file the manifest describes. Don't start the read with it.
+2. **Packet: fine.** It printed its 64 characters.
+3. **Document: not checked yet.** The last line is sitting there waiting for you to press Enter. When you paste several lines, the last one doesn't run until you do.
+
+Whether any of this has to do with the test, I'll tell you when the test is over. For now it's just a file that doesn't match.
+
+**What to do**
+
+1. Save the attached COLD_READ_RULES_v5.txt into `D:\Astra_ColdRead\P006`. When Windows asks whether to replace the file that's there, say yes.
+2. Click the black window, paste the six check lines again, and press Enter once at the end.
+3. You should see three lines of 64 characters and no "NO MATCH" anywhere. If so, carry on with step 4 of your operator script.
+4. If any NO MATCH is left, stop and send me a screenshot.
+
+Put the NO MATCH in your operator report when you write it, in your own words.
+
+Logged as 576.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. EVIDENCE FILED: COLD_READ_P006_OPERATOR_CHECK_2026-11-12.png, 131,500 B, SHA-256
+   f7ceb806d22271226bb728a33f90d5d20c027ae4853f6b884db21eb88622acb4. A crop of the Command Prompt window described in Part 1.
+2. WHAT HAPPENED: under step A2 of the v5 test candidate the operator ran the check lines by full path. The rules
+   file in D:\Astra_ColdRead\P006 did not match the manifest's fingerprint (e2d39b5e...ef1bfd). The operator did
+   not start the read and asked the planner. The planner supplied the copy that matches the manifest (6,697 B,
+   SHA-256 e2d39b5e0fff7b01413b80f114851ab48ae9df863cabfb47a01de611feef1bfd) and asked for all three checks to be
+   run again. The manifest is unchanged, so the packet is unchanged. The copy that failed the check is kept by the
+   planner and will be filed with the rest of the test material when the test is over.
+3. Whether any event in this test was planted is stated only in the sealed plan (575 Part 3 item 4).
+4. Observation for the next version, independent of the test: the last of several pasted check lines does not run
+   until Enter is pressed, and nothing on the screen says so. The operator's lines should end with a line that
+   can safely be left unrun, or the step should say "press Enter once at the end".
+5. No action for Argon.
+
+==========================================================================================
+[END OF 576_PLANNER]

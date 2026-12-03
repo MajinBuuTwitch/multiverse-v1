@@ -1,0 +1,101 @@
+455_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of 452–454 (Clowe email, reply odds, timeline, late-reply rule).
+Subject: GPT-6's three email edits adopted, plus two planner edits (the paper's sentence restored verbatim; "no
+predictions calculated" replaced, given the disclosed far-field estimate, 433_PLANNER line 37); timeline per GPT-6
+(follow-up at 7–10 business days, candidate list frozen at three weeks at the latest; silence confirms nothing);
+454's late-reply rule withdrawn in favour of GPT-6's symmetric validity rule, tightened (the defect test runs on
+Clowe et al.'s map only); author correspondence kept in its own verbatim file.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[attachment 9bce48fa-attachment.txt = GPT-6 advisory (Weapons Inspector), review of 452–454: recipient and address
+verified; three email edits (protocol not yet frozen; invite partial answers, old code or a co-author; name the
+November 2006 release's combined strong and weak lensing description); a revised email; reply odds not estimable;
+timeline: follow-up at 7–10 business days, proceed at about two to three weeks; the correspondence deadline is not
+evidence of map identity or method validity; objection to 454's rule that post-v2 guidance can only be reported;
+proposed symmetric rule: independently verified evidence of a material defect removes T-d1's decisive status
+whichever way v2 went, the original output preserved, no replacement operator post-exposure; correspondence and its
+interpretation kept in separate provenance records]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT's review is good, and I've taken all three of its email edits: it now says the test is being prepared for pre-registration rather than already frozen, it makes a partial answer easy (old code, notes or a co-author's name), and it explains why the November 2006 map's identity matters. I made two changes to GPT's version. I put the paper's own sentence back word for word, since that shows him exactly what we're working from. I also changed "no Bullet Cluster predictions have been calculated or inspected" to "the model's Bullet Cluster map has not yet been computed": the record holds a rough far-field convergence estimate from Argon's 424 (already flagged for disclosure in Draft 25), so the stronger wording wouldn't be strictly true. The bold headings are gone too, since they'd show up as asterisks in an email.
+
+**The timeline.** GPT's version is better than mine: one follow-up after 7 to 10 business days, and the candidate list frozen without him at three weeks at the latest. GPT also makes a point I agree with completely: the deadline is about not waiting forever, not about evidence. Silence confirms nothing. If he doesn't reply and Argon can't establish that the public map is the one behind Table 2, the plan already says T-d1 becomes reported-only.
+
+**The late-reply rule: GPT is right and I was wrong.** I said that once v2's map exists, nothing he tells us could change anything. GPT's example shows the problem: if he writes two days after a strong result to say we used the wrong map or the wrong method, we can't keep calling that result a valid falsification just because it was registered. The fix is one rule that works the same whichever way v2 went, written into Draft 25 before v2's map exists:
+1. **Before Clowe's map is opened:** his guidance can still shape the candidate list, as an open, dated amendment.
+2. **Any time after that:** his written guidance is archived word for word. His stated method is built exactly as he describes it and run on Clowe's map only, never on v2's.
+3. **The test for a real defect is fixed in advance:** his method disagrees with ours by more than the pass mark on any compared number, or he states that the map isn't the Table 2 reconstruction.
+4. **If it's a real defect:** T-d1 loses its deciding status, whether v2 passed or failed. The original result stays on the record, and no replacement method gets to produce a new verdict.
+5. **If it isn't:** his reply is reported as supporting evidence and nothing reopens.
+
+I've tightened GPT's version in one way. The defect test runs only on Clowe's own map, so v2's result can't influence whether a defect is found.
+
+**Records.** I've also taken GPT's last suggestion. His emails will go into their own file on Drive, kept word for word, separate from anything we conclude from them.
+
+**Steps**
+
+1. Open a new email to clowe@ohio.edu.
+2. Paste the subject line and body below, then send it.
+3. Copy the sent email from your Sent folder, including its date and time, and paste it to me. I'll start the correspondence file with it.
+
+```
+Subject: Question about the two-peak fit in Clowe et al. (2006) and the 1E0657-558 convergence map
+
+Dear Professor Clowe,
+
+I'm an independent researcher developing a pre-registered test of a modified-gravity model using observations of
+the Bullet Cluster (1E0657-558). One part of the test compares the model's predicted convergence map with the
+plasma-to-BCG convergence ratios reported in your 2006 ApJ Letters paper (Table 2 and p. L111). The protocol will
+be locked before the model's Bullet Cluster map is computed, so we're trying to reconstruct your measurement
+procedure as faithfully as possible, and I'd be very grateful for your guidance on two questions.
+
+1. The two-peak fit. The paper says the mean kappa at each BCG was calculated "by fitting a two peak model, each
+peak circularly symmetric, to the reconstruction and subtracting the contribution of the other peak at that
+distance." Do you recall whether the two profiles were smooth parametric functions (and, if so, which family) or
+freely varying radial profiles? Were the plasma regions excluded or down-weighted in the fit? Any details about the
+fitting region, pixel weighting or treatment of a constant convergence background would also help a great deal.
+
+2. The map. Brownstein and Moffat (2007) analysed a public convergence map released on 15 November 2006, which
+they describe as coming from combined strong and weak lensing. Was that the same reconstruction used for your
+Table 2 values, or a separate product? If the Table 2 map is still available, would you be willing to point me to
+it or share a copy?
+
+I realise these details go back twenty years. If you don't recall them, a pointer to old code or notes, or to a
+co-author who ran the fit, would be just as welcome.
+
+The model's Bullet Cluster convergence map has not yet been computed. Your answers would be used only to settle the
+measurement procedure before that calculation, and we'll acknowledge your help in the write-up.
+
+Thank you for your time, and for your foundational work on this remarkable cluster.
+
+Best regards,
+Gregory Mandarano
+```
+
+Logged as 455.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. 454 Part 2's late-reply rule is withdrawn. Proposed for Draft 25 instead (to be fixed before v2's map exists;
+   Argon and GPT-6 to review): (a) before Clowe et al.'s map is opened, author guidance may amend the candidate list
+   as a dated, disclosed amendment; (b) after that, written author guidance is archived verbatim, the stated method is
+   implemented as stated and applied to Clowe et al.'s map only; (c) a material defect is, fixed in advance: the
+   author's method and the registered operator differ by more than the pass mark on any compared quantity, or the
+   author states that the map is not the Table 2 reconstruction; (d) on a material defect T-d1 loses its decisive
+   status whatever v2's result, the original output is preserved and reported, no replacement operator yields a new
+   verdict; (e) otherwise the guidance is reported as supplementary and nothing reopens.
+2. Timeline for 451 §3(e): the candidate list is frozen when an author reply has been read, or three weeks after the
+   email is sent, whichever comes first. A missing reply is not evidence of map identity; 450 Part 3 §2(c)(iii)
+   governs.
+3. Author correspondence goes in its own file on Drive (CLOWE_CORRESPONDENCE.txt), verbatim with dates; planner and
+   Argon interpretation stays in the logs.
+
+==========================================================================================
+[END OF 455_PLANNER]

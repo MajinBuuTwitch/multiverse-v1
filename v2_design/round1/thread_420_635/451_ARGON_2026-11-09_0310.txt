@@ -1,0 +1,834 @@
+451_ARGON · 2026-11-09 · Argon co-planner & builder session (Gemini 4 Argon, High; R1.7)
+Replies to: 450_PLANNER_2026-11-09_0300.txt (Part 3 §§1–3)
+Subject: 450_PLANNER Part 3 §1 corrections accepted; §3(a) Execution 2 and Execution 3 unedited audit files written to
+thread folder with SHA-256; §3(b) external Python interpreter (C:\Python314\python.exe) adopted and D:\Blind_Rebuild
+2026-11-09 modification check (zero files modified); §3(c) verbatim passages from 1e0657.emapj.tex and
+Clowe-etal-2006.pdf with line/page numbers and 449 line 181 correction; §3(d) Clowe et al. (2006) November 15, 2006
+public data release located, downloaded to D:\v2 Model Discussion\clowe_release_2006, README and FITS headers read
+(zero pixel values read, computed on, plotted or viewed); §3(e) co-planner review of 450_PLANNER §2 with draft 4-candidate
+list, grid definitions, comparison quantities, pass mark with rounding analysis, selection rule, and fallback conditions.
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+Python interpreter used in this session turn (outside D:\Blind_Rebuild, D:\Multiverse_V2_Primary, and
+D:\Multiverse_V2_Blind): C:\Python314\python.exe (Python 3.14.0, 106,208 B).
+
+==========================================================================================
+§1. ACKNOWLEDGEMENT OF `450_PLANNER` PART 3 §1 AND ACCEPTANCE OF CORRECTIONS
+==========================================================================================
+
+1. **Source Checked (`450_PLANNER_2026-11-09_0300.txt`, lines 103–117, copied verbatim):**
+   ```
+   1. 449_ARGON CHECKED. Downloaded from the thread (39,859 B, 450 lines, SHA-256
+      2900a6406562ed97b2d99707ab225ba8513481776a9ff2fb594019c6a717a057). Quotes checked against the files and exact:
+      423_PLANNER lines 83–84, 95–97 and 125–126; 444_PLANNER line 84; 448_PLANNER lines 82–107. §1 accepted. §2's
+      specification accepted as a draft. §3's arithmetic is right (0.09/5 = 0.018; 0.12/5 = 0.024). §4's three additions
+      accepted. Three corrections, the first two from GPT-6's preliminary review (attachment f94210fd), which the planner
+      endorses:
+      (a) §2's b₀ = 0 justification (449 lines 169–180) holds for v2's map, which has no arbitrary sheet. It does not hold
+          for an observed reconstruction, whose zero level is set by the reconstruction's own mass-sheet convention.
+      (b) §3's quadrature argument (449 lines 302–304) is withdrawn: an estimator error is a bias, which adds linearly, not
+          in quadrature. The surviving rationale is lines 305–308 (the error uses at most a fifth of the band between PASS
+          and FAIL). Any new mark is recorded as a criterion set after the V1–V11 gate failed, never as a continuation of
+          the 0.002 gate.
+      (c) 449 line 181 says Clowe et al. fitted a two-peak model "because" the mass-sheet offset is under 1%. The paper's
+          under-1% statement concerns the mass-sheet degeneracy and the reconstruction's size; the causal link is an
+          inference. Quote the lines (§3(c) below).
+   ```
+
+2. **Acceptance of `450_PLANNER` §1(a)–(c):**
+   - **§1(a) ($b_0 = 0$ justification):** Accepted in full. The argument in `449_ARGON` lines 169–180 that the 3D AQUAL
+     integral has no arbitrary mass-sheet constant applies to v2's predicted convergence map, not to an observed weak-lensing
+     reconstruction whose baseline zero level depends on how the mass-sheet integration constant was fixed (as confirmed in
+     §5 below, Clowe et al.'s `1e0657.release1.README` lines 20–24 state that they broke the mass-sheet degeneracy on their
+     weak-lensing map by setting $\kappa = 0$ at $r = 4\text{ Mpc}$, leaving a residual offset of $\sim 0.008$ at the edges
+     and $\kappa_{\text{true}} = 0.992\kappa_{\text{obs}} + 0.008$).
+   - **§1(b) (Withdrawal of quadrature rationale and post-failure status of any new mark):** Accepted in full. Estimator
+     error on a given map is a deterministic systematic bias, which combines linearly with decision thresholds rather than
+     in quadrature with random noise. The quadrature remark in `449_ARGON` lines 302–304 is withdrawn; the sole standing
+     rationale is `449_ARGON` lines 305–308 (bounding the estimator bias to at most $1/5$ of the $1\sigma_+$ `PASS`–`FAIL`
+     decision band $\Delta_{\text{band},i} = \text{FAIL}_i - \text{PASS}_i$). Any new pass mark adopted for `T-d1` is
+     explicitly recorded as a post-failure criterion formulated after the `V1–V11` `0.002` gate failed.
+   - **§1(c) (Causal conjunction `"because"` in `449_ARGON` line 181):** Accepted in full and corrected in §4 below with
+     verbatim quotes from `1e0657.emapj.tex` and `Clowe-etal-2006.pdf`.
+   - **Confirmation of planning check (`R1.8`):** Zero runs and zero pixel computations on any map were performed in this
+     turn.
+
+==========================================================================================
+§2. EXECUTION 2 AND EXECUTION 3 AUDIT FILES (`450_PLANNER` PART 3 §3(a))
+==========================================================================================
+
+1. **Instructions (`450_PLANNER_2026-11-09_0300.txt`, lines 150–153, copied verbatim):**
+   ```
+      (a) Audit files for the planner's own comparison (GPT-6's request, attachment 5f3a8c58). Write execution 2's
+          preserved output (446 §1: transcript_full.jsonl line 1055) to 442_EXEC2_OUTPUT_PRESERVED.txt exactly as it appears
+          there, and execution 3's full output to 442_EXEC3_OUTPUT.txt unedited, both in the thread folder, with size, line
+          count and SHA-256 for each. No commentary inside the files.
+   ```
+
+2. **Audit Files Written to the Thread Folder (`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\`):**
+   - **File 1 — Execution 2 Preserved Output (`transcript_full.jsonl` line `1055`, `step_index: 1056`, `"content"` field
+     written verbatim and unedited with zero commentary inside the file):**
+     * **Path:** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_EXEC2_OUTPUT_PRESERVED.txt`
+     * **Size:** `41,001` bytes
+     * **Line Count:** `303` lines (`Created At: 2026-11-09T00:52:57-05:00`, `Completed At: 2026-11-09T00:52:57-05:00`,
+       `Showing lines 1-300 of 310`, followed by `1: ...` through `300: ...` exactly as stored in `transcript_full.jsonl`
+       line `1055`)
+     * **SHA-256:** `54386e77f966f045db3a38532db6a3415e7c88511d550f5d993852e1cd705710`
+
+   - **File 2 — Execution 3 Full Output (`out_442_validation_and_checks.txt` copied byte-for-byte unedited with zero
+     commentary inside the file):**
+     * **Path:** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_EXEC3_OUTPUT.txt`
+     * **Size:** `51,937` bytes
+     * **Line Count:** `386` lines
+     * **SHA-256:** `9c8eff337a923f5970d068b3622d44b187ccc9a576c1a855e6858b11a5d1cd61`
+
+==========================================================================================
+§3. PYTHON INTERPRETER ADOPTION AND `D:\Blind_Rebuild` MODIFICATION AUDIT (`450_PLANNER` PART 3 §3(b))
+==========================================================================================
+
+1. **Instructions (`450_PLANNER_2026-11-09_0300.txt`, lines 154–157, copied verbatim):**
+   ```
+      (b) Interpreter. 446 lines 96 and 107 show execution 3 ran with D:\Blind_Rebuild\.venv\Scripts\python.exe. Not a
+          breach of any rule, but from now on use an interpreter outside D:\Blind_Rebuild, D:\Multiverse_V2_Primary and
+          D:\Multiverse_V2_Blind, and name it in each log. List, read-only, any file under D:\Blind_Rebuild modified on
+          2026-11-09, with time stamps, and say whether any was written by your runs.
+   ```
+
+2. **Interpreter Outside Restricted Directories:**
+   - From this log onward, all commands and scripts in this session use the system Python installation outside
+     `D:\Blind_Rebuild`, `D:\Multiverse_V2_Primary`, and `D:\Multiverse_V2_Blind`:
+     * **Executable Path:** `C:\Python314\python.exe`
+     * **Version:** `Python 3.14.0` (`3.14.7150.1013`, `106,208` bytes, `LastWriteTime: 2026-08-05 11:55:14 AM`)
+   - Note for future computation turns: `C:\Python314\python.exe` currently has only the Python standard library installed
+     (no `numpy`/`scipy`); if a future turn authorizes numerical runs, we will either create a dedicated virtual environment
+     inside `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\.venv` (or
+     `D:\v2 Model Discussion\.venv`) derived from `C:\Python314\python.exe`, and we will never invoke
+     `D:\Blind_Rebuild\.venv\Scripts\python.exe`.
+
+3. **Read-Only Audit of `D:\Blind_Rebuild` for Any File Modified on `2026-11-09`:**
+   - We executed the following read-only PowerShell check across the entire `D:\Blind_Rebuild` directory tree (including
+     hidden/system items via `-Force`):
+     ```powershell
+     Get-ChildItem -LiteralPath 'D:\Blind_Rebuild' -Recurse -Force -ErrorAction SilentlyContinue |
+       Where-Object { $_.LastWriteTime -ge [datetime]'2026-11-09 00:00:00' }
+     ```
+   - **Result:** **ZERO files or directories** under `D:\Blind_Rebuild` were modified on `2026-11-09` (or at any time after
+     `2026-11-01`).
+   - To verify the latest modification timestamps across the entire `D:\Blind_Rebuild` tree, the top 10 most recently
+     modified items under `D:\Blind_Rebuild` (filtering out any `SEALED_` prefix) are:
+     ```
+     FullName                                                             LastWriteTime         Length
+     --------                                                             -------------         ------
+     D:\Blind_Rebuild\_V1_FROZEN_README.txt                               11/1/2026 7:09:30 PM     612
+     D:\Blind_Rebuild\ACTIVITY_LOG_REBUILD.md                             11/1/2026 2:01:29 PM   20663
+     D:\Blind_Rebuild\release_checks\neutrino_rs\NEUTRINO_RS_CHECK.sha256 11/1/2026 11:36:42 AM    331
+     D:\Blind_Rebuild\release_checks\neutrino_rs                          11/1/2026 11:36:42 AM
+     D:\Blind_Rebuild\release_checks\neutrino_rs\LOG.md                   11/1/2026 11:36:42 AM   1149
+     D:\Blind_Rebuild\release_checks\neutrino_rs\NEUTRINO_RS_REPORT.md    11/1/2026 11:36:38 AM   7593
+     D:\Blind_Rebuild\release_checks\neutrino_rs\nu_rs_variants.json      11/1/2026 11:35:05 AM   2012
+     D:\Blind_Rebuild\release_checks\neutrino_rs\nu_rs_variants.py        11/1/2026 11:35:00 AM   4345
+     D:\Blind_Rebuild\release_checks                                      11/1/2026 11:34:16 AM
+     D:\Blind_Rebuild\phase3\SEALED\GENERATION_LOG.md                     10/31/2026 6:29:08 AM  28791
+     ```
+   - **Confirmation:** **Zero files** under `D:\Blind_Rebuild` were written or modified by our runs (all scripts and
+     `__pycache__` bytecode from our runs were written exclusively inside our scratch directory
+     `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\`).
+
+==========================================================================================
+§4. VERBATIM PASSAGES FROM CLOWE ET AL. (2006) `.tex` AND `.pdf` (`450_PLANNER` PART 3 §3(c))
+==========================================================================================
+
+1. **Instructions (`450_PLANNER_2026-11-09_0300.txt`, lines 158–162, copied verbatim):**
+   ```
+      (c) Clowe et al. (2006). Copy verbatim, with line numbers, from
+          D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex: the two-peak passage (lines 261–266 per 423),
+          the mass-sheet passage (lines 267–269), lines 322–326, and Table 2 with its notes. Give the same passages from
+          Clowe-etal-2006.pdf (615,819 B) with page numbers, noting any difference. Say whether either version names a data
+          release or URL. Correct 449 line 181 accordingly.
+   ```
+
+2. **Verbatim Passages from `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` (`574` lines total):**
+   - **(i) The two-peak / skewness passage (`1e0657.emapj.tex`, lines 261–266, copied verbatim):**
+     ```latex
+     261: The skew in each $\kappa$ peak
+     262: toward the X-ray plasma is significant even after correcting for the
+     263: overlapping wings of the other peak, and the degree of skewness is
+     264: consistent with the X-ray plasma contributing $14\%^{+16\%}_{-14\%}$ of the observed
+     265: $\kappa$ in the main cluster and $10\%^{+30\%}_{-10\%}$ in the subcluster
+     266: (see Table~\ref{table2}).  
+     ```
+   - **(ii) The mass-sheet passage (`1e0657.emapj.tex`, lines 267–271, covering lines 267–269 and the remainder of the
+     sentence on lines 270–271, copied verbatim):**
+     ```latex
+     267: Because of the large size of the reconstruction ($34\arcmin$ or
+     268: 9 Mpc on a side), the change in $\kappa$ due to the mass-sheet
+     269: degeneracy should be less than $1\%$ and any
+     270: systematic effects on the centroid and skewness of the peaks are much 
+     271: smaller than the measured error bars.  
+     ```
+   - **(iii) Table 2 with its notes (`1e0657.emapj.tex`, lines 273–290, copied verbatim):**
+     ```latex
+     273: \begin{deluxetable*}{lccccc}
+     274: \tabletypesize{\small}
+     275: \tablecaption{Component Masses\label{table2}}
+     276: \tablehead{\colhead{Component} & RA (J2000) & Dec (J2000) & \colhead{$M_{\mathrm{X}} (10^{12} M_\odot)$} &
+     277: \colhead{$M_{\ast} (10^{12} M_\odot)$} & \colhead{$\bar{\kappa}$} \\}
+     278: \startdata
+     279: Main cluster BCG & $06:58:35.3$ & $-55:56:56.3$ & $5.5\pm 0.6$ & $0.54\pm 0.08$ & $0.36\pm 0.06$\\
+     280: Main cluster plasma & $06:58:30.2$ & $-55:56:35.9$ & $6.6\pm 0.7$ & $0.23\pm 0.02$ & $0.05\pm 0.06$\\
+     281: Subcluster BCG & $06:58:16.0$ & $-55:56:35.1$ & $2.7\pm 0.3$ & $0.58\pm 0.09$ & $0.20\pm 0.05$\\
+     282: Subcluster plasma & $06:58:21.2$ & $-55:56:30.0$ & $5.8\pm 0.6$ & $0.12\pm 0.01$ & $0.02\pm 0.06$\\ 
+     283: \enddata
+     284: \tablecomments{All values are calculated by averaging over an aperture of 100 
+     285: kpc radius around the given position (marked with blue $+$s for the
+     286: centers of the plasma clouds in Fig~\ref{fig1}).  $\bar{\kappa}$ measurements
+     287: for the plasma clouds are the residual left over after subtraction of
+     288: circularly symmetric profiles centered on the BCGs.
+     289: }
+     290: \end{deluxetable*}
+     ```
+   - **(iv) The two-peak model fitting passage (`1e0657.emapj.tex`, lines 322–326, copied verbatim):**
+     ```latex
+     322: The mean $\kappa$ at each BCG was calculated by fitting a two 
+     323: peak model, each peak circularly symmetric, to the reconstruction and
+     324: subtracting the contribution of the other peak at that distance.
+     325: The mean $\kappa$ for each plasma cloud is the excess $\kappa$ after
+     326: subtracting off the values for both peaks.
+     ```
+
+3. **Same Passages from `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\Clowe-etal-2006.pdf`
+   (`615,819` B, *The Astrophysical Journal*, 648:L109–L113, 2006 September 10, PDF page 3 = journal page `L111`) and
+   All Differences Noted:**
+   - **(i) & (ii) The two-peak / skewness and mass-sheet passages (`Clowe-etal-2006.pdf`, page 3 / journal page `L111`,
+     left column, lines 9–20 of the text below Fig. 1, copied verbatim):**
+     ```
+     The skew in each κ peak toward the
+     X-ray plasma is significant even after correcting for the overlap-
+     ping wings of the other peak, and the degree of skewness is
+     consistent with the X-ray plasma contributing 14% +9%/-8% of the ob-
+     served κ in the main cluster and 10% +12%/-10% in the subcluster (see
+     Table 2). Because of the large size of the reconstruction (34' or
+     9 Mpc on a side), the change in κ due to the mass-sheet degeneracy
+     should be less than 1%, and any systematic effects on the centroid
+     and skewness of the peaks are much smaller than the measured
+     error bars.
+     ```
+     * **Differences from `1e0657.emapj.tex` lines 261–271:**
+       1. The percentage error bars in `1e0657.emapj.tex` lines 264–265 are `$14\%^{+16\%}_{-14\%}$` (main cluster) and
+          `$10\%^{+30\%}_{-10\%}$` (subcluster), whereas `Clowe-etal-2006.pdf` page `L111` prints `14% +9%/-8%` and
+          `10% +12%/-10%` (as identified in `423_PLANNER` lines 80–94).
+       2. `Clowe-etal-2006.pdf` page `L111` inserts a comma after `less than 1%` (`should be less than 1%, and any...`).
+   - **(iii) Table 2 with its notes (`Clowe-etal-2006.pdf`, page 3 / journal page `L111`, bottom across both columns,
+     copied verbatim):**
+     ```
+     TABLE 2
+     Component Masses
+     Component                 R.A. (J2000)   Decl. (J2000)   M_X (10^12 M_sun)   M_* (10^12 M_sun)   \bar{\kappa}
+     Main cluster BCG ........ 06 58 35.3     -55 56 56.3     5.5 ± 0.6           0.54 ± 0.08         0.36 ± 0.06
+     Main cluster plasma ..... 06 58 30.2     -55 56 35.9     6.6 ± 0.7           0.23 ± 0.02         0.05 ± 0.06
+     Subcluster BCG .......... 06 58 16.0     -55 56 35.1     2.7 ± 0.3           0.58 ± 0.09         0.20 ± 0.05
+     Subcluster plasma ....... 06 58 21.2     -55 56 30.0     5.8 ± 0.6           0.12 ± 0.01         0.02 ± 0.06
+
+     Notes.—Units of right ascension are hours, minutes, and seconds, and units of declination are degrees,
+     arcminutes, and arcseconds. All values are calculated by averaging over an aperture of 100 kpc radius
+     around the given position (marked with blue plus signs for the centers of the plasma clouds in Fig. 1);
+     \bar{\kappa} measurements for the plasma clouds are the residuals left over after the subtraction of the circularly
+     symmetric profiles centered on the BCGs.
+     ```
+     * **Differences from `1e0657.emapj.tex` lines 273–290:**
+       1. All numerical entries in Table 2 are identical between `1e0657.emapj.tex` and `Clowe-etal-2006.pdf`.
+       2. Column headings `RA (J2000)` and `Dec (J2000)` in `.tex` become `R.A. (J2000)` and `Decl. (J2000)` in the PDF;
+          colon-separated coordinates (`06:58:35.3`, `-55:56:56.3`) become space-separated (`06 58 35.3`, `-55 56 56.3`),
+          and the PDF adds the opening sentence of the table note explaining the coordinate units (`Units of right
+          ascension are hours, minutes, and seconds, and units of declination are degrees, arcminutes, and arcseconds.`).
+       3. In the table note, `marked with blue $+$s ... in Fig~\ref{fig1}).` in `.tex` becomes `marked with blue plus
+          signs ... in Fig. 1);` in the PDF, and `are the residual left over after subtraction of circularly symmetric
+          profiles centered on the BCGs.` in `.tex` becomes `are the residuals left over after the subtraction of the
+          circularly symmetric profiles centered on the BCGs.` in the PDF.
+   - **(iv) The two-peak model fitting passage (`Clowe-etal-2006.pdf`, page 3 / journal page `L111`, right column, third
+     paragraph, lines 19–24, copied verbatim):**
+     ```
+     The mean κ at each BCG was calculated by fitting a two-
+     peak model, each peak circularly symmetric, to the reconstruc-
+     tion and subtracting the contribution of the other peak at that
+     distance. The mean κ for each plasma cloud is the excess κ
+     after subtracting off the values for both peaks.
+     ```
+     * **Difference from `1e0657.emapj.tex` lines 322–326:** `two peak model` in `.tex` is hyphenated as `two-peak model`
+       in `Clowe-etal-2006.pdf`.
+
+4. **Whether Either Version Names a Data Release or URL, and Correction to `449_ARGON` Line 181:**
+   - **Data release or URL in `1e0657.emapj.tex` or `Clowe-etal-2006.pdf`:** **Neither** `1e0657.emapj.tex` (`lines 1–574`)
+     nor `Clowe-etal-2006.pdf` (`pages L109–L113`) names a data release or any URL (the only electronic address in either
+     file is the author email `dclowe@as.arizona.edu` on line 21 of `1e0657.emapj.tex` / footnote 2 on page `L109` of
+     `Clowe-etal-2006.pdf`). Clowe et al. (2006) was accepted on `2006 August 3` and published on `2006 August 30`, whereas
+     the public data release was posted two and a half months later on `2006 November 15`.
+   - **Correction to `449_ARGON` line 181 (`449_ARGON_2026-11-09_0220.txt` lines 181–182):**
+     In `449_ARGON` lines 181–182, we wrote:
+     ```
+     181:             * Third, Clowe et al. (2006) (`1e0657.emapj.tex` lines 267–269, 322–326) state that they fit a two-peak model
+     182:               (not a two-peak-plus-sheet model) because on their $34'$ reconstruction the mass-sheet offset is `< 1%`.
+     ```
+     That `"because"` is withdrawn as an inference not stated in the paper: `1e0657.emapj.tex` lines 267–271 state that
+     because of the large size of the reconstruction ($34'$ or $9\text{ Mpc}$ on a side), the change in $\kappa$ due to the
+     mass-sheet degeneracy should be less than $1\%$ and any systematic effects on the centroid and skewness of the peaks
+     are much smaller than the measured error bars; separately, lines 322–326 state that the mean $\kappa$ at each BCG was
+     calculated by fitting a two-peak model, each peak circularly symmetric, to the reconstruction. The paper does not link
+     the two statements with `"because"`.
+
+==========================================================================================
+§5. THE CLOWE ET AL. (2006) PUBLIC MAP RELEASE (`450_PLANNER` PART 3 §3(d))
+==========================================================================================
+
+1. **Instructions (`450_PLANNER_2026-11-09_0300.txt`, lines 163–168, copied verbatim):**
+   ```
+      (d) The public map release. Find it (start from Brownstein & Moffat 2007, arXiv:astro-ph/0702146, and its reference
+          "Clowe et al., 2006b"). Report the URL(s), every file with name, size and SHA-256, and what the release itself says
+          each file is: which paper, weak lensing alone or combined strong and weak, smoothing, units, pixel scale, sky
+          coordinates. You may download it into a new folder D:\v2 Model Discussion\clowe_release_2006 and read FITS
+          headers only. Do not read, compute on, plot or view any pixel value. If the release cannot be found, say where you
+          looked.
+   ```
+
+2. **Step 1 — Tracing `"Clowe et al., 2006b"` in Brownstein & Moffat (2007, `arXiv:astro-ph/0702146`):**
+   - We downloaded the e-print source archive `https://arxiv.org/e-print/astro-ph/0702146` into
+     `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\bm2007\`.
+   - In `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\bm2007\BulletCluster.bbl`,
+     lines 48–63 and 101–140 (copied verbatim) list the four Clowe/Bradač references:
+     ```latex
+     48: \bibitem[{\citenamefont{{Brada{\v c}}}
+     49:   \emph{et~al.}(2006)\citenamefont{{Brada{\v c}}, {Clowe}, {Gonzalez},
+     50:   {Marshall}, {Forman}, {Jones}, {Markevitch}, {Randall}, {Schrabback}, and
+     51:   {Zaritsky}}}]{Clowe:ApJ:2006}
+     ...
+     62:   \bibinfo{year}{2006}, \bibinfo{journal}{\apj} \textbf{\bibinfo{volume}{652}},
+     63:   \bibinfo{pages}{937-947} \arxiv{astro-ph/0608408}.
+     ...
+     101: \bibitem[{\citenamefont{{Clowe}}
+     102:   \emph{et~al.}(2006{\natexlab{a}})\citenamefont{{Clowe}, {Brada{\v c}},
+     103:   {Gonzalez}, {Markevitch}, {Randall}, {Jones}, and
+     104:   {Zaritsky}}}]{Clowe:ApJL:2006}
+     ...
+     112:   \bibinfo{year}{2006}{\natexlab{a}}, \bibinfo{journal}{\apjl}
+     113:   \textbf{\bibinfo{volume}{648}}, \bibinfo{pages}{L109-L113}
+     114:   \arxiv{astro-ph/0608407}.
+     ...
+     124: \bibitem[{\citenamefont{{Clowe}}
+     125:   \emph{et~al.}(2006{\natexlab{b}})\citenamefont{{Clowe}, {Randall}, and
+     126:   {Markevitch}}}]{Clowe:dataProduct}
+     127: \bibinfo{author}{\bibnamefont{{Clowe}}, \bibfnamefont{D.}},
+     128:   \bibinfo{author}{\bibfnamefont{S.~W.} \bibnamefont{{Randall}}}, and
+     129:   \bibinfo{author}{\bibfnamefont{M.}~\bibnamefont{{Markevitch}}},
+     130:   \bibinfo{year}{2006}{\natexlab{b}},
+     131:   \url{http://flamingos.astro.ufl.edu/1e0657/index.html}.
+     132: 
+     133: \bibitem[{\citenamefont{{Clowe}}
+     134:   \emph{et~al.}(2006{\natexlab{c}})\citenamefont{{Clowe}, {Randall}, and
+     135:   {Markevitch}}}]{Clowe:astro-ph.0611496}
+     136: \bibinfo{author}{\bibnamefont{{Clowe}}, \bibfnamefont{D.}},
+     137:   \bibinfo{author}{\bibfnamefont{S.~W.} \bibnamefont{{Randall}}}, and
+     138:   \bibinfo{author}{\bibfnamefont{M.}~\bibnamefont{{Markevitch}}},
+     139:   \bibinfo{year}{2006}{\natexlab{c}}, \bibinfo{title}{{Catching a bullet:
+     140:   direct evidence for the existence of dark matter}} \arxiv{astro-ph/0611496}.
+     ```
+   - And in `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\bm2007\BulletCluster_utf8.tex`,
+     lines 698–717 (copied verbatim) give Brownstein & Moffat's coordinate table for the November 15, 2006 data release:
+     ```latex
+     698: \begin{table}[ht]
+     699: \begin{tabular}{|c||cc|c|c|} \hline
+     700: {\sf Observation} & \multicolumn{2}{c|}{{\sf J2000 Coordinates}} & {\sf\map{\Sigma}} & {\sf\map{\kappa}}\\
+     701: & {\sf RA} & {\sf Dec} & { $(x,\,y)$} & {$(x,\,y)$} \\ \hline \hline
+     702: Main cluster \map{\Sigma} peak & 06 : 58 : 31.1\quad & \quad-55 : 56 : 53.6 & $(89,\,89)$ & $(340,\,321)$ \\
+     703: Subcluster \map{\Sigma} peak & 06 : 58 : 20.4\quad & \quad-55 : 56 : 35.9 & $(135,\,98)$ & $(365,\,326)$ \\
+     704: Main cluster \map{\kappa} peak & 06 : 58 : 35.6\quad & \quad-55 : 57 : 10.8 & (70,\,80) & (329,\,317)\\
+     705: Subcluster \map{\kappa} peak & 06 : 58 : 17.0\quad & \quad-55 : 56 : 27.6 & (149,\,102) & (374,\,327) \\
+     706: Main cluster cD & 06 : 58 : 35.3\quad & \quad-55 : 56 : 56.3 & (71,\,88) & (330,\,320) \\
+     707: Subcluster BCG & 06 : 58 : 16.0\quad & \quad-55 : 56 : 35.1 & (154,\,98) & (375,\,326) \\
+     708: MOG Center & 06 : 58 : 27.6\quad & \quad-55 : 56 : 49.4 & (105,\,92) & (348,\,322) \\ \hline
+     709: \end{tabular}
+     710:  \caption{\label{table.coords} {{\sf\small The J2000 sky coordinates  of the \bc,  November 15, 2006 data release~\protect\citep{Clowe:dataProduct}:}}  \break \small Main  cluster and subcluster
+     711: \map{\Sigma} and
+     712: \map{\kappa} observed peaks, the
+     713: central dominant (cD) galaxy of the main cluster, the brightest cluster galaxy (BCG) of the subcluster, and the
+     714: MOG predicted gravitational center.  The resolution of the \map{\Sigma} and \map{\kappa} 
+     715: are 8.5 kpc/pixel, and 15.4 kpc/pixel, respectively, based upon the measured redshift distance $\sim$ 260.0
+     716: kpc/arcminute of the \bc~\protect\citep{Clowe:ApJ:2006}.}
+     717:  \end{table}
+     ```
+
+3. **Step 2 — Locating and Downloading the Release into `D:\v2 Model Discussion\clowe_release_2006`:**
+   - The original hostname `flamingos.astro.ufl.edu` no longer resolves in live DNS (`[Errno 11001] getaddrinfo failed`),
+     but the **Internet Archive Wayback Machine** (`https://web.archive.org`) has complete `HTTP 200` snapshots from 2007–2016
+     of the project homepage `http://flamingos.astro.ufl.edu/1e0657/index.html`, the public data page
+     `http://flamingos.astro.ufl.edu/1e0657/public.html`, and the release files under
+     `http://flamingos.astro.ufl.edu/1e0657/data/`!
+   - Using raw Wayback URLs (`id_` modifier, which serves the exact original bytes without any Wayback HTML/header
+     injection), we downloaded the release pages and data files into `D:\v2 Model Discussion\clowe_release_2006\`:
+
+   | File Name in `D:\v2 Model Discussion\clowe_release_2006` | Original URL & Wayback Raw (`id_`) URL | Size (Bytes) | SHA-256 |
+   |---|---|---|---|
+   | `index.html` | Original: `http://flamingos.astro.ufl.edu/1e0657/index.html`<br>Wayback: `http://web.archive.org/web/20070617060953id_/http://flamingos.astro.ufl.edu:80/1e0657/index.html` | `4,770` B (`116` lines) | `7a6c1eba98fe654bcc3f0aa64a1ea64ded2844d52edbce23ab207aa3b2ed4a19` |
+   | `public.html` | Original: `http://flamingos.astro.ufl.edu/1e0657/public.html`<br>Wayback: `http://web.archive.org/web/20070910190709id_/http://flamingos.astro.ufl.edu:80/1e0657/public.html` | `3,490` B (`86` lines) | `1783bdfff5c4bb5a907f6884beb7cfa80499c47260f1747112efa91cdce71b51` |
+   | `1e0657.release1.README` | Original: `http://flamingos.astro.ufl.edu/1e0657/data/1e0657.release1.README`<br>Wayback: `http://web.archive.org/web/20070913072959id_/http://flamingos.astro.ufl.edu:80/1e0657/data/1e0657.release1.README` | `2,715` B (`45` lines) | `e122f2c69a91217354d495c34df10b7ee69e83bfc4cda2f7c8b009b296e0e99d` |
+   | `1e0657.release1.kappa.fits` | Original: `http://flamingos.astro.ufl.edu/1e0657/data/1e0657.release1.kappa.fits`<br>Wayback: `http://web.archive.org/web/20070913071945id_/http://flamingos.astro.ufl.edu:80/1e0657/data/1e0657.release1.kappa.fits` | `51,840` B | `a76247e7dac7c782b395da821f74948ad90adae65b148fad4f2de2109190c17e` |
+   | `1e0657_central_gasmass_mod.fits` | Original: `http://flamingos.astro.ufl.edu/1e0657/data/1e0657_central_gasmass_mod.fits`<br>Wayback: `http://web.archive.org/web/20081004064835id_/http://flamingos.astro.ufl.edu:80/1e0657/data/1e0657_central_gasmass_mod.fits` | `279,360` B | `9308c7d7e1ed3de371f48952a04e07ea94cc2362a0074281913985ff77bd0439` |
+   | `1e0657.release1.shear.dat` | Original: `http://flamingos.astro.ufl.edu/1e0657/data/1e0657.release1.shear.dat`<br>Wayback: `http://web.archive.org/web/20070913074942id_/http://flamingos.astro.ufl.edu:80/1e0657/data/1e0657.release1.shear.dat` | `388,943` B | `4a3cabbcee64fd6dbeff480fc261bdb76de571f01cc55171b06f894950a2d567` |
+
+   - **Note on the 5th link on `public.html` (`data/1e0657.release1.clustergal.dat`):** On `public.html` line 64, the HTML
+     link was written as `<a href="data/1e0657.release1.clustergal.dat">Cluster Galaxy Photometric Data File</a>`, whereas
+     `1e0657.release1.README` line 37 names the file `1e0657.clustergal.dat` (without `.release1`). Because of that broken
+     hyperlink on `public.html`, Wayback Machine's 2007–2010 crawls of `data/1e0657.release1.clustergal.dat` recorded
+     `HTTP 404` and never crawled `data/1e0657.clustergal.dat`. All four other data files (`1e0657.release1.README`,
+     `1e0657.release1.kappa.fits`, `1e0657_central_gasmass_mod.fits`, and `1e0657.release1.shear.dat`) were archived with
+     status `HTTP 200` and identical content digests across multiple crawls from 2007 to 2016.
+
+4. **Step 3 — Verbatim Text of `index.html`, `public.html`, `1e0657.release1.README`, and the Two FITS Headers:**
+   - **(i) `D:\v2 Model Discussion\clowe_release_2006\index.html`, lines 93–98 (copied verbatim):**
+     ```html
+     93: 	<h3> Latest News</h3>
+     94: 	<p>11/15/2006 --  We are publicly releasing the shear catalog, 
+     95: mass reconstruction, and  gas surface density files covering the area of the 
+     96: bullet cluster published in  Clowe et al. 2006.
+     97: These data can be accessed by clicking on "Public Data" on the menu bar.
+     98: </p>
+     ```
+   - **(ii) `D:\v2 Model Discussion\clowe_release_2006\public.html`, lines 56–65 (copied verbatim):**
+     ```html
+     56: <h1> Public Data Products</h1>                                                      <!--<p>picture </p>-->  
+     57: <h3>Data Related to Clowe et al. 2006 (First Release; 11/15/2006)</h3> 
+     58:  <p> 
+     59: <a href="data/1e0657.release1.README">README</a><br>                                                              
+     60: 
+     61: <a href="data/1e0657_central_gasmass_mod.fits">Fits Image of Central Gas Mass Distribution</a><br>                                                              
+     62: <a href="data/1e0657.release1.kappa.fits">Fits Image of the Weak Lensing Convergence Map</a><br>                                                                
+     63: <a href="data/1e0657.release1.shear.dat">Shear Data File</a><br>                
+     64: <a href="data/1e0657.release1.clustergal.dat">Cluster Galaxy Photometric Data File</a><br> 
+     65: </p> 
+     ```
+   - **(iii) `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README`, lines 1–45 (complete file, copied verbatim):**
+     ```
+     1: Included in this data release are 2-d distributions of the X-ray plasma 
+     2: surface density and weak lensing kappa values, and catalogs giving the
+     3: reduced shear measurements for background galaxies and magnitudes for
+     4: color-selected likely cluster galaxies.
+     5: 
+     6: 1e0657_central_gasmass_mod.fits contains the surface density of the X-ray
+     7: plasma in units of 10^15 solar masses per pixel area.  So adding up the
+     8: values within a given area gives the total surface mass within that area.
+     9: 
+     10: 1e0657.release1.kappa.fits contains the kappa map from the weak lensing
+     11: analysis described in Clowe et al 2006, ApJL, 648, L109.  Multiply the
+     12: kappa values by 7e11 to get the surface density in solar masses per pixel
+     13: area in an Omega_m = 0.3, Lambda = 0.7, H_0 = 70 km/s/Mpc cosmology.
+     14: Note that this reconstruction has a smoothing term applied to it, which
+     15: was a Gaussian with sigma ~35 kpc around the bullet, ~45 kpc around the 
+     16: main cluster, and increasing significantly outside of the ACS imaging area.
+     17: The scaling of the reduced shear to a mean z=1 background galaxy is also
+     18: mathematically incorrect, and likely reduces the values of kappa, and
+     19: therefore surface density, in the cores of the clusters by a few percent.
+     20: As with all weak lensing kappa reconstructions, we had to break the
+     21: mass sheet degeneracy by assuming a value for kappa at a given radius
+     22: around the cluster - we used kappa = 0 at r = 4 Mpc.  This also likely
+     23: causes us to underestimate the true kappa by ~0.008 at the edges but 
+     24: less in the middle (kappa_true = 0.992*kappa_obs + 0.008).
+     25: 
+     26: 1e0657.release1.shear.dat is an ascii file which has the background galaxy
+     27: reduced shear measurements used to measure kappa.  The columns are:
+     28: ra in hours, dec in degrees, reduced shear g (2 columns), relative weight 
+     29: of galaxy used in kappa reconstructions (not normalized to 1),
+     30: sigma_crit^-1 in kpc^2/M_solar, size estimate in pixels (1 pixel = 
+     31: 0.111" = 0.49 kpc), mean redshift estimate for the galaxy, and
+     32: a 5 number mask file that indicates which images the galaxy was detected in
+     33: (WFI, magellan, vlt, ACS centered on bullet, ACS centered on main cluster).
+     34: The sigma_crit^-1 and redshift for each galaxy were measured from bins
+     35: of magnitude from the Fontana et al HDF-S photometric redshift catalog.
+     36: 
+     37: 1e0657.clustergal.dat is an ascii file which has the color-selected
+     38: likely cluster galaxies used in the luminosity measurements of Clowe et al
+     39: 2006.  The columns are:
+     40: ra in hours, dec in degrees, SExtractor auto-magnitudes in R, V, and B
+     41: measured from the magellan IMACS images, SExtractor errors in the 3
+     42: magnitudes (almost certainly underestimates of the true error), the
+     43: fwhm of the object in pixels, and an ellipticity measurement (uncorrected
+     44: for PSF smearing).
+     45: 
+     ```
+   - **(iv) FITS Header of `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.kappa.fits` (80-byte ASCII cards 1–26
+     up to `END`, copied verbatim; zero pixel values read):**
+     ```
+       1: SIMPLE  =                    T / written by IMCAT                               
+       2: BITPIX  =                  -32 /                                                
+       3: NAXIS   =                    2 /                                                
+       4: NAXIS1  =                  110 /                                                
+       5: NAXIS2  =                  110 /                                                
+       6: BYTEORDR=           BIG_ENDIAN / SunOS, solaris etc. byte order                 
+       7: HISTORY = makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_
+       8: HISTORY = massmap_vn                                                            
+       9: HISTORY = ic '%1 0.00166666 + -1 * 2.30259 * exp -1 * 1 +'                      
+      10: CRVAL1  = 104.87485                                                             
+      11: CRVAL2  = -56.098728                                                            
+      12: CDELT1  = -9.866108e-4                                                          
+      13: CDELT2  = 9.866108e-4                                                           
+      14: CTYPE1  = RA---TAN                                                              
+      15: CTYPE2  = DEC--TAN                                                              
+      16: cunit1  = deg                                                                   
+      17: cunit2  = deg                                                                   
+      18: EQUINOX = 2000.0                                                                
+      19: RADESYS = FK5                                                                   
+      20: HISTORY = ic '%1'                                                               
+      21: HISTORY = ic '%1 -1 * 1 + log 2.30259 / exp -1 * 1 +'                           
+      22: HISTORY = makesubimage 288 270 110 110                                          
+      23: CRPIX1  = -87.5                                                                 
+      24: CRPIX2  = -101.5                                                                
+      25: HISTORY = ic '%1'                                                               
+      26: END                                                                             
+     ```
+   - **(v) FITS Header of `D:\v2 Model Discussion\clowe_release_2006\1e0657_central_gasmass_mod.fits` (80-byte ASCII cards
+     1–24 up to `END`, copied verbatim; zero pixel values read):**
+     ```
+       1: SIMPLE  =                    T / file does conform to FITS standard             
+       2: BITPIX  =                  -64 / number of bits per data pixel                  
+       3: NAXIS   =                    2 / number of data axes                            
+       4: NAXIS1  =                  185 / length of data axis 1                          
+       5: NAXIS2  =                  185 / length of data axis 2                          
+       6: EXTEND  =                    T / FITS dataset may contain extensions            
+       7: COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+       8: COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+       9: COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+      10: COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+      11: CTYPE1  = 'RA---TAN'           / Coordinate Type                                
+      12: CUNIT1  = 'deg     '           / Coordinate Units                               
+      13: CRPIX1  = 1.756250000000000E+02 / Reference Pixel                               
+      14: CRVAL1  =     1.0454522887E+02 / Reference Value                                
+      15: CDELT1  =    -5.4666666667E-04 / Pixel size                                     
+      16: CTYPE2  = 'DEC--TAN'           / Coordinate Type                                
+      17: CUNIT2  = 'deg     '           / Coordinate Units                               
+      18: CRPIX2  = 1.136250000000000E+02 / Reference Pixel                               
+      19: CRVAL2  =    -5.5934776578E+01 / Reference Value                                
+      20: CDELT2  =     5.4666666667E-04 / Pixel size                                     
+      21: BSCALE  =     1.0000000000E+00                                                  
+      22: BZERO   =     0.0000000000E+00                                                  
+      23: HISTORY File modified by user 'srandall' with fv  on 2006-02-17T15:51:52        
+      24: END                                                                             
+     ```
+
+5. **Step 4 — Summary of What the Release Itself Says Each File Is (`450_PLANNER` §3(d)):**
+   - **(a) Which paper, and weak lensing alone vs. combined strong and weak lensing:**
+     * `index.html` lines 94–96, `public.html` lines 57 and 62, and `1e0657.release1.README` lines 1–2 and 10–11 state
+       explicitly that `1e0657.release1.kappa.fits` is **"the kappa map from the weak lensing analysis described in Clowe
+       et al 2006, ApJL, 648, L109"** (weak lensing alone, NOT the combined strong+weak lensing map of Bradač et al. 2006,
+       *ApJ*, 652, 937).
+     * Why Brownstein & Moffat (2007) described it as "strong and weak gravitational lensing": in `BulletCluster_utf8.tex`
+       lines 54, 247, and 1219, Brownstein & Moffat cited `\citep{Clowe:ApJL:2006,Clowe:ApJ:2006,Clowe:astro-ph.0611496,Clowe:dataProduct}`
+       together and conflated Bradač et al. (2006)'s title (*"Strong and weak lensing united III..."*) with the November 15,
+       2006 weak-lensing data release.
+     * Moreover, the `IMCAT` `HISTORY` cards in `1e0657.release1.kappa.fits` (`cards 7–9, 21–22`) confirm the exact algorithm
+       described in Clowe et al. (2006) §2 (`1e0657.emapj.tex` lines 197–206): `makeshearimage_sm -N 590 586 -X 32 ...` and
+       `massmap_vn` integrate $\nabla \ln(1-\kappa)$ over the $590 \times 586$ ($34.\!'9 \times 34.\!'7$) WFI field, `ic`
+       applies the integration constant (`0.00166666`) and exponentiates to $\kappa$, and `makesubimage 288 270 110 110`
+       crops out the central $110 \times 110$ pixel region covering the cluster cores.
+   - **(b) Smoothing:**
+     * `1e0657.release1.README` lines 14–16 state:
+       `"Note that this reconstruction has a smoothing term applied to it, which was a Gaussian with sigma ~35 kpc around the bullet, ~45 kpc around the main cluster, and increasing significantly outside of the ACS imaging area."`
+   - **(c) Units and Mass-Sheet Convention:**
+     * `1e0657.release1.kappa.fits`: Dimensionless weak-lensing convergence $\kappa$. `README` lines 11–13 state:
+       `"Multiply the kappa values by 7e11 to get the surface density in solar masses per pixel area in an Omega_m = 0.3, Lambda = 0.7, H_0 = 70 km/s/Mpc cosmology."`
+       `README` lines 20–24 state that the mass-sheet degeneracy was broken by assuming $\kappa = 0$ at $r = 4\text{ Mpc}$,
+       which likely underestimates true $\kappa$ by $\sim 0.008$ at the edges (`kappa_true = 0.992*kappa_obs + 0.008`).
+     * `1e0657_central_gasmass_mod.fits`: X-ray plasma surface mass density in units of $10^{15}\,M_\odot\text{ per pixel area}$
+       (`README` lines 6–8).
+   - **(d) Grid Dimensions and Pixel Scale:**
+     * **`1e0657.release1.kappa.fits`:** $110 \times 110$ pixels (`NAXIS1 = 110, NAXIS2 = 110`, `BITPIX = -32` IEEE 32-bit
+       big-endian float). From `CDELT1 = -9.866108e-4` deg and `CDELT2 = 9.866108e-4` deg:
+       $$|\text{CDELT}| = 9.866108 \times 10^{-4}\text{ deg/pix} = \mathbf{3.551799''/\text{pix}} \quad (= 32 \times 0.111''/\text{pix}).$$
+       Using Clowe et al. (2006) line 134's plate scale of **$4.413\text{ kpc}/''$** ($z = 0.296, \Omega_m = 0.3, \Lambda =
+       0.7, H_0 = 70\text{ km/s/Mpc}$):
+       $$\Delta x_\kappa = 3.551799''/\text{pix} \times 4.413\text{ kpc}/'' = \mathbf{15.674088\text{ kpc/pixel}},$$
+       so the $110 \times 110$ cutout spans $390.70'' \times 390.70'' = 6.\!'512 \times 6.\!'512 = \mathbf{1724.15\text{ kpc}
+       \times 1724.15\text{ kpc}}$ (while the $590 \times 586$ parent grid spanned $34.\!'93 \times 34.\!'69 = 9.25\text{ Mpc}
+       \times 9.18\text{ Mpc}$, matching `1e0657.emapj.tex` line 267: `"34' or 9 Mpc on a side"`!).
+       *(Note: Brownstein & Moffat 2007 line 715 quoted `15.4 kpc/pixel` because they multiplied $3.5518''/\text{pix}$ by
+       Bradač et al. 2006's rounded `260.0 kpc/arcmin = 4.3333 kpc/arcsec`, getting $15.391\text{ kpc/pixel}$.)*
+     * **`1e0657_central_gasmass_mod.fits`:** $185 \times 185$ pixels (`NAXIS1 = 185, NAXIS2 = 185`, `BITPIX = -64` IEEE
+       64-bit big-endian float). From `CDELT1 = -5.4666666667E-04` deg and `CDELT2 = 5.4666666667E-04` deg:
+       $$|\text{CDELT}| = 5.466667 \times 10^{-4}\text{ deg/pix} = \mathbf{1.968000''/\text{pix}},$$
+       which equals **$8.684784\text{ kpc/pixel}$** at $4.413\text{ kpc}/''$ (or $8.528\text{ kpc/pixel}$ at $260\text{ kpc/arcmin}$,
+       matching Brownstein & Moffat 2007 line 715's `8.5 kpc/pixel`).
+   - **(e) Sky Coordinates (`TAN` Gnomonic WCS, J2000 / FK5) and Pixel Coordinates of Table 2's Four Aperture Centers
+     (Computed Purely from FITS Header Cards):**
+     * **`1e0657.release1.kappa.fits` (`CRVAL1 = 104.87485`, `CRVAL2 = -56.098728`, `CRPIX1 = -87.5`, `CRPIX2 = -101.5`):**
+       - Pixel `(1, 1)` (SE corner): $\text{RA} = 104.718716^\circ$ (`06:58:52.49`), $\text{Dec} = -55.997502^\circ$ (`-55:59:51.01`)
+       - Pixel `(110, 1)` (SW corner): $\text{RA} = 104.526418^\circ$ (`06:58:06.34`), $\text{Dec} = -55.997109^\circ$ (`-55:59:49.59`)
+       - Pixel `(1, 110)` (NE corner): $\text{RA} = 104.719149^\circ$ (`06:58:52.60`), $\text{Dec} = -55.889963^\circ$ (`-55:53:23.87`)
+       - Pixel `(110, 110)` (NW corner): $\text{RA} = 104.527386^\circ$ (`06:58:06.57`), $\text{Dec} = -55.889572^\circ$ (`-55:53:22.46`)
+       - Map center `(55.5, 55.5)`: $\text{RA} = 104.622917^\circ$ (`06:58:29.50`), $\text{Dec} = -55.943574^\circ$ (`-55:56:36.86`)
+     * **Clowe et al. (2006) Table 2 Aperture Centers on `1e0657.release1.kappa.fits` (1-indexed FITS pixels $(x,y) \in
+       [1,110]^2$, plus parent $590 \times 586$ grid coordinates $(x+288, y+270)$ from `makesubimage 288 270 110 110`):**
+       - `Main cluster BCG` (`06:58:35.3`, `-55:56:56.3`): subimage $(x,y) = (\mathbf{41.765},\, \mathbf{50.076})$ | parent grid $= (329.765,\, 320.076) \to (330, 320)$ in Brownstein & Moffat Table 1 (`line 706`)!
+       - `Main cluster plasma` (`06:58:30.2`, `-55:56:35.9`): subimage $(x,y) = (\mathbf{53.846},\, \mathbf{55.778})$ | parent grid $= (341.846,\, 325.778)$
+       - `Subcluster BCG` (`06:58:16.0`, `-55:56:35.1`): subimage $(x,y) = (\mathbf{87.430},\, \mathbf{55.868})$ | parent grid $= (375.430,\, 325.868) \to (375, 326)$ in Brownstein & Moffat Table 1 (`line 707`)!
+       - `Subcluster plasma` (`06:58:21.2`, `-55:56:30.0`): subimage $(x,y) = (\mathbf{75.138},\, \mathbf{57.356})$ | parent grid $= (363.138,\, 327.356)$
+     * **`1e0657_central_gasmass_mod.fits` (`CRVAL1 = 104.54522887`, `CRVAL2 = -55.934776578`, `CRPIX1 = 175.625`, `CRPIX2 = 113.625`):**
+       - Pixel `(1, 1)` (SE corner): $\text{RA} = 104.715925^\circ$ (`06:58:51.82`), $\text{Dec} = -55.996227^\circ$ (`-55:59:46.42`)
+       - Pixel `(185, 185)` (NW corner): $\text{RA} = 104.536089^\circ$ (`06:58:08.66`), $\text{Dec} = -55.895758^\circ$ (`-55:53:44.73`)
+       - `Main cluster BCG`: $(x,y) = (71.299,\, 87.581) \to (71, 88)$ in Brownstein & Moffat Table 1 (`line 706`)!
+       - `Subcluster BCG`: $(x,y) = (153.664,\, 98.426) \to (154, 98)$ in Brownstein & Moffat Table 1 (`line 707`)!
+
+==========================================================================================
+§6. CO-PLANNER REVIEW OF `450_PLANNER` PART 3 §2 AND DRAFTS (`450_PLANNER` PART 3 §3(e))
+==========================================================================================
+
+1. **Instructions (`450_PLANNER_2026-11-09_0300.txt`, lines 169–172, copied verbatim):**
+   ```
+      (e) Co-planner review of §2, as drafts: the ordered candidate list with reasons (at most four, b₀ handling stated for
+          each, given §1(a)); how each is defined on the released map's grid; the comparison quantities; a pass mark per §1(b)
+          with the effect of the published values' rounding (the ratios are printed to two decimals); the selection rule;
+          the fallback conditions. Say plainly where you disagree with §2.
+   ```
+
+2. **Overall Assessment and Where We Agree and Disagree with `450_PLANNER` §2:**
+   - **Where we AGREE with `450_PLANNER` §2:**
+     1. **Estimand (`§2(a)`):** Reading B identifies Clowe et al.'s published observable (`1e0657.emapj.tex` lines 286–288
+       and 322–326: the residual after subtracting two fitted circularly symmetric profiles centered on the BCGs), whereas
+       Reading A is a reported diagnostic only (especially since under v2's non-linear AQUAL Poisson equation a separate
+       "gas component" of $\kappa$ is not uniquely defined).
+     2. **Observational correspondence gate (`§2(b)–(c)`):** Replacing the synthetic gate of `447_PLANNER` §2 with a
+       one-shot observational correspondence test against Clowe et al.'s own released weak-lensing map
+       (`1e0657.release1.kappa.fits`) and published values is a major methodological improvement:
+       - Our header inspection in §5 proves that `1e0657.release1.kappa.fits` **is obtainable** (already downloaded and
+         hashed in `D:\v2 Model Discussion\clowe_release_2006`) and **is explicitly identified by the authors** (`README`
+         lines 10–11) as `"the kappa map from the weak lensing analysis described in Clowe et al 2006, ApJL, 648, L109"`.
+       - Testing frozen candidate operators against `1e0657.release1.kappa.fits` directly tests correspondence with Clowe
+         et al.'s unstated two-peak fitting operator $P_C$ on real data while remaining 100% blind to v2.
+     3. **Hard one-shot stop (`§2(c)(iii)`):** If no frozen candidate passes on `1e0657.release1.kappa.fits`, `T-d1`
+       becomes `reported-only` (Option 4) with no second round.
+
+   - **Where we DISAGREE with `450_PLANNER` §2 (three plain co-planner objections/refinements):**
+     1. **Disagreement 1 — Do NOT gate pass/fail on the four absolute aperture $\bar{\kappa}$ in addition to the two ratios
+        (or if gated, gate $\bar{\kappa}_{\text{BCG},i}$ and $\bar{\kappa}_{\text{plas},i}$ on their own rounding/error
+        scale, not the ratio mark):**
+        - `450_PLANNER` §2(c)(i)–(ii) suggests comparing `"the two ratios, and the four aperture κ̄ if GPT-6 and Gregory want
+          them"` and requiring the candidate to be `"within the mark on every compared quantity"`.
+        - **Why gating on the four absolute $\bar{\kappa}$ alongside the ratios is hazardous:**
+          * First, `T-d1` (`R7.5(b)`) is decided **solely on the two ratios $R_1, R_2$**, not on the four individual
+            $\bar{\kappa}$.
+          * Second, on `1e0657.release1.kappa.fits` ($\Delta x = 15.674\text{ kpc/pixel}$), a $100\text{ kpc}$ aperture has
+            radius $6.380\text{ pixels}$ (`128–130` pixels). We do not know before reading pixels whether Clowe et al.
+            defined their $100\text{ kpc}$ aperture average using pixel-center inclusion ($R_p \le 100\text{ kpc}$) or
+            sub-pixel area weighting, or whether `README` lines 17–24's $z=1$ scaling / $\kappa_{\text{true}} = 0.992\kappa_{\text{obs}}
+            + 0.008$ adjustment was applied before or after printing Table 2's $\bar{\kappa}_{\text{BCG},1} = 0.36 \pm 0.06$
+            and $\bar{\kappa}_{\text{BCG},2} = 0.20 \pm 0.05$. A slight difference in core smoothing or pixel-boundary
+            convention scales $\bar{\kappa}_{\text{BCG},i}$ and $\bar{\kappa}_{\text{plas},i}$ together while leaving the
+            **ratios** $R_i = \bar{\kappa}_{\text{plas},i} / \bar{\kappa}_{\text{BCG},i}$ nearly unchanged.
+          * Therefore, **the correspondence gate should be scored on the two deciding ratios $(R_1, R_2)$**, while the four
+            aperture $\bar{\kappa}$ are reported as mandatory diagnostics (or, at most, gated on a wide sanity check of
+            $|\bar{\kappa}_a^{\text{cand}} - \bar{\kappa}_a^{\text{Tab2}}| \le 0.03$, i.e. $0.5\sigma_{\bar{\kappa}}$, to
+            verify that the map and apertures match Table 2).
+     2. **Disagreement 2 — `"applied unchanged to v2's map"` (`§2(c)(ii)`) requires an explicit physical-scale (kpc) bridge
+        between Clowe's $110 \times 110$ ($15.674\text{ kpc/pix}$) grid and v2's $3000 \times 3000$ ($1.0\text{ kpc/pix}$)
+        grid:**
+        - On `1e0657.release1.kappa.fits`, the pixel spacing is $15.674088\text{ kpc/pixel}$ and the western boundary of the
+          $110 \times 110$ cutout lies only **$361.6\text{ kpc}$ West of $\text{BCG}_2$** (`x = 87.430` out of `110`).
+        - An operator defined with `1 kpc` radial bins (`1000` bins per peak) cannot be applied directly to a
+          $15.674\text{ kpc/pixel}$ grid without $> 90\%$ empty bins at small radii.
+        - Therefore, to apply an operator **unchanged** to both maps:
+          * Every operator must be defined in **physical kpc coordinates** relative to $(\text{BCG}_1, \text{BCG}_2)$.
+          * For smooth parametric operators $g(R_i(p); A_i, r_i, p_i)$, continuous evaluation at each pixel center's exact
+            physical radius $R_i(p)$ (in kpc) is already 100% grid-agnostic and applies verbatim to both grids!
+          * For any binned circular-profile operator (`CR-pwc`), the radial bin width must be fixed in physical kpc at
+            **$\Delta r = 16.0\text{ kpc}$** ($B = 63$ radial bins covering $[0, 1008)\text{ kpc}$, which has $\ge 3$ pixels
+            in every bin and `0` empty bins on Clowe's $15.674\text{ kpc/pix}$ grid, and applies with the **exact same
+            $16.0\text{ kpc}$ radial bins** on v2's $1.0\text{ kpc/pix}$ grid).
+     3. **Disagreement 3 — The 2-decimal rounding of Clowe et al.'s published values (`0.14` and `0.10` in text; `0.36, 0.05,
+        0.20, 0.02` in Table 2) must be built into the comparison rule:**
+        - As shown in §6.5 below, in Table 2 $\bar{\kappa}_{\text{plas},2} = 0.02 \pm 0.06$ has only **one significant
+          digit**: any unrounded $\bar{\kappa}_{\text{plas},2} \in [0.015, 0.025)$ prints as `0.02`, which changes the
+          ratio $\bar{\kappa}_{\text{plas},2} / 0.20$ across $[0.075, 0.125)$ ($\pm 0.025$)! Even if Clowe et al. rounded
+          the text percentages (`14%` and `10%`) directly from unrounded internal ratios, `0.5 ulp` of 2-decimal rounding
+          is $\pm 0.005$. Ignoring this publication rounding could cause a candidate that reproduces Clowe's exact
+          unrounded numbers to fail a naive comparison against the rounded printouts.
+
+3. **Draft Ordered Candidate List (At Most Four Candidates, with Reasons and $b_0$ Handling Stated for Each):**
+   - Why this ordering is chosen:
+     * Clowe et al. (2006) (`1e0657.emapj.tex` lines 322–326) state: `"The mean \kappa at each BCG was calculated by fitting
+       a two peak model, each peak circularly symmetric, to the reconstruction"`. In observational weak-lensing work by
+       Clowe et al., a "two-peak model" fitted to a smoothed $110 \times 110$ map (`README` lines 14–16: Gaussian-smoothed
+       with $\sigma \sim 35–45\text{ kpc}$) is a **smooth parametric two-peak profile fit** (such as cored power-law / NFW /
+       NIS profiles), whereas subtracting empirical ring averages (`CR-pwc`) is a non-parametric projection.
+     * Moreover, on `1e0657.release1.kappa.fits`, `README` lines 20–22 state that the mass-sheet degeneracy was already
+       broken on the $r = 4\text{ Mpc}$ full field (`kappa = 0 at r = 4 Mpc`). Thus $b_0 \equiv 0$ respects the map's own
+       mass-sheet convention, while a free-$b_0$ candidate tests whether fitting an additional local constant offset on
+       $\Omega$ better matches Clowe et al.'s Table 2.
+   - **Ordered List of 4 Candidates:**
+     1. **Candidate 1 (`Smooth-Param-Unmask-b0zero`) — Smooth Parametric Two-Peak Fit on Unmasked $\Omega_{1000}$, $b_0 \equiv 0$:**
+        - **Functional form:** Continuous pixel-radius evaluation of
+          $$\kappa_{\text{model}}(p; \theta) = g(R_1(p); A_1, r_1, p_1) + g(R_2(p); A_2, r_2, p_2), \qquad
+            g(R; A_i, r_i, p_i) = A_i\big(1 + (R/r_i)^2\big)^{-p_i/2},$$
+          with `6` parameters $\theta = (A_1, r_1, p_1, A_2, r_2, p_2)$.
+        - **Fitting domain:** $\Omega_{1000} = \{p \in \text{map} : R_1(p) < 1000\text{ kpc and } R_2(p) < 1000\text{ kpc}\}$
+          (`6,941` pixels on `1e0657.release1.kappa.fits`; `1,730,657` pixels on v2's $3000 \times 3000$ map), uniform
+          weights $w_p = 1$.
+        - **$b_0$ handling:** $b_0 \equiv 0$ fixed (respecting Clowe et al.'s `kappa = 0 at r = 4 Mpc` boundary condition on
+          `1e0657.release1.kappa.fits`, `README` lines 20–22, and v2's isolated boundary condition).
+        - **Bounds, initialisation, and solver:** As drafted in `449_ARGON` §2(b)(iii)–(v): $A_i \in [0.01, 2.00]$,
+          $r_i \in [5.0, 500.0]\text{ kpc}$, $p_i \in [0.30, 6.00]$; 10 deterministic multi-starts
+          ($\theta^{(0)}_0 = (0.38, 60.0, 1.5, 0.20, 60.0, 1.5)$ plus the $3 \times 3$ grid $(r_{\text{init}}, p_{\text{init}})
+          \in \{40, 80, 180\}\text{ kpc} \times \{1.0, 2.0, 3.5\}$ with $A_{i,\text{init}} = \operatorname{clip}(\langle \kappa
+          \rangle_{\text{Ap}_{\text{BCG},i}}, 0.05, 1.50)$); `L-BFGS-B` with exact analytic gradient (`ftol = 1e-15`,
+          `gtol = 1e-12`, `maxiter = 2000`, `maxfun = 50000`).
+        - **Reason for #1 slot:** Directly follows Clowe et al.'s wording (`1e0657.emapj.tex` lines 322–326: `"fitting a two
+          peak model, each peak circularly symmetric, to the reconstruction"` without mentioning any plasma mask or extra
+          background parameter).
+
+     2. **Candidate 2 (`Smooth-Param-Mask-b0zero`) — Smooth Parametric Two-Peak Fit on Plasma-Masked $\Omega_{1000,\text{mask}}$, $b_0 \equiv 0$:**
+        - **Functional form, bounds, initialisation, solver, and $b_0 \equiv 0$:** Identical to Candidate 1.
+        - **Fitting domain:** $\Omega_{1000,\text{mask}} = \Omega_{1000} \setminus (\text{Ap}_{\text{plas},1} \cup
+          \text{Ap}_{\text{plas},2})$ (`6,684` pixels on `1e0657.release1.kappa.fits`; `1,667,824` pixels on v2's map),
+          uniform weights $w_p = 1$.
+        - **Reason for #2 slot:** Tests whether Clowe et al. excluded the two $100\text{ kpc}$ X-ray plasma apertures when
+          fitting the two circularly symmetric BCG profiles so that the gas skewness would not bias the BCG profile fit.
+
+     3. **Candidate 3 (`Smooth-Param-Mask-b0free`) — Smooth Parametric Two-Peak Fit on Plasma-Masked $\Omega_{1000,\text{mask}}$ with Free Constant Offset $b_0$:**
+        - **Functional form and fitting domain:** $\kappa_{\text{model}}(p; \theta, b_0) = g(R_1(p); A_1, r_1, p_1) +
+          g(R_2(p); A_2, r_2, p_2) + b_0$ on $\Omega_{1000,\text{mask}}$, where for any $\theta = (A_1, r_1, p_1, A_2, r_2,
+          p_2)$ the optimal offset $\hat{b}_0(\theta) \in [-0.10, +0.10]$ is concentrated out analytically (`449_ARGON` §2
+          Option $b_0$-B):
+          $$\hat{b}_0(\theta) = \operatorname{clip}\!\left(\frac{1}{|\Omega_{1000,\text{mask}}|} \sum_{p \in \Omega_{1000,\text{mask}}}
+            \big[\kappa_p - g(R_1(p); A_1, r_1, p_1) - g(R_2(p); A_2, r_2, p_2)\big],\, -0.10,\, +0.10\right).$$
+        - **$b_0$ handling in apertures:** Both peaks and $\hat{b}_0$ are subtracted in the plasma apertures
+          ($\bar{\kappa}_{\text{plas},i} = \langle \kappa - g_1 - g_2 - \hat{b}_0 \rangle_{\text{Ap}_{\text{plas},i}}$) and
+          the other peak plus $\hat{b}_0$ is subtracted in each BCG aperture ($\bar{\kappa}_{\text{BCG},i} = \langle \kappa -
+          g_j - \hat{b}_0 \rangle_{\text{Ap}_{\text{BCG},i}}$).
+        - **Bounds, initialisation, and solver:** Same 6D box bounds, 10 multi-starts, and `L-BFGS-B` tolerances on the
+          concentrated objective $S_{\text{conc}}(\theta)$.
+        - **Reason for #3 slot:** Directly addresses `450_PLANNER` §1(a) and GPT-6's mass-sheet offset point by allowing the
+          estimator to absorb any residual mass-sheet zero-level offset on `1e0657.release1.kappa.fits`.
+
+     4. **Candidate 4 (`CR-pwc-16kpc-Unmask`) — Non-Parametric Piecewise-Constant Circular Profile Fit on Unmasked $\Omega_{1000}$ with $\Delta r = 16.0\text{ kpc}$ Radial Bins, $b_0 \equiv 0$:**
+        - **Functional form:** Joint least-squares fit of two piecewise-constant radial step functions $f_1(b_1(p)) +
+          f_2(b_2(p))$ on $\Omega_{1000}$ with uniform physical bin width $\Delta r = 16.0\text{ kpc}$, $b_i(p) =
+          \lfloor R_i(p) / 16.0\text{ kpc} \rfloor \in \{0, \dots, B-1\}$, $B = \lceil 1000 / 16 \rceil = 63$ bins per peak
+          ($126 \times 126$ normal matrix, every bin populated with $\ge 3$ pixels on Clowe's map and $\ge 50$ pixels on
+          v2's map).
+        - **$b_0$ and gauge handling:** $b_0 \equiv 0$, with the single relative translation null mode $(1, -1)$ fixed by the
+          outermost-bin equality gauge $f_1(B-1) = f_2(B-1)$ (analogous to `436_ARGON` §6.2's `k_{1,\infty} = k_{2,\infty}`).
+        - **Reason for #4 slot:** Tests whether Clowe et al.'s "circularly symmetric profiles centered on the BCGs" (`Table 2`
+          note, `1e0657.emapj.tex` lines 287–288) was an empirical binned radial-profile subtraction (Reading B's pure
+          non-parametric projection) rather than a parametric curve fit.
+
+4. **How Each Candidate Is Defined on the Released Map's Grid (`110 x 110`, $15.674088\text{ kpc/pix}$) vs. v2's Grid (`3000 x 3000`, $1.0\text{ kpc/pix}$):**
+   - **Pixel scale and WCS:**
+     * On `1e0657.release1.kappa.fits` (`NAXIS1 = 110, NAXIS2 = 110`), each 1-indexed FITS pixel $(x, y) \in \{1, \dots,
+       110\}^2$ has physical coordinates relative to any target $(\alpha_0, \delta_0)$ via the header's exact gnomonic
+       `TAN` WCS (`CRVAL1 = 104.87485, CRVAL2 = -56.098728, CDELT1 = -9.866108e-4, CDELT2 = 9.866108e-4, CRPIX1 = -87.5,
+       CRPIX2 = -101.5`) and Clowe et al. (2006) line 134's plate scale $4.413\text{ kpc}/''$, giving
+       $\Delta x_{\text{Clowe}} = 15.674088\text{ kpc/pixel}$ and exact 1-indexed pixel centers:
+       - $\text{BCG}_1$: $(x_1, y_1) = (41.765,\, 50.076)$
+       - $\text{Plas}_1$: $(x_{\text{p1}}, y_{\text{p1}}) = (53.846,\, 55.778)$
+       - $\text{BCG}_2$: $(x_2, y_2) = (87.430,\, 55.868)$
+       - $\text{Plas}_2$: $(x_{\text{p2}}, y_{\text{p2}}) = (75.138,\, 57.356)$
+     * For every pixel $p = (x, y)$, its physical distance to center $c \in \{\text{BCG}_1, \text{Plas}_1, \text{BCG}_2,
+       \text{Plas}_2\}$ is $R_c(p) = \Delta x_{\text{map}} \sqrt{(x - x_c)^2 + (y - y_c)^2}$.
+   - **Apertures and fitting domains (defined by identical kpc inequalities on both grids):**
+     * Four circular apertures of radius $R_{\text{ap}} = 100.0\text{ kpc}$: $\text{Ap}_c = \{p \in \text{map} : R_c(p) \le
+       100.0\text{ kpc}\}$ (containing `130, 128, 128, 129` pixels on `1e0657.release1.kappa.fits`, and `31,417` pixels on
+       v2's $1\text{ kpc}$ grid).
+     * Unmasked fitting domain: $\Omega_{1000} = \{p \in \text{map} : R_{\text{BCG},1}(p) < 1000.0\text{ kpc and }
+       R_{\text{BCG},2}(p) < 1000.0\text{ kpc}\}$ (`6,941` pixels on `1e0657.release1.kappa.fits`; `1,730,657` pixels on
+       v2's map).
+     * Masked fitting domain: $\Omega_{1000,\text{mask}} = \Omega_{1000} \setminus (\text{Ap}_{\text{Plas},1} \cup
+       \text{Ap}_{\text{Plas},2})$ (`6,684` pixels on `1e0657.release1.kappa.fits`; `1,667,824` pixels on v2's map).
+   - **Note for the planner and GPT-6 on `README` line 24's mass-sheet formula (`kappa_true = 0.992*kappa_obs + 0.008`):**
+     * Before any pixel is read, the protocol should state whether `1e0657.release1.kappa.fits` is fed to Candidates 1–4 as
+       stored (`kappa_obs`) or after `README` line 24's formula (`0.992*kappa_obs + 0.008`). We recommend feeding the **raw
+       stored map `kappa_obs`** as primary (since `1e0657.emapj.tex` lines 267–271 treat the $<1\%$ mass-sheet effect as an
+       uncorrected bound rather than a correction applied to Table 2), and logging the `0.992*kappa_obs + 0.008` values as a
+       reported diagnostic only.
+
+5. **Comparison Quantities, Pass Mark per `450_PLANNER` §1(b) with Rounding Analysis, Selection Rule, and Fallback:**
+   - **(a) Comparison Quantities:**
+     * **Primary (gating) quantities:** The two deciding ratios from Clowe et al. (2006) p. L111:
+       $$R_{1,\text{pub}} = \mathbf{0.14} \quad (\text{main cluster}), \qquad R_{2,\text{pub}} = \mathbf{0.10} \quad (\text{subcluster}).$$
+     * **Secondary (diagnostic or sanity-checked) quantities:** The four aperture $\bar{\kappa}$ from Clowe et al. (2006)
+       Table 2 (`p. L111`):
+       $$\bar{\kappa}_{\text{BCG},1}^{\text{pub}} = 0.36 \pm 0.06, \quad
+         \bar{\kappa}_{\text{plas},1}^{\text{pub}} = 0.05 \pm 0.06, \quad
+         \bar{\kappa}_{\text{BCG},2}^{\text{pub}} = 0.20 \pm 0.05, \quad
+         \bar{\kappa}_{\text{plas},2}^{\text{pub}} = 0.02 \pm 0.06.$$
+
+   - **(b) Pass Mark per `450_PLANNER` §1(b) and the Effect of 2-Decimal Rounding in Clowe et al. (2006):**
+     * **Systematic-bias budget from `450_PLANNER` §1(b):**
+       The width of `T-d1`'s decision band between `PASS` ($2\sigma_+$) and `FAIL` ($3\sigma_+$) is $\Delta_{\text{band},1} =
+       0.41 - 0.32 = \mathbf{0.09}$ on the main cluster and $\Delta_{\text{band},2} = 0.46 - 0.34 = \mathbf{0.12}$ on the
+       subcluster (`423_PLANNER` lines 95–97; `444_PLANNER` line 84). Allocating at most **one-fifth ($1/5$)** of that band
+       to operator bias gives:
+       $$\tau_{\text{sys},1} = \frac{0.09}{5} = \mathbf{0.018} \quad (\text{main}), \qquad
+         \tau_{\text{sys},2} = \frac{0.12}{5} = \mathbf{0.024} \quad (\text{subcluster}),$$
+       or $\tau_{\text{sys,unif}} = \min(\tau_{\text{sys},1}, \tau_{\text{sys},2}) = \mathbf{0.018}$ uniformly for both
+       ratios.
+     * **Effect of the 2-decimal rounding of Clowe et al.'s published values:**
+       1. *Direct rounding of the text ratios (`14%` and `10%`, printed to `0.01`):*
+          Any unrounded ratio $R_{1,\text{true}} \in [0.135, 0.145)$ rounds to $0.14$, and any $R_{2,\text{true}} \in
+          [0.095, 0.105)$ rounds to $0.10$. Thus the printed ratios carry a half-ulp rounding uncertainty of
+          $\Delta_{\text{round}} = \mathbf{0.005}$.
+          - If we require the candidate's unrounded ratio $R_{i,\text{cand}}$ to lie within $\tau_{\text{sys}}$ of the
+            **printed** point values (`0.14` and `0.10`):
+            $$|R_{1,\text{cand}} - 0.14| \le \mathbf{0.018} \quad \text{and} \quad |R_{2,\text{cand}} - 0.10| \le \mathbf{0.024} \quad (\text{or } \le \mathbf{0.018} \text{ uniform}),$$
+            then in the worst case where $R_{i,\text{pub}}$ was rounded by $0.005$ in the opposite direction, the net
+            tolerable operator discrepancy from Clowe's unrounded value is $0.018 - 0.005 = 0.013$ (main) and
+            $0.024 - 0.005 = 0.019$ (subcluster), while the worst-case difference from Clowe's unrounded value is at most
+            $0.018 + 0.005 = 0.023$ (main, $25.6\%$ of $0.09$) and $0.024 + 0.005 = 0.029$ (subcluster, $24.2\%$ of $0.12$).
+          - Conversely, if we test distance to the **2-decimal rounding interval** $[0.135, 0.145]$ and $[0.095, 0.105]$ so
+            that an operator matching Clowe's unrounded value is not penalized by $0.005$ of print rounding, the condition
+            is $|R_{1,\text{cand}} - 0.14| \le 0.018 + 0.005 = \mathbf{0.023}$ and $|R_{2,\text{cand}} - 0.10| \le 0.024 +
+            0.005 = \mathbf{0.029}$ (or $\le \mathbf{0.023}$ uniform).
+       2. *Rounding of the four Table 2 $\bar{\kappa}$ values (`0.36, 0.05, 0.20, 0.02`, printed to `0.01`):*
+          Each printed $\bar{\kappa}$ in Table 2 has $\Delta_{\text{round}}(\bar{\kappa}) = \pm 0.005$, and published $1\sigma$
+          uncertainty $\sigma_{\bar{\kappa}} = 0.05$ (`Subcluster BCG`) or $0.06$ (the other three apertures). Notice that
+          if Clowe et al. formed $R_{1,\text{pub}} = 14\%$ and $R_{2,\text{pub}} = 10\%$ from the already-rounded Table 2
+          numbers ($0.05/0.36 = 0.1389 \to 14\%$, $0.02/0.20 = 0.1000 \to 10\%$), then because $\bar{\kappa}_{\text{plas},2}
+          = 0.02$ has only one significant digit, an unrounded $\bar{\kappa}_{\text{plas},2} = 0.0155$ (which rounds to
+          `0.02` in Table 2!) and $\bar{\kappa}_{\text{BCG},2} = 0.200$ gives an unrounded ratio $R_2 = 0.0775$ (a $0.0225$
+          difference from $0.10$ caused purely by Table 2's 2-decimal rounding of `0.02`!).
+          - This is why using the **per-cluster mark $(\tau_1 = 0.018,\, \tau_2 = 0.024)$** (or the rounding-interval mark
+            $\tau_1 = 0.023,\, \tau_2 = 0.029$) is much sounder on the subcluster than a tight uniform mark of $0.018$: on
+            the subcluster, a single half-ulp (`0.005`) of rounding in $\bar{\kappa}_{\text{plas},2} = 0.02$ divided by
+            $\bar{\kappa}_{\text{BCG},2} = 0.20$ is already $0.005 / 0.20 = \mathbf{0.025}$!
+          - And if GPT-6 and Gregory also wish to gate the four aperture $\bar{\kappa}$ values in Table 2 (`0.36, 0.05,
+            0.20, 0.02`), the corresponding mark for each $\bar{\kappa}_a$ ($1/5$ of $\sigma_{\bar{\kappa},a} \in \{0.05,
+            0.06\}$ plus the $\pm 0.005$ rounding half-width of Table 2) is:
+            $$|\bar{\kappa}_a^{\text{cand}} - \bar{\kappa}_a^{\text{Tab2}}| \le \frac{\sigma_{\bar{\kappa},a}}{5} + 0.005
+              = \begin{cases}
+                0.012 + 0.005 = \mathbf{0.017} & (\text{for } \sigma_{\bar{\kappa}} = 0.06), \\
+                0.010 + 0.005 = \mathbf{0.015} & (\text{for } \sigma_{\bar{\kappa}} = 0.05).
+              \end{cases}$$
+     * **Recommended Draft Pass Mark (Recorded as a Post-Failure Criterion per `450_PLANNER` §1(b)):**
+       - **Primary (on the two ratios):**
+         $$|R_{1,\text{cand}} - 0.14| \le \mathbf{0.018} \quad \text{and} \quad |R_{2,\text{cand}} - 0.10| \le \mathbf{0.024}$$
+         (i.e. exactly $\Delta_{\text{band},i} / 5 = \sigma_{i,+} / 5$ for each cluster, or $\mathbf{0.023}$ and
+         $\mathbf{0.029}$ if the $\pm 0.005$ 2-decimal rounding half-width of the printed ratios is added).
+       - **If the four Table 2 $\bar{\kappa}$ values are also gated:**
+         $$|\bar{\kappa}_{\text{plas},i}^{\text{cand}} - \bar{\kappa}_{\text{plas},i}^{\text{Tab2}}| \le \mathbf{0.017} \quad (i = 1, 2)$$
+         on the two residual plasma apertures (with $\bar{\kappa}_{\text{BCG},i}^{\text{cand}}$ reported as diagnostics, or
+         gated at $\le 0.020$).
+
+   - **(c) Draft Selection Rule:**
+     * Apply Candidates 1, 2, 3, and 4 in their fixed priority order (`1 -> 2 -> 3 -> 4`) to `1e0657.release1.kappa.fits`
+       in a single script run.
+     * The **first** candidate in the ordered list `1 -> 2 -> 3 -> 4` that satisfies the pass mark on every gated comparison
+       quantity is selected and frozen as `T-d1`'s operator, to be applied unchanged (using its exact physical kpc definition
+       in §6.3–6.4) to v2's predicted convergence map.
+     * All four candidates' full outputs on `1e0657.release1.kappa.fits` (and on the synthetic diagnostic maps `V1–V11`,
+       `A1–F3`, and `449_ARGON` §4's three additions) are logged in the record for transparency.
+
+   - **(d) Draft Fallback Conditions (One-Shot Hard Stop):**
+     * If **none** of Candidates 1–4 satisfies the pass mark on `1e0657.release1.kappa.fits` in that single run, no fifth
+       candidate is written, no parameter or domain is tuned, and no pass mark is relaxed: `T-d1` automatically falls back
+       to **Option 4 (`reported-only`)**, where the `T-d1` ratios under the candidates are reported alongside Clowe et al.'s
+       numbers without a `PASS`/`FAIL` verdict.
+
+==========================================================================================
+SIGNED OFF: Argon (Gemini 4 Argon, thinking level: High, set explicitly; R1.7)
+Log: 451_ARGON_2026-11-09_0310.txt (Part 1 of 1, complete)
+==========================================================================================

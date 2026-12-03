@@ -1,0 +1,103 @@
+553_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, delivering P003_ASTRA_COLD_READ.txt and asking whether GPT was already asked how to set up an
+isolated system.
+Subject: P003 received and filed; Codex injects a memory summary into new threads (new isolation finding); "Ask
+for approval" raised no prompt; Astra's cold positions on D1 to D7 (dissent on D3); planner's view on D3 moves.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+An attachment, P003_ASTRA_COLD_READ.txt, with: "shouldnt we ask gpt if theres a specific way to set up an isolated
+system. didnt we ask that already? it might have gotten buried in compaction." followed by the P003 thread's closing
+summary (pasted): the result file saved and read back; about 1,612 words before the audit; picks D1 C, D2 C, D3
+"Send it back", D4 "C, with a qualified fallback", D5 C, D6 B, D7 A; an eighth decision proposed; "All local file
+access stayed within D:\Astra_ColdRead\P003. No files were deleted, no earlier chats or memory files were opened,
+and no permission prompts were raised."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+You remembered right. We asked this morning, in Probe A, and it didn't get lost: Astra proposed a real lock (a settings file that denies every folder but one and cuts the network), I checked it against OpenAI's documentation, and I held off because half of it would apply to every Codex session on your PC and the read-blocking part needs a heavy Windows install.
+
+But this result shows a hole that Probe A never looked at, so yes, we should ask again, and more narrowly.
+
+**The new hole: Codex has a memory.** P003 opens by listing what it was handed before it read a word of the packet. Among other things: "An injected memory summary about Gregory's Ludus: Code, Argon, Doctore, and the Weapons Inspector", along with Wicked Worlds history, your delete-guard instructions, and a catalogue of skills and connectors. So a "fresh thread" isn't blank. Codex carries a summary of your other work into it, across projects.
+
+What that means:
+
+1. **For today's cold reads, little harm.** The memory was about who's who and about your game, with nothing about 518's findings or anyone's picks, and Astra says it set it aside. That also explains the mystery context from this morning's read.
+2. **For the fenced paper and the blind rebuild, it matters a lot.** If memory flows into new threads, it may also flow out of them. A fenced paper read in one thread could turn up as a memory in another. Neither Astra's lock nor the approval setting touches that.
+3. **The approval setting, now measured:** zero permission prompts. It limits where Astra can write and does nothing about web search.
+
+So the question to put to GPT is specific: how do we run a Codex thread with no memory going in or out, no skills or connectors, and no reading outside one folder, on this Windows 10 PC, without changing every other Codex session? And if that can't be done locally, does Codex cloud or a separate account do it? I'll write that probe when you say go.
+
+**What Astra voted**
+
+It kept to its folder and to the allowed papers. Its picks match where the three of us ended up on six of the seven:
+
+| Decision | Us, after discussion | Astra, cold |
+|---|---|---|
+| 1. Plasma number | C | C |
+| 2. Tolerance | C, fixed ceiling | C, fixed ceiling |
+| 3. Core mask | A, open the fenced paper | **Send it back** |
+| 4. Dropped family | C | C |
+| 5. Which galaxies | C | C |
+| 6. Catalogue access | B | B |
+| 7. Late reply | A | A |
+
+That's a useful answer to your earlier question about context. A reader with almost none of our history landed in the same place on six, so those aren't an echo.
+
+**The one dissent is worth taking seriously.** On the core mask, Astra says don't open the fenced paper: a published arc size wouldn't by itself prove the method works outside the mask, so the mask should be derived from a stated worst case and then tested, and "no fenced paper is needed". All three of us had named that route as our fallback. Given what we just learned about Codex memory, opening a fenced paper through Codex now costs more than it did an hour ago. My view has moved: derive and test first, and keep the fenced paper in reserve for the case where that fails. It's your fence, so it's your call, and I'd want the Inspector's and Argon's reaction before you make it.
+
+Three smaller things Astra added that I'd keep: if the literature check for decision 4 finds nothing, removing that family is a rule change you make openly, since "can't pick one" isn't the same as "can't be defined"; the late-reply rule should say that already-published numbers like Table 2 don't count as an early peek; and it confirmed my arithmetic, including the correction to the 0.026 figure.
+
+It also proposed an eighth decision, which is the same question the Inspector raised about the open rule. That's what the second read, P004, is for.
+
+Two things are waiting on you: push D for P004, and whether you want the memory probe. Ready for either?
+
+Logged as 553.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. P003 RESULT FILED: P003_ASTRA_COLD_READ.txt on the thread, as received, 19,527 B, SHA-256
+   1ddf3780f27c3e4a1705c5e0d8e761956032e1b5d7079ee6a939177bd6eb05a6. GPT-6 Astra, Extra High, "Ask for approval".
+2. ISOLATION FINDING (P003 lines 5-13): before reading the packet the thread had been given, unasked: "An injected
+   memory summary about Gregory's Ludus: Code, Argon, Doctore, and the Weapons Inspector; independent review,
+   preferred role-play formatting, and a model-setting pause for consequential judgments", Wicked Worlds history,
+   the AGENTS.md DELETEGUARD instructions, a catalogue of skills, plugins and tools (Drive among them), and
+   environment details (working directory D:\Astra_ColdRead, default shell powershell, writable roots "including
+   this workspace and a visualization directory under C:\Users"). The reader states it excluded the memory from its
+   reasoning and retrieved none. Consequences: (a) a new Codex thread is not memory-blank, across projects; this is
+   the likely content of P002's undisclosed context (537 Part 3 §1), though that is an inference; (b)
+   PROBE_A_REPORT_2026-11-12.txt did not report memory, and the lock it proposed does not address it; (c) whether
+   a thread's content is written into memory for later threads is unknown and must be established before any
+   fenced material is read in Codex or the blind rebuild is run there (512 D3; 547 Part 3 §4).
+3. "ASK FOR APPROVAL", MEASURED (P003 lines 140-141): "PERMISSION PROMPTS None." Thirteen cmd.exe commands inside
+   the folder, nine web addresses attempted and one web search, all without a prompt. Writable roots were limited
+   to the workspace. 538's expectation of web prompts is withdrawn (552).
+4. RULE COMPLIANCE (self-reported): local access within P003; web limited to Clowe et al. 2006 (arXiv; journal
+   copies failed) and the Bartelmann and Schneider review; one search whose result snippets it lists as incidental;
+   no Bradac paper, no data release.
+5. ASTRA'S COLD POSITIONS: D1 C; D2 C with the ceiling kept; D3 send it back; D4 C with a fallback; D5 C; D6 B;
+   D7 A. Six agree with the positions after discussion (BALLOT_RECORD_D1_D7_2026-11-12.txt §4). Same family as the
+   Chat Inspector; a stress test, not a fourth independent position.
+   D3 DISSENT (P003 line 35): derive and freeze a mask from a stated two-halo, plasma and source-redshift envelope
+   and validate the estimator outside it; "An arc extent alone would not establish that either. No fenced paper is
+   needed for this recommendation". PLANNER'S POSITION MOVES: derive and test first, the fenced paper held in
+   reserve; reasons: the reader's argument, the fact that all three posts had named this as their fallback, and
+   finding 2 above. Not a ruling; D3 is Gregory's fence; the Chat Inspector's and Argon's views are to be sought.
+   Other additions: D1, keep the registered cross-history gate and "do not subtract an expected offset afterward"
+   (line 31); D4, if no relation is found, removal is an explicit governance amendment, since "not uniquely
+   determined" is not "cannot be defined" (line 37); D6, owner-produced summaries are still data access (line 41);
+   D7, state which already published summaries are exempt from the cutoff (line 43); an eighth decision on
+   operator-to-threshold equivalence (line 60), which is the subject of P004.
+6. ARITHMETIC CONFIRMED BY THE READER (lines 47-53): the smoothing factors 0.894899 and 0.815039; the built-in
+   difference 0.0259 if 0.14 is the unsmoothed ratio and 0.03178 if smoothed; the 79.1 kpc critical radius (79.055
+   with the release's reference, 79.536 with distance-based normalisation).
+7. PENDING: P004 (push D not yet run). No ruling. No action for Argon.
+
+==========================================================================================
+[END OF 553_PLANNER]

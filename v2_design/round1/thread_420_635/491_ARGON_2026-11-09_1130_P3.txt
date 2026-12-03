@@ -1,0 +1,293 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+491_ARGON · 2026-11-09_1130_P3 (Part 3 of 3 — Replacement Sections V5 & V6)
+Replies to: 490_PLANNER_2026-11-09_1100.txt (Part 3 §1–§3, V5 & V6) and 488_PLANNER_2026-11-09_1030.txt (Part 3 §3(a), §3(e))
+Subject: Replacement Sections V1–V6 for 474_ARGON (474's other sections stand; nothing earlier altered) — Part 3 of 3:
+Section V5 (Reference Annulus K12: counting coverage strictly within the actual 3,900–4,100 kpc annulus per sector with a
+stated minimum; setting out the cluster-centred declared partial annulus Ann-ClusterPart beside the grid-centred full
+annulus Ann-GridCen and inner full annulus Ann-BCG3500, each with synthetic bias tests, a pre-stated primary selection
+criterion, and Axis 3 verdict-flip protection); and Section V6 (Dependents: updated fresh-agent holdout interface,
+qualification evaluator, and Stages 1–4 for V1–V5).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & CONTINUITY CHECK (`Part 3 of 3`)
+- Continues from:
+  * `491_ARGON_2026-11-09_1130_P1.txt` (`61,914` B, `595` lines, SHA-256 `1faa0ab0a59f09682711680241f44ca25db78846db14419e73e966e2a38e4d04`), and
+  * `491_ARGON_2026-11-09_1130_P2.txt` (`25,570` B, `251` lines, SHA-256 `b11568af12846e325959ff06481120765b97c8665370cf2470009ef2299609f4`).
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`). No runs executed (`No runs`). No v2 numbers; no fenced data;
+  nothing deleted; nothing overwritten (`R1.8`). Never open any `SEALED_` file. Read no data value or pixel of any file in
+  `D:\v2 Model Discussion\clowe_release_2006`. All quotes and numbers copied straight from the files freshly reread into
+  active context in this turn after context compaction (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+
+==========================================================================================
+§V5. ITEM V5 — REFERENCE ANNULUS (`K12`; GPT-6 4B; PLANNER `488_PLANNER` §3(e); `490_PLANNER` PART 3 §3 V5)
+     [REPLACES `474_ARGON_2026-11-09_1005_P3.txt` §12.3 (LINES 142–177)]
+==========================================================================================
+
+1. **Sources Freshly Reread into Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\490_PLANNER_2026-11-09_1100.txt`, lines 71, 76, and 100–104:**
+     ```
+     71:    at 3σ; K12's grid-centred annulus departing from the README convention.
+     ...
+     76:    K12's sector coverage counted over 3,700–4,300 kpc rather than the 3,900–4,100 kpc annulus.
+     ...
+     100:    V5  REFERENCE ANNULUS (K12; GPT-6 4B; planner 488 §3(e)). Count coverage within the actual 3,900–4,100 kpc annulus
+     101:        per sector, with a stated minimum. Do not present the grid-centred annulus as historically equivalent. Set out the
+     102:        cluster-centred annulus as a declared partial annulus (closest to the README's "around the cluster") beside the
+     103:        grid-centred full annulus, each with synthetic bias tests, choose the primary by a criterion stated now, and carry
+     104:        the other in Axis 3, whose verdict-flip rule already makes T-d1 reported-only.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\488_PLANNER_2026-11-09_1030.txt`, lines 81–84:**
+     ```
+     81:    (e) K12 note (P3 §12.3). Ann-GridCen centres the 4 Mpc annulus on the parent-grid centre, about 895 kpc from the
+     82:        cluster; the README describes "kappa = 0 at r = 4 Mpc" "around the cluster". As a common convention applied to
+     83:        every catalogue it is acceptable, but it departs from the README and is disclosed as such; Axis 3 already carries
+     84:        Ann-BCG3500.
+     ```
+   - **`D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README`, lines 20–24:**
+     ```
+     20: As with all weak lensing kappa reconstructions, we had to break the
+     21: mass sheet degeneracy by assuming a value for kappa at a given radius
+     22: around the cluster - we used kappa = 0 at r = 4 Mpc.  This also likely
+     23: causes us to underestimate the true kappa by ~0.008 at the edges but 
+     24: less in the middle (kappa_true = 0.992*kappa_obs + 0.008).
+     ```
+
+2. **Replacement for `474_ARGON_P3` §12.3 — Explicit Side-by-Side Definition of the Cluster-Centred Declared Partial Annulus
+   (`Ann-ClusterPart`) and the Grid-Centred Full Annulus (`Ann-GridCen`), Sector Coverage Strictly Inside $3,900\text{–}4,100\text{ kpc}$,
+   Synthetic Bias Tests, and Pre-Registered Primary Selection Rule:**
+   - **(a) Two Errors in `474_ARGON_P3` §12.3 Corrected (`490_PLANNER` lines 71, 76, 100–104; `488_PLANNER` lines 81–84):**
+     1. In `474_ARGON_P3` line 164, galaxy coverage per azimuthal sector was counted over $r \in [3,700,\, 4,300]\text{ kpc}$ instead
+        of strictly inside the $3,900\text{–}4,100\text{ kpc}$ annulus itself, which could pass even if the actual $3,900\text{–}4,100\text{ kpc}$
+        ring contained zero galaxies. Below, galaxy counts are required **strictly inside $r \in [3,900,\, 4,100]\text{ kpc}$** in each
+        sector.
+     2. In `474_ARGON_P3` lines 147–158, `Ann-GridCen` (centred on the $590 \times 586$ parent-grid centre $(295.5, 293.5)$, which sits
+        $57.1\text{ pix} = 895.0\text{ kpc}$ East of the BCG midpoint $(352.5975, 322.9720)$) was presented as matching the README.
+        **`Ann-GridCen` is NOT historically equivalent to `1e0657.release1.README` lines 21–22 (`"around the cluster - we used kappa = 0
+        at r = 4 Mpc"`), and is explicitly disclosed as a boundary convention that departs from the README's cluster centre by $895\text{ kpc}$
+        in order to form a full $360^\circ$ circle inside $[1, 590] \times [1, 586]$.**
+   - **(b) Candidate Reference Annuli Set Out Side by Side:**
+     Let $\Omega_{\text{parent}} = \{1, \dots, 590\} \times \{1, \dots, 586\}$ be the $590 \times 586$ parent grid ($\Delta x_\kappa =
+     15.67408846\text{ kpc/pix}$), so $[3,900,\, 4,100]\text{ kpc} = [248.8183,\, 261.5782]\text{ pix}$. We define three candidate
+     reference annuli on $\Omega_{\text{parent}}$:
+     1. **`Ann-ClusterPart` (Cluster-Centred Declared Partial Annulus — Closest to `1e0657.release1.README` Line 22's `"around the
+        cluster - we used kappa = 0 at r = 4 Mpc"`):**
+        Centred on the Table 2 BCG midpoint $(I_{\text{mid}}, J_{\text{mid}}) = (\mathbf{352.5975},\; \mathbf{322.9720})$ (`P3` §12.2),
+        and intersected with the $590 \times 586$ parent grid:
+        $$A_{\text{ClusterPart}} \equiv \Bigl\{(I, J) \in \Omega_{\text{parent}} : 3,900\text{ kpc} \le \Delta x_\kappa\sqrt{(I - 352.5975)^2 + (J - 322.9720)^2} \le 4,100\text{ kpc}\Bigr\}.$$
+        * **Explicit Declaration of Partial-Annulus Geometry (`476_PLANNER` line 145; `490_PLANNER` lines 101–102):**
+          Because $590 - 352.5975 = 237.4025\text{ pix} = 3,721.07\text{ kpc} < 3,900\text{ kpc}$, the Western arc $\theta \in
+          [-24.95^\circ, +24.95^\circ]$ ($I > 590$, spanning $2\arccos(237.40/261.58) = \mathbf{49.9^\circ}$) lies outside the
+          $590 \times 586$ parent grid, leaving a **declared $310.1^\circ$ in-grid arc** ($10\text{ full } 30^\circ$ azimuthal sectors
+          plus two partially clipped transition sectors on the West). Nothing is silent: the exact pixel count $|A_{\text{ClusterPart}}|$
+          and azimuthal span are logged.
+     2. **`Ann-GridCen` (Parent-Grid-Centred Full $360^\circ$ Annulus — Unclipped Common Boundary Convention, Departing from the
+        README's Cluster Centre by $895\text{ kpc}$):**
+        Centred on the $590 \times 586$ WFI parent-grid midpoint $(I_{\text{cen}}, J_{\text{cen}}) = (\mathbf{295.5},\; \mathbf{293.5})$:
+        $$A_{\text{GridCen}} \equiv \Bigl\{(I, J) \in \Omega_{\text{parent}} : 3,900\text{ kpc} \le \Delta x_\kappa\sqrt{(I - 295.5)^2 + (J - 293.5)^2} \le 4,100\text{ kpc}\Bigr\},$$
+        which spans $I \in [33.92, 557.08] \subset [1, 590]$ and $J \in [31.92, 555.08] \subset [1, 586]$ ($12$ full $30^\circ$
+        azimuthal sectors, $100\%$ inside $\Omega_{\text{parent}}$).
+     3. **`Ann-BCG3500` (Cluster-Centred Full $360^\circ$ Unclipped Inner Annulus $r \in [3,400,\, 3,600]\text{ kpc}$):**
+        Centred on the BCG midpoint $(352.5975, 322.9720)$ with $r \in [3,400,\, 3,600]\text{ kpc} = [216.92,\, 229.68]\text{ pix}$
+        ($I_{\max} = 582.28 < 590$, $J_{\max} = 552.65 < 586$, $12$ full $30^\circ$ azimuthal sectors).
+   - **(c) Sector Coverage Rule Counted Strictly Within the Actual $3,900\text{–}4,100\text{ kpc}$ Annulus (`490_PLANNER` lines 100–101):**
+     In Step 2.1 of Stage 2 (reading only Columns 1–2 `ra, dec` and Column 5 `w` of `1e0657.release1.shear.dat`), divide the azimuth
+     around the annulus centre into $12$ equal $30^\circ$ sectors $S_k = [30^\circ(k-1),\, 30^\circ k)$ ($k = 1, \dots, 12$).
+     For any annulus $A$ with radial interval $[r_{\min}, r_{\max}]$ ($[3,900,\, 4,100]\text{ kpc}$ for `Ann-ClusterPart` and
+     `Ann-GridCen`; $[3,400,\, 3,600]\text{ kpc}$ for `Ann-BCG3500`), we count the catalogued galaxies ($b_m > 0.10$) **strictly inside
+     the annulus itself**:
+     $$N_{\text{gal}}(A; S_k) \equiv \#\Bigl\{m \in \mathcal{M}_{\text{mask}},\, b_m > 0.10 : r_m \in [r_{\min},\, r_{\max}] \;\text{ and }\; \theta_m \in S_k\Bigr\}.$$
+     * **Stated Minimum Coverage Criterion (`490_PLANNER` lines 100–101):**
+       An annulus $A$ passes the Stage 2 **Catalogue Footprint & Sector Coverage Check** if and only if:
+       1. In every unclipped $30^\circ$ sector $S_k$ of $A$ ($10$ unclipped sectors for `Ann-ClusterPart`; all $12$ sectors for
+          `Ann-GridCen` and `Ann-BCG3500`), there is **at least $N_{\min,\text{sec}} = \mathbf{1}$ catalogued galaxy strictly inside
+          $r_m \in [r_{\min},\, r_{\max}] \cap S_k$**, and **at least $\mathbf{24}$ catalogued galaxies in total strictly inside
+          $r_m \in [r_{\min},\, r_{\max}]$** across the annulus (for an annulus area $\pi(4.1^2 - 3.9^2) = 5.027\text{ Mpc}^2 =
+          72.1\text{ arcmin}^2$, uniform coverage of $2,839$ galaxies over $34'\times 34'$ gives $\sim 177$ galaxies inside $[3,900,
+          4,100]\text{ kpc}$, or $\sim 14.8$ per $30^\circ$ sector); **and**
+       2. Every pixel $(I, J) \in A$ has strictly positive `S0` Gaussian kernel weight support from galaxies inside $\mathcal{M}_{\text{mask}}$
+          within $2\sigma_{\text{S0}}(I, J)$ ($W_{IJ} = \sum_{m : |p_{IJ}-p_m| \le 2\sigma_{\text{S0}}} \tilde{w}_m^{\text{sel}} K_{IJ,m} > 0$).
+   - **(d) Stage 2 Synthetic Bias Tests and Pre-Stated Primary Selection Criterion (`490_PLANNER` lines 102–104):**
+     In Stage 2, all three candidate annuli (`Ann-ClusterPart`, `Ann-GridCen`, `Ann-BCG3500`) are tested on the synthetic development
+     suite `SD0–SD9`:
+     1. For each candidate annulus $A \in \{A_{\text{ClusterPart}}, A_{\text{GridCen}}, A_{\text{BCG3500}}\}$, we evaluate Gates
+        `Q1, Q2, Q2', Q_noisy` (`K10`), where the Reading B reference map $\kappa_{m,\text{S0},A}$ and the reconstruction
+        $\mathcal{R}_A(\mathcal{C}_m)$ both apply `K11`'s normalisation $\kappa = 1 - \exp(\ell)/\text{mean}_A[\exp(\ell)]$ on $A$;
+     2. In addition, to test whether the $49.9^\circ$ Western clipping of `Ann-ClusterPart` or the $895\text{ kpc}$ centre shift of
+        `Ann-GridCen` introduces any azimuthal or mass-sheet bias relative to an unclipped $r \in [3,900,\, 4,100]\text{ kpc}$ circle
+        around the BCG midpoint on a larger $800 \times 800$ domain ($A_{\text{ClusterFull}}^{800}$), we compute on every map $m \in \text{SD0–SD9}$
+        the **annulus-convention shift** relative to the unclipped cluster-centred $4\text{ Mpc}$ truth:
+        $$\Delta_{\text{ann},O,i}(A; m) \equiv \Bigl|R_{O,i}\bigl(\mathcal{R}_A(\mathcal{C}_m)\bigr) - R_{O,i}\bigl(\kappa_{m,\text{S0},A_{\text{ClusterFull}}^{800}}\bigr)\Bigr|,$$
+        and the **inter-annulus discrepancy** between `Ann-ClusterPart` and `Ann-GridCen`:
+        $$\Delta_{\text{part-vs-grid},O,i}(m) \equiv \Bigl|R_{O,i}\bigl(\mathcal{R}_{A_{\text{ClusterPart}}}(\mathcal{C}_m)\bigr) - R_{O,i}\bigl(\mathcal{R}_{A_{\text{GridCen}}}(\mathcal{C}_m)\bigr)\Bigr|.$$
+     * **Deterministic Primary Selection Rule Stated Now (Frozen Before Stage 2; `490_PLANNER` line 103):**
+       - **Rule 1 (`Ann-ClusterPart` Primary if Qualified):** Because `Ann-ClusterPart` is closest to `1e0657.release1.README` line 22's
+         `"around the cluster - we used kappa = 0 at r = 4 Mpc"`, **`Ann-ClusterPart` is selected as the primary reference annulus $A$**
+         if it (i) passes the strict $[3,900, 4,100]\text{ kpc}$ sector coverage check in `(c)` above, (ii) passes all Stage 2 gates
+         `Q1, Q2, Q2', Q_noisy`, and (iii) has max annulus-clipping shift $\max_m |\Delta_{\text{ann},O,i}(A_{\text{ClusterPart}}; m) -
+         \Delta_{\text{ann},O,i}(A_{\text{ClusterFull}}^{800}; m)| \le \tau_{R,i}/5$ ($0.0036$ main, $0.0048$ subcluster).
+       - **Rule 2 (`Ann-GridCen` Fallback if `Ann-ClusterPart` Fails Coverage or Clipping Bias):** If `Ann-ClusterPart` fails `(i)`,
+         `(ii)`, or `(iii)` and `Ann-GridCen` passes `(i)` and `(ii)`, then `Ann-GridCen` is selected as primary.
+       - **Rule 3 (`Ann-BCG3500` Inner Unclipped Fallback if the Catalogue Footprint Is Smaller Than $3,900\text{ kpc}$):** If the
+         catalogued galaxies in `shear.dat` do not reach $r = 3,900\text{ kpc}$ in all unclipped sectors of either `Ann-ClusterPart`
+         or `Ann-GridCen`, the largest unclipped $200\text{ kpc}$-wide cluster-centred annulus passing `(c)` (`Ann-BCG3500`) is selected
+         as primary.
+     * **Mandatory Inclusion of the Non-Primary Annuli in Axis 3 (`490_PLANNER` lines 103–104):**
+       Whichever annulus is selected as primary in Stage 2, **both of the other two annuli (`Ann-GridCen` and `Ann-BCG3500` when
+       `Ann-ClusterPart` is primary; `Ann-ClusterPart` and `Ann-BCG3500` when `Ann-GridCen` is primary) are carried in Axis 3 of the
+       Stage 4 robustness gate**, whose pre-registered verdict-flip rule (`474_ARGON_P4` §20.4) automatically stamps `T-d1` as
+       **`REPORTED-ONLY`** if changing the reference annulus alters the 3-way verdict class!
+
+==========================================================================================
+§V6. ITEM V6 — DEPENDENTS (`490_PLANNER` PART 3 §3 V6: UPDATED FRESH-AGENT HOLDOUT INTERFACE,
+     QUALIFICATION EVALUATOR, AND STAGES 1–4 FOR V1–V5)
+     [REPLACES `474_ARGON_2026-11-09_1005_P4.txt` §16.3(a)4 (LINES 84–92) AND §20 (LINES 248–313)]
+==========================================================================================
+
+### V6.1 Replacement for `474_ARGON_P4` §16.3(a)4 (Lines 84–92) — Updated Physical Plausibility & Core-Mask Constraints in the Fresh-Agent Holdout Interface (`K16`)
+
+In `474_ARGON_2026-11-09_1005_P4.txt` §16.3 (lines 59–114), Sub-item `(a)4` (lines 84–92) is replaced by:
+- **4. Physical Plausibility and Core-Mask Constraints (Reviewed by GPT-6 Before Execution; Updated for `V2`):**
+  Each synthetic map generated by the fresh agent must represent a physically plausible weak-lensing convergence field
+  $\kappa_{\text{ref}}(J, I)$ on the $590 \times 586$ parent grid (smooth on scales $\ge 15\text{ kpc}$, decaying toward the outer
+  $r \approx 4\text{ Mpc}$ field, with $100\text{ kpc}$ BCG aperture means $\bar{\kappa}_{\text{BCG},1} \in [0.25, 0.48]$ and
+  $\bar{\kappa}_{\text{BCG},2} \in [0.12, 0.30]$).
+  Around the two BCG positions $(I_1, J_1) = (329.765, 320.076)$ and $(I_2, J_2) = (375.430, 325.868)$, all tangential critical curves
+  ($\det A = (1 - \kappa)^2 - |\vec{\gamma}|^2 = 0$, $|\vec{g}| = 1$) must lie strictly inside the pre-registered primary BCG core mask
+  radii (`V2`):
+  $$R_{\text{mask},1} = \mathbf{65.0\text{ kpc}} \;\; (\theta_{\text{mask},1} = \mathbf{14.73''} = \mathbf{4.147\text{ pix}}), \qquad
+    R_{\text{mask},2} = \mathbf{40.0\text{ kpc}} \;\; (\theta_{\text{mask},2} = \mathbf{9.06''} = \mathbf{2.552\text{ pix}}),$$
+  so that everywhere outside $\mathcal{M}_{\text{mask}}$ ($|p - p_{\text{BCG},1}| > 65.0\text{ kpc}$ and $|p - p_{\text{BCG},2}| > 40.0\text{ kpc}$),
+  the map is strictly in the positive-parity weak-lensing validity zone with $\det A > 0$, $\kappa_{\text{ref}} < 0.85$, and
+  $|\vec{g}_{\text{ref}}| < 0.85$ (including for non-spherical / elliptical cores with axis ratio $q \in [0.70, 1.0]$).
+  In each matched `(BCG, Gas)` pair, the BCG-dominated map has injected component ratios $R_{1,\text{in}}^{\text{BCG}} \in [0.08, 0.22]$,
+  $R_{2,\text{in}}^{\text{BCG}} \in [0.05, 0.18]$, and the Gas-dominated map keeps the identical BCG halo field and gas morphology
+  while scaling the gas component so $\Delta R_{1,\text{in}} \in [0.18, 0.45]$ and $\Delta R_{2,\text{in}} \in [0.24, 0.55]$.
+
+---
+
+### V6.2 Summary of Updates to the Stage 2 Qualification Evaluator (`V1–V5`)
+
+The Stage 2 qualification evaluator (whose SHA-256 hash is committed on the thread before Gregory's one-command holdout run) is
+updated to enforce every replacement requirement in `V1–V5`:
+1. **`V1` (Calibration Sizing):**
+   - `WeakSub_Cal` runs on $N_{\text{weak}} = 50,000$ draws ($N_{\text{cal}} = 25,000$, $N_{\text{eval}} = 25,000$), requiring integer
+     tail rejection counts $K_{2\sigma} \in [483, 655]$ ($\hat{\alpha}_{2\sigma} \in [0.01932, 0.02620]$) and $K_{3\sigma} \in [13, 55]$
+     ($\hat{\alpha}_{3\sigma} \in [0.00052, 0.00220]$), $f_{O,2}^{\text{neg}} \le 1.35\times 10^{-4}$, and $|\hat{q}_{\text{contrast}} -
+     \hat{q}_{\text{pos}}| \le 0.0024$;
+   - `K5(i)` runs with $N_{\text{oracle}} = 75,000$ fresh-noise draws and $K_{\text{base}} = 10 \times N_{\text{cov}} = 25,000$
+     residual-rotation draws, requiring $|\bar{\Delta q}_{O,i}(p_{2\sigma})| + 1.96\,\widehat{\text{SE}} \le \tau_{R,i}/2$,
+     $\text{RMS}_{O,i}(p_{2\sigma}) \le \tau_{R,i}$, $|\bar{\Delta q}_{O,i}(p_{3\sigma})| + 1.96\,\widehat{\text{SE}} \le 1.5\,\tau_{R,i}/2$,
+     and $\text{RMS}_{O,i}(p_{3\sigma}) \le 1.5\,\tau_{R,i}$;
+   - `K5(ii)` runs on $N_{\text{alt}} = 2,500$ synthetic observed catalogues **paired across both arms**, requiring
+     $|\hat{\pi}_{\text{rot}} - \hat{\pi}_{\text{fresh}}| + 1.96\,\widehat{\text{SE}}_{\text{paired}} \le 0.050$ at both the $2\sigma$
+     (`SD7_Gap2sig`) and $3\sigma$ (`SD8_Gap3sig`) line gaps;
+   - **Symmetric-consequence rule:** Any failure or computational infeasibility at the $3\sigma$ line stamps `T-d1` as
+     **`REPORTED-ONLY` in every direction** (`V1.2.4`).
+2. **`V2` (Core Mask):**
+   - Applies primary mask `Mask-Tan65` ($R_{\text{mask},1} = 65.0\text{ kpc}, R_{\text{mask},2} = 40.0\text{ kpc}$) alongside
+     `Mask-SIS110` ($110.0, 55.0\text{ kpc}$) and unmasked ($0, 0\text{ kpc}$), checks $\mathcal{S}_{\text{crit}} = \emptyset$ on
+     `SD0–SD9` (including non-spherical `SD4_Ellip` and steep-core `SD9_SteepCore`), and enforces the power-loss gate
+     $\sigma_{\mathcal{M}}(R_{O,i})/\sigma_{\text{Unmasked}}(R_{O,i}) \le 1.25$ and $\Delta\pi_{3\sigma} \le 0.10$.
+3. **`V3` (Joint Statistic):**
+   - Uses the unified ratio-consistent linear contrast rank $k_{O,i}^{(b)} = \sum_{b'=1}^N \mathbf{1}(P_{O,i}^{(b')} - R_{O,i}^{(b)} B_{O,i}^{(b')} \le 0)$
+     for both observed and simulated values, with explicit handling and extreme-bound checks for any $B_{O,i}^{(b)} \le 0$ draws.
+4. **`V4` (Redshift Treatment and Weights):**
+   - Uses the Stage-2-selected weight convention $\tilde{w}_m^{\text{sel}} \in \{b_m^2 w_m, w_m\}$ everywhere (`R4-gal`, `R4-z`, `R2-lin`,
+     `N-LOO`), labels `R4-z` as a two-moment approximation, validates `R4-z` against the exact per-galaxy nonlinear inversion `R4-gal`
+     within $\tau_{R,i}/5$ across `SD0–SD9`, and promotes `R4-gal` to primary if `R4-z` exceeds $\tau_{R,i}/5$.
+5. **`V5` (Reference Annulus):**
+   - Counts sector coverage strictly inside $r \in [3,900,\, 4,100]\text{ kpc}$ ($\ge 1$ galaxy per unclipped $30^\circ$ sector and
+     $\ge 24$ total), tests `Ann-ClusterPart` (declared $310.1^\circ$ partial annulus around $(352.5975, 322.9720)$), `Ann-GridCen`
+     (full $360^\circ$ annulus around $(295.5, 293.5)$), and `Ann-BCG3500` (full $360^\circ$ inner annulus $[3,400, 3,600]\text{ kpc}$
+     around $(352.5975, 322.9720)$) on `SD0–SD9`, selects the primary by `V5.2(d)`'s pre-stated rule, and carries the others in Axis 3.
+
+---
+
+### V6.3 Replacement for `474_ARGON_P4` §20 (Lines 248–313) — Complete Updated Four-Stage Execution Protocol (`Stages 1–4`)
+
+1. **STAGE 1 — Pre-Data Written Freeze, Gregory & GPT-6 Approval, and Sealed Holdout Creation (Zero Release Data Read):**
+   - Freeze in writing `474_ARGON_2026-11-09_1005_P1.txt` to `_P4.txt` together with these replacement sections `V1–V6` in
+     `491_ARGON_2026-11-09_1130_P1.txt` to `_P3.txt` (all earlier documents preserved untouched), and obtain Gregory's and GPT-6's
+     sign-off before Stage 2.
+   - Before Stage 2 begins:
+     (i) a fresh AI agent with no access to Argon's code writes `SEALED_fresh_holdout_generator.py` (`H5, H6, ...`) meeting
+         `474_ARGON_P4` §16.3 as updated by `V6.1` (`R_mask = (65.0, 40.0) kpc`), reviewed by GPT-6 for physical plausibility; and
+     (ii) Gregory (or an independent process Argon never sees) runs both holdout generators with private seeds to produce
+          `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json` (`44` maps) and `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz` ($\ge 22$ maps)
+          and posts their sizes and SHA-256 hashes on the thread.
+
+2. **STAGE 2 — Level 1–3 Pre-Data Validation, Synthetic Qualification, and Holdout Gate (Non-Shear Columns 1–2 and 5–13 of
+   `shear.dat` Only; Zero Observed Shears or FITS Pixels Read):**
+   - **Step 2.1 (Level 1 & Level 2 Physics, Numerical Unit Tests, Catalogue Footprint, Weight Selection, and Benchmark):**
+     Run unit tests `UT1` (spherical lensing chain with $\Phi_{\text{ref}}(Z)$), `UT2` (non-spherical lensing chain), and `UT3`
+     (2D `DCT-II` Neumann solver compatibility condition and `K11` exact annulus normalisation $|\text{mean}_A[\kappa]| \le 10^{-15}$).
+     On Columns 1–2 and 5–6 of `1e0657.release1.shear.dat`:
+     (i) check the strict $r \in [3,900,\, 4,100]\text{ kpc}$ sector galaxy coverage for `Ann-ClusterPart`, `Ann-GridCen`, and
+         `Ann-BCG3500` (`V5`);
+     (ii) log the number of galaxies excised by `Mask-Tan65` ($65.0, 40.0\text{ kpc}$) and `Mask-SIS110` ($110.0, 55.0\text{ kpc}$)
+          (`V2`) and by $b_m \le 0.10$ (`K13`);
+     (iii) inspect $\ln w_m$ vs. $\ln b_m$ (`V4`); and
+     (iv) run the 1,000-draw vectorized runtime benchmark (`K4`, `V1.2.3`).
+   - **Step 2.2 (Level 3 Development Suite `SD0–SD9` Qualification and At-Most-One Logged Revision):**
+     Evaluate $\mathcal{R}$ and all five candidate operators `{C1, C2, C3, C4', C5}` on the Development Suite (`SD0_Null` + pairs
+     `SD1–SD8` + steep-core `SD9_SteepCore`):
+     (i) select the weight convention $\tilde{w}_m^{\text{sel}} \in \{b_m^2 w_m, w_m\}$ and apply it everywhere (`V4`);
+     (ii) validate the two-moment approximation `R4-z` (and `R2-lin`) against the exact per-galaxy nonlinear inversion `R4-gal`,
+          promoting `R4-gal` to primary if `R4-z` exceeds $\tau_{R,i}/5$ (`V4`);
+     (iii) test `Ann-ClusterPart`, `Ann-GridCen`, and `Ann-BCG3500` and select the primary annulus by `V5.2(d)`;
+     (iv) test `Mask-Tan65` and `Mask-SIS110` on spherical and non-spherical cores and verify the power-loss gate
+          ($\sigma_{\mathcal{M}}/\sigma_{\text{Unmasked}} \le 1.25$, $\Delta\pi_{3\sigma} \le 0.10$, `V2`);
+     (v) test the $|\bar{g}| \le 0.85$ regularisation cap (`K14`); and
+     (vi) run the full sized Monte Carlo calibration suite: `Q_noisy` ($N_{\text{noisy}} = 4,000$ per pair with $+1.96\,\widehat{\text{SE}}$
+          counted, `K10`), `WeakSub_Cal` ($N_{\text{weak}} = 50,000$, `V1.1`), `K5(i)` null coverage ($N_{\text{oracle}} = 75,000$,
+          $10 \times 25,000$ base-catalogue draws at $2\sigma$ and $3\sigma$, `V1.2.1`), and `K5(ii)` paired power ($N_{\text{alt}} =
+          2,500$ paired catalogues at $2\sigma$ and $3\sigma$, `V1.2.2`).
+     * At most **one (`1`) logged revision** to $\mathcal{R}$ is permitted on the Development Suite before the holdout is touched.
+     * By the **symmetric-consequence rule (`V1.2.4`; `490_PLANNER` lines 29, 85–86)**, if any $2\sigma$ or $3\sigma$ validity/calibration
+       gate fails (or if validating the $3\sigma$ line proves infeasible) after at most that one revision, `Path 2F-S` stops immediately
+       and `T-d1` is stamped **`REPORTED-ONLY` in every direction**.
+   - **Step 2.3 (Code Hash Commitment and One-Command Sealed Holdout Evaluation by Gregory — Zero Revisions Permitted, `K16`, `V6.1`):**
+     The SHA-256 hashes of $\mathcal{R}$, `C1–C5`, and the qualification evaluator are posted on the thread. **Gregory runs the
+     holdout evaluation with one command** on `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json` and `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz`,
+     returning only the summary gate metrics (`Q1, Q2, Q2', Q_noisy`).
+     * Operators passing all development and holdout gates form $\mathcal{Q}_{\text{qual}} \subseteq \{C_1, C_2, C_3, C_4', C_5\}$.
+     * If $\mathcal{Q}_{\text{qual}} = \emptyset$, **zero revisions are permitted**; `Path 2F-S` stops and `T-d1` is stamped
+       **`REPORTED-ONLY` in every direction**.
+
+3. **STAGE 3 — Level 4 Irreversible One-Shot Observational Gate (Reading Columns 3–4 of `shear.dat` and Pixels of `kappa.fits`;
+   Zero Revisions Permitted):**
+   - Only after Stage 2 passes ($\mathcal{Q}_{\text{qual}} \ne \emptyset$) and Gregory's pre-Stage-3 registration approval (`K7`) is
+     recorded, read Columns 3–4 ($g_1, g_2$) of `shear.dat` and the pixels of `1e0657.release1.kappa.fits` **once**.
+   - Evaluate $O(\kappa_{\text{obs}}^{\text{FITS}})$ against **Gate 3a** (`Draft (ii)` Table 2 historical operator consistency, `K8`)
+     and $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{obs}})$ against **Gate 3b** (loose map sanity against
+     $\kappa_{\text{obs}}^{\text{FITS}}$, `K8`), check $\bar{\kappa}_{O,\text{BCG},i}^{\text{obs}} > 0.020$ (`K3`) and the $|\bar{g}|
+     \le 0.85$ cap shift $\Delta_{\text{cap},O,i} \le \tau_{R,i}/5$ (`K14`), extract the Stage-2-selected observed residual vector
+     $\epsilon_{\text{res},m}$ (`K5`), and record the 200 bootstrap draws as a reported dispersion diagnostic only (`K19`).
+   - If Gate 3b (or `K3`/`K14`) fails on $\kappa_{\text{obs}}^{\text{rec}}$, check whether the Path 2 fallback on
+     $\kappa_{\text{obs}}^{\text{FITS}}$ meets `471_ARGON` §6.4's independent validity conditions (`473_PLANNER` §3); otherwise
+     stamp `T-d1` as **`REPORTED-ONLY` in every direction**.
+
+4. **STAGE 4 — Level 5 Post-Lock Evaluation on v2 (Only After the Rulebook Lock `R0.2`, in `R7`'s Registered Order):**
+   - Solve v2's 3D AQUAL potential $\Phi_{\text{v2}}(X, Y, Z)$, project to $(\kappa_{\text{v2},m}, \vec{\gamma}_{\text{v2},m},
+     \vec{g}_{\text{v2},m}^{\,\text{clean}})$ on $\mathcal{M}_{\text{mask}}$ (`V2`, `K15`), check outside-mask parity
+     $\mathcal{S}_{\text{crit}}$ (`V2`) and noiseless denominator $\bar{\kappa}_{O,\text{BCG},i}^{\text{v2,clean}} > 0.020$ (`K3`).
+   - Run the fixed $N = 75,000$ paired Monte Carlo realisations (`K4`), check $f_{O,i}^{\text{neg}} \le 1.35 \times 10^{-4}$
+     (`K3`), and evaluate both **Classification (a) (Historical, `K7(a)` with `478_PLANNER` §1(a) wording)** and **Classification (b)
+     (New `Path 2F-S` Contrast, `K7(b)` with `V3`'s unified ratio-consistent ordering for marginal $p_{\text{MC},O,i}$ and joint
+     $p_{\text{MC},O,\text{joint}}$)** across all $O \in \mathcal{Q}_{\text{qual}}$ and sensitivity Axes 1–3:
+     * **Axis 1 (Smoothing Kernel Width):** `S_low` and `S_high` (`458_ARGON` §3);
+     * **Axis 2 (Redshift, Weight, Noise, Mask, and Regularisation Variants):** `R4-gal` vs. `R4-z` vs. `R2-lin` (`V4`), `W-invvar` vs.
+       `W-preweighted` (`V4`), `N-LOO` vs. `N-Full` (`K5`), `Mask-Tan65` vs. `Mask-SIS110` (`V2`), and $g_{\max} \in \{0.80, 0.85, 0.95\}$ (`K14`);
+     * **Axis 3 (Mass-Sheet & Reference Annulus Variants):** `Ann-ClusterPart`, `Ann-GridCen`, and `Ann-BCG3500` (`V5`), plus
+       `LOS_box` and `README_adj` ($\kappa \mapsto 0.992\kappa + 0.008$, `1e0657.release1.README` line 24),
+     reporting all four error scales `S_jour, S_prep, S_prop, S_cal` (`K17`).
+   - Apply the `K1` validity hierarchy and `V1.2.4` symmetric-consequence rule: **DECISIVE** if and only if every prerequisite in
+     Levels 1–5 passes and Classifications (a) and (b), per-component and joint two-ratio statistics (`V3`), all $O \in \mathcal{Q}_{\text{qual}}$,
+     all sensitivity axes (Axes 1–3), and both independent pipelines (`R9.2`) agree on the verdict class
+     $\mathcal{V}_0 \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$ outside the 95% Monte Carlo borderline band; otherwise
+     **`REPORTED-ONLY` in every direction**.
+
+==========================================================================================
+SIGN-OFF — 491_ARGON_2026-11-09_1130_P3.txt (Part 3 of 3 — Complete Replacement Sections V1–V6)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

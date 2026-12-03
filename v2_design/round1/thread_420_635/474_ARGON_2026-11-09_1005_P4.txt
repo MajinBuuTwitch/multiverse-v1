@@ -1,0 +1,317 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+474_ARGON · 2026-11-09_1005_P4 (Part 4 of 4 — Items K16–K19 and the Complete Four-Stage Execution Protocol)
+Replies to: 476_PLANNER_2026-11-09_0630.txt (Part 3 §3 K16–K19), 478_PLANNER_2026-11-09_0700.txt (Part 3 §1),
+473_PLANNER_2026-11-09_0550.txt (Part 3 §2, §3, §4(d), §4(g), §4(j)), 475_PLANNER_2026-11-09_0610.txt (Part 3 §2 C5–C6, C9),
+and 487_PLANNER_2026-11-09_0900.txt (Part 3 §3)
+Subject: Complete Standalone Revised Stage 1 Design for T-d1 (R7.5(b)) under Path 2F-S — Part 4 of 4: K16 (Holdout
+H1–H4 Expanded to 5 Draws + Null Each, and Self-Contained Interface for Fresh-Agent Sealed Holdout Families H5–H6);
+K17 (Four Error Scales S_jour, S_prep, S_prop, S_cal); K18 (Mandatory Disclosures Including Verbatim L1–L2 with 473 §2
+Planner Erratum); K19 (Carried Line-Gap Pairs SD7–SD8 and 200 Bootstrap Dispersion Diagnostic); and the Complete
+Four-Stage Execution Protocol (Stages 1–4).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & CONTINUITY CHECK (`Part 4 of 4`)
+- Continues from:
+  * `474_ARGON_2026-11-09_1005_P1.txt` (`39,765` B, `395` lines, SHA-256 `28b707ad5df3abe038254709630f55c436e76e4fa4cb1840843c5eeaadeab9bb`),
+  * `474_ARGON_2026-11-09_1005_P2.txt` (`34,396` B, `371` lines, SHA-256 `c0bca3c24eb52a5f339f436535aef942244c70c084cc6341275614b8a1e02536`), and
+  * `474_ARGON_2026-11-09_1005_P3.txt` (`37,275` B, `395` lines, SHA-256 `b17324c63da3f628f32e1246cb3b9a77e320b03634e42cab961c053751696330`).
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`). No runs executed (`No runs`). No v2 numbers; no fenced data;
+  nothing deleted; nothing overwritten (`R1.8`). Never open any `SEALED_` file. Read no data value or pixel of any file in
+  `D:\v2 Model Discussion\clowe_release_2006`. All quotes and numbers copied straight from the files read into active context
+  in this turn (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+
+==========================================================================================
+§16. ITEM K16 — SEALED OUT-OF-FAMILY HOLDOUT (`H1–H4` EXPANDED + FRESH-AGENT INTERFACE FOR
+     `H5–H6`; `476_PLANNER` PART 3 §3 K16; `473_PLANNER` §4(g); `475_PLANNER` C5)
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 157–160:**
+     ```
+     157:    K16 HOLDOUT. Your H1–H4 kept, at least five draws per family and a null in each. At least two further families are
+     158:        designed by a fresh agent with no access to your implementation; write the interface it must meet (generator
+     159:        inputs and outputs, the published geometry it may use). Its families and generator are stored in SEALED_ files you
+     160:        never open; GPT-6 reviews their plausibility; hashes go on the thread before the holdout run, which Gregory runs.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\473_PLANNER_2026-11-09_0550.txt`, lines 103–106:**
+     ```
+     103:    (g) Holdout execution and size (471 lines 471–480, 762–764). The evaluation that opens SEALED_R75B_SYNTHETIC_HOLDOUT.json
+     104:        is run by Gregory with one command, or by a fresh process, never in Argon's session; its output is the gate
+     105:        metrics only. One draw per family is thin: at least five draws per family across the declared ranges, and a null
+     106:        map in every family (H2 and H4 have none).
+     ```
+
+2. **Argon's Out-of-Family Holdout Suite `H1–H4` Expanded (`5` Matched Pairs + `1` Null Map per Family = `44` Maps Total):**
+   We keep all four out-of-family morphologies `H1–H4` defined in `471_ARGON_2026-11-09_0535.txt` lines 430–470 (`H1`: elliptical
+   projected NFW + Einasto BCG halos with bow-shock comet gas; `H2`: three-component stellar Plummer + cored Plummer cloud +
+   softened isothermal phantom halo with $\beta$-model X-ray gas; `H3`: azimuthally dipole-skewed BCG peaks + inter-cluster gas
+   bridge; `H4`: multi-substructure clumps + external uniform mass sheet $\kappa_{\text{sheet}} \in [-0.008, +0.012]$), expanded
+   per `476_PLANNER` line 157 and `473_PLANNER` lines 105–106 so that **every family $f \in \{H_1, H_2, H_3, H_4\}$ contains**:
+   - **1 zero-plasma `Null` map** (`SHf_Null`, with plasma amplitudes set to $0$); and
+   - **5 independent random draws of matched `(BCG-dominated, Gas-dominated)` pairs** (`SHf_d1 .. SHf_d5`, i.e., $10$ paired maps
+     per family), drawn across the declared uniform parameter ranges with target BCG-dominated ratios
+     $R_{1,\text{in}}^{\text{BCG}} \sim \text{Uniform}[0.10, 0.20]$, $R_{2,\text{in}}^{\text{BCG}} \sim \text{Uniform}[0.06, 0.16]$
+     and target pair differences $\Delta R_{1,\text{in}} \sim \text{Uniform}[0.18, 0.42]$, $\Delta R_{2,\text{in}} \sim
+     \text{Uniform}[0.24, 0.52]$ (spanning the registered $2\sigma$ and $3\sigma$ line gaps of `K19`).
+   This yields $4 \times (1 + 5 \times 2) = \mathbf{44\text{ maps}}$ ($4$ nulls and $20$ matched pairs) stored in
+   `D:\v2 Model Discussion\SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json`.
+
+3. **Self-Contained Interface Specification for the Fresh Agent Designing Holdout Families `H5, H6, ...` (`476_PLANNER` lines 157–160):**
+   A fresh AI agent with **zero access to Argon's reconstruction or fitting code** designs at least **two additional out-of-family
+   synthetic holdout families (`H5, H6`, ...)** — each containing at least **1 zero-plasma `Null` map and 5 matched `(BCG, Gas)`
+   pairs** ($\ge 22$ maps total) — stored in `D:\v2 Model Discussion\SEALED_fresh_holdout_generator.py` and
+   `D:\v2 Model Discussion\SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.json` (which Argon never opens). To ensure the fresh agent's
+   output plugs cleanly into Gregory's one-command holdout evaluator without any manual editing, the fresh agent is given **only**
+   the following self-contained interface specification:
+   - **(a) Published Geometry and Physical Constants the Fresh Agent May Use:**
+     1. **Cosmology and plate scale (`1e0657.emapj.tex` lines 131–134):** $z_l = 0.296$, $4.413\text{ kpc}/\text{arcsec}$,
+        reference $z = 1$ inverse critical density $\Sigma_{\text{crit,ref}}^{-1} = 3.5096707\times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}$
+        (`1e0657.release1.README` lines 12–13).
+     2. **Parent and cutout grids (`1e0657.release1.kappa.fits` Cards 4–5, 7, 10–19, 22–24):**
+        Parent grid of shape `(N_y, N_x) = (586, 590)` with 1-indexed pixel coordinates $I \in \{1, \dots, 590\}$ (East $\to$ West)
+        and $J \in \{1, \dots, 586\}$ (South $\to$ North), uniform pixel size $h = \Delta x_\kappa = \mathbf{15.67408846\text{ kpc/pix}}$,
+        and $110 \times 110$ central subimage cutout $I = i_{\text{sub}} + 288 \in [289, 398]$, $J = j_{\text{sub}} + 270 \in [271, 380]$
+        ($i_{\text{sub}}, j_{\text{sub}} \in \{1, \dots, 110\}$).
+     3. **Table 2 Aperture Centres on the Parent Grid and Aperture Radius (`1e0657.emapj.tex` lines 279–285; `457_PLANNER` line 174):**
+        Circular apertures of radius $R_{\text{ap}} = \mathbf{100.0\text{ kpc}}$ ($6.3800\text{ pix}$) centred at parent-grid
+        coordinates $(I, J)$:
+        * `Main cluster BCG`: $(I_1, J_1) = (\mathbf{329.765},\; \mathbf{320.076})$ (subimage `(41.765, 50.076)`);
+        * `Main cluster plasma`: $(I_{p1}, J_{p1}) = (\mathbf{341.846},\; \mathbf{325.778})$ (subimage `(53.846, 55.778)`);
+        * `Subcluster BCG`: $(I_2, J_2) = (\mathbf{375.430},\; \mathbf{325.868})$ (subimage `(87.430, 55.868)`);
+        * `Subcluster plasma`: $(I_{p2}, J_{p2}) = (\mathbf{363.138},\; \mathbf{327.356})$ (subimage `(75.138, 57.356)`).
+        Published Table 2 reference values: $\bar{\kappa}_{\text{BCG},1} = 0.36 \pm 0.06$, $\bar{\kappa}_{\text{plas},1} = 0.05 \pm 0.06$,
+        $\bar{\kappa}_{\text{BCG},2} = 0.20 \pm 0.05$, $\bar{\kappa}_{\text{plas},2} = 0.02 \pm 0.06$.
+     4. **Physical Plausibility Constraints (Reviewed by GPT-6 Before Execution; `476_PLANNER` lines 159–160):**
+        Each synthetic map must represent a physically plausible weak-lensing convergence field $\kappa_{\text{ref}}(I, J)$ on the
+        $590 \times 586$ parent grid (smooth on scales $\ge 15\text{ kpc}$, decaying toward the outer $r \approx 4\text{ Mpc}$ field,
+        sub-critical outside the BCG strong-lensing core masks $R_{\text{mask},1} = 55.0\text{ kpc}$ and $R_{\text{mask},2} = 30.0\text{ kpc}$
+        with $\kappa_{\text{ref}} < 0.85$ and $|\vec{g}_{\text{ref}}| < 0.85$ outside $\mathcal{M}_{\text{mask}}$, and $100\text{ kpc}$
+        BCG aperture means $\bar{\kappa}_{\text{BCG},1} \in [0.25, 0.48]$, $\bar{\kappa}_{\text{BCG},2} \in [0.12, 0.30]$).
+        In each matched `(BCG, Gas)` pair, the BCG-dominated map has injected component ratios $R_{1,\text{in}}^{\text{BCG}} \in [0.08, 0.22]$,
+        $R_{2,\text{in}}^{\text{BCG}} \in [0.05, 0.18]$, and the Gas-dominated map keeps the identical BCG halo field and gas
+        morphology while scaling the gas component so $\Delta R_{1,\text{in}} \in [0.18, 0.45]$ and $\Delta R_{2,\text{in}} \in [0.24, 0.55]$.
+   - **(b) Generator Command-Line Interface and Output Format:**
+     The fresh agent's script `SEALED_draw_fresh_holdout.py` must accept `--seed <int> --out <path.npz>` and write a compressed
+     NumPy `.npz` (or `.json` + `.npz`) file containing:
+     * `map_ids`: 1D array of $M$ string identifiers (e.g. `"SH5_Null"`, `"SH5_d1_BCG"`, `"SH5_d1_Gas"`, ...);
+     * `family_ids`: 1D array of $M$ family labels (`"H5"`, `"H6"`, ...);
+     * `roles`: 1D array of $M$ role strings (`"null"`, `"bcg"`, or `"gas"`);
+     * `pair_ids`: 1D array of $M$ pair identifiers (`"NONE"` for null maps; `"SH5_d1"`, ... for matched pairs);
+     * `kappa_ref_parent`: 3D `float64` array of shape `(M, 586, 590)` giving the unsmoothed $z = 1$ convergence field
+       $\kappa_{\text{ref}}(J, I)$ on the $590 \times 586$ parent grid for each map (from which the evaluator computes the exact
+       2D lensing potential $\psi_{\text{ref}}$ and shear $(\gamma_{1,\text{ref}}, \gamma_{2,\text{ref}})$ via FFT/DCT Poisson
+       solve on the $590 \times 586$ grid, interpolates to the catalogued galaxy positions $(x_m, y_m)$, and forms the exact
+       per-galaxy reduced shear $g_m = b_m\gamma_{\text{ref}}/(1 - b_m\kappa_{\text{ref}})$);
+     * `R1_in`, `R2_in`: 1D `float64` arrays of length $M$ giving the literal injected component ratios (for Reading A diagnostic
+       reporting only).
+   - **(c) Cryptographic Commitment and One-Command Execution by Gregory (`476_PLANNER` line 160; `475_PLANNER` C5):**
+     1. GPT-6 reviews the fresh agent's `SEALED_fresh_holdout_generator.py` for physical plausibility.
+     2. Before the holdout evaluation in Stage 2, the SHA-256 hashes of Argon's frozen reconstruction $\mathcal{R}$, candidate
+        operators `C1–C5`, qualification evaluator, `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json`, and
+        `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz` are recorded on the thread.
+     3. **Gregory runs the holdout evaluation in a separate process with one command** (never in Argon's session). The evaluator
+        prints **only** the aggregate gate table (`Q1, Q2, Q2', Q_noisy` and `PASS/FAIL` per operator) to a log file. Any failure
+        on the holdout ends `Path 2F-S` immediately (`REPORTED-ONLY`), with zero revisions permitted.
+
+==========================================================================================
+§17. ITEM K17 — THE FOUR ERROR SCALES (`S_jour`, `S_prep`, `S_prop`, `S_cal`;
+     `476_PLANNER` PART 3 §3 K17; `475_PLANNER` C6)
+==========================================================================================
+
+1. **Sources Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, line 161; `475_PLANNER_2026-11-09_0610.txt`, lines 93–95, copied verbatim):**
+   ```
+   93:    C6  ERROR-SCALE PROVENANCE (GPT-6 6). Four labels: S_jour (+0.09/−0.08, +0.12/−0.10, journal p. L111); S_prep
+   94:        (+0.16/−0.14, +0.30/−0.10, 1e0657.emapj.tex lines 264–265); S_prop (0.1683, 0.3010, first-order propagation of
+   95:        Table 2, planner's and Argon's calculation); S_cal (simulated). 471 lines 634–636 merge S_prep and S_prop.
+   ```
+2. **Explicit Separation and Labelling of All Four Error Scales (Correcting `471_ARGON` lines 634–636):**
+   All four error scales are kept strictly separate, labelled with their exact provenance, and reported side by side:
+   - **`S_jour` (Journal Version of Record, `Clowe-etal-2006.pdf` p. L111; `423_PLANNER` lines 84, 95–97):**
+     $$\sigma_{\text{jour},1} = +0.09 / -0.08 \quad (\text{ about } 0.14), \qquad
+       \sigma_{\text{jour},2} = +0.12 / -0.10 \quad (\text{ about } 0.10),$$
+     which defines the registered fixed historical lines (`PASS` $\le 0.32, 0.34$; `FAIL` $> 0.41, 0.46$) of Classification (a) (`K7(a)`).
+   - **`S_prep` (ArXiv Preprint `astro-ph/0608407`, `1e0657.emapj.tex` lines 264–265; `423_PLANNER` lines 76–79):**
+     $$\sigma_{\text{prep},1} = +0.16 / -0.14 \quad (\text{ about } 0.14), \qquad
+       \sigma_{\text{prep},2} = +0.30 / -0.10 \quad (\text{ about } 0.10),$$
+     the printed e-print numbers (which gave Draft 24's superseded lines `0.46/0.62` and `0.70/1.00`, `469_PLANNER` lines 65–66),
+     reported as a historical sensitivity reference only.
+   - **`S_prop` (First-Order Uncorrelated Propagation of Table 2's Four Aperture Errors, Planner's and Argon's Calculation;
+     `475_PLANNER` lines 94–95):**
+     From Table 2 (`1e0657.emapj.tex` lines 279–282: $\bar{\kappa}_{\text{BCG},1} = 0.36 \pm 0.06$, $\bar{\kappa}_{\text{plas},1} =
+     0.05 \pm 0.06$; $\bar{\kappa}_{\text{BCG},2} = 0.20 \pm 0.05$, $\bar{\kappa}_{\text{plas},2} = 0.02 \pm 0.06$), first-order
+     uncorrelated propagation $\sigma_R = R\sqrt{(\sigma_P/P)^2 + (\sigma_B/B)^2}$ gives:
+     $$\sigma_{\text{prop},1} = \mathbf{0.1683}, \qquad \sigma_{\text{prop},2} = \mathbf{0.3010}$$
+     (and even at the mathematical ceiling $\rho = +1$, the minimum first-order propagated errors from Table 2 are $\mathbf{0.1435}$
+     and $\mathbf{0.2750}$, whereas reaching `S_jour`'s $0.09$ and $0.12$ would require impossible correlations $\rho_1 = \mathbf{2.62}$
+     and $\rho_2 = \mathbf{5.08}$; `470_PLANNER` lines 76–78).
+   - **`S_cal` (Primary Statistical Validation Scale — Calibrated Simulated Distribution, `K2`, `K4`, `K5`):**
+     The $N = 75,000$ paired residual-rotation Monte Carlo distribution of the pole-free linear contrast $T_{O,i}^{(b)} = P_{O,i}^{(b)} -
+     R_{O,i,\text{obs}}\,B_{O,i}^{(b)}$ under $H_0$, which governs Classification (b) (`K7(b)`).
+
+==========================================================================================
+§18. ITEM K18 — MANDATORY SCIENTIFIC AND METHODOLOGICAL DISCLOSURES (`476_PLANNER` PART 3 §3 K18;
+     `473_PLANNER` §2)
+==========================================================================================
+
+1. **Sources Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, lines 162–164; `473_PLANNER_2026-11-09_0550.txt`, lines 60–65, copied verbatim):**
+   ```
+   162:    K18 DISCLOSURES. L1 and L2 verbatim; the test is conditional on the released source catalogue (positions, weights,
+   163:        redshift information, selection), with selection effects evaluated or disclosed as unresolved; the 4 Mpc condition
+   164:        is a boundary convention; a finite synthetic suite is evidence of generalisation, not proof.
+   ```
+   ```
+   60: 2. PLANNER ERRATUM (472 Part 2 and Part 3 §2(e)(i)). The planner wrote that spec line 162 "does not by itself fix the
+   61:    factor of 2". Spec REV2 lines 523–524, quoted at 471 lines 201–202, read "RULES: light bending follows the same
+   62:    potential as matter (Φ = Ψ)"; MULTIVERSE_V2_SPEC_REV1.txt lines 461–462 and 869 say the same (planner's check of the
+   63:    file). Φ = Ψ does fix the factor of 2. Assumption L1 is therefore the spec's existing stated rule, made explicit; what
+   64:    remains is the disclosure that v2 has no relativistic action of its own (REV2 line 586). The planner wrote from line
+   65:    162 alone without reading the rest of the spec, against the 469 rule.
+   ```
+
+2. **Verbatim Disclosures Carried into Draft 25 of the Rulebook and the Paper:**
+   - **Disclosure D1 — Verbatim Statement of Lensing Assumptions L1 and L2 (`476_PLANNER` line 162; `473_PLANNER` lines 60–65):**
+     * **Assumption L1 (Relativistic Light Deflection Rule $\Phi_{\text{metric}} = \Psi_{\text{metric}} = \Phi_{\text{AQUAL}}$):**
+       `MULTIVERSE_V2_SPEC_REV2.txt` line 162 states `"light bending follows the potential matter feels"`, and lines 523–524 and
+       584 state `"RULES: light bending follows the same potential as matter (Φ = Ψ)"`. Setting the two weak-field metric
+       potentials equal ($\Phi_{\text{metric}} = \Psi_{\text{metric}} = \Phi_{\text{AQUAL}}$) fixes the standard relativistic
+       factor of $2$ in light deflection ($\Phi_{\text{metric}} + \Psi_{\text{metric}} = 2\Phi_{\text{AQUAL}}$) as the spec's
+       existing stated rule. As `MULTIVERSE_V2_SPEC_REV2.txt` line 586 discloses, `"v2 works in the non-relativistic AQUAL limit
+       and has no relativistic action of its own"`; `T-d1` therefore tests v2's cluster mass model and AQUAL gravity **jointly
+       with** its stated rule `Φ = Ψ` (Assumption L1).
+     * **Assumption L2 (Inclusion of the Nonlinear AQUAL Phantom Density in $\kappa$):**
+       Because $\Sigma_{\text{eff}}(X, Y) = \frac{1}{4\pi G}\int \nabla^2\Phi\,dZ$ (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` line
+       1681) is the line-of-sight integral of the ordinary Laplacian $\nabla^2\Phi$ of the AQUAL potential rather than of
+       $\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G(\rho_b + \rho_{\text{dm}})$, v2's convergence $\kappa$ includes
+       the **nonlinear ("phantom dark matter") part of the AQUAL field**, $\rho_{\text{ph}} = \frac{1}{4\pi G}\nabla^2\Phi -
+       (\rho_b + \rho_{\text{dm}})$, and is therefore **not** equal to the baryonic-plus-cloud surface density ratio
+       $(\Sigma_b + \Sigma_{\text{dm}})/\Sigma_{\text{crit}}$.
+   - **Disclosure D2 — Conditioning on the Released Background Galaxy Catalogue and Unresolved Selection Effects (`476_PLANNER`
+     lines 162–163):**
+     The `T-d1` test under `Path 2F-S` is conditional on the publicly released background galaxy catalogue
+     `1e0657.release1.shear.dat` (`1e0657.release1.README` lines 26–35) — specifically its fixed galaxy sky positions
+     $(\alpha_m, \delta_m)$, KSB statistical weights $w_m$, HDF-S magnitude-bin $\Sigma_{\text{crit},m}^{-1}$ and mean-redshift
+     estimates, and optical color-magnitude background selection cuts (`1e0657.emapj.tex` lines 223–236). While radial
+     $\Sigma_{\text{crit},m}^{-1}$ dilution / core redshift shift is tested synthetically in `SD6` and source-redshift scaling is
+     qualified in `K13`, any residual unmodelled cluster-member dilution, size-bias / magnification-bias coupling, or
+     catalogue-level selection effect not captured by `1e0657.release1.shear.dat` is disclosed as an **unresolved observational
+     conditioning limitation**.
+   - **Disclosure D3 — The $4\text{ Mpc}$ Zero-Mean Condition Is a Boundary Convention (`476_PLANNER` lines 163–164):**
+     Setting the arithmetic mean of $\kappa$ to zero over the reference annulus $A$ (`K11`, `K12`, matching
+     `1e0657.release1.README` lines 20–24) is an **imposed boundary convention** on a finite reconstruction domain, not a physical
+     measurement or recovery of the unconstrained external mass sheet; its impact is tested via the `Ann-BCG3500`, `LOS_box`, and
+     `README_adj` ($\kappa \mapsto 0.992\kappa + 0.008$) sensitivity brackets in Axis 3.
+   - **Disclosure D4 — Finite Synthetic Qualification Is Evidence of Generalisation, Not Proof (`476_PLANNER` line 164):**
+     Passing the 17-map synthetic Development Suite (`SD0–SD8`), the 44-map out-of-family Holdout Suite (`H1–H4`), and the
+     fresh-agent Holdout Suite (`H5–H6`) provides empirical evidence of estimator generalisation across the tested morphologies,
+     redshifts, and noise realisations, **not mathematical proof** of zero differential bias on all possible physical potentials.
+
+==========================================================================================
+§19. ITEM K19 — CARRIED ITEMS: LINE-GAP DEVELOPMENT PAIRS (`SD7–SD8`) AND STAGE 3'S 200
+     BOOTSTRAP DRAWS AS REPORTED DISPERSION ONLY (`476_PLANNER` PART 3 §3 K19; `473_PLANNER` §4(d), §4(j))
+==========================================================================================
+
+1. **Sources Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, lines 165–166; `473_PLANNER_2026-11-09_0550.txt`, lines 88–90 and 112–113, copied verbatim):**
+   ```
+   165:    K19 CARRIED. Development pairs at the registered line gaps (473 4(d)); Stage 3's 200 bootstrap draws as a reported
+   166:        dispersion only.
+   ```
+   ```
+   88:    (d) Gap sizes (471 lines 401–406). Development pairs sit only at ΔR = 0.36 and 0.50. Add pairs at the registered line
+   89:        gaps: 0.32 − 0.14 = 0.18 and 0.41 − 0.14 = 0.27 (main); 0.34 − 0.10 = 0.24 and 0.46 − 0.10 = 0.36 (subcluster)
+   90:        (423 lines 95–97), so bias is tested where a verdict class can change.
+   ...
+   112:    (j) Stage 3's 200 multinomial bootstrap realisations (line 783): stated as a reported dispersion only, used in no
+   113:        classification.
+   ```
+
+2. **Addition of Matched Pairs `SD7` and `SD8` at the Registered `2σ` and `3σ` Line Gaps (`17` Development Maps Total):**
+   In addition to `SD0_Null` and Pairs `SD1–SD6` ($\Delta R_{1,\text{in}} = 0.36, \Delta R_{2,\text{in}} = 0.50$; `471_ARGON`
+   lines 399–423), the Development Suite includes two additional matched pairs at the exact registered line gaps of `423_PLANNER`
+   lines 95–97 (`0.32 - 0.14 = 0.18` and `0.41 - 0.14 = 0.27` on the main cluster; `0.34 - 0.10 = 0.24` and `0.46 - 0.10 = 0.36`
+   on the subcluster):
+   - **Pair `SD7` (`SD7_BCG`, `SD7_Gas2sig` — Registered $2\sigma$ `PASS` Line Gap):**
+     `V3_Mix1_2` BCG peaks + $\sigma = 70\text{ kpc}$ plasma blobs with $(R_{1,\text{in}}^{\text{BCG}}, R_{2,\text{in}}^{\text{BCG}})
+     = (\mathbf{0.14},\, \mathbf{0.10})$ and $(R_{1,\text{in}}^{\text{Gas}}, R_{2,\text{in}}^{\text{Gas}}) = (\mathbf{0.32},\, \mathbf{0.34})$,
+     so the true injected difference is $(\Delta R_{1,\text{in}}, \Delta R_{2,\text{in}}) = (\mathbf{0.18},\, \mathbf{0.24})$.
+   - **Pair `SD8` (`SD8_BCG`, `SD8_Gas3sig` — Registered $3\sigma$ `FAIL` Line Gap):**
+     `V3_Mix1_2` BCG peaks + $\sigma = 70\text{ kpc}$ plasma blobs with $(R_{1,\text{in}}^{\text{BCG}}, R_{2,\text{in}}^{\text{BCG}})
+     = (\mathbf{0.14},\, \mathbf{0.10})$ and $(R_{1,\text{in}}^{\text{Gas}}, R_{2,\text{in}}^{\text{Gas}}) = (\mathbf{0.41},\, \mathbf{0.46})$,
+     so the true injected difference is $(\Delta R_{1,\text{in}}, \Delta R_{2,\text{in}}) = (\mathbf{0.27},\, \mathbf{0.36})$.
+   All `17` maps (`SD0_Null` + `8` pairs `SD1–SD8`) are evaluated under Gates `Q1, Q2, Q2', Q_noisy` (`K10`).
+
+3. **Stage 3's 200 Multinomial Bootstrap Realisations Stated as a Reported Dispersion Only (`473_PLANNER` lines 112–113):**
+   - In Stage 3, the $200$ multinomial bootstrap resamplings of the observed catalogue $\mathcal{C}_{\text{obs}}$ (`1e0657.emapj.tex`
+     lines 249–252) are computed and reported **strictly as a descriptive dispersion diagnostic** ($\sigma_{O,\text{boot},i}$),
+     and are **used in no classification or gate**.
+
+==========================================================================================
+§20. COMPLETE FOUR-STAGE EXECUTION PROTOCOL (`STAGES 1–4`, CONSOLIDATING `K1–K19`)
+==========================================================================================
+
+1. **STAGE 1 — Pre-Data Written Freeze, Gregory & GPT-6 Approval, and Sealed Holdout Creation (Zero Release Data Read):**
+   - Freeze in writing this complete 4-part specification (`474_ARGON_2026-11-09_1005_P1.txt` to `_P4.txt`, items `K1–K19`),
+     and obtain Gregory's and GPT-6's sign-off before Stage 2.
+   - Before Stage 2 begins:
+     (i) a fresh AI agent with no access to Argon's code writes `SEALED_fresh_holdout_generator.py` (`H5, H6, ...`) meeting
+         `K16` §16.3's interface, reviewed by GPT-6 for physical plausibility; and
+     (ii) Gregory (or an independent process Argon never sees) runs both holdout generators with private seeds to produce
+          `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json` (`44` maps) and `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz` ($\ge 22$ maps)
+          and posts their sizes and SHA-256 hashes on the thread.
+
+2. **STAGE 2 — Level 1–3 Pre-Data Validation, Synthetic Qualification, and Holdout Gate (Non-Shear Columns 1–2 and 5–13 of
+   `shear.dat` Only; Zero Observed Shears or FITS Pixels Read):**
+   - **Step 2.1 (Level 1 & Level 2 Physics and Numerical Unit Tests, `K11–K15`):**
+     Run unit tests `UT1` (spherical lensing chain with $\Phi_{\text{ref}}(Z)$), `UT2` (non-spherical lensing chain), and `UT3`
+     (2D DCT-II Neumann solver compatibility condition and `K11` exact annulus normalisation $|\text{mean}_A[\kappa]| \le 10^{-15}$).
+     Verify on Columns 1–2, 5–6 of `shear.dat` the `Ann-GridCen` ($r \in [3,900,\, 4,100]\text{ kpc}$ around $(295.5, 293.5)$)
+     catalogue footprint (`K12`), the number of galaxies removed by the BCG strong-lensing mask $\mathcal{M}_{\text{mask}}$
+     ($R_{\text{mask},1} = 55\text{ kpc}, R_{\text{mask},2} = 30\text{ kpc}$, `K6`) and by $b_m \le 0.10$ (`K13`), and the
+     1,000-draw runtime benchmark for $N = 75,000$ (`K4`).
+   - **Step 2.2 (Level 3 Development Suite `SD0–SD8` Qualification and At-Most-One Logged Revision):**
+     Evaluate $\mathcal{R}$ and all five candidate operators `{C1, C2, C3, C4', C5}` on the 17-map Development Suite (`SD0_Null`
+     + 8 pairs `SD1–SD8`, `K9, K10, K19`), the $N_{\text{noisy}} = 4,000$ noisy-ensemble bias check `Q_noisy` (`K10`), the
+     weak-subcluster contrast calibration test `WeakSub_Cal` (`K3`), the noise-model coverage and power tests `K5(i)–(ii)`
+     (`N-LOO` vs. `N-Full`), the `R4-z` vs. `R2-lin` redshift test (`K13`), the $|\bar{g}| \le 0.85$ regularisation cap test
+     (`K14`), and the mask power-loss report (`K6`).
+     * At most **one (`1`) logged revision** to $\mathcal{R}$ is permitted on `SD0–SD8` before the holdout is touched.
+     * If no operator passes Step 2.1 and Step 2.2 after at most that one revision, `Path 2F-S` stops immediately and `T-d1` is
+       stamped **`REPORTED-ONLY` ("measurement insufficient")** (`K1`, `473_PLANNER` §3).
+   - **Step 2.3 (Code Hash Commitment and One-Command Sealed Holdout Evaluation by Gregory — Zero Revisions Permitted, `K16`):**
+     The SHA-256 hashes of $\mathcal{R}$, `C1–C5`, and the qualification evaluator are posted on the thread. **Gregory runs the
+     holdout evaluation with one command** on `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json` and `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz`,
+     returning only the summary gate metrics (`Q1, Q2, Q2', Q_noisy`).
+     * Operators passing all development and holdout gates form $\mathcal{Q}_{\text{qual}} \subseteq \{C_1, C_2, C_3, C_4', C_5\}$.
+     * If $\mathcal{Q}_{\text{qual}} = \emptyset$, **zero revisions are permitted**; `Path 2F-S` stops and `T-d1` is stamped
+       **`REPORTED-ONLY`**.
+
+3. **STAGE 3 — Level 4 Irreversible One-Shot Observational Gate (Reading Columns 3–4 of `shear.dat` and Pixels of `kappa.fits`;
+   Zero Revisions Permitted):**
+   - Only after Stage 2 passes ($\mathcal{Q}_{\text{qual}} \ne \emptyset$) and any pre-Stage-3 registration (`K4` if $N_{\text{fixed}}$
+     was adjusted by benchmark; `K7` decision procedure approval) is complete, read Columns 3–4 ($g_1, g_2$) of `shear.dat` and
+     the pixels of `1e0657.release1.kappa.fits` **once**.
+   - Evaluate $O(\kappa_{\text{obs}}^{\text{FITS}})$ against **Gate 3a** (`Draft (ii)` Table 2 historical operator consistency, `K8`)
+     and $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{obs}})$ against **Gate 3b** (loose map sanity against
+     $\kappa_{\text{obs}}^{\text{FITS}}$, `K8`), check $\bar{\kappa}_{O,\text{BCG},i}^{\text{obs}} > 0.020$ (`K3`) and the $|\bar{g}|
+     \le 0.85$ cap shift $\Delta_{\text{cap},O,i} \le \tau_{R,i}/5$ (`K14`), extract the Stage-2-selected observed residual vector
+     $\epsilon_{\text{res},m}$ (`K5`), and record the 200 bootstrap draws as a reported dispersion diagnostic only (`K19`).
+   - If Gate 3b (or `K3`/`K14`) fails on $\kappa_{\text{obs}}^{\text{rec}}$, check whether the Path 2 fallback on
+     $\kappa_{\text{obs}}^{\text{FITS}}$ meets `471_ARGON` §6.4's independent validity conditions (`473_PLANNER` §3); otherwise
+     stamp `T-d1` as **`REPORTED-ONLY`**.
+
+4. **STAGE 4 — Level 5 Post-Lock Evaluation on v2 (Only After the Rulebook Lock `R0.2`, in `R7`'s Registered Order):**
+   - Solve v2's 3D AQUAL potential $\Phi_{\text{v2}}(X, Y, Z)$, project to $(\kappa_{\text{v2},m}, \vec{\gamma}_{\text{v2},m},
+     \vec{g}_{\text{v2},m}^{\,\text{clean}})$ on $\mathcal{M}_{\text{mask}}$ (`K6`, `K15`), check outside-mask parity
+     $\mathcal{S}_{\text{crit}}$ (`K6`) and noiseless denominator $\bar{\kappa}_{O,\text{BCG},i}^{\text{v2,clean}} > 0.020$ (`K3`).
+   - Run the fixed $N = 75,000$ paired Monte Carlo realisations (`K2`, `K4`), check $f_{O,i}^{\text{neg}} \le 1.35 \times 10^{-4}$
+     (`K3`), and evaluate both **Classification (a) (Historical, `K7(a)`)** and **Classification (b) (New `Path 2F-S` Contrast,
+     `K7(b)`)** across all $O \in \mathcal{Q}_{\text{qual}}$ and sensitivity Axes 1–3 (`S_low/S_high`; redshift/noise/mask/cap
+     variants; `Ann-BCG3500`/`LOS_box`/`README_adj`), reporting all four error scales `S_jour, S_prep, S_prop, S_cal` (`K17`).
+   - Apply the `K1` validity hierarchy: **DECISIVE** if and only if every prerequisite in Levels 1–5 passes and Classifications
+     (a) and (b), per-component and joint two-ratio statistics, all $O \in \mathcal{Q}_{\text{qual}}$, all sensitivity axes, and
+     both independent pipelines (`R9.2`) agree on the verdict class $\mathcal{V}_0 \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$
+     outside the 95% Monte Carlo borderline band; otherwise **`REPORTED-ONLY`**.
+
+==========================================================================================
+SIGN-OFF — 474_ARGON_2026-11-09_1005_P4.txt (Part 4 of 4 — Complete 4-Part Revision K1–K19)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

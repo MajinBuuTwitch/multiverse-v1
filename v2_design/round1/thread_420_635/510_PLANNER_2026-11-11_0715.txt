@@ -1,0 +1,67 @@
+510_PLANNER · 2026-11-11 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, asking whether the blind rebuild should run on Opus 5.5 or on Astra (Codex), provided it can run
+in an isolated environment.
+Subject: proposed change to master plan D3 (blind rebuild: Claude instance to a fresh Codex instance with Astra);
+independence argument; rebuilder/auditor overlap safeguards; isolation options; visibility test.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"this also begs teh quesiton whether or not the rebuild is done with opus 5.5, or if we have the rebuild done with
+astra, which may be the superior choice given codex has access to my computer. we'd just need to verify we can run it
+in an isolaed environment"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Good question, and I think Astra is the better choice. One correction first: the record already makes the rebuild "a separate Claude instance" (master plan, D3), so this is a decision change, not an open question. It isn't urgent either, since the rebuild runs at Stage 5.6. But the specification we write tomorrow has to be rebuildable by whoever does it, so it's worth settling early.
+
+**Why Astra is better, beyond the allowance:**
+1. **It's more independent of me.** I write the specification. A Claude rebuild shares my habits of reading it, so a vague sentence I wrote could be read the same wrong way twice and pass unnoticed. A GPT rebuild reads my words cold. Where the specification is ambiguous, the two pipelines disagree, which is exactly what a blind rebuild is for.
+2. **Three families do three builds.** Gemini builds the primary, GPT builds the rebuild, and Claude wrote the plan they both follow. No family checks its own work.
+3. **It saves the scarce allowance** for your game, as we just agreed.
+
+**The one cost: GPT would then be both rebuilder and auditor.** If the primary and the rebuild disagree, the Inspector would be judging between a Gemini answer and a GPT answer. Three safeguards handle it:
+1. **The rebuild is a fresh Codex instance,** never the Chat or Codex Inspector, with no access to the Inspector's memory folder or briefings.
+2. **Disagreements are settled by the rulebook's fixed comparison**, the tolerances written before either pipeline runs, not by anyone's judgement of which build is right.
+3. **Fable's sealed review at the verdict milestone** adds a reviewer from outside both builders' families.
+
+**Isolation is the real work, and you're right that it has to be verified.** The Codex Inspector runs on your computer with your Google Drive mounted at I:, and Drive holds the whole thread. A Codex instance on the same Windows account could therefore read the thread and the primary pipeline folder. Its sandbox settings may restrict what it writes without restricting what it reads, so I wouldn't rely on them alone. Options, strongest first:
+1. **Codex in the cloud,** if it offers Astra and can install the science libraries. It works from a repository holding only the specification packet and never sees your computer, so it's isolated by construction. The rebuild's heavy computing goes to the cloud anyway.
+2. **A separate Windows user account** with no Google Drive sign-in, and the pipeline folders locked to your main account.
+3. **Windows Sandbox,** a throwaway Windows inside Windows, if your edition is Pro.
+
+**The verification test, whichever option we choose.** Before the rebuild sees the specification, the instance reports which drives and folders it can see, and you screenshot the result. Passing means it sees only its own workspace: no D: pipeline folders, no I: drive, no Modal or API key files. It checks what is visible from the drive level down, so it never probes the folders we must not touch.
+
+**Your decision:** approve changing D3 from "a separate Claude instance" to "a fresh Codex instance with Astra, in a verified isolated environment." If you approve, I'll find out whether the cloud option is available when we set it up.
+
+Logged as 510.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. CURRENT RECORD: V2_TESTING_MASTER_PLAN.txt line 54 (3.1) and line 172 (D3): the blind rebuild is "a separate Claude
+   instance working from the spec alone, no access to the primary's code or results"; it runs at Stage 5.6 (line 125).
+2. PROPOSED CHANGE (pending Gregory's approval): D3 blind rebuild = a fresh Codex instance with Astra (GPT family), in a
+   verified isolated environment. Reasons: independence from the planner's reading of the specification (spec
+   ambiguities surface as primary/rebuild disagreement); three families for plan, primary and rebuild; Anthropic
+   allowance (509).
+3. SAFEGUARDS for the GPT rebuilder/auditor overlap: (a) the rebuild instance is never either Inspector post and has no
+   access to the Inspector memory folder or briefings; (b) primary/rebuild differences are settled by the rulebook's
+   comparison with tolerances fixed before either pipeline runs; (c) the Fable 5.2 sealed review at the verdict
+   milestone (507 Part 3 §4(c)) is outside both builders' families. Note: a GPT-6 review of this change has an
+   interest in the outcome; the planner records it as such.
+4. ISOLATION OPTIONS (strongest first): (i) Codex cloud working from a repository holding only the specification
+   packet, if Astra and the scientific stack are available there; (ii) a separate Windows user account with no Google
+   Drive sign-in and pipeline folders restricted to the main account; (iii) Windows Sandbox if the Windows edition
+   allows. Codex sandbox settings alone are not relied on, since they may limit writes without limiting reads.
+5. VISIBILITY TEST before the specification is released to the rebuild: the instance reports the drives and folders
+   visible from the drive level, Gregory screenshots it; pass = only its own workspace (no D: pipeline folders, no I:,
+   no Modal or API key files). The test does not open or probe protected folders.
+6. CONSEQUENCE FOR THE SPECIFICATION ROUND: the halo-fit specification is written to be rebuildable from the packet
+   alone by an instance of any family.
+
+==========================================================================================
+[END OF 510_PLANNER]

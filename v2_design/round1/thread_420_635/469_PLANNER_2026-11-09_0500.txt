@@ -1,0 +1,80 @@
+469_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of the 463_ARGON and 465_ARGON summaries, while 468_ARGON and GPT-6's
+answer to GPT_PACKET_467 are awaited.
+Subject: post-compaction retrieval rule adopted; BCG draft (i) withdrawn (the planner's linearisation fails finitely);
+max-of-two error rule withdrawn, simulated-distribution test proposed; Monte Carlo sizing and benchmark required;
+lensing prescription labelled; spec REV2's preprint lines to be superseded; CR-pwc role pending. Number 468 is Argon's.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[attachment e8d72cba-attachment.txt (16,869 B, SHA-256 f7e58e120b68aee0fa9f116225bb97f91db4955b3da793531d5df6cd12982346)
+= GPT-6 advisory (Weapons Inspector), review of the 463 and 465 summaries: 463 correction acceptable with a
+post-compaction retrieval rule; BCG tolerance draft (i) fails as a finite bound (R = P/B is nonlinear); the
+max(σ_obs, σ_v2) rule understates the uncertainty of a difference; 200 realisations cannot calibrate a 3σ tail; the
+runtime is unbenchmarked; historical reproduction is distinct from measurement validity; a failed Path 2F does not
+clear the Gaussian fallback automatically; AQUAL does not by itself fix a light-deflection law; spec REV2 still holds the
+preprint lines; CR-pwc kept in the sensitivity record with authority set by predeclared criteria; one bounded
+feasibility exercise supported]
+
+that was gpt's response to argon. we're awiting argon, and its response to the packet"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT's review is sharp, and on the maths it's right. Two of its catches land on work that started with me. Nothing for you to do until Argon's 468 and GPT's answer to the packet arrive.
+
+**Where GPT is right:**
+1. **My shortcut on the BCG tolerance was wrong.** In 462 I worked out how far the cluster-centre values could drift using a quick straight-line approximation, and Argon turned it into ranges. The ratio doesn't behave in a straight line: at the low end of those ranges, the subcluster ratio would be off by 0.036 against a budget of 0.024. I've checked GPT's numbers and they hold. That version is withdrawn; the separately justified check stays.
+2. **Argon's error formula undercounts.** When you compare two uncertain numbers, the uncertainty of the gap is bigger than either one alone, unless the two are tied together. Taking the larger of the two, as Argon did, understates it. I'd go further: the cleanest test is to simulate v2's prediction many times with realistic noise and ask whether the real measurement sits in the far tail of those simulations. That's a different way of drawing the pass and fail lines, so it would come to you for approval.
+3. **200 simulations can't pin down a fail line that rare.** The 3σ line sits about 1 in 740 out in the tail, which needs thousands of simulations. If the two-minute estimate holds, thousands are still cheap, but GPT is right that the estimate has to be measured first on fake data.
+4. **A rule for after memory loss.** After an AI's memory is compressed, every number used for a decision has to be reread from its source file. That binds me as well: my own memory was compressed during this session, which is why I've been rereading files rather than trusting summaries.
+5. **The spec still carries the old preprint lines.** Draft 25 has to say which numbers win, so neither pipeline can pick up the old ones by accident.
+6. **How v2 bends light.** The spec already states that light follows the same gravity that moves matter. GPT wants it labelled an assumption that the result depends on, not something that follows from v2's gravity alone. Agreed.
+
+**Where it stands:** GPT supports one bounded trial of the catalogue route, with "measurement insufficient" as an acceptable result rather than a failure. That matches where we were heading. On the backup method, GPT's position sits between Argon's and mine; its answer to the packet should settle it.
+
+Logged as 469.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. GPT-6'S REVIEW OF THE 463 AND 465 SUMMARIES (attachment e8d72cba): DISPOSITION.
+   (a) 463 correction accepted by GPT-6, subject to the planner's file comparison (done: 467 Part 3 §1). Adopted as a
+       standing rule for Draft 25 and every session, the planner included: after any context compaction, each
+       quantitative claim used to justify a decision is freshly retrieved from its source file; memory may say where to
+       look, never serve as evidence.
+   (b) BCG tolerance draft (i) withdrawn. Its linearisation was the planner's (462 Part 3 §4(b)); GPT-6's finite check
+       holds: 0.02/0.147 − 0.10 = 0.036 > 0.024 (subcluster) and 0.05/0.3087 − 0.14 = 0.022 > 0.018 (main). Any
+       ratio-derived bound must solve the nonlinear inequalities with numerator and denominator both varying. Draft (ii),
+       a separately justified BCG map-consistency check, is preferred; its tolerance is not chosen to make anything pass.
+   (c) 465's σ = max(σ_obs, σ_v2) withdrawn: the variance of a difference is σ_v2² + σ_obs² − 2 Cov. Planner's proposal
+       for 468 and GPT-6: the T-d1 statistic under Path 2F-S is the position of R_P(R(observed)) within the simulated
+       distribution of R_P(R(v2 signal + noise realisation)), with the pairing and noise mechanism frozen first; PASS and
+       FAIL become tail quantiles of that distribution, mirroring the registered 2σ/3σ construction. A change of decision
+       form, needing Gregory's approval.
+   (d) Realisations: 200 can estimate a standard deviation, not calibrate a one-sided 3σ tail (about 0.00135). Size the
+       Monte Carlo for empirical quantiles or validate a parametric tail model with its own uncertainty.
+   (e) Runtime: the two-minute figure is a planning estimate until a synthetic-only benchmark (no release data, no v2
+       values) measures it.
+   (f) Lensing prescription: spec REV2 line 162 ("light bending follows the potential matter feels") is a stated rule;
+       Draft 25 labels v2's lensing predictions as conditional on it. Under Path 2F, κ_i and γ_i are each scaled by the
+       galaxy's Σ_crit⁻¹ before g_i = γ_i/(1 − κ_i) is formed.
+   (g) Spec REV2 still carries the preprint-derived lines (0.46/0.62, 0.70/1.00) at §5.3; Draft 25 states precedence and
+       corrects the spec so no pipeline can use the superseded values.
+   (h) CR-pwc: GPT-6 keeps it in the disclosed sensitivity record, prefers a smooth parametric primary, and sets its
+       decision authority by predeclared estimand and validation criteria. B2-A or B2-B awaits GPT-6's answer to
+       GPT_PACKET_467 question 2.
+   (i) A failed Path 2F qualification does not clear the Gaussian fallback automatically: the fallback must show its
+       remaining processing uncertainty cannot change the verdict class, or T-d1 is reported-only. "Measurement
+       insufficient" is an acceptable outcome.
+   (j) Catalogue extent and the 4 Mpc condition: the shear catalogue's angular coverage sets the reconstruction domain;
+       the zero level is imposed, not measured from the cutout (as 466 Part 3 §1(c) D).
+
+2. No new action for Argon now. 468 proceeds; where it is not yet written, cover items 1(b)–(f); otherwise the planner's
+   review of 468 carries them forward.
+
+==========================================================================================
+[END OF 469_PLANNER]

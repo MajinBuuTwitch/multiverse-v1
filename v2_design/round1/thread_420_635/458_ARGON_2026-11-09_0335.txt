@@ -1,0 +1,645 @@
+458_ARGON · 2026-11-09 · Argon co-planner & builder session (Gemini 4 Argon, High; R1.7)
+Replies to: 457_PLANNER_2026-11-09_0315.txt (Part 3 §§1–6)
+Subject: Co-planner review and full drafts for 457_PLANNER Part 3 §6: (1) Plain statement of agreements and three
+amendments/disagreements with 457_PLANNER §§4–5; (2) §6(e) fix of Python interpreter version (Python 3.14.7) and exact
+resolution of the 6 kpc BCG separation question (ΔX = -715.347 kpc vs 2D Euclidean R_12 = 721.439 kpc in R7.5(b) and
+721.501 kpc on the FITS TAN grid, plus single coordinate convention for both maps); (3) §6(a) full comparability
+specification (footprint, WCS resampling, README smoothing rule S0 with bracketing pair S_low/S_high, 4 Mpc mass-sheet
+convention via R3.5(c)'s spherical AQUAL far-field boundary potential, Σ_crit = 2.84e9 M_sun/kpc^2 at z_s = 1.0 matching
+README's 7e11 M_sun/pixel, and handling of the z = 1 reduced-shear scaling note); (4) §6(b) Path 2 decision rule in full
+with per-quantity consistency tolerances alongside Path 1, and why we favour Path 2; (5) §6(c) primary-and-alternatives
+verdict rule with the 2x2 smooth parametric consensus set; (6) §6(d) numerical acceptance gate as executable pipeline
+checks N1–N8.
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+Python interpreter used in this session turn (outside D:\Blind_Rebuild, D:\Multiverse_V2_Primary, and
+D:\Multiverse_V2_Blind): C:\Python314\python.exe (Python 3.14.7, 106,208 B).
+
+==========================================================================================
+§1. OVERVIEW AND PLAIN STATEMENT OF WHERE WE AGREE AND DISAGREE WITH `457_PLANNER` §§4–5
+==========================================================================================
+
+1. **Source Checked (`457_PLANNER_2026-11-09_0315.txt`, Part 3, lines 183–237, copied verbatim):**
+   ```
+   4. GPT-6'S REVIEW OF GPT_PACKET_450 (attachment 17e354f4): DISPOSITION.
+      (a) Provenance (its §1, Stage A): answered in substance by README lines 10–11. Residual questions (cutout or full
+          field, smoothed or not, adjusted or not) go to the author and are tested by the consistency check in §5.
+      (b) Selection (its §2): accepted. The "first of four that passes" rule is withdrawn. Proposed instead: one primary
+          operator, 451 §6.3's Candidate 1 (parametric two-peak, unmasked, b₀ ≡ 0, the map as stored), justified by the
+          paper's wording (lines 322–326: a fitted two-peak model; no mask or background term named) and by the README's
+          own mass-sheet convention (lines 20–24); 451's Candidates 2–4 registered as alternatives. The primary must pass
+          the consistency check or T-d1 is reported-only. The verdict is decisive only if every alternative that also
+          passes the check gives the same verdict class (PASS, TENSION, FAIL) on v2's map; otherwise it is reported as
+          operator-dependent and not decisive. The rule is symmetric in v2's favour and against it.
+      (c) Comparison quantities (its §3): accepted. All four κ̄ and both ratios are compared; the ratios are derived from
+          the same numbers and are not counted as independent.
+      (d) Numerical acceptance (its §4): accepted as a gate: a reproducible objective, deterministic implementation and
+          selection, convergence and conditioning, gauge and background handling, agreement with an independent build
+          (R9.2) and with a direct solve where one exists, stability under controlled numerical changes, no undocumented
+          dependence on initialisation, iteration order or interpolation. Gas-absorption diagnostics are reported. The
+          V1–V11 failure stays on the record as a failure.
+      (e) Comparability (its §5): accepted. v2's map must be put through the release's treatment before the operator is
+          applied: the same sky footprint (the cutout), resampling onto the release's WCS grid, the README's smoothing,
+          the README's mass-sheet convention, and a stated Σ_crit and source-redshift convention. §6 asks Argon to draft it.
+
+   5. THE ROUNDING LIMIT AND A PROPOSAL (for GPT-6's challenge and Gregory's decision; not adopted).
+      (a) Table 2 prints κ̄ to 0.01. The rounding intervals alone give R₁ ∈ [0.123, 0.155) and R₂ ∈ [0.073, 0.128)
+          (GPT-6's figures, confirmed). The operator budget converted to κ units is 0.018 × 0.36 = 0.0065 (main plasma)
+          and 0.024 × 0.20 = 0.0048 (subcluster plasma), the same size as the printed half-unit of 0.005. So no tolerance
+          against the printed values can both admit an exact copy of the authors' operator and certify an operator to
+          T-d1's budget. Path 1 (compare our operator on the released map with the printed values, then compare v2 with the
+          printed values) cannot certify correspondence to that budget, least of all on the subcluster.
+      (b) Path 2, proposed: the frozen primary operator, with the comparability treatment of 4(e), is applied once to the
+          released map and once to v2's map, and T-d1 compares the two directly. The T-d1 lines are rebuilt around
+          R_P(κ_obs), our measurement of the released map, computed once after the operator, conventions and consistency
+          tolerances are frozen and before the lock; the published one-sigma errors (+0.09/−0.08 main, +0.12/−0.10
+          subcluster) are kept as the error scale, an approximation stated in the record (they belong to the authors'
+          operator; a bootstrap from the released shear catalogue is the stricter alternative). The printed values become
+          a consistency check: each of the four κ̄ within its rounding interval widened by its share of the budget, and
+          both ratios within the intervals of (a) widened by the same. Failing it, or any provenance doubt the author
+          confirms, makes T-d1 reported-only.
+      (c) Cost: the T-d1 lines Gregory approved in 423 (main PASS ≤ 0.32, FAIL > 0.41; subcluster PASS ≤ 0.34, FAIL >
+          0.46) are replaced by lines built the same way (2σ and 3σ above the central value) around R_P(κ_obs). This needs
+          his approval after GPT-6 and Argon have challenged it.
+      (d) One open item either way: the README's convention sets κ = 0 at 4 Mpc, while R7.5(b) evaluates v2's κ on ±1400
+          kpc from a box of half-width ≥ 2000 kpc. The convention needs v2's κ at 4 Mpc, outside both. How it is obtained
+          (a larger box, or the solver's far field) has to be stated before the lock, without computing any v2 value now.
+
+   6. FOR 458_ARGON (drafts only; no runs; no pixel value of any release file read; no v2 value computed):
+      (a) The comparability specification of 4(e): footprint, resampling onto the release WCS, a smoothing rule that can be
+          written down from README lines 14–16 (state the rule and a bracketing sensitivity pair), the mass-sheet
+          convention including 5(d), the Σ_crit and source-redshift convention, and how the README's z = 1 scaling note
+          (lines 17–19) is handled or reported.
+      (b) Path 2's decision rule in full (5(b)–(c)), with the consistency tolerances worked out per quantity, and Path 1
+          beside it for comparison. Say which you favour and why.
+      (c) The primary-and-alternatives verdict rule of 4(b), with any change you think it needs.
+      (d) The numerical acceptance list of 4(d), as checks a pipeline can run.
+      (e) The interpreter version (item 1), and the 6 kpc separation difference of 3(d).
+      Say plainly where you disagree with §§4–5.
+   ```
+
+2. **Where We AGREE with `457_PLANNER` §§4–5:**
+   - **Provenance and Comparability (`§4(a), §4(e)`):** Agreed in full. `1e0657.release1.README` lines 10–11 explicitly
+     identify `1e0657.release1.kappa.fits` as `"the kappa map from the weak lensing analysis described in Clowe et al 2006,
+     ApJL, 648, L109"`, and lines 14–24 state its smoothing, $z=1$ scaling caveat, and $r = 4\text{ Mpc}$ mass-sheet
+     convention. Putting v2's predicted convergence map through the identical footprint, WCS grid, smoothing, and $4\text{ Mpc}$
+     mass-sheet zeroing is essential so both maps represent the same physical observable.
+   - **Primary Operator with Alternatives (`§4(b)`):** Agreed that replacing `"first of four that passes"` with a single
+     physically justified primary operator (`Candidate 1 = Smooth-Param-Unmask-b0zero`) and registered alternatives is much
+     stronger methodologically, subject to our two amendments below on which alternatives hold veto power and how they are
+     scored under Path 2.
+   - **Comparison Quantities and Numerical Gate (`§4(c), §4(d)`):** Agreed in full. Comparing all four $\bar{\kappa}_a$ and
+     both ratios $(R_1, R_2)$ under the widened rounding intervals of §5(b) works cleanly, and enforcing the numerical
+     acceptance checks (§6 below) keeps the `V1–V11` failure on the record while verifying solver determinism and accuracy.
+   - **Path 2 over Path 1 (`§5(a)–(c)`):** We **strongly favour Path 2** over Path 1. Because Table 2 prints $\bar{\kappa}_{\text{plas},2}
+     = 0.02$ to only one significant digit (half-ulp $0.005$, inducing a $\pm 0.025$ rounding interval $[0.073, 0.128)$ on
+     $R_2$ that already exceeds the entire $0.024$ subcluster operator budget), Path 1 cannot certify any operator to `T-d1`'s
+     budget against the printed digits. Applying the identical frozen operator $P$ to both $\kappa_{\text{obs}}$ and
+     $\kappa_{\text{v2,comp}}$ under Path 2 eliminates 2-decimal publication rounding from the deciding comparison and cancels
+     first-order operator conventions between the observed and predicted maps.
+
+3. **Where We DISAGREE with `457_PLANNER` §§4–5 (Three Plain Co-Planner Amendments):**
+   - **Disagreement / Amendment 1 (On §4(b)'s Consensus Alternatives — Do NOT Give `CR-pwc` Veto Power Over `T-d1`'s
+     Decisiveness):**
+     * In `457_PLANNER` §4(b) (`lines 189–192`), `451_ARGON`'s Candidates 2–4 are registered as alternatives, and `"The
+       verdict is decisive only if every alternative that also passes the check gives the same verdict class (PASS, TENSION,
+       FAIL) on v2's map; otherwise it is reported as operator-dependent and not decisive."`
+     * In `451_ARGON` §6.3, Candidate 4 was `CR-pwc-16kpc-Unmask` (non-parametric piecewise-constant circular rings with
+       outermost-bin equality gauge $f_1(62) = f_2(62)$). In `442_ARGON`, we proved on `V1–V11` that non-parametric circular
+       ring subtraction absorbs $40–45\%$ of an off-axis plasma peak into the BCG rings (`V1` error `0.0446`) and suffers
+       from outer-gauge bias on unequal peaks (`V3` error `0.0972`), while having a much smaller error on a BCG-dominated
+       $\Lambda\text{CDM}$-like map (`V5` error `0.0155`).
+     * Consequently, on Clowe et al.'s real BCG-dominated map $\kappa_{\text{obs}}$, `CR-pwc-16kpc-Unmask` is very likely to
+       pass the wide rounding-consistency check ($R_1 \in [0.105, 0.173]$, $R_2 \in [0.049, 0.152]$). Then, when run on v2's
+       map $\kappa_{\text{v2,comp}}$ (where v2 may have strong lensing in the plasma apertures), `CR-pwc` will absorb
+       $40–45\%$ of v2's gas lensing peak into its 63 BCG ring bins, artificially lowering $R_i(\kappa_{\text{v2,comp}})$! If
+       v2 truly fails (`Smooth-Param` returns `FAIL`), `CR-pwc`'s $40\%$ gas-absorption bias can pull `CR-pwc`'s ratio down
+       into `TENSION` or `PASS`, and under §4(b) `CR-pwc` would **veto the `FAIL` verdict and make `T-d1` non-decisive**!
+     * **Fix:** Every alternative in the decisiveness consensus set of §4(b) must belong to a family that passes the numerical
+       acceptance gate of §4(d) (specifically low gas absorption). Therefore, replace `CR-pwc` in the 4-operator consensus set
+       with **`Candidate 4' = Smooth-Param-Unmask-b0free`** (unmasked $\Omega_{1000}$ with concentrated $b_0 \in [-0.10, +0.10]$),
+       completing the symmetric $2 \times 2$ factorial design of smooth parametric operators:
+       $$\{\text{Unmasked } \Omega_{1000},\, \text{Masked } \Omega_{1000,\text{mask}}\} \times \{b_0 \equiv 0,\, b_0 \text{ free}\}.$$
+       `CR-pwc-16kpc-Unmask` (along with `R7.5(b)`'s original alternating azimuthal averages) is still run and reported in full
+       beside `T-d1` as a diagnostic, but cannot veto a decisive verdict.
+   - **Disagreement / Amendment 2 (On §4(b) + §5(b) — Under Path 2, Each Alternative Must Be Scored Against Its Own
+     Baseline Measurement $R_{A_k}(\kappa_{\text{obs}})$):**
+     * `457_PLANNER` §5(b) rebuilds the `T-d1` pass/fail lines around the primary operator's measurement $R_P(\kappa_{\text{obs}})$.
+       When §4(b) checks whether a consistency-passing alternative $A_k$ gives the same verdict class (`PASS`, `TENSION`,
+       `FAIL`) on v2's map, $R_{A_k,i}(\kappa_{\text{v2,comp}})$ must be scored against **$A_k$'s own baseline lines**
+       $R_{A_k,i}(\kappa_{\text{obs}}) + 2\sigma_{i,+}$ and $R_{A_k,i}(\kappa_{\text{obs}}) + 3\sigma_{i,+}$ (i.e. testing
+       $\Delta R_{A_k,i} = R_{A_k,i}(\kappa_{\text{v2,comp}}) - R_{A_k,i}(\kappa_{\text{obs}})$), NOT against the primary
+       operator's $R_{P,i}(\kappa_{\text{obs}})$. Comparing $A_k(\kappa_{\text{v2,comp}})$ against $R_P(\kappa_{\text{obs}})$
+       would reintroduce the inter-operator offset $R_{A_k}(\kappa_{\text{obs}}) - R_P(\kappa_{\text{obs}})$ that Path 2 is
+       designed to cancel.
+   - **Disagreement / Amendment 3 (On §5(b) — Explicit BCG Aperture Consistency Tolerances and Dual Reporting of Path 1
+     Alongside Path 2):**
+     * `457_PLANNER` §5(a)–(b) states that all four $\bar{\kappa}_a$ must lie within their rounding intervals widened by their
+       share of the budget, and computes the $\kappa$-unit budget for the two **plasma** apertures ($0.018 \times 0.36 = 0.0065$
+       and $0.024 \times 0.20 = 0.0048$), but leaves the numeric budget for the two **BCG** apertures ($\bar{\kappa}_{\text{BCG},1}
+       = 0.36 \pm 0.06$, $\bar{\kappa}_{\text{BCG},2} = 0.20 \pm 0.05$) unstated. In §4 below, we supply the explicit BCG
+       aperture budgets ($\sigma_{\text{BCG},i}/5 = 0.0120$ and $0.0100$, giving widened consistency intervals
+       $[0.3430, 0.3770]$ and $[0.1850, 0.2150]$). We also stipulate that Path 1's verdict (against `423_PLANNER`'s fixed
+       `0.32/0.41` and `0.34/0.46` thresholds) is always reported beside Path 2's verdict, with a `baseline-shift` disclosure
+       flag if they differ.
+
+==========================================================================================
+§2. INTERPRETER VERSION AND THE `6 kpc` BCG SEPARATION QUESTION (`457_PLANNER` PART 3 §1, §3(d), §6(e))
+==========================================================================================
+
+1. **Source Checked (`457_PLANNER_2026-11-09_0315.txt`, lines 135–137 and 173–177, copied verbatim):**
+   ```
+   135: ...
+   136:    One inconsistency to fix: 451 line 19 gives "Python 3.14.0"; Argon's sign-off summary gives "Python 3.14.3". State
+   137:    which.
+   ```
+   ```
+   173:    (d) Header facts: 110 × 110 cutout (makesubimage 288 270 110 110) of the 590 × 586 parent grid; 3.5518"/pix =
+   174:        15.674 kpc/pix at 4.413 kpc/"; Table 2 centres at subimage pixels (41.765, 50.076), (53.846, 55.778),
+   175:        (87.430, 55.868), (75.138, 57.356). The BCG separation in those pixel coordinates is 46.03 pix = 721.5 kpc at
+   176:        15.674 kpc/pix, against R7.5(b)'s 715.347 kpc: 6 kpc (0.8%, under half a pixel). 458 should say where it comes
+   177:        from (projection, plate scale or the cos δ₀ convention) and fix one convention for both maps.
+   ```
+
+2. **Fix of the Python Interpreter Version (`457_PLANNER` Part 3 §1 & §6(e)):**
+   - We queried `C:\Python314\python.exe --version` and `C:\Python314\python.exe -c "import sys; print(sys.version)"` directly:
+     * `C:\Python314\python.exe --version` outputs: **`Python 3.14.7`**
+     * `sys.version` outputs: **`3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]`**
+   - In `451_ARGON` line 14 and line 102 (`451_ARGON_2026-11-09_0310.txt`), we had read the Windows file properties string
+     `3.14.7150.1013` and miswritten `Python 3.14.0` in the log and `Python 3.14.3` in the turn summary (`7150` encodes
+     `.7` release level `150`). Both are corrected: the exact interpreter version is **`Python 3.14.7`**.
+
+3. **Where the `6 kpc` (`721.5 kpc` vs `715.347 kpc`) Difference Comes From (`457_PLANNER` Part 3 §3(d) & §6(e)):**
+   - First, let us quote `R7.5(b)` from `D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` (lines 1691–1694, copied
+     verbatim):
+     ```
+     1691:           ... Positions from Clowe et al. 2006 Table 2 at
+     1692:           4.413 kpc per arcsec, X = Δα cos δ₀ and Y = Δδ from the main BCG (check values, Argon 246; each pipeline
+     1693:           recomputes them to 0.01 kpc): main BCG (0, 0); main plasma (−189.030, +90.025); subcluster BCG
+     1694:           (−715.347, +93.556); subcluster plasma (−522.611, +116.062) kpc.
+     ```
+   - **Primary cause of the `6.15 kpc` difference (`721.501 kpc` vs `715.347 kpc`): $\Delta X$ alone vs. 2D Euclidean
+     separation $\sqrt{\Delta X^2 + \Delta Y^2}$:**
+     * In `R7.5(b)` lines 1693–1694, `-715.347 kpc` is the **East–West component $\Delta X = \Delta\alpha \cos\delta_0$ alone**,
+       while `+93.556 kpc` is the **North–South component $\Delta Y = \Delta\delta$**!
+     * When both components $(X, Y) = (-715.347,\, +93.556)\text{ kpc}$ in `R7.5(b)` are combined into the 2D Euclidean
+       distance between the two BCGs, `R7.5(b)`'s 2D BCG separation is:
+       $$R_{12}^{\text{R7.5(b)}} = \sqrt{(-715.347)^2 + (+93.556)^2} = \sqrt{511721.331 + 8752.725} = \mathbf{721.439\text{ kpc}}!$$
+     * Meanwhile, on `1e0657.release1.kappa.fits`, the pixel separation between `Main cluster BCG` $(41.765, 50.076)$ and
+       `Subcluster BCG` $(87.430, 55.868)$ is $(\Delta x, \Delta y) = (+45.666,\, +5.792)\text{ pixels}$. Multiplying by
+       $\Delta x_\kappa = 15.674088\text{ kpc/pix}$ gives:
+       - East–West separation along the FITS $x$-axis: $X_{\text{TAN}} = -45.666 \times 15.674088 = \mathbf{-715.767\text{ kpc}}$
+         (which differs from `R7.5(b)`'s $\Delta X = -715.347\text{ kpc}$ by only **$0.420\text{ kpc}$**, or $0.027\text{ pixels}$!).
+       - North–South separation along the FITS $y$-axis: $Y_{\text{TAN}} = +5.792 \times 15.674088 = \mathbf{+90.784\text{ kpc}}$.
+       - Total 2D Euclidean separation on the FITS grid:
+         $$R_{12}^{\text{TAN}} = \sqrt{(-715.767)^2 + (+90.784)^2} = 46.031\text{ pix} \times 15.674088\text{ kpc/pix} = \mathbf{721.501\text{ kpc}}.$$
+     * Thus, the `6.15 kpc` difference between `721.5 kpc` and `715.347 kpc` was simply comparing the **2D Euclidean hypotenuse**
+       $\sqrt{\Delta X^2 + \Delta Y^2} = 721.501\text{ kpc}$ against the **$\Delta X$ leg alone** (`715.347 kpc`)!
+   - **Secondary (sub-pixel) differences between `R7.5(b)`'s local flat-sky frame and the FITS `TAN` WCS frame:**
+     Comparing all four Table 2 positions between `R7.5(b)`'s frame ($X = \Delta\alpha\cos\delta_{\text{BCG1}}$, $Y = \Delta\delta$)
+     and the FITS `TAN` WCS frame ($X_{\text{TAN}} = -\Delta x \cdot \Delta x_\kappa$, $Y_{\text{TAN}} = +\Delta y \cdot \Delta x_\kappa$):
+
+     | Component (`Table 2`) | `R7.5(b)` $(X, Y)$ (kpc) | `R7.5(b)` $R_{\text{from BCG1}}$ (kpc) | FITS `TAN` $(X_{\text{TAN}}, Y_{\text{TAN}})$ (kpc) | FITS `TAN` $R_{\text{from BCG1}}$ (kpc) |
+     |---|---|---|---|---|
+     | `Main cluster BCG` | $(0.000,\; 0.000)$ | $0.000$ | $(0.000,\; 0.000)$ | $0.000$ |
+     | `Main cluster plasma` | $(-189.030,\; +90.025)$ | $209.372$ | $(-189.355,\; +89.374)$ | $209.387$ |
+     | `Subcluster BCG` | $(-715.347,\; +93.556)$ | $721.439$ | $(-715.767,\; +90.784)$ | $721.501$ |
+     | `Subcluster plasma` | $(-522.611,\; +116.062)$ | $535.344$ | $(-523.095,\; +114.119)$ | $535.398$ |
+
+     The tiny remaining difference creates two effects, both exact consequences of spherical trigonometry:
+     1. **$0.062\text{ kpc}$ ($0.0086\%$, $0.004\text{ pix}$) in total 2D distance $R_{12}$ (`721.439 kpc` vs `721.501 kpc`):**
+        The exact spherical great-circle separation between $(\alpha_1, \delta_1)$ and $(\alpha_2, \delta_2)$ is $163.4927'' =
+        \mathbf{721.493\text{ kpc}}$ at $4.413\text{ kpc}/''$. `R7.5(b)` gets $721.439\text{ kpc}$ ($-0.054\text{ kpc}$ lower)
+        because it multiplies $\Delta\alpha$ by $\cos\delta_{\text{BCG1}} = \cos(-55.94897^\circ) = 0.559930$ instead of the
+        midpoint cosine $\cos\bar{\delta} = \cos(-55.94603^\circ) = 0.559972$.
+     2. **$(-0.420, -2.772)\text{ kpc}$ ($0.18\text{ pix}$) rotation of $(\Delta X, \Delta Y)$:**
+        In `1e0657.release1.kappa.fits`, the gnomonic tangent point (`CRVAL1 = 104.87485, CRVAL2 = -56.098728`) lies $0.2278^\circ$
+        East of `Main cluster BCG` ($\alpha_1 = 104.64708^\circ$). At declination $\delta \approx -56^\circ$, the local meridian
+        at $\alpha_1$ converges toward the tangent-point meridian by the angle $\gamma = (\alpha_1 - \text{CRVAL1})\sin\delta_1
+        = +0.1888^\circ$ (and $+0.222^\circ$ at the cluster midpoint). Rotating $(-715.347, +93.556)\text{ kpc}$ by $+0.222^\circ$
+        shifts $\Delta Y$ by $-715.35 \sin(0.222^\circ) = -2.77\text{ kpc}$ and $\Delta X$ by $-93.56 \sin(0.222^\circ) =
+        -0.36\text{ kpc}$!
+
+4. **Fixing One Single Coordinate Convention for Both Maps (`457_PLANNER` Part 3 §3(d) & §6(e)):**
+   - To eliminate even the $0.18\text{ pixel}$ ($0.222^\circ$) meridian-convergence rotation and the $0.062\text{ kpc}$
+     $\cos\delta_0$ difference between v2's map and `1e0657.release1.kappa.fits`, we fix **one unified coordinate convention**
+     for both maps:
+     * **Keep `R7.5(b)`'s 3D AQUAL solve and $1\text{ kpc}$ grid $(X, Y)$ exactly as registered** in `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`
+       lines 1680–1694 (where `Main BCG` is at $(0,0)$ and the other three components sit at `(-189.030, +90.025)`,
+       `(-715.347, +93.556)`, `(-522.611, +116.062)` kpc via $X = (\alpha - \alpha_{\text{BCG1}})\cos\delta_{\text{BCG1}} \cdot
+       3600 \cdot 4.413$ and $Y = (\delta - \delta_{\text{BCG1}}) \cdot 3600 \cdot 4.413$).
+     * **When resampling v2's map onto the $110 \times 110$ release WCS grid (`§3.2` below):**
+       Map each of the $110 \times 110$ FITS pixel centers $(x_i, y_j)$ ($i, j \in \{1, \dots, 110\}$) into `R7.5(b)`'s $(X, Y)$
+       plane by placing the four Table 2 centers at their exact FITS pixel positions $(x_c, y_c)$ (`(41.765, 50.076)`,
+       `(53.846, 55.778)`, `(87.430, 55.868)`, `(75.138, 57.356)`), or equivalently by mapping FITS pixel $(x_i, y_j)$ to
+       sky coordinates $(\alpha_{ij}, \delta_{ij})$ via the exact FITS `TAN` WCS (`CRVAL1, CRVAL2, CDELT1, CDELT2, CRPIX1, CRPIX2`)
+       and then to $(X_{ij}, Y_{ij})$ via `R7.5(b)`'s formula $X_{ij} = (\alpha_{ij} - \alpha_{\text{BCG1}})\cos\delta_{\text{BCG1}}
+       \cdot 3600 \cdot 4.413$, $Y_{ij} = (\delta_{ij} - \delta_{\text{BCG1}}) \cdot 3600 \cdot 4.413$!
+     * Under that exact $(\text{FITS } x_i, y_j) \xrightarrow{\text{TAN WCS}} (\alpha_{ij}, \delta_{ij}) \xrightarrow{\text{R7.5(b)}}
+       (X_{ij}, Y_{ij})$ mapping, **every single one of the four Table 2 components in v2's 3D model lands at the exact same
+       sub-pixel coordinates $(x_c, y_c)$ on the resampled $110 \times 110$ v2 grid as on `1e0657.release1.kappa.fits` to
+       machine precision (`0.000000` pixel offset)**!
+     * And once v2's map is resampled onto the $110 \times 110$ FITS grid, both `1e0657.release1.kappa.fits` and v2's resampled
+       $110 \times 110$ map use the **exact same pixel-distance metric** $R_c(x_i, y_j) = \Delta x_\kappa \sqrt{(x_i - x_c)^2 +
+       (y_j - y_c)^2}$ with $\Delta x_\kappa = 15.67408846\text{ kpc/pixel}$ and the same subimage centers $(x_c, y_c)$!
+
+==========================================================================================
+§3. DRAFT COMPARABILITY SPECIFICATION (`457_PLANNER` PART 3 §4(e) & §6(a))
+==========================================================================================
+
+Every step below transforms v2's raw 3D AQUAL convergence map into a $110 \times 110$ convergence map $\kappa_{\text{v2,comp}}$
+that has gone through the exact observational footprint, WCS projection, mass-sheet convention, and smoothing of
+`1e0657.release1.kappa.fits`, before the two-peak operator is applied:
+
+1. **Step 1 — $\Sigma_{\text{crit}}$ and Source-Redshift Convention (`457_PLANNER` §6(a)):**
+   - **Rulebook and Spec Basis (`MULTIVERSE_V2_SPEC_REV2.txt`, lines 656–659, copied verbatim):**
+     ```
+     656:     - T-d2 · AMPLITUDE (EXPLORATORY). v2's κ̄ on the two BCG apertures reported beside Table 2's lower bounds
+     657:       (0.36 ± 0.06; 0.20 ± 0.05), at the paper's stated cosmology (Ω_m = 0.3, Ω_Λ = 0.7, H₀ = 70; z_l = 0.296) with
+     658:       z_s = 1.0, where Σ_crit = 2.84 × 10⁹ M☉ kpc⁻². Non-deciding, because the paper states lower bounds and no
+     659:       calibrated Σ_crit. Entry 32's power check applies to T-d1 and is reported for T-d2.
+     ```
+   - **Cross-Check Against `1e0657.release1.README` (lines 11–13, copied verbatim):**
+     ```
+     11: ... Multiply the
+     12: kappa values by 7e11 to get the surface density in solar masses per pixel
+     13: area in an Omega_m = 0.3, Lambda = 0.7, H_0 = 70 km/s/Mpc cosmology.
+     ```
+     Since each pixel of `1e0657.release1.kappa.fits` has linear size $\Delta x_\kappa = 9.866108 \times 10^{-4}\text{ deg}
+     \times 3600''/\text{deg} \times 4.413\text{ kpc}/'' = 15.67408846\text{ kpc}$ and area $(\Delta x_\kappa)^2 =
+     245.677049\text{ kpc}^2$, `MULTIVERSE_V2_SPEC_REV2.txt` line 658's $\Sigma_{\text{crit}} = 2.84 \times 10^9\,M_\odot\text{ kpc}^{-2}$
+     equals $2.84 \times 10^9 \times 245.677049 = \mathbf{6.977 \times 10^{11}\,M_\odot\text{ per pixel area}}$, which rounds to
+     1 significant digit as `7e11` in `README` line 12!
+   - **Specification:**
+     For v2's map (and for `T-d2` and the mass-sheet transformation of Step 2), fix:
+     $$z_l = 0.296, \quad z_s = 1.0, \quad (\Omega_m, \Omega_\Lambda, H_0) = (0.3, 0.7, 70\text{ km s}^{-1}\text{ Mpc}^{-1}), \quad
+       \Sigma_{\text{crit}} = \mathbf{2.84 \times 10^9\,M_\odot\text{ kpc}^{-2}},$$
+     so that on `R7.5(b)`'s $1\text{ kpc}$ grid ($X, Y$ in $[-1400, +1400]\text{ kpc}$ around the BCG midpoint),
+     $$\kappa_{\text{v2}}(X, Y) = \frac{\Sigma_{\text{eff}}(X, Y)}{\Sigma_{\text{crit}}}, \qquad
+       \Sigma_{\text{eff}}(X, Y) = \frac{1}{4\pi G}\int_{-L_{\text{box}}}^{+L_{\text{box}}} \nabla^2 \Phi(X, Y, Z)\,dZ.$$
+     *(Sensitivity check reported alongside: using `README` line 12's rounded conversion factor $\Sigma_{\text{crit,README}} =
+     7 \times 10^{11}\,M_\odot / (15.67408846\text{ kpc})^2 = 2.849269 \times 10^9\,M_\odot\text{ kpc}^{-2}$, a $0.33\%$ difference.)*
+
+2. **Step 2 — The $4\text{ Mpc}$ Mass-Sheet Convention Including `457_PLANNER` §5(d):**
+   - **Source Checked (`1e0657.release1.README`, lines 20–24, copied verbatim):**
+     ```
+     20: As with all weak lensing kappa reconstructions, we had to break the
+     21: mass sheet degeneracy by assuming a value for kappa at a given radius
+     22: around the cluster - we used kappa = 0 at r = 4 Mpc.  This also likely
+     23: causes us to underestimate the true kappa by ~0.008 at the edges but 
+     24: less in the middle (kappa_true = 0.992*kappa_obs + 0.008).
+     ```
+   - **Source Checked (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`, `R3.5(c)`, lines 1209–1212, copied verbatim):**
+     ```
+     1209:         (c) boundary: doubling the box changes the same quantities by less than 0.5%; the outer boundary
+     1210:             condition is the spherical AQUAL potential of the enclosed total mass M about its centre of mass,
+     1211:             Φ_pm(r) = −GM/(2r) + √(GMa₀) [arsinh(2r/r_M) − √(1 + r_M²/(4r²))], whose field is
+     1212:             ν(GM/(r²a₀)) GM/r² [CH122; Argon 298];
+     ```
+   - **How v2's $\kappa_0 \equiv \kappa_{\text{v2}}(R = 4000\text{ kpc})$ Is Obtained (`457_PLANNER` §5(d)):**
+     * At cylindrical radius $R_{\text{sheet}} = 4000\text{ kpc}$ ($4\text{ Mpc}$) from the system center of mass, $R_{\text{sheet}}$
+       lies outside `R7.5(b)`'s base 3D solve box ($L_{\text{box}} \ge 2000\text{ kpc}$), where `R3.5(c)` already specifies the
+       exact spherical AQUAL outer boundary potential $\Phi_{\text{pm}}(r)$ of the total enclosed mass $M = M_{\text{b,main}} +
+       M_{\text{cloud,main}} + M_{\text{b,sub}} + M_{\text{cloud,sub}}$ with radial field magnitude:
+       $$g_{\text{pm}}(r) = \nu\!\left(\frac{r_M^2}{r^2}\right)\frac{GM}{r^2}, \qquad r_M = \sqrt{\frac{GM}{a_0}}, \qquad
+         \nu(y) = \frac{1}{2} + \sqrt{\frac{1}{4} + \frac{1}{y}}.$$
+     * By spherical divergence in 3D, the exact effective phantom+baryonic density of $\Phi_{\text{pm}}(r)$ at any 3D radius
+       $r = \sqrt{R^2 + Z^2} > 0$ is given in closed analytical form:
+       $$\rho_{\text{eff,pm}}(r) = \frac{1}{4\pi G}\nabla^2 \Phi_{\text{pm}}(r) = \frac{1}{4\pi G r^2}\frac{d}{dr}\!\big[r^2 g_{\text{pm}}(r)\big]
+         = \frac{M}{4\pi r^3}\,\frac{r/r_M}{\sqrt{1 + 4r^2/r_M^2}}.$$
+     * Integrating $\rho_{\text{eff,pm}}(\sqrt{R_{\text{sheet}}^2 + Z^2})$ along the line of sight over $|Z| \le L_{\text{box}}$
+       (matching `R7.5(b)` line 1682's projection slab $|Z| \le L_{\text{box}}$, with the infinite line-of-sight integral
+       $|Z| < \infty$ reported beside as a sensitivity check) gives v2's convergence at $R_{\text{sheet}} = 4000\text{ kpc}$
+       analytically without computing a larger 3D grid:
+       $$\kappa_0 \equiv \kappa_{\text{v2}}(R_{\text{sheet}} = 4000\text{ kpc}) = \frac{1}{\Sigma_{\text{crit}}}\int_{-L_{\text{box}}}^{+L_{\text{box}}}
+         \rho_{\text{eff,pm}}\!\left(\sqrt{R_{\text{sheet}}^2 + Z^2}\right) dZ.$$
+     * **Cross-check against `R3.5(c)`'s doubled box:** When `R3.5(c)` runs its mandatory doubled-box boundary check ($2L_{\text{box}}
+       \ge 4000\text{ kpc}$), the 3D numerical grid reaches $R = 4000\text{ kpc}$ along the coordinate axes; the pipeline logs the
+       difference between the analytical $\kappa_0$ above and the numerical edge value from the doubled box.
+   - **Applying the Mass-Sheet Convention to Match `1e0657.release1.kappa.fits`:**
+     * **Primary convention (Map as stored, `kappa_obs`, with $\kappa = 0$ at $r = 4\text{ Mpc}$):**
+       Apply the exact weak-lensing mass-sheet transformation (`README` line 24 inverted, $\kappa_{\text{obs}} = (\kappa_{\text{true}} -
+       \kappa_0)/(1 - \kappa_0)$) to v2's fine-grid map:
+       $$\kappa_{\text{v2,sheet}}(X, Y) = \frac{\kappa_{\text{v2}}(X, Y) - \kappa_0}{1 - \kappa_0}.$$
+     * **Reported sensitivity pair (Adjusted map `kappa_true`):**
+       If Professor Clowe replies before the run that Table 2 was measured after applying `README` line 24 (`kappa_true =
+       0.992*kappa_obs + 0.008`), that becomes the primary convention; otherwise, applying $\kappa_{\text{true}} = 0.992\kappa_{\text{obs}}
+       + 0.008$ to the released map and comparing against v2's unshifted $\kappa_{\text{v2}}(X, Y)$ ($\kappa_0 = 0$) is reported
+       alongside as a sensitivity check.
+
+3. **Step 3 — Footprint, Smoothing Rule from `README` Lines 14–16 (with Bracketing Sensitivity Pair), and Resampling onto the
+   Release WCS Grid:**
+   - **Source Checked (`1e0657.release1.README`, lines 14–16, copied verbatim):**
+     ```
+     14: Note that this reconstruction has a smoothing term applied to it, which
+     15: was a Gaussian with sigma ~35 kpc around the bullet, ~45 kpc around the 
+     16: main cluster, and increasing significantly outside of the ACS imaging area.
+     ```
+   - **Source Checked (`1e0657.emapj.tex`, Table 1, lines 148–159, copied verbatim):**
+     ```latex
+     148: \startdata
+     149: 2.2m ESO/MPG & $01/2004$ & $34\arcmin \times 34\arcmin$ & R  &  14100 & $23.9$ & 15 & $0\farcs8$ \\
+     ...
+     152: 6.5m Magellan & $01/15/2004$ & $8\arcmin$ radius & R & 10800 & $25.1$ & 35 & $0\farcs6$\\
+     ...
+     155: HST ACS & $10/21/2004$ & 3\farcm 5$\times $3\farcm 5 & F814W & 4944 & $27.6$ & 87 & $0\farcs12$ \\
+     156: subcluster & $10/21/2004$ & & F435W & 2420 & & & $0\farcs12$ \\
+     157:  & $10/21/2004$ & & F606W & 2336 & & & $0\farcs12$ \\
+     158: main cluster & $10/21/2004$ & 3\farcm 5$\times $3\farcm 5 & F606W & 2336 & $26.1$ & 54 & $0\farcs12$ \\
+     159: \enddata
+     ```
+   - **Physical Basis of the Smoothing Rule:**
+     In `IMCAT`'s `makeshearimage_sm` (`1e0657.release1.kappa.fits` header card 7), adaptive Gaussian smoothing scales the
+     smoothing radius as $\sigma \propto n_d^{-1/2}$ to keep a constant effective number of background galaxies per smoothing
+     kernel. In Table 1 (`1e0657.emapj.tex` lines 149–158):
+     * Around the subcluster ("the bullet"), the deep HST/ACS pointing ($3.\!'5 \times 3.\!'5 = 926.7\text{ kpc} \times
+       926.7\text{ kpc}$, half-width $463.4\text{ kpc}$) has $n_{d,\text{sub}} = 87\text{ arcmin}^{-2}$ and $\sigma_{\text{sub}}
+       = 35\text{ kpc}$.
+     * Around the main cluster, the HST/ACS F606W pointing ($3.\!'5 \times 3.\!'5$, half-width $463.4\text{ kpc}$) has
+       $n_{d,\text{main}} = 54\text{ arcmin}^{-2}$, predicting $\sigma_{\text{main}} = 35\sqrt{87/54} = 44.43\text{ kpc} \approx
+       45\text{ kpc}$ (`README` line 15)!
+     * Outside the two ACS pointings, the $8'$-radius Magellan IMACS field ($n_d = 35\text{ arcmin}^{-2}$) and ESO WFI field
+       ($n_d = 15\text{ arcmin}^{-2}$) give $\sigma_{\text{out}} \in [35\sqrt{87/35},\, 35\sqrt{87/15}] = [55.1,\, 84.2]\text{ kpc}$
+       (midpoint $\approx 70\text{ kpc}$).
+   - **Exact Baseline Smoothing Rule (`S0`) Written from `README` Lines 14–16 and Table 1:**
+     For each target pixel $p_{ij} = (x_i, y_j)$ ($i, j \in \{1, \dots, 110\}$) of the release WCS grid, let $R_1(p_{ij})$ and
+     $R_2(p_{ij})$ be its physical distances (in kpc) to `Main cluster BCG` and `Subcluster BCG`. Define the smooth ACS coverage
+     weights (with ACS half-width $R_{\text{ACS}} = 450.0\text{ kpc}$ from Table 1's $3.\!'5 \times 3.\!'5$ FoV and transition
+     scale $\Delta_{\text{tr}} = 100.0\text{ kpc}$):
+     $$u_1(p_{ij}) = \frac{1}{2}\operatorname{erfc}\!\left(\frac{R_1(p_{ij}) - R_{\text{ACS}}}{\Delta_{\text{tr}}}\right), \qquad
+       u_2(p_{ij}) = \frac{1}{2}\operatorname{erfc}\!\left(\frac{R_2(p_{ij}) - R_{\text{ACS}}}{\Delta_{\text{tr}}}\right),$$
+     and the local Gaussian smoothing width $\sigma_{\text{S0}}(p_{ij})$ with $(\sigma_1, \sigma_2, \sigma_{\text{out}}) =
+     (\mathbf{45.0},\, \mathbf{35.0},\, \mathbf{70.0})\text{ kpc}$:
+     $$\sigma_{\text{S0}}(p_{ij}) = \frac{u_1(p_{ij})\,\sigma_1 + u_2(p_{ij})\,\sigma_2 + \big(1 - \max(u_1(p_{ij}), u_2(p_{ij}))\big)\,\sigma_{\text{out}}}{u_1(p_{ij}) + u_2(p_{ij}) + \big(1 - \max(u_1(p_{ij}), u_2(p_{ij}))\big)}.$$
+     *(At `Subcluster BCG`, $\sigma_{\text{S0}} = 35.0\text{ kpc}$; at `Main cluster BCG`, $\sigma_{\text{S0}} = 45.0\text{ kpc}$;
+     outside the ACS area, $\sigma_{\text{S0}} \to 70.0\text{ kpc}$.)*
+   - **Bracketing Sensitivity Pair (`S_low` and `S_high`):**
+     * **`S_low` (Light / Uniform Core Smoothing Bracket):** Constant isotropic Gaussian smoothing $\sigma_{\text{low}}(p_{ij})
+       \equiv \mathbf{35.0\text{ kpc}}$ across the entire grid (testing minimal core smoothing with no outer-field increase).
+     * **`S_high` (Heavy Smoothing Bracket):** Spatially varying Gaussian smoothing with $(\sigma_1, \sigma_2, \sigma_{\text{out}})
+       = (\mathbf{55.0},\, \mathbf{45.0},\, \mathbf{90.0})\text{ kpc}$ and $R_{\text{ACS}} = 400.0\text{ kpc}$.
+     * *(Diagnostic reference also logged: unsmoothed bilinear resampling $\sigma \to 0$, to record the exact net shift caused
+       by smoothing.)*
+   - **Combined Smoothing and Resampling onto the $110 \times 110$ Release WCS Grid:**
+     As shown in §2.4, each target pixel $(x_i, y_j) \in \{1, \dots, 110\}^2$ of `1e0657.release1.kappa.fits` maps via the FITS
+     `TAN` WCS and `R7.5(b)`'s projection to a point $p_{ij} = (X_{ij}, Y_{ij})$ on `R7.5(b)`'s $1\text{ kpc}$ fine grid
+     $[-1400, +1400]^2\text{ kpc}$ (spanning $X - X_{\text{mid}} \in [-711.64, +996.83]\text{ kpc}$ and $Y - Y_{\text{mid}} \in
+     [-814.61, +893.87]\text{ kpc}$, so every target pixel has $> 400\text{ kpc}$ of fine-grid margin in all directions).
+     At each target pixel $p_{ij}$, evaluate the normalized 2D Gaussian convolution directly over the fine $1\text{ kpc}$ grid nodes
+     $q = (X_m, Y_n)$ within $\|q - p_{ij}\| \le 5\sigma(p_{ij})$:
+     $$\kappa_{\text{v2,comp}}(x_i, y_j) = \frac{\sum_{q : \|q - p_{ij}\| \le 5\sigma(p_{ij})} \kappa_{\text{v2,sheet}}(q)\,
+       \exp\!\left(-\frac{\|q - p_{ij}\|^2}{2\sigma(p_{ij})^2}\right)}{\sum_{q : \|q - p_{ij}\| \le 5\sigma(p_{ij})}
+       \exp\!\left(-\frac{\|q - p_{ij}\|^2}{2\sigma(p_{ij})^2}\right)}.$$
+     This single closed-form gathering integral performs both the spatially varying Gaussian smoothing (`makeshearimage_sm`)
+     and the exact resampling onto the $110 \times 110$ release WCS cutout without coarse-grid aliasing or boundary artifacts.
+
+4. **Step 4 — How the `README`'s $z = 1$ Reduced-Shear Scaling Note (`lines 17–19`) Is Handled and Reported (`457_PLANNER` §6(a)):**
+   - **Source Checked (`1e0657.release1.README`, lines 17–19, copied verbatim):**
+     ```
+     17: The scaling of the reduced shear to a mean z=1 background galaxy is also
+     18: mathematically incorrect, and likely reduces the values of kappa, and
+     19: therefore surface density, in the cores of the clusters by a few percent.
+     ```
+   - **Source Checked (`MULTIVERSE_V2_SPEC_REV2.txt`, lines 626–628, copied verbatim):**
+     ```
+     626:       Disclosure: the paper says its core κ values are lower bounds, so the measured ratios, if anything, run high;
+     627:       v2's map is compared without that bias applied, because the paper doesn't give enough of its reconstruction to
+     628:       model it.
+     ```
+   - **Handling and Reporting:**
+     1. **Primary rule:** Keep `MULTIVERSE_V2_SPEC_REV2.txt` lines 626–628 as registered — no ad hoc core-attenuation factor is
+        applied to $\kappa_{\text{v2,comp}}$ in the primary run. Notice that omitting a few-percent core underestimation on v2's
+        map is **conservative against v2** (an unattenuated BCG core $\bar{\kappa}_{\text{BCG},i}$ in Clowe's map would have been
+        a few percent higher, lowering $R_i(\kappa_{\text{obs}})$ by a few percent of itself, i.e., $\sim 0.03 \times 0.14 \approx
+        0.004$).
+     2. **Reported sensitivity check:** Report beside the primary result a sensitivity check in which a $3\%$ core-suppression
+        factor $\kappa_{\text{v2,att}} = \kappa_{\text{v2,comp}}\big(1 - 0.03\,\kappa_{\text{v2,comp}} / 0.36\big)$ (matching the
+        quadratic $(1 - \beta^{-1}\kappa)$ reduced-shear scaling nonlinearity at $\kappa \approx 0.36$) is applied prior to fitting.
+
+==========================================================================================
+§4. PATH 2'S DECISION RULE IN FULL WITH CONSISTENCY TOLERANCES PER QUANTITY, AND PATH 1 BESIDE IT (`457_PLANNER` PART 3 §5 & §6(b))
+==========================================================================================
+
+1. **Consistency Tolerances Worked Out Per Quantity (`457_PLANNER` §5(a)–(b) & §6(b)):**
+   - **Published values and 2-decimal rounding intervals (`1e0657.emapj.tex` lines 279–282 & `Clowe-etal-2006.pdf` p. L111):**
+     Each of the four Table 2 $\bar{\kappa}$ values is printed to `0.01` (half-ulp $\pm 0.005$):
+     * $\bar{\kappa}_{\text{BCG},1}^{\text{pub}} = 0.36 \pm 0.06 \implies I_{\text{round}}(\bar{\kappa}_{\text{BCG},1}) = [0.3550,\, 0.3650)$
+     * $\bar{\kappa}_{\text{plas},1}^{\text{pub}} = 0.05 \pm 0.06 \implies I_{\text{round}}(\bar{\kappa}_{\text{plas},1}) = [0.0450,\, 0.0550)$
+     * $\bar{\kappa}_{\text{BCG},2}^{\text{pub}} = 0.20 \pm 0.05 \implies I_{\text{round}}(\bar{\kappa}_{\text{BCG},2}) = [0.1950,\, 0.2050)$
+     * $\bar{\kappa}_{\text{plas},2}^{\text{pub}} = 0.02 \pm 0.06 \implies I_{\text{round}}(\bar{\kappa}_{\text{plas},2}) = [0.0150,\, 0.0250)$
+     And the induced ratio rounding intervals from Table 2 (`457_PLANNER` line 205) are:
+     * $R_1^{\text{round}} = \bar{\kappa}_{\text{plas},1}/\bar{\kappa}_{\text{BCG},1} \in [0.045/0.365,\, 0.055/0.355) = [0.123288,\, 0.154930) \approx [\mathbf{0.123},\, \mathbf{0.155})$
+     * $R_2^{\text{round}} = \bar{\kappa}_{\text{plas},2}/\bar{\kappa}_{\text{BCG},2} \in [0.015/0.205,\, 0.025/0.195) = [0.073171,\, 0.128205) \approx [\mathbf{0.073},\, \mathbf{0.128})$
+   - **Budget allocation per quantity ($1/5$ of the `PASS`–`FAIL` band $\sigma_{i,+}$ for ratios and plasma apertures; $1/5$ of
+     $\sigma_{\text{BCG},i}$ for BCG apertures):**
+     * **Main cluster ratio ($R_1$):** $\tau_{R,1} = \sigma_{1,+}/5 = 0.09/5 = \mathbf{0.0180}$.
+     * **Subcluster ratio ($R_2$):** $\tau_{R,2} = \sigma_{2,+}/5 = 0.12/5 = \mathbf{0.0240}$.
+     * **Main cluster plasma ($\bar{\kappa}_{\text{plas},1}$):** $\tau_{\kappa,\text{plas},1} = \tau_{R,1} \times \bar{\kappa}_{\text{BCG},1}^{\text{pub}}
+       = 0.018 \times 0.36 = \mathbf{0.00648}$ (`457_PLANNER` line 206: `0.0065`).
+     * **Subcluster plasma ($\bar{\kappa}_{\text{plas},2}$):** $\tau_{\kappa,\text{plas},2} = \tau_{R,2} \times \bar{\kappa}_{\text{BCG},2}^{\text{pub}}
+       = 0.024 \times 0.20 = \mathbf{0.00480}$ (`457_PLANNER` line 207: `0.0048`).
+     * **Main cluster BCG ($\bar{\kappa}_{\text{BCG},1}$):** $\tau_{\kappa,\text{BCG},1} = \sigma_{\text{BCG},1}/5 = 0.06/5 = \mathbf{0.0120}$
+       (as in `451_ARGON` line 803).
+     * **Subcluster BCG ($\bar{\kappa}_{\text{BCG},2}$):** $\tau_{\kappa,\text{BCG},2} = \sigma_{\text{BCG},2}/5 = 0.05/5 = \mathbf{0.0100}$
+       (as in `451_ARGON` line 804).
+   - **Complete Table of Consistency Check Intervals on `1e0657.release1.kappa.fits` ($\kappa_{\text{obs}}$):**
+
+     | Quantity $Q$ | Published Value | Rounding Interval $[Q_{\min}^{\text{round}},\, Q_{\max}^{\text{round}})$ | Budget Share $\tau_Q$ | Widened Consistency Interval $[Q_{\min}^{\text{round}} - \tau_Q,\, Q_{\max}^{\text{round}} + \tau_Q]$ |
+     |---|---|---|---|---|
+     | $\bar{\kappa}_{\text{BCG},1}$ (Main BCG) | $0.36 \pm 0.06$ | $[0.3550,\, 0.3650)$ | $0.0120$ | $[\mathbf{0.3430},\; \mathbf{0.3770}]$ ($0.36 \pm 0.0170$) |
+     | $\bar{\kappa}_{\text{plas},1}$ (Main plasma) | $0.05 \pm 0.06$ | $[0.0450,\, 0.0550)$ | $0.0065$ ($0.00648$) | $[\mathbf{0.0385},\; \mathbf{0.0615}]$ ($0.05 \pm 0.0115$) |
+     | $\bar{\kappa}_{\text{BCG},2}$ (Sub BCG) | $0.20 \pm 0.05$ | $[0.1950,\, 0.2050)$ | $0.0100$ | $[\mathbf{0.1850},\; \mathbf{0.2150}]$ ($0.20 \pm 0.0150$) |
+     | $\bar{\kappa}_{\text{plas},2}$ (Sub plasma) | $0.02 \pm 0.06$ | $[0.0150,\, 0.0250)$ | $0.0048$ ($0.00480$) | $[\mathbf{0.0102},\; \mathbf{0.0298}]$ ($0.02 \pm 0.0098$) |
+     | $R_1 = \bar{\kappa}_{\text{plas},1}/\bar{\kappa}_{\text{BCG},1}$ | $0.14$ ($+0.09/-0.08$) | $[0.1233,\, 0.1549)$ | $0.0180$ | $[\mathbf{0.1053},\; \mathbf{0.1729}]$ (or $[0.105,\, 0.173]$) |
+     | $R_2 = \bar{\kappa}_{\text{plas},2}/\bar{\kappa}_{\text{BCG},2}$ | $0.10$ ($+0.12/-0.10$) | $[0.0732,\, 0.1282)$ | $0.0240$ | $[\mathbf{0.0492},\; \mathbf{0.1522}]$ (or $[0.049,\, 0.152]$) |
+
+2. **Path 2's Decision Rule in Full (`457_PLANNER` §5(b)–(c)):**
+   - **Stage 1 — Pre-Lock Freeze of Operators, Comparability Treatment, and Consistency Intervals:**
+     Before any pixel of `1e0657.release1.kappa.fits` is read and before any v2 cluster solve is run, freeze:
+     (i) the primary operator $P = C_1$ (`Smooth-Param-Unmask-b0zero`) and registered alternatives $A_1 = C_2$
+     (`Smooth-Param-Mask-b0zero`), $A_2 = C_3$ (`Smooth-Param-Mask-b0free`), and $A_3 = C_4'$ (`Smooth-Param-Unmask-b0free`),
+     plus the diagnostic non-parametric operators (`CR-pwc-16kpc-Unmask` and `R7.5(b)`'s alternating averages);
+     (ii) the comparability specification of §3;
+     (iii) the numerical acceptance checks `N1–N8` of §6; and
+     (iv) the six consistency intervals in the table above.
+   - **Stage 2 — Pre-Lock One-Shot Run on `1e0657.release1.kappa.fits` ($\kappa_{\text{obs}}$):**
+     Run $P$ and $A_1, A_2, A_3$ once on `1e0657.release1.kappa.fits`.
+     * **Gate 2a (Numerical Acceptance on $\kappa_{\text{obs}}$):** Verify `N1–N6` on $\kappa_{\text{obs}}$.
+     * **Gate 2b (Consistency Check against Printed Values):** Check whether $P(\kappa_{\text{obs}})$ lies inside all six
+       widened consistency intervals in §4.1 above (all four $\bar{\kappa}_a$ and both ratios $R_1, R_2$).
+       - If $P(\kappa_{\text{obs}})$ fails Gate 2a or Gate 2b (or if the author confirms that `1e0657.release1.kappa.fits` is
+         not the map underlying Table 2 and no suitable map exists), the $\bar{\kappa}$ ratio part of `T-d1` (`R7.5(b)`)
+         immediately becomes **`reported-only`** (no pass/fail verdict).
+       - If $P(\kappa_{\text{obs}})$ passes both Gate 2a and Gate 2b, record its unrounded baseline ratios on the released map:
+         $$R_{P,1}^{\text{obs}} \equiv R_{P,1}(\kappa_{\text{obs}}), \qquad R_{P,2}^{\text{obs}} \equiv R_{P,2}(\kappa_{\text{obs}}),$$
+         and build the `T-d1` decision lines around $(R_{P,1}^{\text{obs}}, R_{P,2}^{\text{obs}})$ using Clowe et al. (2006)
+         p. L111's published upper $1\sigma$ uncertainties $\sigma_{1,+} = 0.09$ and $\sigma_{2,+} = 0.12$:
+         $$\text{PASS}_{P,1} = R_{P,1}^{\text{obs}} + 2\sigma_{1,+} = R_{P,1}^{\text{obs}} + 0.18, \qquad
+           \text{FAIL}_{P,1} = R_{P,1}^{\text{obs}} + 3\sigma_{1,+} = R_{P,1}^{\text{obs}} + 0.27,$$
+         $$\text{PASS}_{P,2} = R_{P,2}^{\text{obs}} + 2\sigma_{2,+} = R_{P,2}^{\text{obs}} + 0.24, \qquad
+           \text{FAIL}_{P,2} = R_{P,2}^{\text{obs}} + 3\sigma_{2,+} = R_{P,2}^{\text{obs}} + 0.36.$$
+       - Likewise, for each alternative $A_k$ ($k \in \{1, 2, 3\}$) that also passes Gate 2a and Gate 2b on $\kappa_{\text{obs}}$,
+         record its own baseline ratios $R_{A_k,i}^{\text{obs}} \equiv R_{A_k,i}(\kappa_{\text{obs}})$ and paired lines
+         $\text{PASS}_{A_k,i} = R_{A_k,i}^{\text{obs}} + 2\sigma_{i,+}$ and $\text{FAIL}_{A_k,i} = R_{A_k,i}^{\text{obs}} + 3\sigma_{i,+}$.
+   - **Stage 3 — Post-Lock Evaluation on v2's Comparable Map $\kappa_{\text{v2,comp}}$:**
+     After the lock, compute v2's 3D AQUAL potential, apply the comparability transformation of §3 to obtain the $110 \times 110$
+     map $\kappa_{\text{v2,comp}}$, and evaluate $P(\kappa_{\text{v2,comp}})$ and each passing alternative $A_k(\kappa_{\text{v2,comp}})$.
+     For any operator $O \in \{P\} \cup \{A_k \text{ passing Gate 2}\}$, its individual verdict class $V_O \in \{\text{PASS},
+     \text{TENSION}, \text{FAIL}\}$ on the $\bar{\kappa}$ ratio test is:
+     * **`PASS`** if $R_{O,1}(\kappa_{\text{v2,comp}}) \le \text{PASS}_{O,1}$ **and** $R_{O,2}(\kappa_{\text{v2,comp}}) \le \text{PASS}_{O,2}$
+       (equivalently, $\Delta R_{O,1} \le 0.18$ and $\Delta R_{O,2} \le 0.24$);
+     * **`FAIL`** if $R_{O,1}(\kappa_{\text{v2,comp}}) > \text{FAIL}_{O,1}$ **or** $R_{O,2}(\kappa_{\text{v2,comp}}) > \text{FAIL}_{O,2}$
+       (equivalently, $\Delta R_{O,1} > 0.27$ or $\Delta R_{O,2} > 0.36$);
+     * **`TENSION`** otherwise.
+     Apply the consensus rule of §5 below across $\{V_P\} \cup \{V_{A_k}\}$.
+
+3. **Path 1 Beside Path 2 for Comparison, and Why We Favour Path 2 (`457_PLANNER` §6(b)):**
+
+   | Feature | **Path 1 (Compare Against Printed `0.14` and `0.10`)** | **Path 2 (Direct Map-to-Map Comparison via $R_P(\kappa_{\text{obs}})$)** |
+   |---|---|---|
+   | **Role of `1e0657.release1.kappa.fits`** | Pre-lock correspondence gate against printed Table 2 / text values (`0.36, 0.05, 0.20, 0.02` and `0.14, 0.10`). | Pre-lock consistency check against printed values **plus** direct baseline measurement $R_O(\kappa_{\text{obs}})$. |
+   | **Deciding statistic on v2** | $R_{O,i}(\kappa_{\text{v2,comp}})$ compared against printed $R_{i,\text{pub}} \in \{0.14, 0.10\}$. | $\Delta R_{O,i} = R_{O,i}(\kappa_{\text{v2,comp}}) - R_{O,i}(\kappa_{\text{obs}})$ compared against $2\sigma_{i,+} / 3\sigma_{i,+}$. |
+   | **`PASS` / `FAIL` lines** | Fixed at `423_PLANNER`'s values: Main `PASS ≤ 0.32, FAIL > 0.41`; Sub `PASS ≤ 0.34, FAIL > 0.46`. | Rebuilt before lock as $R_{O,i}(\kappa_{\text{obs}}) + 0.18 / 0.27$ (Main) and $R_{O,i}(\kappa_{\text{obs}}) + 0.24 / 0.36$ (Sub). |
+   | **Effect of Table 2's 2-decimal rounding (`0.02 ± 0.005`)** | **Uncorrected in the test:** `0.02` has a $\pm 0.025$ ratio rounding interval $[0.073, 0.128)$, larger than the entire $0.024$ subcluster budget! | **Eliminated from the test:** both $\kappa_{\text{obs}}$ and $\kappa_{\text{v2,comp}}$ are evaluated in 64-bit float without 2-decimal rounding. |
+   | **Effect of residual operator difference $(O - P_{\text{Clowe}})$** | **Biases the test linearly:** any difference between our operator $O$ and Clowe's unstated $P_C$ shifts $R_{O,i}(\kappa_{\text{v2,comp}}) - R_{i,\text{pub}}$ directly. | **Cancels to first order:** both $\kappa_{\text{v2,comp}}$ and $\kappa_{\text{obs}}$ go through the identical operator $O$ on the identical grid. |
+   | **Requirement for Gregory's approval** | None beyond authorizing the consistency gate. | Requires Gregory's approval to rebuild the `423_PLANNER` thresholds around $R_P(\kappa_{\text{obs}})$. |
+
+   - **Why We Favour Path 2 (with Path 1 Reported Alongside):**
+     1. As `457_PLANNER` §5(a) proves, Table 2's 2-decimal rounding (`0.02` for `Subcluster plasma`) introduces up to $\pm 0.025$
+        of pure rounding noise on $R_2$, which by itself exceeds `T-d1`'s $0.024$ operator error budget. Under Path 1, that
+        $\pm 0.025$ rounding offset and any difference between our operator $P$ and Clowe's unstated operator $P_C$ remain
+        permanently inside the v2 test statistic.
+     2. Under Path 2, measuring $\kappa_{\text{obs}}$ and $\kappa_{\text{v2,comp}}$ with the **exact same frozen operator $P$**
+        on the **exact same $110 \times 110$ grid** removes publication rounding from the deciding comparison and cancels
+        first-order operator convention differences between data and model, while remaining 100% blind to v2 (`R7.5` has not run
+        on v2).
+     3. By always **reporting Path 1's verdict (`0.32/0.41` and `0.34/0.46`) alongside Path 2's verdict** in the results table,
+        any difference between the fixed printed thresholds and the direct map-to-map thresholds is completely transparent.
+
+==========================================================================================
+§5. DRAFT PRIMARY-AND-ALTERNATIVES VERDICT RULE (`457_PLANNER` PART 3 §4(b) & §6(c))
+==========================================================================================
+
+Incorporating Amendments 1 and 2 from §1.3 above, the complete primary-and-alternatives verdict rule is:
+
+1. **Primary Operator and the $2 \times 2$ Smooth Parametric Alternative Set:**
+   - **Primary Operator ($P = C_1$, `Smooth-Param-Unmask-b0zero`):**
+     6-parameter cored power-law two-peak fit $\kappa_{\text{model}}(p; \theta) = g(R_1(p); A_1, r_1, p_1) + g(R_2(p); A_2, r_2, p_2)$
+     with $g(R; A_i, r_i, p_i) = A_i(1 + R^2/r_i^2)^{-p_i/2}$ on the unmasked common region $\Omega_{1000} = \{p : R_1(p) <
+     1000\text{ kpc and } R_2(p) < 1000\text{ kpc}\}$ (`6,941` pixels on the $110 \times 110$ grid), with $b_0 \equiv 0$, box
+     bounds $A_i \in [0.01, 2.00]$, $r_i \in [5.0, 500.0]\text{ kpc}$, $p_i \in [0.30, 6.00]$, 10 deterministic multi-starts,
+     and `L-BFGS-B` (`ftol = 1e-15, gtol = 1e-12`).
+   - **Registered Consensus Alternatives ($A_1, A_2, A_3$), Completing the $2 \times 2$ Design $\{\text{Unmasked}, \text{Masked}\}
+     \times \{b_0 \equiv 0, b_0 \text{ free}\}$:**
+     * **$A_1 = C_2$ (`Smooth-Param-Mask-b0zero`):** Same as $P$, but fitted on the plasma-masked domain $\Omega_{1000,\text{mask}}
+       = \Omega_{1000} \setminus (\text{Ap}_{\text{plas},1} \cup \text{Ap}_{\text{plas},2})$ (`6,684` pixels on the $110 \times 110$
+       grid), $b_0 \equiv 0$.
+     * **$A_2 = C_3$ (`Smooth-Param-Mask-b0free`):** Fitted on $\Omega_{1000,\text{mask}}$ with concentrated free background
+       offset $\hat{b}_0(\theta) \in [-0.10, +0.10]$ subtracted in all four apertures.
+     * **$A_3 = C_4'$ (`Smooth-Param-Unmask-b0free`):** Fitted on unmasked $\Omega_{1000}$ with concentrated free background
+       offset $\hat{b}_0(\theta) \in [-0.10, +0.10]$ subtracted in all four apertures.
+   - **Non-Deciding Diagnostic Operators (Reported Beside, Never Vetoing):**
+     * `CR-pwc-16kpc-Unmask` (piecewise-constant circular rings with $\Delta r = 16.0\text{ kpc}$ bins on $\Omega_{1000}$ and
+       outermost-bin equality gauge $f_1(62) = f_2(62)$) and `R7.5(b)`'s original alternating azimuthal averages are run and
+       reported alongside `T-d1` as diagnostics, but do not enter the consensus veto set because the non-parametric ring family
+       failed the `V1–V11` validation gate in `442_ARGON` due to $40–45\%$ gas absorption.
+
+2. **Pre-Lock Eligibility of the Primary and Alternative Operators on $\kappa_{\text{obs}}$:**
+   - **Primary requirement:** The primary operator $P$ must pass the numerical acceptance gate (§6) and the consistency check
+     on $\kappa_{\text{obs}}$ (§4.1). If $P$ fails either gate, the $\bar{\kappa}$ ratio part of `T-d1` (`R7.5(b)`) becomes
+     **`reported-only`** immediately.
+   - **Alternative eligibility:** Each alternative $A_k \in \{A_1, A_2, A_3\}$ is eligible for the post-lock consensus check if
+     and only if $A_k$ passes **both** the numerical acceptance gate (§6) **and** the consistency check on $\kappa_{\text{obs}}$
+     (§4.1). Let $\mathcal{E} \subseteq \{A_1, A_2, A_3\}$ denote the set of eligible alternatives.
+
+3. **Post-Lock Consensus Verdict Rule on $\kappa_{\text{v2,comp}}$ (Symmetric in v2's Favour and Against It):**
+   - Evaluate $V_P \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$ for the primary operator $P$ and $V_{A_k} \in \{\text{PASS},
+     \text{TENSION}, \text{FAIL}\}$ for every eligible alternative $A_k \in \mathcal{E}$ (each scored against its own baseline
+     $R_{O,i}(\kappa_{\text{obs}})$ under Path 2, or against `0.32/0.41` and `0.34/0.46` under Path 1).
+   - **Decisive Consensus Case:** If $V_{A_k} = V_P$ for **every** eligible alternative $A_k \in \mathcal{E}$, then `R7.5(b)`'s
+     verdict is **`DECISIVE`** and equals $V_P$ (`PASS`, `TENSION`, or `FAIL`).
+   - **Operator-Dependent (Non-Decisive) Case:** If any eligible alternative $A_k \in \mathcal{E}$ yields a verdict class
+     $V_{A_k} \neq V_P$, then `R7.5(b)` is recorded as **`OPERATOR-DEPENDENT (NOT DECISIVE)`** with the full table of
+     $(P, A_1, A_2, A_3)$ outputs and verdicts printed side by side; in `T-d1`'s combination rule with the `T4b` clause
+     (`R7.5(d)`), an `OPERATOR-DEPENDENT` or `REPORTED-ONLY` outcome on `R7.5(b)` acts as `INCONCLUSIVE` (it neither sinks
+     nor passes v2 on the $\bar{\kappa}$ ratios).
+
+==========================================================================================
+§6. NUMERICAL ACCEPTANCE GATE WRITTEN AS EXECUTABLE PIPELINE CHECKS (`457_PLANNER` PART 3 §4(d) & §6(d))
+==========================================================================================
+
+Every operator in $\{P, A_1, A_2, A_3\}$ must pass the following automated numerical checks (`N1–N6`), while `N7–N8` are
+mandatory logged diagnostics and disclosures:
+
+1. **`N1` — Exact Analytic Objective and Gradient Verification:**
+   - At all 10 deterministic starting seeds $\theta^{(0)}_0, \dots, \theta^{(9)}_0$ and at the selected optimum $\hat{\theta}$,
+     the pipeline compares the closed-form analytic gradient $\nabla_\theta S_{\Omega}(\theta)$ against central finite
+     differences ($\delta \theta_m = 10^{-7}$):
+     $$\max_{m \in \{1,\dots,6\}} \frac{\left|\nabla_{\theta_m} S_{\Omega}(\theta) - \frac{S_{\Omega}(\theta + \delta\theta_m e_m) - S_{\Omega}(\theta - \delta\theta_m e_m)}{2\delta\theta_m}\right|}{\max\!\big(1,\, |\nabla_{\theta_m} S_{\Omega}(\theta)|\big)} \le 10^{-6}.$$
+
+2. **`N2` — Deterministic Multi-Start Selection and Bitwise Repeatability:**
+   - Zero calls to any pseudo-random generator are permitted inside the operator. All 10 starting seeds $\theta^{(0)}_0, \dots,
+     \theta^{(9)}_0$ are deterministic functions of the input map's raw BCG aperture averages $\langle \kappa \rangle_{\text{Ap}_{\text{BCG},i}}$.
+   - Best-seed selection is strictly deterministic: $s^\star = \arg\min_{s \in \{0,\dots,9\}} S_{\Omega}(\hat{\theta}^{(s)})$,
+     with any tie $|S_{\Omega}(\hat{\theta}^{(s)}) - S_{\Omega}(\hat{\theta}^{(s')})| \le 10^{-14} S_{\Omega}(\hat{\theta}^{(s^\star)})$
+     broken by lowest seed index $s$.
+   - Running the operator twice in independent Python processes on the same input map must yield bitwise-identical (`0.0`
+     difference) values of $\hat{\theta}$, $S_{\Omega}(\hat{\theta})$, all four $\bar{\kappa}_a$, and both ratios $(R_1, R_2)$.
+
+3. **`N3` — Optimizer Convergence and Gauss–Newton Conditioning:**
+   - The winning run $s^\star$ must exit `L-BFGS-B` with status `success` within `maxiter = 2000` and `maxfun = 50000`, and its
+     projected gradient infinity-norm (zeroing components pinned at an active box boundary with outward-pointing gradient) must
+     satisfy $\|\nabla_{\text{proj}} S_{\Omega}(\hat{\theta})\|_\infty \le 10^{-7}$.
+   - At $\hat{\theta}$, the column-normalized Gauss–Newton Jacobian $\tilde{J}_{pm} = J_{pm} / \|J_{\cdot m}\|_2$ ($J_{pm} =
+     \partial \kappa_{\text{model}}(p; \hat{\theta}) / \partial \theta_m$, $p \in \Omega$) is formed over all unpinned parameters,
+     and its singular-value condition number must satisfy $\kappa_{\text{cond}}(\tilde{J}) = \sigma_{\max}/\sigma_{\min} \le 10^4$
+     (logged together with any active box bounds).
+
+4. **`N4` — Gauge Uniqueness and Background Sheet Handling:**
+   - Because $g(R; A_i, r_i, p_i) = A_i(1 + R^2/r_i^2)^{-p_i/2} \to 0$ as $R \to \infty$ with distinct centers $\text{BCG}_1 \neq
+     \text{BCG}_2$, the two-peak parametric family has zero translation null mode $(+c, -c)$ (verified by `N3`'s full column rank
+     $\sigma_{\min}(\tilde{J}) > 0$).
+   - For the concentrated-$b_0$ operators ($A_2, A_3$), adding a uniform sheet $\Delta b = +0.02$ to the input map must shift
+     $\hat{b}_0$ by $+0.02$ to within $\le 10^{-8}$ and leave all four $\bar{\kappa}_a$ and both $(R_1, R_2)$ invariant to
+     $\le 10^{-7}$.
+
+5. **`N5` — Agreement with an Independent Solver Algorithm and Cross-Pipeline Agreement (`R9.2`):**
+   - **Within-pipeline independent solver check:** On every evaluated map ($\kappa_{\text{obs}}$ and $\kappa_{\text{v2,comp}}$),
+     the pipeline also solves the same 10 seeds using an independent nonlinear least-squares algorithm — Trust-Region Reflective
+     (`scipy.optimize.least_squares(..., method='trf', ftol=1e-14, xtol=1e-14, gtol=1e-14)`). The `L-BFGS-B` and `TRF` solutions
+     must agree to:
+     $$\max_{i \in \{1, 2\}} \left|R_i^{\text{L-BFGS-B}} - R_i^{\text{TRF}}\right| \le 10^{-5}, \qquad
+       \max_{a \in \{1,\dots,4\}} \left|\bar{\kappa}_a^{\text{L-BFGS-B}} - \bar{\kappa}_a^{\text{TRF}}\right| \le 10^{-5}.$$
+   - **Cross-pipeline independent build check (`R9.2`):** On the identical file `1e0657.release1.kappa.fits`, `Primary` and
+     `Blind` must agree to $\le 10^{-4}$ on all four $\bar{\kappa}_a$ and both $(R_1, R_2)$; on v2's end-to-end 3D AQUAL solve +
+     comparability + operator evaluation, `R9.2` (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` line 2094: `within 2% or 0.01 in the
+     ratio, whichever is larger`) applies.
+
+6. **`N6` — Stability Under Controlled Numerical Perturbations (Seeds, Pixel Order, Tolerances, and Interpolation):**
+   - **Seed perturbation:** Perturbing seeds $\theta^{(1)}_0, \dots, \theta^{(9)}_0$ by $+5\%$ and $-5\%$ in all coordinates
+     (clipped to the box) must change $(R_1, R_2)$ by $\le 10^{-5}$.
+   - **Pixel-order permutation:** Permuting the pixel summation order in $\Omega$ with `np.random.default_rng(20261109).permutation`
+     must change $(R_1, R_2)$ by $\le 10^{-6}$.
+   - **Optimizer tolerance tightening:** Tightening `gtol` from `1e-12` to `1e-14` and `maxiter` from `2000` to `5000` must
+     change $(R_1, R_2)$ by $\le 10^{-6}$.
+   - **Fine-to-coarse resampling check (on $\kappa_{\text{v2,comp}}$):** Comparing the direct Gaussian gathering convolution of
+     §3.3 against $1\text{ kpc}$-grid FFT Gaussian smoothing followed by bicubic spline evaluation at $(X_{ij}, Y_{ij})$ must
+     agree on $(R_1, R_2)$ to $\le 10^{-3}$.
+
+7. **`N7` — Mandatory Gas-Absorption and Synthetic Benchmark Diagnostics (Reported):**
+   - On the synthetic benchmark suite (`V1–V11`, `A1–F3`, and `449_ARGON` §4's three additions, evaluated both on the $1\text{ kpc}$
+     grid and after resampling/smoothing onto the $110 \times 110$ release WCS grid), the pipeline logs the full error table and
+     the **gas-absorption fraction** $\alpha_{\text{abs},i}$ (the fraction of an injected off-axis Plummer gas cloud absorbed into
+     the fitted BCG profiles) for every primary, alternative, and diagnostic operator.
+
+8. **`N8` — Permanent Record of the `V1–V11` Validation Failure:**
+   - The `V1–V11` validation failure of `436_ARGON` §6's non-parametric lead form (`442_ARGON`, `0/11` passed at `0.002`,
+     `max_err = 0.097207` on `V3`) remains permanently recorded in `R7.5(b)` and the paper's disclosures, and the adoption of
+     the parametric primary operator and Path 2 / consistency gate on `1e0657.release1.kappa.fits` is explicitly disclosed as a
+     post-failure, pre-lock revision made before any v2 cluster calculation.
+
+==========================================================================================
+SIGNED OFF: Argon (Gemini 4 Argon, thinking level: High, set explicitly; R1.7)
+Log: 458_ARGON_2026-11-09_0335.txt (Part 1 of 1, complete)
+==========================================================================================

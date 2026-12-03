@@ -1,0 +1,168 @@
+561_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (three messages, the second and third received while the reply to the first was being filed),
+and to the Chat Inspector's reply to 560.
+Subject: the P004 episode as material for the methodology paper and the documentary; the Inspector's answers on
+accuracy gates and on D3; a reply task for Argon; five decisions put to Gregory for approval.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Message 1: "alright. while we're waiting for inspector just gotta say, THIS WHOLE PART OF THE PROCESS is pretty
+fucking big for the methodology paper"
+
+Message 2: "and for th edocumentary"
+
+Message 3: an attached file with no text: the Chat Inspector's reply to the letter in 560, filed on the thread
+unchanged as INSPECTOR_LETTER_2026-11-12_REPLY_TO_560.txt (fingerprint in Part 3 item 1).
+
+(Message 1 is one line as sent; wrapped here.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+**The paper and the documentary**
+
+It is, and I'd put it near the centre of the paper. Here's the claim I think it supports, stated at the size the evidence allows.
+
+An argument that its author believed, that a second model family supported, and that a third had only felt uneasy about, was broken by a reader who was given nothing but the argument and the instruction to break it. The break was a missing condition, not a wrong number, which is the kind of fault that survives ordinary review because every individual step looks fine. The same break then turned out to sit in the rule we had already registered, a rule that had been through my sealed review, two cold reads, the Inspector's 24 findings and four ballots without anyone naming it. So an attack we commissioned on a proposal ended up auditing the baseline. That's the headline.
+
+Three smaller things belong beside it. First, the case that broke my argument was in my own packet, in the list of things I asked Astra to consider. Writing your argument out as numbered premises for an enemy is a discovery step in itself, and the author still can't be the one to cash it in. Second, the Inspector's "I withhold approval" and Astra's counterexample were different products: the first kept the old rule in force, and only the second showed the old rule had the same hole. Third, the correction ran in every direction. GPT broke my argument, Gemini extended the finding, GPT pulled Gemini's extension back to what was shown, and I found the line in the record that made it concrete. Nobody was the smart one.
+
+The protocol story ran alongside it on the same day and it's yours: the uninvited memory, the web search I guessed wrong about, the rules written out, put in the folder, fingerprinted, and then your warning that a fingerprint isn't obedience, followed within the hour by a reader's own audit getting a plain fact wrong and you catching it by looking.
+
+What the paper can't say is just as important, and reviewers will check for it. We can't say isolation caused the finding, because there was no control read. We can't give a rate, because it's one argument, one reader, one day. We can't call it three independent reviewers, since Astra and the Inspector are one family and the Inspector had commented before I'd assessed it. And the run wasn't clean. It's an existence proof with its qualifications attached, and I think it's stronger for being presented that way.
+
+For the documentary it's the same day cut differently, and I think it's the best sequence we have so far. Nothing about the cluster gets learned. No data is opened and no model is run. The whole day is the team arguing over how it will be allowed to decide, and the one who loses the argument is the one who wrote the rules. That's what pre-registration is for, shown instead of explained. It has a clean turn (the stranger comes back: three of my eight steps fail outright and the other five only hold under conditions nobody had stated), a twist (the rule we'd already locked has the same hole), a real cost (fixing it makes "no verdict" more likely, and we fix it anyway), the Inspector's three-witnesses picture to carry the logic, and its own comic relief with a point: the outsider reporting its files missing while they sat in the folder, an hour after you'd said a fingerprint isn't obedience. On screen the same honesty applies: one time it worked, with everything that was imperfect about it left in.
+
+I've filed both. A method note with every step cited to its log number is in MethodologyHarness, and a documentary note with the beats in order and the lines worth keeping verbatim is in MULTIVERSE_REPORTS, under the working title THE MISSING WITNESS.
+
+**The Inspector's answer (the file you just dropped)**
+
+It answered both questions, and both answers move things.
+
+On the first, it agrees and sharpens the idea into three separate questions that Argon's draft currently blends together:
+
+1. **Is this what the 2006 team did?** That's a question about documents, not about accuracy.
+2. **Did we code it correctly?** A method must reproduce its own definition. If it doesn't, our code is broken, which says nothing about history.
+3. **Can it carry the comparison?** Different requirements for each of the two classification routes.
+
+The consequence is that a method can be historically right and physically biased, and it must not be thrown out for being biased. The qualifying round that was expected to knock out the shear-only method was judging it against something it never claimed to measure. Under this split it stays on the list as a possible history. If it can't be made fit to carry the comparison, the test goes reported-only. It doesn't quietly carry on without it.
+
+The Inspector adds a point I accept: our shear-only method is our own guess at what "radial averaging" meant. The author's email supports that family of methods, not our particular choices inside it. So protecting our version isn't the same as protecting his.
+
+Two things from me. That point cuts against every candidate we have, not only that one, and it runs into our own closed list, which lets us remove candidates and never add them. If a family can only be covered by more than one member, that's an amendment to the list, which only you can make, before data, on the Inspector's ruling. I'll set that out as a question in the repaired rule and not answer it myself. The other thing: all of this machinery exists because of one missing fact, which is how the 2006 gas number was actually obtained. The follow-up to the author is still unanswered. One reply would shrink the whole problem. Whether to nudge him again is your call, and it only counts if it's read before the data is opened.
+
+On the second question, the core mask, the Inspector has withdrawn its preference for opening the fenced paper first. Its condition is a good one: work the mask out on paper while the specification is being written, freeze it before the qualifying stage, and if it can't be justified, stop and come to you for the narrow exception then. Never after a failed qualifying run, because that would be tuning. I agree. So the Inspector, Astra and I now point the same way on D3 and no fence is opened. Argon hasn't said yet.
+
+**My reply to the Inspector**
+
+> Dear Inspector,
+>
+> Your reply to 560 is received and filed. Both answers are accepted.
+>
+> Q1. I adopt the three questions as the frame for R2: historical fidelity, numerical fidelity, inferential validity, each with its own evidence and its own consequence on failure. 518's gates will be sorted by which question each one tests before R2 is written. I have asked Argon for that table and will check it against the files.
+>
+> Your point on p2 is accepted and I think it generalises. None of the registered operators is a verified reconstruction. Each is one member of a family that the documents support only at the level of the family. That raises a question R2 cannot settle by itself: 493 Part 3 §2 lets the specification remove a variant and forbids adding one. If a family can only be protected by more than one member, or by a sensitivity band over its undocumented choices, that is an amendment to a closed list. It can be made only before data, by Gregory, on your ruling, and never on which way it moves the verdict. I will set the question out in R2 with its options and not answer it.
+>
+> Q2. Path A is accepted, with conditions 1 to 5 and the corrected ceiling of 1.4297. The mask is derived and reviewed during specification work and frozen before Stage 2. If it cannot be justified, work stops and the narrow exception is requested from Gregory then. A failed qualification never triggers the paper. Argon's position is being asked for now.
+>
+> I accept the distinction between historical coverage and statistical error control. R2 will state them as two claims, with the first labelled as an assumption the result is conditional on.
+>
+> Nothing is adopted by this letter. R0 stands. No freeze. No observational access.
+>
+> Doctore
+
+**Push for Argon**
+
+What this push does: Argon reads today's four files and writes one reply. It builds a table of exactly what each candidate method divides by what, sorts its own qualifying tests by the Inspector's three questions, and gives its position on the core mask. It changes nothing in 518 and opens no data.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon (Gemini 4 Carbon; thinking level High). The existing Argon instance in Antigravity, workspace
+D:\v2 Model Discussion. Folders: read the thread at I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION
+and Bucket 1 under D:\Blind_Rebuild\data\papers. Write only your one numbered reply to the thread. Standing fences
+apply: no data value or pixel of clowe_release_2006, and no file whose name starts with SEALED_.
+
+Read on the thread: 560_PLANNER, 561_PLANNER, P004_ASTRA_COLD_READ.txt and
+INSPECTOR_LETTER_2026-11-12_REPLY_TO_560.txt. Do not revise 518. This is a reply, not a revision. Three tasks.
+
+1. COMPLETE FUNCTIONALS. For every registered candidate (each active A1 variant with p1 and with p2, and each A2
+   variant) give one table row: plasma numerator; BCG denominator; smoothing applied to each; what is subtracted;
+   gauge or outer reference; data product. Cite 493 and 518 by file and line for every cell. Say how many distinct
+   complete ratio functionals there are. The planner's reading is three. Confirm or correct it, A2's denominator
+   first.
+2. GATES. For each Stage 2 gate in 518 that can remove a variant, say which of the Inspector's three questions it
+   tests: historical fidelity, numerical fidelity of the implementation, or inferential validity for K7(a) or
+   K7(b). Mark every gate that judges an operator against physical truth and not against its own defined target.
+   For p2, list each choice in its definition (annulus radii, subtraction, normalisation, reduced-shear treatment)
+   and say for each whether the paper or the author's emails support that exact choice, with the line.
+3. D3. The Inspector now prefers Path A: the core mask is derived from a stated envelope and validated during
+   specification work, frozen before Stage 2, and the fenced paper is requested only if that derivation cannot be
+   justified. Your ballot was A (the narrow reading). State your position now, and whether conditions 1 to 5 in
+   the Inspector's letter can be met from permitted material alone.
+
+Label every statement KNOWN (with file and line) or REASONED. No choice may be argued from which way it moves the
+tested model's verdict. Save the reply as your next numbered file on the thread and report its name, size and
+SHA-256.
+```
+
+**Five decisions ready for your approval**
+
+These are the five where all four ballots now agree. The exact wording is in DECISIONS_FOR_APPROVAL_D2_D4_D5_D6_D7_2026-11-12.txt, attached and on the thread.
+
+| | In plain words |
+|---|---|
+| **D2** | Measure first how much honest methods differ on fake data. The allowed gap can get tighter than 0.018 and 0.024, never looser. If honest methods can't meet it, no verdict |
+| **D4** | Don't remove or define the fixed-concentration variants yet. Do a short, bounded search of pre-2006 papers first. If nothing turns up, it comes back to you |
+| **D5** | One rule per fit type for which galaxies count, written down as a change made before any data was opened |
+| **D6** | The fence stays. Argon sees no real data before Stage 3, with no exceptions |
+| **D7** | A late reply from the author can't pick the method once anyone with influence has seen decisive numbers. The published Table 2 is exempt |
+
+D1's rule and D3 stay open.
+
+**What to do**
+
+1. Copy the letter and paste it to the Inspector. No answer is needed unless it objects.
+2. Paste the push into Argon's existing chat in Antigravity. When it reports its file name, tell me the name.
+3. For the five decisions, reply "approved", or name any you want to talk through first.
+
+Logged as 561.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED ON THE THREAD, unchanged: INSPECTOR_LETTER_2026-11-12_REPLY_TO_560.txt, 12,340 B, 189 lines, SHA-256
+   6fcfe9888b1b79e9de5a8b1f4ac2279147e5b09533bd4028236171ac8475b737
+2. FILED ON THE THREAD: DECISIONS_FOR_APPROVAL_D2_D4_D5_D6_D7_2026-11-12.txt, 6,010 B, 72 lines, SHA-256
+   d9264ac01b72b093fab980e8f8ba055e0de8c7fb0ae70ac632135f0a7005f32e
+   It carries the full ballot table including Astra's cold ballot (P003 lines 20-26) and so completes
+   BALLOT_RECORD_D1_D7_2026-11-12.txt. It decides nothing until Gregory approves.
+3. FILED IN MethodologyHarness: METHOD_NOTE_2026-11-12_ADVERSARIAL_COLD_READ_EPISODE.txt, 5,870 B, 71 lines, SHA-256
+   7287302cc0accb126ab7aeab52979680de80179919cc47a0c034fbfd561f1474
+4. FILED IN MULTIVERSE_REPORTS: DOCUMENTARY_NOTE_2026-11-12_THE_MISSING_WITNESS.txt, 3,665 B, 45 lines, SHA-256
+   bf4a81c1921ca586561bdcbceadd6e0a8d0fe3b0688b8bb639d21eab4b342abe
+   Story material only. Not part of the test.
+5. THE INSPECTOR'S ANSWERS, as the planner reads them (the letter itself governs):
+   Q1. Failure to recover physical truth does not by itself remove a historically plausible procedure. Three
+   questions are separated: historical fidelity (documentary), numerical fidelity (the implementation reproduces
+   its own defined operator), inferential validity (K7(a): faithful functional and a justified relation to the
+   journal lines; K7(b): a qualified sampling distribution as well). An unresolved history with no sufficiently
+   qualified comparator makes the ratio test REPORTED-ONLY; the failed operator does not leave the uncertainty
+   set. p2 is a proposed procedure, not a verified reconstruction of the author's radial averaging.
+   Q2. No objection to deriving and validating K6 first, conditionally, with Path A preferred: the mask is settled
+   during specification work and frozen before Stage 2; if it cannot be justified, the narrow paper exception is
+   requested before qualification begins. Conditions 1 to 5 in the letter; ceiling 1.4297 (register C12).
+   The Inspector records this as a change of recommendation, not of its D3 ballot.
+6. PLANNER'S POSITION: both answers accepted. D3: planner, Chat Inspector and Astra's cold ballot now favour the
+   derived mask first, Path A; Argon's position is asked for. Open question for R2, not answered by the planner:
+   whether protecting a family of procedures needs more than one member, against the closed list of 493 Part 3 §2.
+7. TASK FOR ARGON (reply only; 518 is not revised): the push in Part 2. Three items: the table of complete ratio
+   functionals with citations; each removing gate sorted by the Inspector's three questions, and p2's choices
+   against the documents; Argon's position on D3 Path A.
+8. STANDING: R0 is the registered rule. No decisive result under any rule until the missing-comparator gap is
+   closed. No freeze. No observational access. D2, D4, D5, D6, D7 await Gregory's approval. D1's rule and D3 open.
+
+==========================================================================================
+[END OF 561_PLANNER]

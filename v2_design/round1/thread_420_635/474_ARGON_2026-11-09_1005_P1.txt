@@ -1,0 +1,395 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+474_ARGON · 2026-11-09_1005_P1 (Part 1 of 4 — Workspace Recovery Check, Co-Planner Alignment, and Items K1–K5)
+Replies to: 476_PLANNER_2026-11-09_0630.txt (Part 3 §1–§4), 478_PLANNER_2026-11-09_0700.txt (Part 3 §1),
+473_PLANNER_2026-11-09_0550.txt (Part 3 §1–§4), 475_PLANNER_2026-11-09_0610.txt (Part 3 §1–§2), and
+487_PLANNER_2026-11-09_0900.txt (Part 3 §1–§3)
+Subject: Complete Standalone Revised Stage 1 Design for T-d1 (R7.5(b)) under Path 2F-S — Part 1 of 4: workspace
+recovery check (no partial 474 file found); co-planner alignment on 476/478; K1 (Validity Hierarchy); K2 (Null and
+Statistic, One Formal Definition); K3 (Denominators and Pole-Free Linear Contrast); K4 (Fixed N = 75,000 Monte Carlo);
+and K5 (Noise Model B1: Leave-One-Out Residuals, Full-Shape Rotation, Null Coverage, and Power Under Alternatives).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE, BLINDNESS & WORKSPACE RECOVERY CHECK (`487_PLANNER` PART 3 §1–§3)
+1. **Compliance & Blindness Check:**
+   - Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`).
+   - No runs executed (`No runs`).
+   - Generic test functions only; no v2 numbers computed, printed, or cited; no fenced data accessed; nothing deleted;
+     nothing overwritten (`R1.8`).
+   - No file whose name starts with `SEALED_` opened or queried.
+   - No data value or pixel of any file in `D:\v2 Model Discussion\clowe_release_2006` read, computed on, plotted, or viewed
+     (headers and documentation only).
+   - Every quote and number from the record or a paper is copied straight from the file freshly read into active context in
+     this turn after context compaction (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+2. **Workspace Recovery Check (`487_PLANNER_2026-11-09_0900.txt` lines 59–70):**
+   - We searched `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION`, `D:\v2 Model Discussion`, and
+     `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81` for any file matching `*474*` or any
+     Argon file or scratch output created or modified after `471_ARGON_2026-11-09_0535.txt`: **none exists** (`0` files).
+     The earlier turn timed out before any `write_file` call completed.
+   - Per `487_PLANNER_2026-11-09_0900.txt` lines 67–70, `474_ARGON` is written and saved in four standalone parts:
+     `474_ARGON_2026-11-09_1005_P1.txt` (`Part 1 of 4`, items `K1–K5`), `_P2.txt` (`Part 2 of 4`, items `K6–K10`),
+     `_P3.txt` (`Part 3 of 4`, items `K11–K15`), and `_P4.txt` (`Part 4 of 4`, items `K16–K19` and the four-stage protocol).
+
+==========================================================================================
+§0. CO-PLANNER ALIGNMENT AND SOURCES RETRIEVED INTO ACTIVE CONTEXT (`476_PLANNER` PART 3; `478_PLANNER` PART 3 §1)
+==========================================================================================
+
+1. **Primary Sources Retrieved into Active Context in This Turn (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 70–166:**
+     ```
+     70: 1. GPT-6'S TWO REVIEWS: DISPOSITION.
+     71:    (a) Ruling on GPT_PACKET_475 (attachment 563d8df9, 24,246 B, SHA-256
+     72:        e7f20883fee274b6e46a89bd3e3060cb1c7c640392238308ba12af196b707da8), written without the full 471. Conditional
+     73:        approval; blockers B1 (noise model), B2 (near-critical handling), B3 (estimand and threshold provenance); rulings
+     74:        on the six open questions; additional items on regularisation, source-catalogue conditioning and a validity
+     75:        hierarchy.
+     76:    (b) Supplemental full-file audit (attachment d33e63c6, 18,495 B, SHA-256
+     77:        62c82c0f9a727a5ec31ecc6fe21ae45f94ee6f5e43f07fadc548883ceab79cb7). GPT-6 verified 471's size and SHA-256 and read
+     78:        all 800 lines. Withdrawn by GPT-6: the concern that residuals are formed against v2 (471 lines 542–550 form them
+     79:        against the smoothed observed field) and any implication that the holdout order permits revision. Added: M1 (R5
+     80:        normalisation), M2 (Q3 conflates Reading A and B), M3 (R2's linear scaling of reduced shear), the annulus
+     81:        footprint, and the Neumann boundary specification.
+     82:    (c) Planner's checks, run: Jensen example 1 − cosh(0.1) = −0.005004; reduced-shear example (κ = 0.6, γ = 0.2,
+     83:        b = 0.5) gives g_m = 0.142857, linear g_m/b = 0.285714, exact g_ref = 0.5; 4 Mpc = 255.2 parent pixels, so a
+     84:        centre at the cutout midpoint (343.5, 325.5) reaches 598.7 and the 4,100 kpc edge 605.1 against a 590-pixel width
+     85:        (centre not yet verified); at N = 75,000, 101.2 expected 3σ tail events and relative standard error 0.0993. All
+     86:        hold. Every ruling and requirement is accepted.
+     87: 
+     88: 2. PLANNER ERRATA.
+     89:    (a) 473 Part 3 §1 accepted Q3 (471 lines 513–524). GPT-6's M2 is right: on a zero-plasma map with elliptical or
+     90:        skewed peaks, the Reading B truth is R_O(κ_null,S0), not zero.
+     91:    (b) The planner read the full 471 and missed M1, M3 and the footprint question. On M3, README lines 17–19 (quoted at
+     92:        451 lines 428–429) already call the z = 1 scaling "mathematically incorrect" and say it "likely reduces the values
+     93:        of kappa ... in the cores of the clusters by a few percent".
+     94:    (c) 475 C3's negative-parity substitution is withdrawn (GPT-6 ruling 3).
+     95: 
+     96: 3. REVISION REQUEST FOR 474_ARGON: the complete Stage 1 design, revised as one standalone document (drafts; no runs; no
+     97:    data value read). Items K1–K19; say plainly where you disagree.
+     98:    K1  VALIDITY HIERARCHY. Order: physics and lensing-prescription validation; reconstruction and numerical validation;
+     99:        synthetic bias, coverage, power and holdout qualification; historical consistency and observational sanity checks;
+     100:        joint Monte Carlo calibration with robustness and consensus checks; decisive only if every prerequisite passes.
+     101:        No agreement among variants repairs a failed validity requirement.
+     102:    K2  NULL AND STATISTIC, ONE DEFINITION. The observation; H0 (v2's AQUAL potential under L1–L2; the released catalogue's
+     103:        positions, weights, Σ_crit⁻¹ and selection; the noise model); the random variables; the sampling procedure; the
+     104:        statistic for each ratio and jointly (paired draws). Tail count by the contrast: k_i = #{b : P_i^(b) − R_i,obs·B_i^(b)
+     105:        ≤ 0}, p_MC,i = (1 + k_i)/(N + 1), with the exchangeability conditions stated.
+     106:    K3  DENOMINATORS. Keep the guard κ̄_BCG,i > 0.020 on the observed reconstruction and on v2's noiseless map. Never
+     107:        discard a simulated draw. Count draws with B_i^(b) ≤ 0 and with 0 < B_i^(b) ≤ 0.020 separately. Proposed validity
+     108:        threshold: the fraction with B_i^(b) ≤ 0 at most 0.1 × Φ(−3) = 1.35 × 10⁻⁴, so the sign-flip ambiguity in the tail
+     109:        count stays below one Monte Carlo standard error at N = 75,000 (relative 0.0993); otherwise reported-only. Test the
+     110:        contrast's null calibration on synthetic maps with a weak subcluster peak.
+     111:    K4  MONTE CARLO. N = 75,000 fixed, run in batches, no outcome-dependent stopping. If the Stage 2 benchmark makes that
+     112:        infeasible, a smaller fixed N is registered before Stage 3, with the borderline band widened to match.
+     113:    K5  NOISE MODEL (B1). Write ε_res mathematically. Choose leave-one-out residuals or full-shape rotation by the tests
+     114:        below, not by effect: (i) null coverage at 2σ and 3σ over several noisy base catalogues; (ii) power under
+     115:        alternatives: synthetic "observed" catalogues from truth T compared against a null model M ≠ T (for example M's
+     116:        ratio offset by the registered line gaps), with the rejection rate under residual-rotation noise matching the rate
+     117:        under ideal fresh noise within a tolerance set from need. The reduced-shear composition of processed residuals is
+     118:        qualified by these tests.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\478_PLANNER_2026-11-09_0700.txt`, lines 49–62:**
+     ```
+     49: 1. GPT-6 ON 476 (attachment 024910f8). K1–K19 accepted; GPT-6 will audit 474 for: the corrections present in the
+     50:    executable specification, no contradictions introduced by K1–K19, synthetic qualification independent of the
+     51:    eventual verdict, and an identifiable frozen test. Accepted clarifications:
+     52:    (a) K7(a) wording. Replace "v2's ratio measured as the published one was" with "a journal-anchored historical
+     53:        comparison, using a qualified approximation to the published observable". Exact reproduction of the authors'
+     54:        two-peak procedure is not established. The two classifications are not independent experiments; requiring them
+     55:        to agree is a conservative consistency rule and does not validate the approximation. If 474 already uses the
+     56:        older wording, the planner applies this in review; Argon is not interrupted.
+     57:    (b) A hash verifies that a file is unchanged against a recorded fingerprint, not that it is correct, complete or
+     58:        truthful; added to the review-packet rule of 476 Part 3 §4 (complete manifest; receipt verification; independent
+     59:        examination; reconciliation with confirmed, withdrawn, modified or unresolved findings).
+     60:    (c) K11 fixes the averaging; it does not settle K12's footprint and boundary convention.
+     61:    (d) The incident shows the value of independent full-file review; it is not a controlled comparison of audit
+     62:        strategies.
+     ```
+
+2. **Plain Statement of Agreement (`476_PLANNER` line 97):**
+   - We **agree in full** with all items `K1–K19` of `476_PLANNER` Part 3 §3 and the clarifications in `478_PLANNER` Part 3 §1.
+   - In particular, we acknowledge and correct our three equations/methodology errors in `471_ARGON`:
+     1. **`M1` (`K11`)**: `471_ARGON` line 340 subtracted $\bar{\ell}_{4\text{Mpc}} = \text{mean}_A[\ell]$ inside the exponential,
+        which sets the geometric mean of $1 - \kappa$ to $1$ rather than setting the arithmetic mean $\text{mean}_A[\kappa] = 0$
+        (introducing a Jensen bias $1 - \cosh(\sigma_\ell) < 0$; `476_PLANNER` line 82). In `K11` (Part 3), we replace this with
+        the exact mass-sheet normalisation $\kappa_{IJ} = 1 - \exp(\ell_{IJ}) / \text{mean}_A[\exp(\ell)]$.
+     2. **`M2` (`K9`)**: `471_ARGON` lines 513–524 compared $R_{O,i}(\mathcal{R}(\mathcal{C}_{\text{Null}}))$ to $0$ (Reading A
+        truth) instead of $R_{O,i}(\kappa_{\text{Null,S0}})$ (Reading B truth). In `K9` (Part 2), we move Reading B fidelity on
+        null maps into `Q1` and report $R_{O,i}(\kappa_{\text{Null,S0}})$ and $R_{O,i}(\mathcal{R}(\mathcal{C}_{\text{Null}}))$
+        as Reading A false-plasma-attribution diagnostics.
+     3. **`M3` (`K13`)**: `471_ARGON` lines 322–323 linearly scaled $g_{a,m}$ to $z = 1$ with unadjusted weights and a
+        $0.1\,\Sigma_{\text{crit,ref}}^{-1}$ floor (`1e0657.release1.README` lines 17–19 call the linear $z = 1$ scaling
+        `"mathematically incorrect"`). In `K13` (Part 3), sources with $\Sigma_{\text{crit},m}^{-1} \le 0.1\,\Sigma_{\text{crit,ref}}^{-1}$
+        are excluded ($\tilde{w}_m = 0$, never up-scaled into signal), and we specify both a redshift-aware nonlinear inversion
+        (`R4-z`) and the Stage 2 synthetic qualification test that linear scaling must pass to be retained.
+     4. **`K12` (Annulus Footprint)**: Using the FITS header WCS of `1e0657.release1.kappa.fits` (`Cards 7, 10–19, 22–24`), we
+        prove in `K12` (Part 3) that the BCG midpoint sits at parent pixel $(352.5975, 322.9720)$, so a $3,900\text{–}4,100\text{ kpc}$
+        ($248.8\text{–}261.6\text{ pix}$) circle centered on the BCG midpoint reaches $I = 614.18 > 590$ on the West edge,
+        whereas centered on the $590 \times 586$ parent grid center $(295.5, 293.5)$ it lies $100\%$ inside $[1, 590] \times [1, 586]$.
+
+==========================================================================================
+§1. ITEM K1 — VALIDITY HIERARCHY (`476_PLANNER` PART 3 §3 K1; `475_PLANNER` C8)
+==========================================================================================
+
+1. **Strict Ordered Prerequisite Hierarchy (`476_PLANNER` lines 98–101; `475_PLANNER` lines 99–101):**
+   The `T-d1` (`R7.5(b)`) evaluation under `Path 2F-S` is governed by a strict five-level validity hierarchy evaluated in the
+   following mandatory order:
+   - **Level 1 — Physics and Lensing-Prescription Validation (Stage 2, Pre-Data):**
+     Analytic spherical and non-spherical unit tests of the chain $\Phi(X,Y,Z) \to \tilde{\psi}(X,Y) \to (\kappa, \gamma_1, \gamma_2)
+     \to \vec{g}$ with explicit reference potential $\Phi_{\text{ref}}(Z)$, exact per-galaxy $\Sigma_{\text{crit},m}^{-1}$
+     scaling before forming $\vec{g}$, and BCG strong-lensing core mask (`K6`, `K15`).
+   - **Level 2 — Reconstruction and Numerical Validation (Stage 2, Pre-Data):**
+     Analytic unit tests of the 2D DCT Neumann Poisson solver $\nabla^2 \ell = \nabla\cdot\vec{u}$ (boundary fluxes and
+     compatibility condition, `K15`), exact mass-sheet normalisation $\kappa_{IJ} = 1 - \exp(\ell_{IJ})/\text{mean}_A[\exp(\ell)]$
+     (`K11`), unclipped reference-annulus footprint (`K12`), source-redshift treatment (`K13`), regularisation cap test (`K14`),
+     and deterministic solver convergence and cross-pipeline agreement (`R9.2`).
+   - **Level 3 — Synthetic Bias, Coverage, Power, and Independent Holdout Qualification (Stage 2, Non-Shear Catalogue Columns
+     Only):**
+     Qualification of $\mathcal{R}$ and each candidate operator $O \in \{C_1, C_2, C_3, C_4', C_5\}$ on:
+     (i) noiseless single-map bias (`Q1`, including null maps `K9`), matched-pair differential bias (`Q2`), and supplementary
+         cross-morphology spread (`Q2'`, `K10`) on the 17-map Development Suite (`SD0_Null` + 8 pairs `SD1–SD8`, `K19`);
+     (ii) noisy-ensemble differential-bias check sized for $\text{SE} \le \tau_{R,i}/4$ with estimation uncertainty counted (`K10`);
+     (iii) noise-model null coverage at $2\sigma$ and $3\sigma$ and power under alternatives (`K5`), plus weak-subcluster
+          denominator contrast calibration (`K3`); and
+     (iv) one-shot evaluation on the sealed out-of-family holdout suites (`H1–H4` plus fresh-agent families `H5–H6`, `K16`),
+          with zero revisions permitted after holdout evaluation.
+   - **Level 4 — Historical Consistency and Observational Sanity Checks (Stage 3, Irreversible One-Shot on Real Data):**
+     Gate 3a (`Draft (ii)` Table 2 consistency on $O(\kappa_{\text{obs}}^{\text{FITS}})$ for historical operator consistency)
+     and Gate 3b (loose map-level sanity of $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{obs}})$ against
+     $\kappa_{\text{obs}}^{\text{FITS}}$), plus the observed denominator guard $\bar{\kappa}_{\text{BCG},i}^{\text{obs}} > 0.020$
+     and outside-mask super-critical galaxy materiality check (`K3`, `K6`, `K8`).
+   - **Level 5 — Joint Monte Carlo Calibration with Robustness and Consensus Checks (Stage 4, Post-Lock on v2):**
+     Fixed $N = 75,000$ paired Monte Carlo calibration (`K2`, `K4`), denominator sign-flip validity bound (`K3`), non-borderline
+     quantile precision (`K4`), agreement of per-component and global two-ratio classifications (`K2`), agreement of the
+     **historical** classification (`K7(a)`) and the **new** calibrated `Path 2F-S` classification (`K7(b)`), qualified-operator
+     consensus across $\mathcal{Q}_{\text{qual}}$, and invariance across sensitivity Axes 1–3.
+
+2. **Inviolable Validity Rule (`476_PLANNER` lines 100–101):**
+   `T-d1`'s $\bar{\kappa}$-ratio test is **DECISIVE** only if **every prerequisite in Levels 1–5 passes**. **No agreement among
+   operator variants, sensitivity axes, or error scales ever repairs a failed validity requirement in Levels 1–4; any failure in
+   Levels 1–5 stamps `T-d1` as `REPORTED-ONLY` (non-decisive, in every direction).**
+
+==========================================================================================
+§2. ITEM K2 — NULL AND STATISTIC, ONE FORMAL DEFINITION (`476_PLANNER` PART 3 §3 K2; `475_PLANNER` C1)
+==========================================================================================
+
+1. **The Observation ($\mathcal{D}_{\text{obs}}$ and $R_{O,\text{obs}}$):**
+   - Let $\mathcal{C}_{\text{obs}} = \{(\alpha_m, \delta_m, g_{1,\text{obs},m}, g_{2,\text{obs},m}, w_m, \Sigma_{\text{crit},m}^{-1},
+     s_m, z_m, \vec{m}_m)\}_{m \in \mathcal{M}_{\text{mask}}}$ be the background galaxy catalogue
+     `1e0657.release1.shear.dat` (`1e0657.release1.README` lines 26–35) restricted to the pre-registered outside-BCG-core
+     geometric mask $\mathcal{M}_{\text{mask}} \subset \{1, \dots, 2,839\}$ (`K6`) and positive redshift-weight support
+     $\Sigma_{\text{crit},m}^{-1} > 0.1\,\Sigma_{\text{crit,ref}}^{-1}$ (`K13`).
+   - For any qualified two-peak operator $O \in \mathcal{Q}_{\text{qual}}$, let $\kappa_{\text{obs}}^{\text{rec}} =
+     \mathcal{R}(\mathcal{C}_{\text{obs}})$ be the single deterministic observed convergence reconstruction on the $110 \times 110$
+     cutout, with decomposed $100\text{ kpc}$ aperture means:
+     $$P_{O,i,\text{obs}} \equiv \bar{\kappa}_{O,\text{plas},i}\bigl(\kappa_{\text{obs}}^{\text{rec}}\bigr), \qquad
+       B_{O,i,\text{obs}} \equiv \bar{\kappa}_{O,\text{BCG},i}\bigl(\kappa_{\text{obs}}^{\text{rec}}\bigr), \qquad
+       R_{O,i,\text{obs}} \equiv \frac{P_{O,i,\text{obs}}}{B_{O,i,\text{obs}}}, \qquad i \in \{1\text{ (main)},\, 2\text{ (sub)}\}.$$
+     The observed vector is $\mathbf{R}_{O,\text{obs}} = (R_{O,1,\text{obs}},\, R_{O,2,\text{obs}})$ (evaluated once in Stage 3;
+     noise enters the observed data through the single real realisation $\mathcal{C}_{\text{obs}}$ and is **never** added a
+     second time to $\mathbf{R}_{O,\text{obs}}$).
+
+2. **The Null Hypothesis $H_0$ (`476_PLANNER` lines 102–103; `475_PLANNER` lines 66–68):**
+   The composite null hypothesis $H_0$ being tested is the joint proposition that:
+   - **(i) Gravity and Cluster Mass Model:** The true 3D gravitational potential of 1E0657-56 is v2's AQUAL potential
+     $\Phi_{\text{v2}}(X, Y, Z)$ (`MULTIVERSE_V2_SPEC_REV2.txt` lines 508, 591–620; `R7.5(a)–(b)`), projected to 2D convergence
+     $\kappa_{\text{v2},m}$, shear $\vec{\gamma}_{\text{v2},m}$, and noiseless reduced shear
+     $\vec{g}_{\text{v2},m}^{\,\text{clean}} = \vec{\gamma}_{\text{v2},m}/(1 - \kappa_{\text{v2},m})$ under **Assumptions L1
+     and L2** (`K18`);
+   - **(ii) Conditioning on the Released Catalogue:** The observation is conditional on the fixed galaxy positions
+     $(\alpha_m, \delta_m)$, reconstruction weights $w_m$, catalogued inverse critical surface densities $\Sigma_{\text{crit},m}^{-1}$,
+     and background-galaxy selection of `1e0657.release1.shear.dat` restricted to $\mathcal{M}_{\text{mask}}$ (`K6`, `K13`, `K18`);
+     and
+   - **(iii) Data-Generating Noise Model:** Each galaxy's measured reduced shear $g_{\text{obs},m} = g_{1,\text{obs},m} +
+     i\,g_{2,\text{obs},m}$ arises from the true reduced shear $g_m^{\text{clean}}$ combined with a zero-mean, circularly
+     symmetric complex shape-and-measurement noise random variable $\eta_m$ via reduced-shear composition
+     $$g_m = \frac{g_m^{\text{clean}} + \eta_m}{1 + \bigl(g_m^{\text{clean}}\bigr)^*\,\eta_m},$$
+     where $\{\eta_m\}_{m \in \mathcal{M}_{\text{mask}}}$ are independent across galaxies $m$ and rotationally invariant in phase
+     ($e^{i\phi_m}\eta_m \stackrel{d}{=} \eta_m$ for all $\phi_m \in [0, 2\pi)$).
+
+3. **Random Variables and Paired Sampling Procedure (`476_PLANNER` lines 103–104):**
+   - For each Monte Carlo index $b \in \{1, \dots, N\}$ ($N = 75,000$ fixed, `K4`), draw an independent vector of uniform random
+     phases $\boldsymbol{\phi}^{(b)} = \{\phi_m^{(b)}\}_{m \in \mathcal{M}_{\text{mask}}} \stackrel{\text{i.i.d.}}{\sim}
+     \text{Uniform}[0, 2\pi)$ using `numpy.random.default_rng(202620000 + b)` (`R3.7`).
+   - Form the rotated complex noise vector $\eta_m^{(b)} = e^{i\phi_m^{(b)}}\epsilon_{\text{res},m}$ (where $\epsilon_{\text{res},m}$
+     is the Stage-2-qualified observed residual vector defined in `K5`), and generate the $b$-th simulated v2 catalogue on the
+     identical galaxy positions, weights, and $\Sigma_{\text{crit},m}^{-1}$:
+     $$g_{\text{v2},m}^{(b)} = \frac{g_{\text{v2},m}^{\text{clean}} + \eta_m^{(b)}}{1 + \bigl(g_{\text{v2},m}^{\text{clean}}\bigr)^*\,\eta_m^{(b)}}, \qquad m \in \mathcal{M}_{\text{mask}}.$$
+   - Pass the single simulated catalogue $\mathcal{C}_{\text{v2}}^{(b)}$ through the reconstruction $\mathcal{R}$ once to obtain
+     the map $\kappa_{\text{v2}}^{(b)} = \mathcal{R}(\mathcal{C}_{\text{v2}}^{(b)})$, and for each qualified operator
+     $O \in \mathcal{Q}_{\text{qual}}$ record the **paired** numerator and denominator random variables for both clusters
+     ($i = 1, 2$) from that same map $\kappa_{\text{v2}}^{(b)}$:
+     $$P_{O,i}^{(b)} \equiv \bar{\kappa}_{O,\text{plas},i}\bigl(\kappa_{\text{v2}}^{(b)}\bigr), \qquad
+       B_{O,i}^{(b)} \equiv \bar{\kappa}_{O,\text{BCG},i}\bigl(\kappa_{\text{v2}}^{(b)}\bigr), \qquad i \in \{1, 2\}.$$
+     Evaluating both $(P_{O,1}^{(b)}, B_{O,1}^{(b)})$ and $(P_{O,2}^{(b)}, B_{O,2}^{(b)})$ on the same draw $b$ preserves the
+     exact main–subcluster spatial and wide-field mass-sheet correlation.
+
+4. **The Pole-Free Linear Contrast Discrepancy Statistic, Per-Ratio and Jointly (`476_PLANNER` lines 104–105; `473_PLANNER` §4(e)):**
+   - **Per-Ratio Pole-Free Linear Contrast $T_{O,i}^{(b)}$:**
+     For each cluster $i \in \{1, 2\}$ and draw $b \in \{1, \dots, N\}$, define the linear contrast:
+     $$T_{O,i}^{(b)} \equiv P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)}.$$
+     Whenever $B_{O,i}^{(b)} > 0$, $T_{O,i}^{(b)} \le 0 \iff P_{O,i}^{(b)}/B_{O,i}^{(b)} \le R_{O,i,\text{obs}}$, while
+     $T_{O,i}^{(b)}$ has no division and no pole anywhere on $\mathbb{R}^2$.
+   - **Exact Finite-Sample Monte Carlo Tail Count and p-Value (`476_PLANNER` lines 104–105):**
+     $$k_{O,i} = \#\Bigl\{b \in \{1, \dots, N\} : P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)} \le 0\Bigr\}, \qquad
+       p_{\text{MC},O,i} = \frac{1 + k_{O,i}}{N + 1}.$$
+     The per-component classification under the calibrated `Path 2F-S` statistic is:
+     * **`PASS`** if $p_{\text{MC},O,1} > p_{2\sigma}$ and $p_{\text{MC},O,2} > p_{2\sigma}$ (where $p_{2\sigma} = \Phi(-2) = 0.02275013$);
+     * **`FAIL`** if $p_{\text{MC},O,1} \le p_{3\sigma}$ or $p_{\text{MC},O,2} \le p_{3\sigma}$ (where $p_{3\sigma} = \Phi(-3) = 0.00134990$);
+     * **`TENSION` (intermediate)** otherwise.
+   - **Joint Two-Ratio Discrepancy Statistic from Paired Draws (`476_PLANNER` line 104):**
+     For each draw $b \in \{1, \dots, N\}$, let $r_{O,i}^{(b)} = \#\bigl\{b' \in \{1, \dots, N\} : P_{O,i}^{(b')} -
+     (P_{O,i}^{(b)}/B_{O,i}^{(b)})\,B_{O,i}^{(b')} \le 0\bigr\}$ (ordered by $T_{O,i}$ rank, or equivalently the standardized
+     contrast $Z_{O,i}^{(b)} = T_{O,i}^{(b)} / \text{SD}_b(T_{O,i})$) and define the joint minimum-tail rank statistic across
+     the paired draws:
+     $$u_{O}^{(b)} = \min_{i \in \{1, 2\}} \frac{1 + \#\{b' : Z_{O,i}^{(b')} \le Z_{O,i}^{(b)}\}}{N + 1}, \qquad
+       u_{O,\text{obs}} = \min_{i \in \{1, 2\}} p_{\text{MC},O,i},$$
+     $$k_{O,\text{joint}} = \#\Bigl\{b \in \{1, \dots, N\} : u_O^{(b)} \le u_{O,\text{obs}}\Bigr\}, \qquad
+       p_{\text{MC},O,\text{joint}} = \frac{1 + k_{O,\text{joint}}}{N + 1}.$$
+     Both $\min_i p_{\text{MC},O,i}$ and $p_{\text{MC},O,\text{joint}}$ are compared against $p_{3\sigma}$ and $p_{2\sigma}$; if
+     the per-component and joint two-ratio classifications disagree in verdict class, `T-d1` is stamped **`REPORTED-ONLY`**.
+   - **Statement of Exchangeability Conditions (`476_PLANNER` line 105):**
+     The finite-sample validity of $p_{\text{MC},O,i} = (1 + k_{O,i})/(N + 1)$ ($\mathbb{P}_{H_0}(p_{\text{MC},O,i} \le \alpha) \le \alpha$
+     up to the approximation error bounded in Stage 2) rests on three explicit exchangeability conditions under $H_0$:
+     1. **Phase-rotation invariance of intrinsic+measurement shape noise:** Conditional on the galaxy positions, weights, and
+        redshifts, the true noise vectors $\{\eta_m\}$ are independent and circularly symmetric in phase ($e^{i\phi_m}\eta_m
+        \stackrel{d}{=} \eta_m$);
+     2. **Asymptotic / small-kernel consistency of the residual estimator (`K5`):** The Stage-2-selected residual extraction
+        ($\epsilon_{\text{res},m}^{\text{LOO}}$ or $\epsilon_{\text{res},m}^{\text{full}}$) recovers the true noise law strongly
+        enough that the rotated draws $\{\eta^{(b)}\}_{b=1}^N$ are approximately exchangeable with the realized noise vector
+        $\eta_{\text{obs}}$; and
+     3. **Positivity of the BCG denominator ($B_{O,i}^{(b)} > 0$ up to a negligible fraction $\le 1.35 \times 10^{-4}$, `K3`):**
+        So that the linear contrast event $\{P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)} \le 0\}$ preserves the ordering of
+        the ratio discrepancy without sign-flip ambiguity.
+     Because $\epsilon_{\text{res},m}$ is estimated from the finite smoothed catalogue rather than exact i.i.d. oracle noise,
+     exchangeability is **empirical rather than exact algebraic**, which is why Stage 2's null coverage and power tests (`K5`)
+     are mandatory Level-3 validity gates before Stage 3.
+
+==========================================================================================
+§3. ITEM K3 — DENOMINATORS AND WEAK-PEAK CONTRAST CALIBRATION (`476_PLANNER` PART 3 §3 K3)
+==========================================================================================
+
+1. **Deterministic Guard on the Observed Reconstruction and v2's Noiseless Map (`476_PLANNER` line 106):**
+   - For any operator $O$, we keep the hard guard $\bar{\kappa}_{O,\text{BCG},i} > 0.020$ ($i \in \{1, 2\}$) on all noiseless
+     synthetic maps, on the observed reconstruction $\kappa_{\text{obs}}^{\text{rec}}$, and on v2's noiseless map
+     $\kappa_{\text{v2}}^{\text{clean}}$. Violation on any of these disqualifies $O$ (or stamps `T-d1` as `REPORTED-ONLY`).
+2. **No Discarded Simulated Draws, Separate Diagnostic Counters, and Sign-Flip Validity Bound (`476_PLANNER` lines 106–109):**
+   - Across the $N = 75,000$ simulated draws $b = 1, \dots, N$, **no simulated draw is ever discarded** (`476_PLANNER` line 106).
+     Every draw enters $k_{O,i} = \#\{b : P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)} \le 0\}$.
+   - For each ratio $i \in \{1, 2\}$, the pipeline separately counts and reports:
+     $$n_{O,i}^{\text{neg}} = \#\bigl\{b \in \{1, \dots, N\} : B_{O,i}^{(b)} \le 0\bigr\}, \qquad
+       n_{O,i}^{\text{small}} = \#\bigl\{b \in \{1, \dots, N\} : 0 < B_{O,i}^{(b)} \le 0.020\bigr\},$$
+     and their fractions $f_{O,i}^{\text{neg}} = n_{O,i}^{\text{neg}}/N$ and $f_{O,i}^{\text{small}} = n_{O,i}^{\text{small}}/N$.
+   - **Validity Threshold on $f_{O,i}^{\text{neg}}$ (`476_PLANNER` lines 107–109):**
+     Because $B_{O,i}^{(b)} \le 0$ reverses the inequality sign between $P_{O,i}^{(b)}/B_{O,i}^{(b)} \le R_{O,i,\text{obs}}$ and
+     $P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)} \le 0$, we require:
+     $$f_{O,i}^{\text{neg}} = \frac{n_{O,i}^{\text{neg}}}{N} \le 0.1 \times \Phi(-3) = \mathbf{1.35 \times 10^{-4}} \quad (\le 10 \text{ draws out of } N = 75,000).$$
+     At $N = 75,000$, one Monte Carlo relative standard error on $\Phi(-3)$ is $0.0993 \approx 0.10$ (`476_PLANNER` lines 85, 109),
+     so $f_{O,i}^{\text{neg}} \le 0.1 \times \Phi(-3)$ guarantees that the maximum sign-flip ambiguity in $k_{O,i}/N$ is less
+     than one Monte Carlo standard error. If $f_{O,i}^{\text{neg}} > 1.35 \times 10^{-4}$ for either $i \in \{1, 2\}$, `T-d1` is
+     stamped **`REPORTED-ONLY`**.
+3. **Stage 2 Synthetic Calibration Test on Maps with a Weak Subcluster Peak (`476_PLANNER` lines 109–110):**
+   - In Stage 2, we add a synthetic stress test (`WeakSub_Cal`) in which the subcluster BCG peak amplitude is scaled down so its
+     $100\text{ kpc}$ aperture convergence is $\bar{\kappa}_{\text{BCG},2}^{\text{true}} = \mathbf{0.10}$ (half of Table 2's
+     $0.20 \pm 0.05$, so that noisy realisations reach the $0 < B_2^{(b)} \le 0.020$ tail). Over $200$ noisy "observed" draws paired
+     with $5,000$-draw contrast calibrations, we verify that the pole-free linear contrast $p_{\text{MC},O,2}$ maintains empirical
+     type-I error within $[0.015, 0.032]$ at nominal $p_{2\sigma} = 0.02275$ and within $[0.0005, 0.0026]$ at nominal
+     $p_{3\sigma} = 0.00135$.
+
+==========================================================================================
+§4. ITEM K4 — MONTE CARLO SIZING AND BATCH EXECUTION (`476_PLANNER` PART 3 §3 K4; `475_PLANNER` C2)
+==========================================================================================
+
+1. **Fixed $N = 75,000$ Simulated Draws with No Outcome-Dependent Stopping (`476_PLANNER` lines 85, 111–112; `475_PLANNER` line 72):**
+   - The Monte Carlo size in Stage 4 is fixed in advance at:
+     $$\mathbf{N = 75,000} \quad \text{paired simulated catalogues},$$
+     run in deterministic batches of $5,000$ (`seeds 202620001 .. 202695000`), with **no sequential or outcome-dependent stopping
+     rule** (`476_PLANNER` line 111).
+   - At $N = 75,000$ and $p_{3\sigma} = \Phi(-3) = 0.00134990$:
+     * Expected $3\sigma$ tail events: $N\,p_{3\sigma} = \mathbf{101.24}$ (`476_PLANNER` line 85);
+     * Relative binomial standard error: $\varepsilon = \sqrt{(1 - p_{3\sigma})/(N\,p_{3\sigma})} = \mathbf{0.0993}$ ($9.93\%$,
+       so the 95% relative margin is $1.96 \times 0.0993 = \mathbf{19.47\%} < 20\%$; `475_PLANNER` lines 56–57);
+     * 95% (`±1.96σ`) binomial confidence band on the $3\sigma$ tail probability:
+       $$p_{3\sigma} \pm 1.96\sqrt{\frac{p_{3\sigma}(1 - p_{3\sigma})}{N}} = 0.0013499 \pm 0.0002628 = [\mathbf{0.001087},\; \mathbf{0.001613}],$$
+       which in Gaussian $z$-units is $[\mathbf{-3.065},\; \mathbf{-2.945}]$ (`475_PLANNER` line 72); and at $2\sigma$
+       ($p_{2\sigma} = 0.022750$), $p_{2\sigma} \pm 1.96\,\sigma_{\hat{p}} = [\mathbf{0.02168},\; \mathbf{0.02382}]$
+       ($z \in [-2.020, -1.981]$).
+2. **Borderline Band Rule and Pre-Stage-3 Contingency if Stage 2 Benchmark Shows $N = 75,000$ Infeasible (`476_PLANNER` lines 111–112):**
+   - **Borderline Rule:** For any critical threshold $p_\star \in \{p_{3\sigma}, p_{2\sigma}\}$ whose crossing changes the
+     verdict class, if $p_{\text{MC},O,i}$ (or $p_{\text{MC},O,\text{joint}}$) lies inside the 95% binomial uncertainty band
+     $\mathcal{B}(p_\star; N) = \bigl[p_\star - 1.96\sqrt{p_\star(1-p_\star)/N},\; p_\star + 1.96\sqrt{p_\star(1-p_\star)/N}\bigr]$,
+     the result is stamped **`BORDERLINE (within 95% Monte Carlo uncertainty band)`** and is **`REPORTED-ONLY`**.
+   - **Stage 2 Benchmark Contingency (`476_PLANNER` lines 111–112):** In Stage 2 (before any observed shear or v2 value is read),
+     we benchmark $1,000$ draws of $\mathcal{R}$ and `C1–C5` on `SD1_BCG`. If the extrapolated wall time for $N = 75,000$ exceeds
+     the compute budget ($> 90\text{ minutes}$ across CPU workers), a smaller **fixed** $N_{\text{fixed}} \in \{25,000,\, 40,000\}$
+     is registered in the Stage 2 log **before Stage 3 begins**, with no outcome-dependent stopping and with the borderline band
+     $\mathcal{B}(p_\star; N_{\text{fixed}})$ widened automatically by $\sqrt{75,000/N_{\text{fixed}}}$ to match.
+
+==========================================================================================
+§5. ITEM K5 — NOISE MODEL (`B1`): LEAVE-ONE-OUT RESIDUALS VS. FULL-SHAPE ROTATION, NULL
+    COVERAGE, AND POWER UNDER ALTERNATIVES (`476_PLANNER` PART 3 §3 K5; `473_PLANNER` §4(a)–(b))
+==========================================================================================
+
+1. **Exact Mathematical Definition of the Two Candidate Residual Vectors (`476_PLANNER` lines 113–118; `473_PLANNER` lines 73–77):**
+   Let $W_{mk} = \tilde{w}_k \exp\!\bigl(-|p_m - p_k|^2 / [2\sigma_{\text{S0}}(p_m)^2]\bigr)$ be the unnormalised `S0` Gaussian
+   smoothing weight of galaxy $k \in \mathcal{M}_{\text{mask}}$ at the position $p_m = (x_m, y_m)$ of galaxy $m \in \mathcal{M}_{\text{mask}}$.
+   Because the self-included smoothed shear $\bar{g}_{\text{obs}}(p_m) = (\sum_k W_{mk} g_{\text{obs},k})/(\sum_k W_{mk})$ gives
+   galaxy $m$ positive self-weight $h_{mm} = W_{mm}/\sum_{k} W_{mk} > 0$, the naive residual $g_{\text{obs},m} - \bar{g}_{\text{obs}}(p_m)$
+   shrinks galaxy $m$'s noise by approximately $1 - h_{mm}$ (`473_PLANNER` lines 73–76) and is **withdrawn**.
+   We define two candidate noise-extraction vectors on any catalogue $\{g_m\}_{m \in \mathcal{M}_{\text{mask}}}$:
+   - **Candidate Noise Model `N-LOO` (Leave-One-Out Residual Rotation with Hat-Matrix Variance Rescaling):**
+     Define the leave-one-out smoothed reduced shear at galaxy $m$ excluding galaxy $m$ itself:
+     $$\bar{g}_{\text{LOO},-m} \equiv \frac{\sum_{k \in \mathcal{M}_{\text{mask}},\, k \ne m} W_{mk}\,g_k}{\sum_{k \in \mathcal{M}_{\text{mask}},\, k \ne m} W_{mk}}, \qquad
+       \tilde{W}_{mk}^{(-m)} \equiv \frac{W_{mk}\,\mathbf{1}(k \ne m)}{\sum_{j \ne m} W_{mj}},$$
+     and the variance-preserving leave-one-out residual vector:
+     $$\epsilon_{\text{res},m}^{\text{LOO}} \equiv \frac{g_m - \bar{g}_{\text{LOO},-m}}{\sqrt{1 + \sum_{k \ne m} \bigl(\tilde{W}_{mk}^{(-m)}\bigr)^2}}$$
+     (if $\sum_{k \ne m} W_{mk} = 0$ at an isolated boundary galaxy, $\bar{g}_{\text{LOO},-m}$ falls back to the nearest
+     $590 \times 586$ grid cell's leave-$m$-out mean).
+   - **Candidate Noise Model `N-Full` (Full Measured-Shape Rotation):**
+     $$\epsilon_{\text{res},m}^{\text{full}} \equiv g_m,$$
+     which rotates each galaxy's full measured reduced shear by $e^{i\phi_m^{(b)}}$ without subtracting a smoothed field (avoiding
+     any smoothing subtraction, at the cost of folding $\sim |g_m^{\text{true}}|^2 \ll \sigma_\epsilon^2$ into the noise variance).
+   In both models, the rotated noise $\eta_m^{(b)} = e^{i\phi_m^{(b)}}\epsilon_{\text{res},m}$ is composed with the null model's
+   clean reduced shear $g_{M,m}^{\text{clean}}$ via exact reduced-shear addition
+   $g_{M,m}^{(b)} = (g_{M,m}^{\text{clean}} + \eta_m^{(b)}) / (1 + (g_{M,m}^{\text{clean}})^*\eta_m^{(b)})$ (`476_PLANNER` lines 117–118).
+
+2. **Pre-Registered Stage 2 Selection Rule Between `N-LOO` and `N-Full` (Chosen by Synthetic Coverage and Power Tests, Never by
+   Effect on Real Data or v2; `476_PLANNER` lines 113–118):**
+   In Stage 2 (using only non-shear columns of `shear.dat` and synthetic intrinsic ellipticity noise $\eta_m^{\text{true}} \sim
+   \mathcal{CN}(0, \sigma_\epsilon^2)$ with $\sigma_{\epsilon,\text{comp}} = 0.25/\sqrt{w_m/\bar{w}}$ truncated at $|\eta_m| \le 0.95$),
+   both `N-LOO` and `N-Full` (plus reduced-shear composition) are tested on:
+   - **Test K5(i) — Null Coverage at $2\sigma$ and $3\sigma$ Over $K_{\text{base}} = 10$ Noisy Base Catalogues (`476_PLANNER`
+     line 114; `473_PLANNER` lines 78–82):**
+     On synthetic truth $T = \text{SD1\_BCG}$ ($R_{1,\text{in}} = 0.14, R_{2,\text{in}} = 0.10$), generate $N_{\text{oracle}} =
+     10,000$ fresh-noise draws around $T$ to establish the true sampling distribution of the contrast $T_{O,i}$ and its oracle
+     $2\sigma$ ($p_{2\sigma} = 0.02275$) and $3\sigma$ ($p_{3\sigma} = 0.00135$) quantiles $q_{O,i}^{\text{oracle}}(p_{2\sigma})$
+     and $q_{O,i}^{\text{oracle}}(p_{3\sigma})$. Then draw $K_{\text{base}} = 10$ independent noisy base catalogues
+     $\mathcal{C}_{\text{base}}^{(k)}$ ($k = 1, \dots, 10$) from $T$; from each $\mathcal{C}_{\text{base}}^{(k)}$ alone, extract
+     $\epsilon_{\text{res},m}$ and generate $N_{\text{cov}} = 5,000$ residual-rotation draws around $T^{\text{clean}}$ to obtain
+     estimated quantiles $\hat{q}_{O,i}^{(k)}(p_\star)$ (expressed in ratio units via division by $B_{O,i}^{\text{clean}}$).
+     **Need-Based Coverage Tolerance:** Across the $10$ base catalogues, the root-mean-square quantile discrepancy between the
+     residual-rotation distribution and the oracle fresh-noise distribution must not exceed one `T-d1` ratio budget $\tau_{R,i}$
+     ($0.018$ main, $0.024$ subcluster) at $2\sigma$ and $1.5\,\tau_{R,i}$ ($0.027$ main, $0.036$ subcluster) at $3\sigma$:
+     $$\text{RMS}_{k=1..10}\Bigl[\hat{q}_{O,i}^{(k)}(p_{2\sigma}) - q_{O,i}^{\text{oracle}}(p_{2\sigma})\Bigr] \le \tau_{R,i}, \qquad
+       \text{RMS}_{k=1..10}\Bigl[\hat{q}_{O,i}^{(k)}(p_{3\sigma}) - q_{O,i}^{\text{oracle}}(p_{3\sigma})\Bigr] \le 1.5\,\tau_{R,i}.$$
+   - **Test K5(ii) — Power Under Alternatives $M \ne T$ (`476_PLANNER` lines 114–118):**
+     Let truth $T = \text{SD1\_BCG}$ ($R_{1,\text{in}}^T = 0.14, R_{2,\text{in}}^T = 0.10$) generate $N_{\text{alt}} = 200$
+     synthetic noisy "observed" catalogues $\{\mathcal{C}_{\text{obs,syn}}^{(r)}\}_{r=1}^{200}$. Compare these synthetic
+     observations against two false null models $M \ne T$ whose ratios are offset above $T$ by the registered `T-d1` line gaps
+     (`476_PLANNER` lines 115–116; `473_PLANNER` lines 88–90):
+     * **Alternative $M_{2\sigma}$ (`SD7_Gap2sig`):** $R_{1,\text{in}}^M = 0.32$ ($\Delta R_1 = +0.18$), $R_{2,\text{in}}^M = 0.34$
+       ($\Delta R_2 = +0.24$), tested at the $2\sigma$ (`PASS` vs. `TENSION/FAIL`) line; and
+     * **Alternative $M_{3\sigma}$ (`SD8_Gap3sig`):** $R_{1,\text{in}}^M = 0.41$ ($\Delta R_1 = +0.27$), $R_{2,\text{in}}^M = 0.46$
+       ($\Delta R_2 = +0.36$), tested at the $3\sigma$ (`FAIL`) line, plus a $4\sigma$ offset pair `SD1_Gas` ($R_1 = 0.50, R_2 = 0.60$).
+     For each draw $r$, compute the rejection indicator under residual-rotation noise extracted from $\mathcal{C}_{\text{obs,syn}}^{(r)}$
+     (andcomposed onto $g_M^{\text{clean}}$) versus the rejection indicator under ideal fresh noise around $M$.
+     **Need-Based Power Tolerance:** The empirical rejection rate $\hat{\pi}_{\text{rot}}$ under residual-rotation noise must match
+     the rejection rate $\hat{\pi}_{\text{fresh}}$ under ideal fresh noise within $|\hat{\pi}_{\text{rot}} - \hat{\pi}_{\text{fresh}}|
+     \le \mathbf{0.05}$ ($5$ percentage points, less than $2\times$ the binomial SE $\sqrt{0.5 \times 0.5 / 200} = 0.0354$).
+   - **Deterministic Selection Rule:** `N-LOO` is the primary noise model if it passes both K5(i) and K5(ii); if `N-LOO` fails and
+     `N-Full` passes both, `N-Full` is selected; if both pass, `N-LOO` is used as primary and `N-Full` is included as a sensitivity
+     entry in Axis 2 (`§6` of Part 2 / Part 4); if neither passes K5(i) and K5(ii), `Path 2F-S` fails Level-3 validity and
+     `T-d1` is stamped **`REPORTED-ONLY`**.
+
+==========================================================================================
+END OF PART 1 OF 4 (`474_ARGON_2026-11-09_1005_P1.txt`) — CONTINUES IN PART 2 (`_P2.txt`: ITEMS K6–K10)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

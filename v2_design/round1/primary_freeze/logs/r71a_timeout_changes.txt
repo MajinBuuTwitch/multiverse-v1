@@ -1,0 +1,87 @@
+LOCK_EXCEPTION_001 PART 8 (execution only; PLANNER_PUSH_110; PUSH_primary_80)
+Timestamp UTC: 2026-12-01T22:16:12.623616+00:00
+Source notice: D:\Multiverse_V2_Primary\_ORIGINALS\LOCK_EXCEPTION_001_PART8_TO_NEON.txt
+Source SHA256: c56356f3c73e41addd65985ffe0d5239040395c6073a50d6dc43fd67a72addcf
+Scope: Raise Modal function timeout to 86400 seconds in all 9 listed scripts; zero other edits.
+Baseline lock: cloud_state/G_R8.2_3/manifest.json (historical snapshot preserved untouched).
+
+FILE: D:\Multiverse_V2_Primary\scripts\r71a_confirm_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r71a_confirm_modal_pre_timeout.py
+  OLD_SHA256: a2af3226fa7aa5e8aedd543f3f41625cc888bef6fccef0c51f298fd51ae7c8a2
+  NEW_SHA256: 53eabfc6a44cfad735788747fb4b4bb83b73b9b034115cb195b2a8a424fae93f
+  LINE 63:
+    OLD:     timeout=1800,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r72_evidence_fits_modal_pre_timeout.py
+  OLD_SHA256: bff99d36ce465ad2c3f922dd16d3371d8fc0c2c22514dc563ae70768059f75fe
+  NEW_SHA256: 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19
+  LINE 86:
+    OLD:     timeout=14400,
+    NEW:     timeout=86400,
+  LINE 222:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+  LINE 339:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r73_sparc_fit_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r73_sparc_fit_modal_pre_timeout.py
+  OLD_SHA256: 01b440dfeebbda3bbab381955d9f64130aa16e47f0495a33ab5b286f5ebd6a57
+  NEW_SHA256: 2c1a7d98c9aea37d11a8cc2ce9ec697c564c6600f46d10d9a7e06e38eaa42ad1
+  LINE 167:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r78_reports_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r78_reports_modal_pre_timeout.py
+  OLD_SHA256: 0477b8403d8e5d60152845fa4b86a31b0e1827c8563fcc2b84442342820b2b0d
+  NEW_SHA256: 2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3
+  LINE 128:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r79_post_kill_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r79_post_kill_modal_pre_timeout.py
+  OLD_SHA256: e20ba88ddc5c104b8e4998bc6438ecd73e160070ab5af25fe742ce62d3dc54c4
+  NEW_SHA256: 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155
+  LINE 78:
+    OLD:     timeout=14400,
+    NEW:     timeout=86400,
+  LINE 167:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_timeout.py
+  OLD_SHA256: 15ff61f9df8a7b2918ca89a3891b367c8c1d3c3f9e2cc7d01dfdcf5e3fcc9ee7
+  NEW_SHA256: 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3
+  LINE 78:
+    OLD:     timeout=7200,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_timeout.py
+  OLD_SHA256: 066aca33c0b32c45d83d58c73967fc71adef83caca0db5af4f74458ce0b47653
+  NEW_SHA256: 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e
+  LINE 72:
+    OLD:     timeout=7200,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_a0_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r82_analyse_stage_b_a0_modal_pre_timeout.py
+  OLD_SHA256: 492c16efa7f1ab3fde2ecc72e821f4e5ed8776c302853dc6a4944b59bc3365c3
+  NEW_SHA256: 656a2a0af8e3f2bf6a82ea668ef7cda47b3078a1dd23e1d1815559b4afd2f240
+  LINE 59:
+    OLD:     timeout=3600,
+    NEW:     timeout=86400,
+
+FILE: D:\Multiverse_V2_Primary\scripts\r85_stage_b_gen_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r85_stage_b_gen_modal_pre_timeout.py
+  OLD_SHA256: 0bb0ba5918c6e099c85cb52af9f31e91761e9953792ffce17acc6e145d782979
+  NEW_SHA256: 1841605a277615c379b5402287ecf75594cd332e697b9d4d6b51fdbb42a52e3d
+  LINE 172:
+    OLD:     timeout=1800,
+    NEW:     timeout=86400,

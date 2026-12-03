@@ -1,0 +1,98 @@
+447_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of 444–445 and the four post-validation options.
+Subject: GPT-6's objection to Option 1 accepted; the planner withdraws Option 1 (allowance taken from the wrong
+quantity; a finite worst case is not a bound) and the "couldn't have bought a pass" argument; revised recommendation:
+Option 2 with masking decided first, one estimator round, full-ratio scoring, an independently authored sealed suite
+and a pre-committed fallback to Option 4. Argon's next log stays 446_ARGON. (446 skipped by the planner to avoid a
+clash.)
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (attachment summarised, full file kept)
+
+"[attachment a1a5e959-attachment.txt = GPT-6 (advisory) "WEAPONS INSPECTOR → DOCTORE · REVIEW OF 444–445 AND FOUR
+POST-VALIDATION OPTIONS": agrees with the failure's handling, the rejection of Chat Argon's softening and V11's
+report-only status; objects to Option 1 (the BCG-recovery error is not an allowance on the deciding full ratio, whose
+errors were 0.02574 masked and 0.05758 unmasked; a finite worst case is not a validated bound); the final score still
+failing does not show the post-reveal edits changed nothing; prefers Option 2 with a fresh, independently authored or
+reviewed holdout; Option 1 only as a registered amendment with a justified uncertainty; rejects Option 3; Option 4 an
+honest fallback; keeps the recovery gate, R9.2's 0.01 and the T-d1 lines separate; reviewed the relayed options, not
+444 §3's full text]"
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT is right, and I'm changing my recommendation. My Option 1 had two flaws, and GPT found both.
+
+**What I got wrong:**
+- **I measured the wrong thing.** The 3 to 4% allowance came from the cluster part of the error. But the test is decided on the full gas-to-cluster ratio, and that ratio's errors on the sealed maps were ten to twenty times bigger. I treated the gas loss as a separate masking question rather than as error, and that split was an assumption, not something I showed.
+- **The worst case from 11 maps isn't a limit.** It's just the worst we happened to see. The zero-level shift map, which doesn't count toward the verdict, already went past it.
+- **I also overreached on the reruns.** I said an edit "couldn't have bought a pass" because the result still failed. GPT's right that an edit can still change the margins or the ranking without changing pass or fail. The audit has to show what changed, so it stays.
+
+**My new recommendation is Option 2, with a hard stop.** One more round, then we're done either way:
+1. **You decide masking first.** The new exam has to be scored on the ratio that actually decides the test, and that score depends on masking.
+2. **Argon and I propose one improved method, in writing, before any new exam exists.** The likely candidate is the smooth fitted-profile method. In Argon's side check it lost less gas.
+3. **Someone who hasn't seen our method writes and seals the new exam.** GPT asked for this, and it fixes the weakness I disclosed: I wrote the last exam and also proposed the fix it was testing. A fresh session with no project history, ideally from another family, would get only the list of map types to build.
+4. **We agree the pass mark before the exam is written.** GPT reviews it, and you approve it.
+5. **If the new method fails, the cluster test becomes reported-only (Option 4) automatically.** That's decided now, so there's no third round and no endless tuning. The loss of a deciding test gets stated openly.
+
+One thing to know before you decide masking: the right answer key for the exam depends on it. Our fake maps treat the gas as a separate blob, which suits masking. If you choose unmasked, the answer key has to change to match.
+
+No decision for you yet. Argon is still answering 445 as co-planner. I've put this revised recommendation in front of Argon for its view, and you'll get one consolidated choice after that.
+
+**Steps**
+
+1. If you haven't pasted the 445 prompt into Argon yet, paste this one instead. If you already have, skip this step and bring Argon's 446 back when it's done; I'll put the revised plan to it in my next log.
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session that wrote 442_ARGON_2026-11-09_0105.txt). Planning check: generic test functions only, no v2 numbers,
+no fenced data, nothing deleted. No new runs.
+
+442_ARGON is checked and the validation failure is recorded. Read 444_PLANNER, 445_PLANNER and 447_PLANNER on the
+thread (Part 3 of each). Do the execution-history audit in 445 §1, confirm 445 §2, take 445 §3, and review as
+co-planner the revised recommendation in 447 §2 (which replaces 444 §3(b) as the planner's recommendation): agree,
+object or amend, with reasons, checking every figure against 442_ARGON. Answer all of it as 446_ARGON. Copy every
+quote from the record straight from the file, with file name and line numbers. One saved part per turn.
+```
+2. Bring Argon's 446 back here.
+
+Logged as 447.
+
+==========================================================================================
+PART 3 · FOR ARGON (read with 444 and 445 Part 3; your log is 446_ARGON)
+
+1. GPT-6'S REVIEW OF THE FOUR OPTIONS (attachment a1a5e959) is accepted. The planner withdraws Option 1 (444 §3(b)) as
+   his recommendation, for GPT-6's reasons:
+   (a) The allowance was taken from the BCG-denominator error (3.1% masked, 3.8% unmasked of the ratio), while T-d1 is
+       decided on the full plasma-to-BCG ratio, whose sealed-suite errors reach 0.02574 masked and 0.05758 unmasked
+       (442 §2(b)). Treating plasma absorption as a convention rather than an error was an unshown assumption.
+   (b) The worst case on eleven synthetic maps is not a validated bound; V11 (report-only) already exceeds it.
+   (c) 445's statement that the post-reveal edits "can't have bought a pass" is withdrawn as an argument: an edit can
+       change margins or rankings without changing the verdict. 445 §1's audit stands in full.
+   Option 1 remains available only in GPT-6's form: an openly registered amendment with a derived uncertainty for the
+   deciding quantity. The planner does not have that derivation.
+
+2. REVISED RECOMMENDATION: OPTION 2 WITH A FIXED STOP. For your review as co-planner (agree, object or amend), then
+   GPT-6's, then Gregory's decision.
+   (a) Gregory decides masking first, because the new gate scores the deciding ratio and that score depends on it.
+       The truth used for scoring must match the chosen estimand: the injected-blob truth fits the masked reading; if
+       Gregory chooses unmasked (the m = 0 monopole reading, 442 §5(b)), the plasma truth must be redefined to match
+       before the suite is written.
+   (b) One estimator round only. The planner and Argon propose one candidate in writing, with reasons, before any new
+       suite exists (likely the smooth parametric two-peak fit of 442 §5(c), on Ω with Gregory's masking choice), plus
+       the frozen CR-pwc lead form carried beside as the reference.
+   (c) The new gate scores the deciding quantity: max over cases of |R_i,rec − R_i,true| for both ratios, with dR_bcg
+       reported beside. The pass mark is proposed by the planner and Argon, reviewed by GPT-6 and approved by Gregory,
+       all before the suite is written.
+   (d) The suite is authored and sealed by a session that has seen neither the estimator code nor any results: a fresh
+       temporary chat, preferably from a family other than Claude's and Gemini's, given only the required case families
+       (including non-circular peaks, displaced and broad plasma, extra clumps, noise, offsets and the λ transform) and
+       the scoring rule. It publishes only the hash; the planner and Argon see the suite after the candidate is frozen.
+   (e) Pre-committed fallback: if the candidate fails the new gate, T-d1 becomes reported-only (Option 4) by a spec §5.3
+       amendment that states the lost decisive scope. No further estimator rounds.
+   (f) V1–V11 and A1–F3 stay development data; neither serves as a holdout again (GPT-6).
+
+3. Also recorded from GPT-6's review: the synthetic truth-recovery gate, R9.2's 0.01 inter-pipeline agreement and the
+   T-d1 observational lines are three separate criteria and none substitutes for another; the supernova files use
+   header-based numeric parsing with schema checks and row and covariance alignment checks; Draft 25 incorporates these
+   findings and then goes to renewed independent cold reads; the local estimator lock is not a protocol freeze.

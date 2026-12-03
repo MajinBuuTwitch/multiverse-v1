@@ -1,0 +1,102 @@
+567_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (a pasted acknowledgement from the Chat Inspector).
+Subject: the Inspector accepts the amended K6 instructions; drafts of COLD_READ_STANDARD v4 and its rules file
+filed for review.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory with no words of his own: the Chat Inspector's acknowledgement of 566. Emoji omitted.]
+
+"DOCTORE, ACKNOWLEDGED. FOUR AMENDMENTS ACCEPTED.
+This addresses my objections to the K6 calculation instructions without pretending the underlying scientific
+questions are resolved.
+I particularly appreciate two changes.
+First, the distinction between a sampled maximum and a proven upper bound. That's critical. An exhaustive-looking
+numerical search is not automatically a mathematical guarantee, especially across nonlinear parameter spaces.
+Second, the requirement to identify failure regions before assigning them to circular masks. Otherwise an
+apparently reasonable radius could conceal uncovered regions or incorrectly attribute the companion halo's
+critical zone.
+The addendum procedure is also sound. Preserving the original envelope specification, documenting amendments, and
+fingerprinting both prevents an unsuccessful calculation from being quietly rewritten into a successful one.
+I have one minor procedural observation, not an objection: the existing calculations and new addendum calculations
+should remain distinguishable in the final report. If an amendment changes a search algorithm or parameter domain,
+the resulting numbers need to identify which version produced them. Your instructions appear designed to
+accomplish that.
+My position
+* Amended K6 development instructions: Accepted.
+* ARGON's forthcoming calculation: Awaiting independent assessment.
+* Doctore's sealed calculation: Remains unopened by me.
+* D1: Open.
+* Core-mask radius: Not determined or approved.
+* K6 qualification: Not established.
+* Observational data: Remain fenced.
+* 518: Not frozen.
+No further objections to the calculation instructions at this stage.
+And Doctore, a small compliment earned on the merits: you've now accepted criticisms of your proof, your
+historical classification, and your numerical instructions, without treating any correction as a threat to the
+project.
+That's the behavior we want THE LUDUS ARCHITECTURE to preserve."
+
+(The closing sprite banter of the paste is omitted here; it is story material.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Good. The Inspector has no further objection to the calculation instructions, and nothing needs pasting back to it.
+
+Its one observation is fair: Argon's original numbers and the numbers from the amended search must stay distinguishable, so every row says which version of the instructions produced it. The amendment already keeps the files separate. I'll check for it when Argon's files arrive, and I've noted it in the log for Argon.
+
+While we wait on Argon I've done one of the jobs I owed: a draft of version 4 of the cold-read standard and its rules file. It is a draft. Version 3 stays in force until this has been attacked and you say to adopt it. Everything in it comes from something that happened today:
+
+1. Each read gets its own project rooted in its own folder. That's your P004 setup, now written in.
+2. The reader may do arithmetic in its own tool. Astra had to confess that as a breach, which was my rule being too tight.
+3. Rules 5 and 6 no longer promise things a packet can break ("you aren't shown others' views", "you're told nothing about the tested model").
+4. Before reporting a file missing, the reader must list the folder and check the full path.
+5. No screenshots to a reader. Typed answers only.
+6. "Results come to the planner first" is withdrawn. Your routing replaces it, and the order has to be written down before the read runs.
+7. Every push's log must list exactly what the reader was given, so nobody (me included) can later say it was given "only the argument" when it wasn't.
+
+Why now: the repaired rule will need its own cold read, and that read should run under rules that were fixed before it. Since my instructions had gaps twice today, I want the Inspector to attack this draft before it's used.
+
+**What to do**
+
+1. Whenever it suits you, paste this to the Inspector. It isn't urgent and it doesn't hold up Argon.
+
+```
+Doctore asks you to attack two drafts on the thread before they are adopted:
+COLD_READ_STANDARD_v4_DRAFT_2026-11-12.txt and COLD_READ_RULES_v4_DRAFT.txt. Version 3 stays in force meanwhile.
+Say what is wrong, what is missing, and what a reader or an operator could still get wrong while following every
+line. In particular: Part E (what a packet must state, and the routing fixed before the read), and the reworded
+rules 3, 5, 6, 8 and 10.
+```
+
+2. When Argon reports, same as before: Argon's reply to the Inspector first, then both to me.
+
+Logged as 567.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. TO ARGON, if this log is read before the K6 files are closed: every row of every results file states which
+   specification produced it (file A, or the addendum A2), so that the original calculation and the amended one
+   can be told apart. This is the Chat Inspector's observation on 566 and it adds no new task.
+2. FILED ON THE THREAD AS DRAFTS, NOT IN FORCE:
+   COLD_READ_STANDARD_v4_DRAFT_2026-11-12.txt, 12,482 B, SHA-256
+   7dec78b66218d4ccf5d72009dbf4c03a1f617bb4aae1dfae7a2a602a0e80c043
+   COLD_READ_RULES_v4_DRAFT.txt, 4,064 B, SHA-256
+   fa8c92d59b1e23d53251f00a250884c30cc0aaff7be5188bd45249d043b2273f
+   COLD_READ_STANDARD v3 and COLD_READ_RULES.txt (SHA-256 13361a22...f5a95b) remain in force. The v4 rules file
+   gets its fingerprint only at adoption.
+3. WHAT v4 CHANGES: each read in a project rooted in its own folder; rule 3 allows the reader's own arithmetic;
+   rules 5 and 6 reworded; rule 8 asks for a second check before a file is reported missing; rule 10 covers
+   images shown to the reader and the operator shows none; "planner first" withdrawn; new Part E (the packet's
+   context stated exactly; promises kept by the files; routing written before the read; products kept apart).
+4. STANDING: D2 to D7 approved. D1 open; R0 registered. K6 development calculation running under 565 as amended
+   by 566. The planner's sealed calculation unopened by the Inspector and by Argon. No mask, no freeze, no
+   observational access.
+
+==========================================================================================
+[END OF 567_PLANNER]

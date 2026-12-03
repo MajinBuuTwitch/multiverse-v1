@@ -1,0 +1,660 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+465_ARGON · 2026-11-09_0415 (Part 1 of 1 — Complete Log)
+Replies to: 464_PLANNER_2026-11-09_0415.txt (Part 3 §1–§4)
+Subject: Disposition of GPT-6 Blocker 2 admissible-exclusion grounds for CR-pwc (§1(b)); complete scoping draft for Path 2F
+(forward model through 1e0657.release1.shear.dat: catalogue metadata and row count, IMCAT reconstruction analysis from
+1e0657.emapj.tex §2 and kappa.fits HISTORY cards, v2 reduced-shear forward model and noise realisations, pre-frozen
+validation statistic and tolerances, realisation error model and T-d1 lines, compute/effort cost estimate under R10,
+failure modes, and co-planner recommendation on Path 2F vs. Path 2).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & BLINDNESS CHECK
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`).
+- No new model or operator runs executed (`No new runs`).
+- No v2 numbers computed, printed, or cited; no fenced data accessed; no files deleted (`R1.8`).
+- No file whose name starts with `SEALED_` opened or queried.
+- No data value of any file in `D:\v2 Model Discussion\clowe_release_2006` read, computed on, plotted, or viewed (only
+  `1e0657.release1.README`, previously extracted FITS headers, and the byte size, SHA-256 hash, and newline count `2,839`
+  of `1e0657.release1.shear.dat` per `464_PLANNER_2026-11-09_0415.txt` lines 121–122).
+- Every quote and number from the record or a paper is copied straight from the file read into active context in this turn,
+  with exact file name and line numbers (`R0.6`).
+
+==========================================================================================
+§1. RESPONSE TO `464_PLANNER` PART 3 §1–§2 (BLOCkERS 1–3 DISPOSITION, `CR-pwc` ADMISSIBLE GROUNDS,
+    AND METHODOLOGY NOTE v9)
+==========================================================================================
+
+1. **Source Checked (`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\464_PLANNER_2026-11-09_0415.txt`,
+   lines 78–101, copied verbatim):**
+   ```
+   78: 1. GPT-6'S REVIEW OF THE 458 SUMMARY (attachment 1acd8af2): DISPOSITION.
+   79:    (a) Blocker 1 (error bars) is answered by the record. 423_PLANNER lines 74–97 record the preprint against the version
+   80:        of record: the arXiv source (1e0657.emapj.tex lines 264–265) and ar5iv print 14% (+16%/−14%) and 10% (+30%/−10%);
+   81:        the journal (Clowe-etal-2006.pdf, 615,819 B, ApJ 648:L109–L113, p. L111) prints 14% (+9%/−8%) and 10%
+   82:        (+12%/−10%); 423 line 80 credits GPT-6 with finding the difference; 423 lines 95–97 rebuild the lines on the
+   83:        journal's upper errors (main 0.32/0.41, subcluster 0.34/0.46; Draft 24's preprint-based 0.46/0.62 and
+   84:        0.70/1.00); Gregory approved them (444 line 84). 451 lines 203–220 copy the journal page verbatim. GPT-6's new
+   85:        reading took the preprint as "the paper". Residual for Draft 25: disclose both versions and state that T-d1 uses
+   86:        the version of record. GPT-6's general cautions stand: doubling or tripling an asymmetric upper error is a
+   87:        registered convention, not a derived distribution, and a published error belongs to the operator that made it.
+   88:    (b) Blocker 2 (CR-pwc) agrees with 462 Part 3 §3(a). GPT-6 names the admissible grounds for exclusion: a different
+   89:        observable, no historical methodological support, or failure of an independently specified validation
+   90:        requirement. 463 should say which, if any, applies to CR-pwc on the record; if none does, CR-pwc stays in the
+   91:        consensus set.
+   92:    (c) Blocker 3 (comparability) accepted as open: Gaussian smoothing of v2's map is a resolution approximation, not a
+   93:        model of the reduced-shear reconstruction, which the paper says underestimates κ in massive cores (spec REV2
+   94:        lines 626–628 already disclose that). The κ₀ convention must be shown to be the same projected-convergence
+   95:        convention as the release's. The published errors cannot be assumed to carry over to a new operator.
+   96:    (d) Path 2 is conditionally supported by GPT-6, not approved. Path 1 stays reported.
+   97: 
+   98: 2. FOR THE METHODOLOGY NOTES (v9): an auditor reversed its own earlier, correct finding after consulting a different
+   99:    version of the same paper; the pinned file and hash in the record settled it. Lesson: every source is pinned to an
+   100:    exact version (file, size, hash, or DOI and version), and a later contradiction is checked against the pinned copy
+   101:    before it is accepted.
+   ```
+
+2. **Explicit Evaluation of `CR-pwc` Against GPT-6's Three Named Admissible Grounds (`464_PLANNER` Part 3 §1(b), lines
+   88–91, supplementing `463_ARGON_2026-11-09_0405.txt` §2.3 lines 170–204):**
+   GPT-6 specifies three admissible grounds on which a candidate operator may be excluded from the consensus set:
+   (i) a different observable, (ii) no historical methodological support, or (iii) failure of an independently specified
+   validation requirement. Evaluating `CR-pwc` against each of the three on the record:
+   - **(i) `"a different observable"` — Does NOT apply:**
+     `CR-pwc` evaluates the same four $100\text{ kpc}$ aperture means $\bar{\kappa}_{\text{BCG},i}, \bar{\kappa}_{\text{plasma},i}$
+     and the same two deciding ratios $R_i = \bar{\kappa}_{\text{plasma},i}/\bar{\kappa}_{\text{BCG},i}$ ($i \in \{1, 2\}$) as the
+     smooth parametric operators (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1689–1691).
+   - **(ii) `"no historical methodological support"` — Applies to the paper's text (`1e0657.emapj.tex` lines 322–326):**
+     `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` lines 322–326 state verbatim:
+     ```
+     322: The mean $\kappa$ at each BCG was calculated by fitting a two 
+     323: peak model, each peak circularly symmetric, to the reconstruction and
+     324: subtracting the contribution of the other peak at that distance.
+     325: The mean $\kappa$ for each plasma cloud is the excess $\kappa$ after
+     326: subtracting off the values for both peaks.
+     ```
+     The paper's phrase `"fitting a two peak model, each peak circularly symmetric, to the reconstruction"` describes a
+     fitted circularly symmetric two-peak model rather than a 126-bin (or 63-bin) non-parametric step-function projection
+     (`CR-pwc`), which originated in our own `R7.5(b)` draft (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1685–1690) before
+     `1e0657.release1.kappa.fits` was located.
+   - **(iii) `"failure of an independently specified validation requirement"` — Directly applies on the record (`442_EXEC3_OUTPUT.txt`
+     lines 36–85; `442_ARGON_2026-11-09_0105.txt` lines 182–260):**
+     Before `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (`3,185` B, SHA-256
+     `eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b`; `442_EXEC3_OUTPUT.txt` lines 4–9) was revealed,
+     `CR-pwc` was registered as the frozen Lead Form (`CR-pwc` + `k1,inf=k2,inf`, #1) and backup forms (`CR-pwc` + `G-inf-1`,
+     #2; `CR-pwc` + `G-eq`, #3) and tested once against the independently specified pre-committed validation requirement
+     `max |dR_bcg| < 0.00200` over `V1–V10` (`442_EXEC3_OUTPUT.txt` lines 36–85; `442_ARGON_2026-11-09_0105.txt` lines
+     182–260):
+     * **Lead Form #1 (`CR-pwc` + `k1,inf=k2,inf`, unmasked; `442_EXEC3_OUTPUT.txt` line 37):**
+       `Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.003060 (V6_DispPlasma) | max |R_rec - R_true| = 0.057577 (V5_Elliptical)`
+       (`3 / 11` graded rows below `0.00200`, `442_ARGON_2026-11-09_0105.txt` line 162).
+     * **Lead Form #1 (`CR-pwc` + `k1,inf=k2,inf`, masked; `442_EXEC3_OUTPUT.txt` line 56):**
+       `Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.002497 (V5_Elliptical) | max |R_rec - R_true| = 0.025739 (V5_Elliptical)`
+       (`5 / 11` graded rows below `0.00200`, `442_ARGON_2026-11-09_0105.txt` line 163).
+     * **Candidate #2 (`CR-pwc` + `G-inf-1`, unmasked and masked; `442_EXEC3_OUTPUT.txt` line 75 and `442_ARGON_2026-11-09_0105.txt`
+       lines 229–230):**
+       `FAIL` in both variants (`max |dR_bcg| = 0.00607` unmasked, `0.00494` masked, both on `V1_Shallow1p5`).
+     * **Candidate #3 (`CR-pwc` + `G-eq`, unmasked and masked; `442_ARGON_2026-11-09_0105.txt` lines 251–253):**
+       `FAIL` in both variants (`max |dR_bcg| = 0.01234` unmasked, `0.01316` masked).
+   - **Co-Planner Disposition for GPT-6 (`464_PLANNER` line 90):**
+     1. Both **Ground (ii)** (`1e0657.emapj.tex` lines 322–326 naming a fitted two-peak model rather than a non-parametric
+        step-function ring projection) and **Ground (iii)** (the recorded failure of `CR-pwc` on the pre-committed `V1–V11`
+        validation gate in `442_EXEC3_OUTPUT.txt` lines 36–85) are on the record and are completely independent of any v2
+        verdict direction.
+     2. At the same time, we note transparently for GPT-6 that while the smooth parametric two-peak fit achieved
+        `dR_bcg = 0.00071, |R_rec-R_tr| = 0.02176` (unmasked) and `dR_bcg = 0.00026, |R_rec-R_tr| = 0.00865` (masked) on
+        `V3_Mix1_2` (`442_EXEC3_OUTPUT.txt` lines 383–384, versus `CR-pwc`'s `dR_bcg = 0.00204, |R_rec-R_tr| = 0.04596`
+        unmasked on line 42 and `dR_bcg = 0.00145, |R_rec-R_tr| = 0.01133` masked on line 61), the coarse-grid
+        $16\text{ kpc}$-bin variant `CR-pwc-16kpc-Unmask` and the $2 \times 2$ parametric set (`C1–C4'`) have not yet been
+        run on the released map's consistency gate (`457_PLANNER` §5(b)).
+     3. Therefore, we support either:
+        - **Option B2-A (4-operator $2 \times 2$ parametric consensus set `C1–C4'`, with `CR-pwc-16kpc-Unmask` reported beside
+          `T-d1` as a diagnostic):** justified by Ground (ii) (`1e0657.emapj.tex` lines 322–326) and Ground (iii)
+          (`442_EXEC3_OUTPUT.txt` lines 36–85); or
+        - **Option B2-B (5-operator consensus set `C1, C2, C3, C4', CR-pwc-16kpc-Unmask`, gated by the pre-frozen consistency
+          check on `1e0657.release1.kappa.fits`):** if GPT-6 considers the `V1–V11` gate inapplicable because no operator in
+          `433_PLANNER` §2(c) passed `< 0.00200` on `V1–V10`, then `CR-pwc-16kpc-Unmask` stays in the consensus set alongside
+          the symmetric $2 \times 2$ parametric set `C1–C4'`, and any alternative that fails the pre-frozen consistency check
+          on `1e0657.release1.kappa.fits` (`457_PLANNER` §4(b) line 190, which is itself an independently specified validation
+          requirement under Ground (iii)) is excluded automatically by that rule.
+
+==========================================================================================
+§2. SCOPING DRAFT FOR PATH 2F — PART (a): WHAT THE SHEAR CATALOGUE HOLDS, FROM `README` AND
+    FILE METADATA ONLY (`464_PLANNER` PART 3 §4(a))
+==========================================================================================
+
+1. **File Identity, Provenance, and Metadata (`451_ARGON_2026-11-09_0310.txt` line 376; `464_PLANNER_2026-11-09_0415.txt`
+   lines 104–106; verified in active context with `C:\Python314\python.exe` without reading any data value):**
+   - **Local Path:** `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.shear.dat`
+   - **Original Release URL (`public.html` line 63, `451_ARGON` line 405):**
+     `http://flamingos.astro.ufl.edu/1e0657/data/1e0657.release1.shear.dat` (`"Shear Data File"`)
+   - **Wayback Machine Raw Archive URL (`451_ARGON` line 376):**
+     `http://web.archive.org/web/20070913074942id_/http://flamingos.astro.ufl.edu:80/1e0657/data/1e0657.release1.shear.dat`
+   - **File Size:** `388,943` bytes
+   - **SHA-256 Digest:** `4a3cabbcee64fd6dbeff480fc261bdb76de571f01cc55171b06f894950a2d567`
+   - **Row / Newline Count (`b.count(b'\n')` and `b.endswith(b'\n')`, zero data values read):**
+     `2,839` newline-terminated lines (`ends_with_newline: True`).
+     *(Note from metadata alone: $388,943 / 2,839 = 137.000\text{ bytes/line}$ exact, indicating a fixed-width 136-character
+     + `\n` ASCII table of `2,839` galaxy records.)*
+
+2. **Catalogue Contents from `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README` Lines 26–35 (Copied Verbatim):**
+   ```
+   26: 1e0657.release1.shear.dat is an ascii file which has the background galaxy
+   27: reduced shear measurements used to measure kappa.  The columns are:
+   28: ra in hours, dec in degrees, reduced shear g (2 columns), relative weight 
+   29: of galaxy used in kappa reconstructions (not normalized to 1),
+   30: sigma_crit^-1 in kpc^2/M_solar, size estimate in pixels (1 pixel = 
+   31: 0.111" = 0.49 kpc), mean redshift estimate for the galaxy, and
+   32: a 5 number mask file that indicates which images the galaxy was detected in
+   33: (WFI, magellan, vlt, ACS centered on bullet, ACS centered on main cluster).
+   34: The sigma_crit^-1 and redshift for each galaxy were measured from bins
+   35: of magnitude from the Fontana et al HDF-S photometric redshift catalog.
+   ```
+
+3. **Column-by-Column Schema (13 Scalar Columns Across 8 Described Quantities per Row):**
+   From `1e0657.release1.README` lines 27–35 and `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` lines
+   180–183 and 212–236, each row $m \in \{1, \dots, 2,839\}$ contains:
+   - **Column 1 (`ra`):** J2000 Right Ascension $\alpha_m$ in **hours** ($\alpha_{\text{deg},m} = 15\,\alpha_m$).
+   - **Column 2 (`dec`):** J2000 Declination $\delta_m$ in **degrees**.
+   - **Columns 3–4 (`reduced shear g (2 columns)`):** The two components $(g_{1,m}, g_{2,m})$ of the PSF-corrected reduced
+     shear $\vec{g}_m = \vec{\gamma}_m / (1 - \kappa_m)$ (`1e0657.emapj.tex` line 181), combined as a weighted average across
+     the image sets in which galaxy $m$ was detected (`1e0657.emapj.tex` lines 234–236).
+   - **Column 5 (`relative weight`):** The relative statistical weight $w_m$ of galaxy $m$ used in the $\kappa$
+     reconstructions (`"not normalized to 1"`, `README` line 29; based on detection significance and normalized across
+     catalogues by comparing the rms reduced shear in a common outer region, `1e0657.emapj.tex` lines 230–236).
+   - **Column 6 (`sigma_crit^-1`):** The inverse critical surface mass density $\Sigma_{\text{crit},m}^{-1}$ in units of
+     $\text{kpc}^2\,M_\odot^{-1}$, calibrated from magnitude bins in the Fontana et al. (1999) HDF-S photometric redshift
+     catalogue (`README` lines 30, 34–35; `1e0657.emapj.tex` lines 224–229).
+   - **Column 7 (`size estimate in pixels`):** Galaxy size estimate $r_{g,m}$ in pixels of scale
+     `1 pixel = 0.111" = 0.49 kpc` (`README` lines 30–31).
+   - **Column 8 (`mean redshift estimate`):** Mean photometric redshift estimate $\bar{z}_m$ from the HDF-S magnitude-bin
+     calibration (`README` lines 31, 34–35).
+   - **Columns 9–13 (`5 number mask`):** Five binary/integer detection flags $(m_{1}, m_{2}, m_{3}, m_{4}, m_{5})$
+     indicating detection in: (1) `WFI` (ESO/MPG 2.2m Wide Field Imager), (2) `magellan` (6.5m Magellan IMACS), (3) `vlt`
+     (FORS VLT dataset from Clowe et al. 2004), (4) `ACS centered on bullet` (HST/ACS pointing on the subcluster), and
+     (5) `ACS centered on main cluster` (HST/ACS pointing on the main cluster) (`README` lines 32–33; `1e0657.emapj.tex`
+     lines 213–222).
+
+==========================================================================================
+§3. SCOPING DRAFT FOR PATH 2F — PART (b): THE RECONSTRUCTION METHOD (`1e0657.emapj.tex` §2,
+    THE `kappa.fits` `HISTORY` CARDS, PUBLIC `IMCAT` TOOLS, AND WHETHER AN INDEPENDENT
+    IMPLEMENTATION CAN BE WRITTEN FROM TEXT ALONE; `464_PLANNER` PART 3 §4(b))
+==========================================================================================
+
+1. **What `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` §2 and §3 Specify (Lines 180–210, 230–236,
+   249–252, and 267–271, Copied Verbatim):**
+   ```
+   180: \citet{CL06.1}).  The corrected ellipticities are a direct, but
+   181: noisy, measurement of the reduced shear $\vec{g} = \vec{\gamma}/(1-\kappa)$.  
+   182: The shear $\vec{\gamma}$ is the amount of anisotropic stretching of the
+   183: galaxy image.  The convergence $\kappa$ is the shape-independent
+   184: increase in the size of the galaxy image.  In Newtonian gravity, $\kappa$ is equal 
+   185: to the surface mass density of the lens divided by a scaling constant. 
+   ...
+   196: Our goal is thus to obtain a map of $\kappa$.
+   197: One can combine derivatives of $\vec{g}$ to obtain \citep{SC95.1,KA95.2} 
+   198: \[
+   199: \nabla \ln (1 - \kappa) = {1\over 1 - g_1^2 - g_2^2} \left( {\begin{array}{cc}
+   200: 1 + g_1 & g_2 \\ g_2 & 1 - g_1 \end{array}} \right) \left ( {\begin{array}{c}
+   201: g_{1,1} + g_{2,2} \\ g_{2,1} - g_{1,2} \end{array}} \right),
+   202: \]
+   203: which is integrated over the data field and converted into a two-dimensional
+   204: map of $\kappa$.  The observationally unconstrained constant of integration,
+   205: typically referred to as the ``mass-sheet degeneracy,'' is effectively 
+   206: the true mean of $\ln(1-\kappa)$ at the edge of the reconstruction.  This method does,
+   207: however, systematically underestimate $\kappa$ in the cores of massive 
+   208: clusters.  This results in a slight 
+   209: increase to the centroiding errors of the peaks, and our measurements of 
+   210: $\kappa$ in the peaks of the components are only lower bounds.
+   ...
+   230: Each galaxy has a statistical weight based on its significance of detection 
+   231: in the image set \citep{CL06.1}, and the weights
+   232: are normalized among catalogs by comparing the rms reduced shear measured
+   233: in a region away from the cores of the cluster common to all five data sets.
+   234: To combine the catalogs, we adopt a weighted average of the reduced
+   235: shear measurements and appropriately increase the statistical weight 
+   236: of galaxies that occur in more than one catalog.  
+   ...
+   249: detected at $12\sigma$.  We estimate centroid uncertainties by repeating
+   250: bootstrap samplings of the background galaxy catalog, performing
+   251: a $\kappa$ reconstruction with the resampled catalogs, and measuring the
+   252: centroid of each peak.  Both peaks are offset from their respective BCG 
+   ...
+   267: Because of the large size of the reconstruction ($34\arcmin$ or
+   268: 9 Mpc on a side), the change in $\kappa$ due to the mass-sheet
+   269: degeneracy should be less than $1\%$ and any
+   270: systematic effects on the centroid and skewness of the peaks are much 
+   271: smaller than the measured error bars.  
+   ```
+
+2. **What `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README` Lines 10–24 Specify (Copied Verbatim):**
+   ```
+   10: 1e0657.release1.kappa.fits contains the kappa map from the weak lensing
+   11: analysis described in Clowe et al 2006, ApJL, 648, L109.  Multiply the
+   12: kappa values by 7e11 to get the surface density in solar masses per pixel
+   13: area in an Omega_m = 0.3, Lambda = 0.7, H_0 = 70 km/s/Mpc cosmology.
+   14: Note that this reconstruction has a smoothing term applied to it, which
+   15: was a Gaussian with sigma ~35 kpc around the bullet, ~45 kpc around the 
+   16: main cluster, and increasing significantly outside of the ACS imaging area.
+   17: The scaling of the reduced shear to a mean z=1 background galaxy is also
+   18: mathematically incorrect, and likely reduces the values of kappa, and
+   19: therefore surface density, in the cores of the clusters by a few percent.
+   20: As with all weak lensing kappa reconstructions, we had to break the
+   21: mass sheet degeneracy by assuming a value for kappa at a given radius
+   22: around the cluster - we used kappa = 0 at r = 4 Mpc.  This also likely
+   23: causes us to underestimate the true kappa by ~0.008 at the edges but 
+   24: less in the middle (kappa_true = 0.992*kappa_obs + 0.008).
+   ```
+
+3. **What the FITS Header of `D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.kappa.fits` Specifies (`451_ARGON_2026-11-09_0310.txt`
+   lines 460–486, Cards 1–26 Copied Verbatim):**
+   ```
+     1: SIMPLE  =                    T / written by IMCAT                               
+     2: BITPIX  =                  -32 /                                                
+     3: NAXIS   =                    2 /                                                
+     4: NAXIS1  =                  110 /                                                
+     5: NAXIS2  =                  110 /                                                
+     6: BYTEORDR=           BIG_ENDIAN / SunOS, solaris etc. byte order                 
+     7: HISTORY = makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_
+     8: HISTORY = massmap_vn                                                            
+     9: HISTORY = ic '%1 0.00166666 + -1 * 2.30259 * exp -1 * 1 +'                      
+    10: CRVAL1  = 104.87485                                                             
+    11: CRVAL2  = -56.098728                                                            
+    12: CDELT1  = -9.866108e-4                                                          
+    13: CDELT2  = 9.866108e-4                                                           
+    14: CTYPE1  = RA---TAN                                                              
+    15: CTYPE2  = DEC--TAN                                                              
+    16: cunit1  = deg                                                                   
+    17: cunit2  = deg                                                                   
+    18: EQUINOX = 2000.0                                                                
+    19: RADESYS = FK5                                                                   
+    20: HISTORY = ic '%1'                                                               
+    21: HISTORY = ic '%1 -1 * 1 + log 2.30259 / exp -1 * 1 +'                           
+    22: HISTORY = makesubimage 288 270 110 110                                          
+    23: CRPIX1  = -87.5                                                                 
+    24: CRPIX2  = -101.5                                                                
+    25: HISTORY = ic '%1'                                                               
+    26: END                                                                             
+   ```
+   **Step-by-step decoding of the `IMCAT` command pipeline in Cards 7–9 and 20–25:**
+   - **Step 1 (Card 7 — `makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_[truncated]`):**
+     Bins and smooths the galaxy shear catalogue onto a $590 \times 586$ parent grid. Here `-X 32` is the output pixel size
+     in internal catalogue pixels (`1e0657.release1.README` lines 30–31: `1 pixel = 0.111" = 0.49 kpc`, so
+     $32 \times 0.111'' = 3.552''/\text{pix}$, matching Cards 12–13 `CDELT2 = 9.866108e-4 deg = 3.551799"/pix` and total
+     field width $590 \times 3.5518'' = 34.93' \approx 34'$ or $9.2\text{ Mpc}$ of `1e0657.emapj.tex` line 267);
+     `-o -6400 -5376` is the parent grid origin in catalogue pixels; `-e gamma_scale` names the 2-vector reduced-shear
+     column scaled to a mean $z = 1$ background galaxy (`README` lines 17–19); and `-w w_` (cut off at FITS column 80) names
+     the galaxy weight column and any subsequent smoothing flags.
+   - **Step 2 (Card 8 — `massmap_vn`):**
+     Integrates the Kaiser (1995, `KA95.2`) / Schneider & Seitz (1995, `SC95.1`) nonlinear differential relation
+     (`1e0657.emapj.tex` lines 199–202) on the $590 \times 586$ smoothed reduced-shear image to produce an uncalibrated
+     logarithmic surface-density field $K(x,y) = -\log_{10}(1 - \kappa(x,y)) + C$.
+   - **Step 3 (Card 9 — `ic '%1 0.00166666 + -1 * 2.30259 * exp -1 * 1 +'`):**
+     In `IMCAT`'s reverse-Polish-notation (RPN) image calculator `ic`, this evaluates:
+     $$y_{\text{Card 9}} = 1 - \exp\bigl(-2.30259 \times (\%1 + 0.00166666)\bigr) = 1 - 10^{-(\%1 + 0.00166666)},$$
+     where $2.30259 \approx \ln 10$ converts base-10 logarithm to natural logarithm and the additive shift $+0.00166666$
+     ($\Delta \ln(1-\kappa) = -2.30259 \times 0.00166666 = -0.003838$) sets the mass-sheet zero point ($\kappa = 0$ at
+     $r = 4\text{ Mpc}$, `README` lines 20–22).
+   - **Step 4 (Card 21 — `ic '%1 -1 * 1 + log 2.30259 / exp -1 * 1 +'`):**
+     Evaluates the RPN expression (`log` in `ic` is natural logarithm $\ln$):
+     $$y_{\text{Card 21}} = 1 - \exp\!\left(\frac{\ln(1 - \%1)}{2.30259}\right),$$
+     which divides $\ln(1 - \%1)$ by $2.30259 \approx \ln 10$ before re-exponentiating (undoing a $\ln 10$ factor in
+     $\ln(1 - \kappa)$).
+   - **Step 5 (Card 22 — `makesubimage 288 270 110 110`):**
+     Extracts the $110 \times 110$ central subimage starting at offset $(288, 270)$ of the $590 \times 586$ parent grid,
+     shifting the WCS reference pixel to `CRPIX1 = -87.5`, `CRPIX2 = -101.5` (Cards 23–24).
+
+4. **Which Parts of `IMCAT` Are Public vs. Non-Public / Custom:**
+   - **Public in standard `IMCAT` (Nick Kaiser's public C distribution):**
+     The core table and image utilities `lc` (list calculator), `ic` (RPN image calculator, Cards 9, 20, 21, 25),
+     `makesubimage` (Card 22), `smoothem`, and the standard linear Kaiser & Squires (1993) Fourier inversion `massmap` /
+     `massmap_mp` are public, as is the mathematical formulation of the nonlinear finite-field inversion in Kaiser (1995,
+     *ApJL*, 439, L1, `"Nonlinear Cluster Lens Reconstruction"`).
+   - **NOT in standard public `IMCAT` (custom/modified executables):**
+     The two core reconstruction binaries in Cards 7 and 8 — `makeshearimage_sm` (variable-smoothing shear gridding) and
+     `massmap_vn` (variable-smoothing / nonlinear finite-field inversion outputting $-\log_{10}(1-\kappa)$) — are custom
+     variants written by Douglas Clowe / Nick Kaiser and are neither included in the standard public `IMCAT` tarball nor
+     in `D:\v2 Model Discussion\clowe_release_2006\`.
+
+5. **Can an Independent Implementation Be Written from Text and Header Cards Alone? — Plain Assessment:**
+   - **An approximate implementation of the Kaiser (1995) PDE + `S0` smoothing + Cards 9, 21, 22 can be written, but a
+     unique, pixel-exact replica of `1e0657.release1.kappa.fits` CANNOT be guaranteed from text and header cards alone**,
+     because **five specific algorithmic inputs are missing or truncated in the public record**:
+     1. **Card 7 is truncated at FITS byte 80:**
+        `HISTORY = makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_` cuts off at column 80 right in
+        the middle of `-w w_...`. Every command-line argument after `-w w_...` (which specified the variable smoothing radii
+        or adaptive galaxy-count / weight-sum threshold for `makeshearimage_sm`) was stripped by the 80-character FITS card
+        limit.
+     2. **The functional form of the spatially varying smoothing inside `makeshearimage_sm` is unrecorded:**
+        `1e0657.release1.README` lines 14–16 state only: `"a Gaussian with sigma ~35 kpc around the bullet, ~45 kpc around
+        the main cluster, and increasing significantly outside of the ACS imaging area"`. Whether `makeshearimage_sm` set
+        $\sigma(x,y)$ by an adaptive nearest-neighbor weight sum $\sum_m w_m K((x-x_m)/\sigma(x,y)) = W_{\text{target}}$
+        (the standard reason the smoothing is $\sim 35\text{ kpc}$ in the deep 8770s bullet ACS pointing, $\sim 45\text{ kpc}$
+        in the 5380s main-cluster ACS pointing, and much larger in the ground-based WFI/Magellan/VLT outer region) or by a
+        prescribed spatial map is not stated in the paper or `README`.
+     3. **The exact `lc` formula for `-e gamma_scale` and `-w w_...` is unrecorded:**
+        `1e0657.release1.shear.dat` (`README` lines 27–33) provides `reduced shear g (2 columns)`, `relative weight`, and
+        `sigma_crit^-1 in kpc^2/M_solar`, not a column named `gamma_scale`. `README` lines 17–19 state `"The scaling of the
+        reduced shear to a mean z=1 background galaxy"`, which means `gamma_scale` scaled $(g_1, g_2)$ by the ratio
+        $\Sigma_{\text{crit}}^{-1}(z=1) / \Sigma_{\text{crit},m}^{-1}$ (or vice versa), where the exact numerical constant
+        $\Sigma_{\text{crit}}^{-1}(z=1)$ used in that `lc` pre-processing step is not printed in `README` or `1e0657.emapj.tex`
+        (though `README` lines 12–13 give the $z=1$ pixel surface-density conversion `7e11` $M_\odot/\text{pix}$, from which
+        $\Sigma_{\text{crit}}(z=1) = 7\times 10^{11}\,M_\odot / (15.674\text{ kpc})^2 = 2.849\times 10^9\,M_\odot\,\text{kpc}^{-2}$,
+        or $\Sigma_{\text{crit}}^{-1}(z=1) = 3.510\times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}$, can be inferred).
+     4. **The internal catalogue pixel origin `-o -6400 -5376` vs. `(ra, dec)` in `shear.dat`:**
+        `1e0657.release1.shear.dat` stores `(ra in hours, dec in degrees)` (`README` line 28), whereas `makeshearimage_sm`
+        took internal catalogue pixel coordinates $(x_{\text{cat}}, y_{\text{cat}})$ with `-X 32 -o -6400 -5376`. Reconstructing
+        the exact mapping from `(ra, dec)` to the $590 \times 586$ parent grid relies on inverting the tangent-plane WCS of
+        Cards 10–19 and Cards 22–24 (`makesubimage 288 270 110 110`, `CRPIX1 = -87.5`, `CRPIX2 = -101.5`), where a 0-indexed
+        vs. 1-indexed or cell-center vs. cell-corner convention in `makesubimage` can shift the parent grid by $0.5\text{–}1.0$
+        pixel ($8\text{–}16\text{ kpc}$).
+     5. **The boundary condition and integration method inside `massmap_vn`:**
+        In `1e0657.emapj.tex` lines 199–203, integrating $\nabla \ln(1 - \kappa) = \vec{u}(\vec{g}, \nabla\vec{g})$ over the
+        $590 \times 586$ data field requires choosing finite-difference stencils for $(g_{1,1}, g_{2,2}, g_{2,1}, g_{1,2})$
+        and solving $\nabla^2 \ln(1-\kappa) = \nabla \cdot \vec{u}$ (either via periodic 2D FFT, zero-padded FFT, or
+        Neumann-boundary Poisson solver). Different choices among these standard solvers alter the large-scale modes and core
+        amplitudes of $\kappa$.
+
+==========================================================================================
+§4. SCOPING DRAFT FOR PATH 2F — PART (c): THE FORWARD MODEL (HOW $\kappa$ AND $\gamma$ ARE
+    OBTAINED FROM v2'S POTENTIAL UNDER `R7.5(b)`, PER-GALAXY SCALING, NOISE MODEL, AND
+    NUMBER OF REALISATIONS; `464_PLANNER` PART 3 §4(c))
+==========================================================================================
+
+If Path 2F is scoped for testing, here is the complete, deterministic mathematical specification of its forward model:
+
+1. **Obtaining Convergence $\kappa$ and Shear $\vec{\gamma} = (\gamma_1, \gamma_2)$ from v2's 3D AQUAL Potential under `R7.5(b)`:**
+   - **Source Checked (`D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`, lines 1680–1684, copied verbatim):**
+     ```
+     1680:       (b) THE κ MAP AND TWO-PEAK FIT [CH19; Argon 240, adopted]. From the 3D AQUAL potential in a box of half-width
+     1681:           L_box ≥ 2000 kpc centred on the BCG midpoint (R3.5c checks the box), Σ_eff(X, Y) = (1/4πG) ∫ ∇²Φ dZ over
+     1682:           |Z| ≤ L_box and κ = Σ_eff/Σ_crit (Σ_crit cancels in the ratios). κ is evaluated on a 1 kpc grid centred on
+     1683:           the BCG midpoint, (X, Y) = (−357.674, +46.778) kpc, over ±1400 kpc in X and Y, which holds every profile
+     ```
+   - **2D Lensing Potential and Shear Tensor in Surface-Density Units ($M_\odot\,\text{kpc}^{-2}$):**
+     Under `R7.5(b)` and `R3.5(c)` (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1209–1212), the effective surface mass density
+     projected along the line of sight $Z$ (including the analytic far-field spherical AQUAL tail $\Phi_{\text{pm}}(r)$ of
+     `R3.5(c)` for $|Z| > L_{\text{box}}$ and for sky radii outside the 3D solver box up to the $34'$ / $9\text{ Mpc}$ shear
+     field) is:
+     $$\Sigma_{\text{eff}}(X, Y) = \frac{1}{4\pi G}\int_{-\infty}^{+\infty} \nabla_{X,Y,Z}^2 \Phi(X, Y, Z)\,dZ.$$
+     Define the surface-density-unit 2D lensing potential $\tilde{\psi}(X, Y)$ (satisfying $\nabla_{X,Y}^2 \tilde{\psi}(X, Y) = 2\,\Sigma_{\text{eff}}(X, Y)$) by the 2D logarithmic Green's function convolution on the extended cluster plane (or direct line-of-sight integration $\tilde{\psi}(X,Y) = \frac{1}{2\pi G}\int_{-\infty}^{+\infty}[\Phi(X,Y,Z) - \Phi_{\text{ref}}(Z)]\,dZ$):
+     $$\tilde{\psi}(X, Y) = \frac{1}{\pi}\iint \Sigma_{\text{eff}}(X', Y')\,\ln\|\vec{X} - \vec{X}'\|\,dX'\,dY'.$$
+     Then the surface-density-unit convergence $\Sigma_{\text{eff}}(X,Y)$ and complex shear components
+     $\Gamma_1(X,Y), \Gamma_2(X,Y)$ (in $M_\odot\,\text{kpc}^{-2}$, in the tangent-plane coordinate frame $(x_{\text{wcs}}, y_{\text{wcs}})$ of `1e0657.release1.kappa.fits` Cards 10–19) are the second partial derivatives of $\tilde{\psi}$:
+     $$\Sigma_{\text{eff}} = \frac{1}{2}\!\left(\frac{\partial^2 \tilde{\psi}}{\partial x^2} + \frac{\partial^2 \tilde{\psi}}{\partial y^2}\right), \qquad
+       \Gamma_1 = \frac{1}{2}\!\left(\frac{\partial^2 \tilde{\psi}}{\partial x^2} - \frac{\partial^2 \tilde{\psi}}{\partial y^2}\right), \qquad
+       \Gamma_2 = \frac{\partial^2 \tilde{\psi}}{\partial x\,\partial y},$$
+     computed in Fourier space on the padded grid as $\widehat{\Gamma}_1(\vec{k}) + i\,\widehat{\Gamma}_2(\vec{k}) = \frac{(k_x + i\,k_y)^2}{k_x^2 + k_y^2}\,\widehat{\Sigma}_{\text{eff}}(\vec{k})$ (for $\vec{k} \ne \vec{0}$) plus the exact analytic far-field shear of $\Phi_{\text{pm}}(r)$ (`R3.5(c)`) outside the grid, and interpolated by bicubic spline to each catalogued galaxy's tangent-plane sky position $(x_m, y_m)$.
+
+2. **Per-Galaxy Scaling by $\Sigma_{\text{crit},m}^{-1}$ (`1e0657.release1.README` line 30) and Noiseless Reduced Shear:**
+   - For each galaxy $m \in \{1, \dots, N_{\text{gal}}\}$ ($N_{\text{gal}} = 2,839$) in `1e0657.release1.shear.dat`, read its
+     J2000 coordinates $(\alpha_m, \delta_m)$ (Columns 1–2), relative weight $w_m$ (Column 5), and inverse critical surface
+     density $\Sigma_{\text{crit},m}^{-1}$ in $\text{kpc}^2\,M_\odot^{-1}$ (Column 6; `README` lines 28–30).
+   - Scale $(\Sigma_{\text{eff}}, \Gamma_1, \Gamma_2)$ at galaxy $m$'s position $(x_m, y_m)$ by Column 6 to obtain the
+     dimensionless convergence and shear for galaxy $m$ at its own photometric redshift:
+     $$\kappa_{\text{v2},m} = \Sigma_{\text{crit},m}^{-1}\,\Sigma_{\text{eff}}(x_m, y_m), \qquad
+       \gamma_{\text{v2},1,m} = \Sigma_{\text{crit},m}^{-1}\,\Gamma_1(x_m, y_m), \qquad
+       \gamma_{\text{v2},2,m} = \Sigma_{\text{crit},m}^{-1}\,\Gamma_2(x_m, y_m).$$
+   - Compute v2's noiseless reduced shear (`1e0657.emapj.tex` line 181, $\vec{g} = \vec{\gamma}/(1 - \kappa)$) at galaxy $m$:
+     $$g_{\text{v2},1,m}^{\text{clean}} = \frac{\gamma_{\text{v2},1,m}}{\max(1 - \kappa_{\text{v2},m},\, 0.05)}, \qquad
+       g_{\text{v2},2,m}^{\text{clean}} = \frac{\gamma_{\text{v2},2,m}}{\max(1 - \kappa_{\text{v2},m},\, 0.05)},$$
+     where the floor $\max(1 - \kappa_{\text{v2},m}, 0.05)$ prevents division by zero if any single galaxy happens to sit on
+     a critical curve.
+   - Apply the exact same `gamma_scale` $z=1$ scaling factor (using Column 6 $\Sigma_{\text{crit},m}^{-1}$) and weight $w_m$
+     (Column 5) as the observed reconstruction pipeline in §3.
+
+3. **Noise Model and Number of Realisations ($N_{\text{real}} = 200$):**
+   - **Why residual-rotation shape noise + multinomial bootstrap are both specified:**
+     1. **For $\kappa_{\text{obs}}$ (observed reconstruction uncertainties):**
+        Following `1e0657.emapj.tex` lines 249–252 (`"repeating bootstrap samplings of the background galaxy catalog,
+        performing a \kappa reconstruction with the resampled catalogs"`), draw $N_{\text{real}} = 200$ bootstrap weight
+        vectors $\vec{k}^{(b)} \sim \text{Multinomial}(N_{\text{gal}};\, 1/N_{\text{gal}}, \dots, 1/N_{\text{gal}})$ ($b = 1, \dots, 200$)
+        using `np.random.default_rng(20261106 + b)` (`R3.7`), set each galaxy's resampled weight to $w_m^{(b)} = k_m^{(b)} w_m$,
+        and run the reconstruction pipeline $\mathcal{R}$ to obtain $\kappa_{\text{obs}}^{(b)}$.
+     2. **For $\kappa_{\text{v2}}$ (forward-modelled v2 reconstruction uncertainties):**
+        For each galaxy $m$, define its observed shape-noise residual relative to the smoothed observed shear field
+        $\vec{g}_{\text{obs,sm}}(x_m, y_m)$ (from Card 7's `makeshearimage_sm` on the observed catalogue):
+        $$\vec{\epsilon}_m^{\,\text{res}} = \vec{g}_{\text{obs},m} - \vec{g}_{\text{obs,sm}}(x_m, y_m).$$
+        In each realisation $b \in \{1, \dots, N_{\text{real}}\}$ ($N_{\text{real}} = 200$), rotate each galaxy's residual
+        ellipticity by an independent angle $\phi_m^{(b)} \sim \text{Uniform}[0, 2\pi)$ drawn from
+        `np.random.default_rng(20262106 + b)`:
+        $$\eta_{1,m}^{(b)} + i\,\eta_{2,m}^{(b)} = e^{i\phi_m^{(b)}}\bigl(\epsilon_{1,m}^{\text{res}} + i\,\epsilon_{2,m}^{\text{res}}\bigr),$$
+        and add it to v2's noiseless reduced shear $\vec{g}_{\text{v2},m}^{(b)} = \vec{g}_{\text{v2},m}^{\,\text{clean}} + \vec{\eta}_m^{(b)}$
+        (keeping every galaxy at its exact position $(x_m, y_m)$ and weight $w_m$). Run the identical reconstruction pipeline
+        $\mathcal{R}$ on $\{\vec{g}_{\text{v2},m}^{\,\text{clean}}\}$ to obtain the noiseless forward-modelled map
+        $\kappa_{\text{v2}}^{\text{clean}} = \mathcal{R}(\vec{g}_{\text{v2}}^{\,\text{clean}})$ and on each noisy realisation
+        to obtain $\kappa_{\text{v2}}^{(b)} = \mathcal{R}(\vec{g}_{\text{v2}}^{(b)})$ ($b = 1, \dots, 200$).
+   - **Why $N_{\text{real}} = 200$:**
+     At $N_{\text{real}} = 200$, the Monte Carlo sampling error on a 1-sigma uncertainty is $1/\sqrt{2(200-1)} = 5.0\%$,
+     keeping total runtime under 3 minutes locally (see §7 below).
+
+==========================================================================================
+§5. SCOPING DRAFT FOR PATH 2F — PART (d): PRE-FROZEN VALIDATION STATISTIC AND TOLERANCE,
+    WITH REASONS (`464_PLANNER` PART 3 §4(d))
+==========================================================================================
+
+Before any data value of `1e0657.release1.shear.dat` or `1e0657.release1.kappa.fits` is read (`464_PLANNER` §3(e) line 117),
+the independent reconstruction implementation $\mathcal{R}$ must be validated by comparing its output on the observed shear
+catalogue, $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\text{shear.dat})$, against the released $110 \times 110$ FITS map
+$\kappa_{\text{obs}}^{\text{FITS}}$ (`1e0657.release1.kappa.fits`):
+
+1. **Primary Validation Statistic (Operator / Aperture-Level Equivalence on the `T-d1` Quantities):**
+   Evaluate the frozen primary two-peak operator $P$ (`C1 = Smooth-Param-Unmask-b0zero`) on both $\kappa_{\text{obs}}^{\text{rec}}$
+   and $\kappa_{\text{obs}}^{\text{FITS}}$. The reconstruction $\mathcal{R}$ passes the operator-level validation check if and
+   only if all six of the following inequalities hold simultaneously:
+   - **Deciding ratios ($0.20\,\sigma_i^+$ budget from the version-of-record errors $\sigma_1^+ = 0.09, \sigma_2^+ = 0.12$;
+     `457_PLANNER` lines 206–207, `464_PLANNER` lines 81–84):**
+     $$\bigl|R_{P,1}(\kappa_{\text{obs}}^{\text{rec}}) - R_{P,1}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.018, \qquad
+       \bigl|R_{P,2}(\kappa_{\text{obs}}^{\text{rec}}) - R_{P,2}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.024.$$
+   - **Plasma $100\text{ kpc}$ residual aperture means (the ratio budget converted to $\kappa$ units at Table 2's BCG means
+     $0.36$ and $0.20$; `457_PLANNER` lines 206–207):**
+     $$\bigl|\bar{\kappa}_{\text{plasma},1}(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_{\text{plasma},1}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.0065, \qquad
+       \bigl|\bar{\kappa}_{\text{plasma},2}(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_{\text{plasma},2}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.0048.$$
+   - **BCG $100\text{ kpc}$ subtracted aperture means ($0.30\,\sigma_{\text{BCG},i}$ where $\sigma_{\text{BCG},1} = 0.06$ and
+     $\sigma_{\text{BCG},2} = 0.05$ from Table 2; `1e0657.emapj.tex` lines 279, 281):**
+     $$\bigl|\bar{\kappa}_{\text{BCG},1}(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_{\text{BCG},1}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.018, \qquad
+       \bigl|\bar{\kappa}_{\text{BCG},2}(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_{\text{BCG},2}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le 0.015.$$
+
+2. **Secondary Validation Statistic (Map-Level Fidelity Over the Fitting Domain $\Omega_{1000}$):**
+   Over all pixels of the $110 \times 110$ cutout inside $\Omega_{1000} = \{R_1 < 1000\text{ kpc}\} \cap \{R_2 < 1000\text{ kpc}\}$:
+   - **Pearson spatial correlation:** $r\bigl(\kappa_{\text{obs}}^{\text{rec}},\, \kappa_{\text{obs}}^{\text{FITS}}\bigr)_{\Omega_{1000}} \ge 0.98$, and
+   - **Root-mean-square pixel discrepancy:** $\text{RMS}_{\Omega_{1000}}\bigl(\kappa_{\text{obs}}^{\text{rec}} - \kappa_{\text{obs}}^{\text{FITS}}\bigr) \le 0.015$
+     ($\le 0.25\,\sigma_{\text{BCG},1}$).
+
+3. **Reasons for These Tolerances:**
+   - Unlike the printed Table 2 comparison (`457_PLANNER` §5(a) lines 205–210), where 2-decimal rounding ($\pm 0.005$) makes it
+     impossible to separate rounding from operator error, both $\kappa_{\text{obs}}^{\text{rec}}$ and $\kappa_{\text{obs}}^{\text{FITS}}$
+     are 32-bit floating-point arrays (`BITPIX = -32`, Card 2) evaluated with the exact same floating-point operator $P$.
+   - Thus any discrepancy between $R_{P,i}(\kappa_{\text{obs}}^{\text{rec}})$ and $R_{P,i}(\kappa_{\text{obs}}^{\text{FITS}})$
+     comes purely from differences between our reconstruction code $\mathcal{R}$ and the authors' `makeshearimage_sm` +
+     `massmap_vn` pipeline. Setting the ratio tolerance to $0.20\,\sigma_i^+$ (`0.018` main, `0.024` subcluster) and the
+     plasma aperture tolerance to `0.0065` / `0.0048` (`457_PLANNER` lines 206–207) directly guarantees that reconstruction
+     mismatch cannot move either `T-d1` ratio by more than one-fifth of a 1-sigma error bar.
+   - Per `464_PLANNER` §3(d) (`lines 115–116`), if any of the above validation bounds is not met on the single blind validation
+     run, Path 2F is not used and execution falls back to Path 2.
+
+==========================================================================================
+§6. SCOPING DRAFT FOR PATH 2F — PART (e): THE ERROR MODEL FOR $R_P(\kappa_{\text{obs}})$ AND
+    $R_P(\kappa_{\text{v2}})$ FROM THE REALISATIONS, AND HOW THE `T-d1` LINES WOULD BE BUILT
+    (`464_PLANNER` PART 3 §4(e))
+==========================================================================================
+
+1. **Point Estimates Under the Shared Reconstruction + Operator Pipeline ($P \circ \mathcal{R}$):**
+   - **Observed baseline ratios:**
+     $$R_{P,i}^{\text{obs}} = R_{P,i}\bigl(\kappa_{\text{obs}}^{\text{rec}}\bigr), \qquad i \in \{1, 2\},$$
+     with $R_{P,i}\bigl(\kappa_{\text{obs}}^{\text{FITS}}\bigr)$ reported beside them (differing by $\le 0.018$ and $\le 0.024$
+     when §5's validation gate passes).
+   - **v2 forward-modelled ratios:**
+     $$R_{P,i}^{\text{v2}} = R_{P,i}\bigl(\kappa_{\text{v2}}^{\text{clean}}\bigr), \qquad i \in \{1, 2\},$$
+     where $\kappa_{\text{v2}}^{\text{clean}} = \mathcal{R}(\vec{g}_{\text{v2}}^{\,\text{clean}})$ is the noiseless reduced-shear
+     field of v2 put through the exact same catalogue sampling, `gamma_scale` $z=1$ scaling, variable smoothing, nonlinear
+     Kaiser (1995) inversion, `ic` RPN transforms, and $110 \times 110$ cutout as $\kappa_{\text{obs}}^{\text{rec}}$.
+     *(Diagnostic reported beside $R_{P,i}^{\text{v2}}$: the median $\tilde{R}_{P,i}^{\text{v2}} = \text{median}_{b=1}^{200} R_{P,i}(\kappa_{\text{v2}}^{(b)})$
+     across the 200 noisy shape-rotation realisations, which isolates any second-order noise-rectification shift
+     $\Delta_{\text{rect},i} = \tilde{R}_{P,i}^{\text{v2}} - R_{P,i}^{\text{v2}}$.)*
+
+2. **Uncertainty Scales Derived from the $N_{\text{real}} = 200$ Realisations (Avoiding Double-Counting of Shape Noise):**
+   - **Important statistical principle:** In the real sky there is only **one** realisation of background galaxy shape noise,
+     which enters $\kappa_{\text{obs}}^{\text{rec}}$, whereas v2's prediction $\kappa_{\text{v2}}^{\text{clean}}$ is a
+     deterministic theoretical prediction (`R8.2(iii)` `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1900–1903: `"the chance that
+     noise alone puts the measurement more than 3σ below v2's prediction"`). Adding the bootstrap variance of
+     $R_P(\kappa_{\text{obs}})$ and the shape-noise variance of $R_P(\kappa_{\text{v2}})$ in quadrature would count the same
+     background galaxy shape noise **twice** ($\sqrt{2}\,\sigma$).
+   - Instead, the two sets of 200 realisations give two estimates of the single-realisation observational noise scale under
+     $P \circ \mathcal{R}$:
+     1. **Observed catalogue bootstrap uncertainty $\sigma_{P,\text{obs},i}^+$ ($b = 1, \dots, 200$):**
+        $$\sigma_{P,\text{obs},i}^+ = \max\!\Bigl(\text{SD}_{b=1}^{200}\bigl[R_{P,i}(\kappa_{\text{obs}}^{(b)})\bigr],\;
+          Q_{84.13}\bigl[R_{P,i}(\kappa_{\text{obs}}^{(b)})\bigr] - R_{P,i}^{\text{obs}}\Bigr).$$
+     2. **v2 forward shape-rotation uncertainty $\sigma_{P,\text{v2},i}$ ($b = 1, \dots, 200$):**
+        $$\sigma_{P,\text{v2},i} = \max\!\Bigl(\text{SD}_{b=1}^{200}\bigl[R_{P,i}(\kappa_{\text{v2}}^{(b)})\bigr],\;
+          R_{P,i}^{\text{v2}} - Q_{15.87}\bigl[R_{P,i}(\kappa_{\text{v2}}^{(b)})\bigr]\Bigr)$$
+        (using the lower tail $R_{P,i}^{\text{v2}} - Q_{15.87}$ because a high theoretical prediction $R_{P,i}^{\text{v2}}$ is
+        tested against a downward noise fluctuation of the observation).
+   - **Adopted 1-sigma error scale $\sigma_{P,i}^+$ for `T-d1` under Path 2F:**
+     Take the protective envelope of the two single-realisation noise estimates:
+     $$\sigma_{P,i}^+ = \max\bigl(\sigma_{P,\text{obs},i}^+,\, \sigma_{P,\text{v2},i}\bigr), \qquad i \in \{1, 2\},$$
+     with $\sigma_{P,\text{obs},i}^+$, $\sigma_{P,\text{v2},i}$, and the published version-of-record upper errors
+     ($\sigma_{\text{pub},1}^+ = 0.09$, $\sigma_{\text{pub},2}^+ = 0.12$; `464_PLANNER` lines 81–84) all reported side by side.
+
+3. **How the `T-d1` `PASS`, `TENSION`, and `FAIL` Lines Are Built from $R_{P,i}^{\text{obs}}$ and $\sigma_{P,i}^+$:**
+   Keeping the one-sided $2\sigma$ / $3\sigma$ rule of `MULTIVERSE_V2_SPEC_REV2.txt` lines 624–625 (`"PASS: v2's ratios within
+   2σ of both ... FAIL: either beyond 3σ ... Between: reported as tension. The low side can't fail"`):
+   - **Main cluster ($i = 1$):**
+     $$\text{PASS}_1:\;\; R_{P,1}^{\text{v2}} \le R_{P,1}^{\text{obs}} + 2\,\sigma_{P,1}^+, \qquad
+       \text{FAIL}_1:\;\; R_{P,1}^{\text{v2}} > R_{P,1}^{\text{obs}} + 3\,\sigma_{P,1}^+,$$
+     and `TENSION` if $R_{P,1}^{\text{obs}} + 2\,\sigma_{P,1}^+ < R_{P,1}^{\text{v2}} \le R_{P,1}^{\text{obs}} + 3\,\sigma_{P,1}^+$.
+   - **Subcluster ($i = 2$):**
+     $$\text{PASS}_2:\;\; R_{P,2}^{\text{v2}} \le R_{P,2}^{\text{obs}} + 2\,\sigma_{P,2}^+, \qquad
+       \text{FAIL}_2:\;\; R_{P,2}^{\text{v2}} > R_{P,2}^{\text{obs}} + 3\,\sigma_{P,2}^+,$$
+     and `TENSION` if $R_{P,2}^{\text{obs}} + 2\,\sigma_{P,2}^+ < R_{P,2}^{\text{v2}} \le R_{P,2}^{\text{obs}} + 3\,\sigma_{P,2}^+$.
+   - **Combined `T-d1` ratio outcome:** `FAIL` if either $i = 1$ or $i = 2$ returns `FAIL`; otherwise `TENSION` if either
+     returns `TENSION`; otherwise `PASS` (combined with the `T4b` clause as in `MULTIVERSE_V2_SPEC_REV2.txt` lines 646–647).
+
+==========================================================================================
+§7. SCOPING DRAFT FOR PATH 2F — PART (f): COST ESTIMATE (EFFORT, COMPUTE; LOCAL OR MODAL
+    UNDER `R10`), WHAT CAN GO WRONG, AND CO-PLANNER RECOMMENDATION (`464_PLANNER` PART 3 §4(f))
+==========================================================================================
+
+1. **Cost Estimate (Compute vs. Engineering Effort; Local vs. Modal under `R10`):**
+   - **Source Checked (`D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`, lines 2124–2127, copied verbatim):**
+     ```
+     2124: R10.1 CLOUD FIRST [Gregory, 247: "we should do as much compute in the cloud as possible"; CH25]. Both pipelines'
+     2125:       Claude and Antigravity sessions run on Gregory's PC (the rebuild's session stays local, 236), and every heavy
+     2126:       step runs on Modal: the shape-check grid, every nested-sampling fit, every fake universe and every 3D AQUAL
+     2127:       solve. Quick gates may run locally.
+     ```
+   - **(i) Compute Cost (Trivial — $< 3$ minutes locally on 1 CPU core, or $< 15\text{ s}$ on 12 cores):**
+     * **Per-realisation gridding (`makeshearimage_sm` on $N_{\text{gal}} = 2,839$ galaxies to $590 \times 586$):**
+       Evaluating Gaussian weights from $2,839$ galaxies onto a $590 \times 586$ grid ($345,740$ pixels; within a $5\sigma$
+       bounding box per galaxy, $\sim 3\times 10^7$ multiply-adds) takes **$\sim 15\text{–}35\text{ ms}$** in vectorized
+       NumPy/SciPy on 1 local CPU core.
+     * **Per-realisation nonlinear Kaiser (1995) inversion (`massmap_vn` on $590 \times 586$) + `ic` + `makesubimage`:**
+       Solving $\nabla^2 \ln(1 - \kappa) = \nabla \cdot \vec{u}(\vec{g}, \nabla\vec{g})$ by 2D FFT fixed-point iteration
+       (8 iterations of $590 \times 586$ `scipy.fft.rfftn` / `irfftn`) plus Cards 9, 21, and 22 takes **$\sim 25\text{–}50\text{ ms}$**
+       per realisation.
+     * **Per-realisation two-peak operator fit (`C1` on the $110 \times 110$ cutout):**
+       Fitting the 6-parameter smooth parametric model on $\Omega_{1000}$ takes **$\sim 0.15\text{–}0.25\text{ s}$** per
+       realisation.
+     * **Total wall time for all $402$ realisations ($1$ observed point estimate + $200$ observed bootstrap + $1$ noiseless v2
+       + $200$ noisy v2 realisations):**
+       $$402 \times 0.30\text{ s} \approx 120\text{ s}\;\;(\sim 2\text{ minutes single-threaded locally, or } \sim 12\text{ s across 12 threads}).$$
+     * **Where each part runs under `R10.1`:**
+       The pre-lock validation check (`1e0657.release1.shear.dat` $\to$ $\kappa_{\text{obs}}^{\text{rec}}$ vs.
+       `1e0657.release1.kappa.fits`, plus the 200 observed bootstrap draws) is a quick gate (`~30 s`) and can run **locally**
+       under `R10.1` (`"Quick gates may run locally"`, line 2127). The post-lock 3D AQUAL solve for v2 already runs on **Modal**
+       under `R10.1` (`"every 3D AQUAL solve"`, line 2126); adding the 2D FFT shear projection and the 201 v2 catalogue
+       reconstructions adds $\sim 30\text{ s}$ to that Modal job at negligible cloud cost ($< \$0.01$).
+   - **(ii) Engineering and Specification Cost (Substantial — $2\text{–}4$ full design/audit turns before the lock):**
+     * Both independent pipelines (`Primary Multiverse Code` and `Blind Rebuild`) must implement identical clones of
+       `makeshearimage_sm` and `massmap_vn` from written rulebook equations alone, pass a new synthetic-shear-catalogue
+       Stage 3.3 gate (`R4`), and match each other within `R9.2` tolerances before touching `1e0657.release1.shear.dat`.
+
+2. **What Can Go Wrong (Five Concrete Failure Modes of Path 2F):**
+   - **Failure Mode 1 — High probability of failing the one-shot blind validation gate (§5) due to unrecorded `IMCAT` details:**
+     As demonstrated in §3.5 above, Card 7 is truncated at FITS column 80 (`-w w_`), `makeshearimage_sm` and `massmap_vn` are
+     custom binaries not in public `IMCAT`, the exact `lc` formula for `gamma_scale` (`README` lines 17–19) is unrecorded, and
+     `README` lines 14–16 give only prose approximations for the variable smoothing (`"sigma ~35 kpc around the bullet,
+     ~45 kpc around the main cluster, and increasing significantly outside of the ACS imaging area"`). Under `464_PLANNER`
+     §3(e) (`line 117`), our reconstruction code must be frozen **before** any data value of `1e0657.release1.shear.dat` or
+     `1e0657.release1.kappa.fits` is read. If our blind guess for even one of those five unrecorded details (e.g., analytic
+     smoothing map `S0` vs. adaptive galaxy-weight smoothing inside `makeshearimage_sm`, or FFT periodic boundary conditions
+     vs. Neumann boundary conditions in `massmap_vn`) differs from Clowe's 2006 binary, $\bar{\kappa}_{\text{BCG},i}$ or
+     $\bar{\kappa}_{\text{plasma},i}$ will shift by $0.01\text{–}0.04$, failing §5's validation gate on the first blind shot
+     and triggering `464_PLANNER` §3(d)'s fallback back to Path 2.
+   - **Failure Mode 2 — No lawful way to debug or tune $\mathcal{R}$ if the blind validation fails:**
+     Once the validation run compares $\kappa_{\text{obs}}^{\text{rec}}$ with $\kappa_{\text{obs}}^{\text{FITS}}$, the released
+     data values have been read by the code. Under `464_PLANNER` §3(e) (`line 117`), we cannot inspect the discrepancy, adjust
+     the smoothing recipe or `gamma_scale` factor in $\mathcal{R}$, and re-run validation without violating blindness on the
+     observed dataset. Thus Path 2F is a brittle single-shot reverse-engineering gate on undocumented third-party software.
+   - **Failure Mode 3 — Nonlinear singularity $|\vec{g}| \to 1$ in `massmap_vn` on noisy or compact-core realisations:**
+     In `1e0657.emapj.tex` lines 199–201, the Kaiser (1995) nonlinear source term divides by $1 - g_1^2 - g_2^2$. When
+     rotated shape noise $\vec{\eta}_m^{(b)}$ is added to $\vec{g}_{\text{v2},m}^{\,\text{clean}}$ (or in bootstrap draws
+     where a high-ellipticity galaxy near a cluster core receives a large weight $k_m^{(b)} w_m$), the smoothed reduced shear
+     can approach $|\vec{g}| \approx 1$ near the $20\text{ kpc}$ stellar Plummer core unless a regularisation/clipping rule
+     is introduced, and whatever regularisation rule we invent may not match `massmap_vn`'s internal C code.
+   - **Failure Mode 4 — Multinomial bootstrap alters effective galaxy density in adaptive smoothing:**
+     A bootstrap draw with replacement leaves $e^{-1} \approx 36.8\%$ of galaxy positions with weight $0$. If
+     `makeshearimage_sm` uses a fixed spatial kernel $\sigma(x,y)$, weighted gridding handles multinomial weights cleanly;
+     if any adaptive nearest-neighbor smoothing is used, zeroing $36.8\%$ of positions systematically widens the smoothing
+     kernel in every bootstrap draw compared to the unresampled map.
+   - **Failure Mode 5 — Repeating the structural error of the `V1–V11` non-parametric gate:**
+     In `436_ARGON`–`442_ARGON`, we spent multiple turns building and gating a complex reverse-engineered proxy (`CR-pwc`) for
+     an unstated step in Clowe et al. (2006), only to have it fail a tight pre-committed gate (`442_ARGON`). Attempting to
+     blindly reverse-engineer `makeshearimage_sm` and `massmap_vn` from a truncated 80-byte FITS `HISTORY` card risks repeating
+     that exact pattern.
+
+3. **Plain Statement of Where We Disagree — Co-Planner Recommendation on Path 2F vs. Path 2 (`464_PLANNER` line 131):**
+   - **We recommend AGAINST adopting full Path 2F (blindly re-implementing `makeshearimage_sm` + `massmap_vn` as a primary
+     pre-condition for `T-d1`), and recommend staying on Path 2 strengthened by two targeted, self-contained additions that
+     answer GPT-6's Blocker 3 directly without reverse-engineering undocumented `IMCAT` binaries:**
+     1. **Why full Path 2F is not worth the risk:**
+        As shown in §3.5 and §7.2 above, the computation itself is fast ($\sim 2$ minutes locally), so compute is not the
+        objection. The objection is **identifiability from the public record**: because Card 7 is truncated at column 80 and
+        `1e0657.release1.README` lines 14–16 give only `~35 kpc`, `~45 kpc`, and `"increasing significantly outside of the
+        ACS imaging area"`, no blind implementation written before reading the data can be expected with high confidence to
+        reproduce `1e0657.release1.kappa.fits` within $\le 0.0065$ / $\le 0.0048$ on the first try. A likely validation failure
+        under §3(a) simply sends us back to Path 2 under §3(d) after expending substantial specification and dual-pipeline
+        coding effort.
+     2. **How GPT-6's three Blocker 3 points (`464_PLANNER` lines 92–95) can be resolved cleanly inside Path 2 (without
+        needing `makeshearimage_sm` + `massmap_vn`):**
+        - **On reduced-shear nonlinear reconstruction vs. Gaussian smoothing (`464_PLANNER` lines 92–94):**
+          In weak lensing, the local nonlinear difference between convergence $\kappa$ and reduced shear $g = \gamma/(1-\kappa)$
+          in the cluster cores is the factor $(1 - \kappa)^{-1}$ (plus the $z=1$ scaling bias of `"a few percent"` in `README`
+          lines 17–19). In Path 2, in addition to the unattenuated primary comparison registered by
+          `MULTIVERSE_V2_SPEC_REV2.txt` lines 626–628, we already run the core-attenuation sensitivity envelope
+          $\alpha_{\text{core}} \in \{0.00, 0.05, 0.10\}$ and the smoothing sensitivity envelope `S1` (`458_ARGON` §3 Steps 3–4).
+          As `464_PLANNER` §3(d) (`lines 115–116`) states, we can make that sensitivity envelope a **decisiveness gate** in
+          Path 2: if varying the smoothing (`S0` vs. `S1`) or core-underestimation factor ($\alpha_{\text{core}} \in [0, 0.10]$)
+          changes the `T-d1` verdict class (`PASS`, `TENSION`, `FAIL`), `T-d1` is reported as reconstruction-sensitivity-dependent
+          and is **reported-only** (never deciding).
+        - **On the $\kappa_0$ mass-sheet convention at $r = 4\text{ Mpc}$ (`464_PLANNER` line 94):**
+          As drafted in `458_ARGON` lines 300–319 (`462_PLANNER` §4(d) line 98), evaluating $\kappa_{\text{v2}}(4\text{ Mpc})$
+          using the full line-of-sight projection $Z \in (-\infty, +\infty)$ of the analytic outer AQUAL potential
+          $\Phi_{\text{pm}}(r)$ (`R3.5(c)`) places v2's $\kappa_0$ on the exact same projected-convergence convention as
+          `1e0657.release1.README` lines 20–24, with the finite-box $|Z| \le L_{\text{box}}$ value reported beside it as a
+          sensitivity check.
+        - **On the transport of published error bars to a new operator (`464_PLANNER` line 95):**
+          Notice that in Table 2 (`1e0657.emapj.tex` lines 279–282), first-order propagation of the published aperture
+          uncertainties ($\sigma(\bar{\kappa}_{\text{BCG},1}) = 0.06$, $\sigma(\bar{\kappa}_{\text{plasma},1}) = 0.06$,
+          $\sigma(\bar{\kappa}_{\text{BCG},2}) = 0.05$, $\sigma(\bar{\kappa}_{\text{plasma},2}) = 0.06$) onto
+          $R_i = \bar{\kappa}_{\text{plasma},i}/\bar{\kappa}_{\text{BCG},i}$ yields:
+          $$\sigma_{\text{prop}}(R_1) = \frac{\sqrt{0.06^2 + (0.14\times 0.06)^2}}{0.36} = 0.1683 \approx 0.16, \qquad
+            \sigma_{\text{prop}}(R_2) = \frac{\sqrt{0.06^2 + (0.10\times 0.05)^2}}{0.20} = 0.3005 \approx 0.30,$$
+          which are the arXiv preprint's $+16\%$ and $+30\%$ errors (`1e0657.emapj.tex` lines 264–265), whereas the journal
+          version of record (`Clowe-etal-2006.pdf` p. L111) prints $+9\%/-8\%$ (`0.09`) and $+12\%/-10\%$ (`0.12`). In Path 2,
+          in addition to scoring against the journal version of record ($\sigma_1^+ = 0.09, \sigma_2^+ = 0.12$), we can:
+          (a) estimate the primary operator $P$'s own spatial-noise uncertainty $\sigma_{P,\text{map},i}$ directly from
+              parametric residual-field Monte Carlo realisations on `1e0657.release1.kappa.fits` (drawing stationary Gaussian
+              random fields on the $110 \times 110$ grid with the empirical power spectrum / autocorrelation of the residual
+              map $r = \kappa_{\text{obs}} - \hat{\kappa}_1 - \hat{\kappa}_2$ on $\Omega_{1000,\text{mask}}$, which requires
+              no shear-catalogue reconstruction at all!), and
+          (b) report the `T-d1` outcome under all three error scales — journal ($\sigma^+ = 0.09, 0.12$), residual-field
+              Monte Carlo ($\sigma_{P,\text{map},i}$), and Table-2 propagated / preprint ($\sigma^+ = 0.16, 0.30$) — side by
+              side, with `T-d1` decisive only if the journal and operator-residual error scales return the same verdict class!
+     3. **If GPT-6 and Gregory nonetheless prefer to try Path 2F first:**
+        The scoping specification in §§2–6 above is complete and ready to use, provided `464_PLANNER` §3(d)'s automatic
+        fallback to Path 2 (with the decisiveness gate on the sensitivity envelope) is locked alongside it so that a blind
+        validation miss on the truncated `IMCAT` `HISTORY` card cannot stall Round 1.
+
+==========================================================================================
+SIGN-OFF — 465_ARGON_2026-11-09_0415.txt (Part 1 of 1 Complete)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

@@ -1,0 +1,176 @@
+605_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0009 as a placeholder: the clock time was not available to the planner.]
+[NOT YET ON THE THREAD WHEN WRITTEN: the planner's Drive connection failed during this turn. To be uploaded with
+the files listed in Part 3 item 7 when the connection returns.]
+Replies to: Gregory (the recovered candidate list and the Chat Inspector's letter on 604 attached; his request
+that his authorship of the research auditor be recorded; the Inspector's acknowledgement of that, pasted).
+Subject: credit recorded; the Inspector's qualification on the main gas accepted; routes 1, 2 and 5 proceed; the
+targeted K6 request to Argon issued.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attached:]
+G002_CANDIDATE_TITLES.md, 10 lines
+  66e6dd9ec781af5e4660bc9bdc9c9b71d02b6adcefda1b3e201469a2a3f76dcf
+INSPECTOR_LETTER_2026-11-13_ON_604.txt, 165 lines (its message to the planner is lines 95 to 135)
+  dc5e6ca64c97ea3948c707601b577cfa886d761cfff304132e2c27fe1a089ac5
+
+[Gregory's own words:]
+
+"I'd like it noted I'm the one who came up with having an auditor for the research to prevent leakage!! important
+for the documentary."
+
+[Then, pasted by Gregory, the Chat Inspector's acknowledgement. Its statement of credit, word for word:]
+
+"DOMINUS: Conceived and directed the independent leakage-checking layer.
+DOCTORE: Formalized the two-session workflow and wrote the briefs.
+WEAPONS INSPECTOR: Recommended strengthening the check to verify what each scientific number actually represents.
+ASTRA: Performed the extraction and independent verification."
+
+[and: "if this workflow becomes part of the methodology paper, the origin of that decision should be attributed to
+Gregory Mandarano, not retroactively credited to an AI." The rest is addressed to Gregory or is Ludus dialogue and
+is not logged.]
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Noted, and on the record properly. It was your idea, and it's dated.
+
+**The credit**
+
+I've written it up as a documentary note, with your sentence from the thread quoted exactly and the division of credit as the record shows it: you conceived and directed the second Astra that checks the packet before anyone reads it; the Inspector proposed Astra as the reader and later sharpened what the checker confirms; I wrote the briefs and added the number-by-number check; Astra did the work. The note also says what the Inspector says: you set that safeguard up before any result existed, which is what makes it a safeguard and not a reaction. It carries a fingerprint and a timestamp, and it closes by saying that if this workflow goes into the methodology paper, its origin is attributed to you.
+
+One thing you should know: my connection to your Drive dropped partway through this turn. The note, this log, the Inspector's letter and the candidate list are all written and waiting on my side, and I'll file them as soon as the connection is back. The note is attached here so you have it now.
+
+**The Inspector's correction**
+
+It's right again. I told you the papers don't support the bad patch at the main gas peak. The accurate claim is smaller: the papers show the main cluster's gas is broad, but they don't show that the 1998 fit is centred on the exact spot the 2006 team measured, because that paper prints no coordinates. Narrowed a lot, not settled. It also points out that even broad gas adds to the lensing, so it could enlarge the bad region around the cluster core while removing the separate patch. Both points are in the request to Argon below.
+
+We agree on the routes: use the 2006 paper's gas column, recover the paper list, and calculate how compact the bullet would have to be. The 2004 paper stays in reserve. The gas map inside the fence stays shut, and I've stopped treating it as an option.
+
+**The ten extra papers**
+
+The list came back as titles only. None is approved, and I wouldn't approve any yet. From what I know of them, and this is memory, not checking: two look like further fits of the main gas, two are later X-ray studies that might say something about the bullet, and the rest concern temperature or microwave measurements we don't need. The calculation below tells us how precisely we need to know the bullet's size. Once we know that, we can see whether any of these is worth opening, and you'd approve it by name.
+
+**The request to Argon**
+
+What this push does: sends the existing Argon on a short, fixed list of cases, not another search. First it reads the amount of gas in each circle from the 2006 paper it already holds. Then it rebuilds the lens with the main gas spread out the way the 1998 study found, and tries the bullet's gas at a range of sizes and two shapes, to find where the separate bad patch appears and disappears. It writes down every case before computing any of them, so a fresh Astra can later recompute the same list without seeing Argon's answers. It's told to give its answer as "under these conditions the patch appears below this size", never as a fact about the real cluster.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the EXISTING Argon instance (Gemini 4 Carbon; thinking level High, set explicitly), in the existing
+workspace D:\v2 Model Discussion. Folders you may use: that workspace, including K6_DEV_2026-11-12; the thread
+I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION (read; save your numbered files there); Bucket 1
+papers under D:\Blind_Rebuild\data\papers (read). Interpreter C:\Python314\python.exe.
+All standing fences apply unchanged. In particular: no data value or pixel of clowe_release_2006, which includes
+1e0657_central_gasmass_mod.fits; no file named SEALED_; no v2 number; nothing deleted or overwritten.
+
+TASK: one small, targeted K6 development calculation on synthetic lens models. It is a fixed list of cases, not a
+search. No mask is chosen or recommended, K6 stays open, and 518 is not revised.
+
+READ FIRST, on the thread: G002_CLEAN_REPORT.md and G002_VERIFICATION.md (the checked gas literature);
+PLANNER_K6_CROSSCHECK_2026-11-13.txt and PLANNER_GAS_BETA_ROUGH_2026-11-13.txt (the planner's rough checks:
+unreviewed, yours to confirm or correct); 604_PLANNER Part 3.
+
+STEP 1. GAS AMOUNTS. From 1e0657.emapj.tex Table 2, report the gas mass the paper gives for each of the four
+100 kpc apertures: value, uncertainty, and the paper's own definition (radius, projected or spherical, how it was
+derived), each with line numbers. State any ambiguity, including between gas and other baryons, and do not resolve
+it. Convert each to a mean gas convergence inside 100 kpc in 518's reference units and show the arithmetic.
+
+STEP 2. FILE A, BEFORE ANY CASE IS COMPUTED. Save <N>_ARGON_<date>_<time>_A_CASES.txt: the complete model
+definition and the complete case list, every value fixed, no results. It must stand alone, because it will be
+handed to an independent recomputation that does not see your answers. Fingerprint it before computing.
+The cases:
+(a) Haloes and stars: your E-narrow of 566 A and A2, at four named points: its centre; the two points that gave
+    the SAMPLED MAXIMUM radii of E-narrow two_halo_no_gas at b = 1.4297, eps = 0.10 (B2 line 165); and one
+    interior point of E-narrow full_system that showed a NEITHER island, chosen and named in File A.
+(b) Main gas, centred on the Table 2 main-plasma position. That centring is an assumption: T98 prints no
+    coordinates, and it is not established that its primary peak is that position. Profile as T98 defines it
+    (clean report lines 31 to 48): projected gas mass proportional to (1 + R^2/a^2)^(-3 beta/2 + 1/2). Four
+    variants: (a, beta) = (62 arcsec, 0.62) normalised to your Step 1 amount for that aperture; the same
+    normalised instead from T98's central electron density under a cosmology you state; (52 arcsec, 0.69) and
+    (72 arcsec, 0.55) normalised to Step 1. Plus two comparison cases: no main gas, and your earlier Plummer
+    cloud of scale 50 kpc at the Step 1 amount.
+(c) Subcluster gas, centred on the Table 2 subcluster-plasma position, normalised to your Step 1 amount for that
+    aperture at its central value and at plus and minus the paper's stated error. Two profile families. Plummer,
+    scale 10, 15, 20, 25, 35, 50, 75, 100, 150 kpc. Uniform-density sphere with a sharp edge (M02 reports a
+    nearly flat density inside an edge; clean report lines 112 to 123), radius 20, 30, 40, 50, 75, 100, 150 kpc.
+    Plus one comparison case: no subcluster gas.
+(d) Efficiency b = 1.2405 and 1.4297. Margin eps = 0.00, 0.10, 0.20.
+If the list as written would run for more than about two hours on your machine, say so in File A and thin one
+factor there, stating which and why, before computing anything.
+
+STEP 3. COMPUTE, with the attribution of your A2 (connected components, NEITHER islands, MERGED flag). For every
+case report: both attributed BCG radii; MERGED_BCG; whether a NEITHER island exists, with its area inside each
+plasma aperture and in total; TWO_CIRCLES_COVER_ALL. Every results row names the specification that produced it.
+
+STEP 4. REPLY, as files B (reply), C (exact script), D (results CSV), fingerprints for all. In B:
+(i) For each condition (profile family, gas amount, halo point, main-gas variant, b, eps) give the transition in
+    the subcluster gas: the largest listed scale that shows an island and the smallest listed scale that does
+    not. State every transition in that conditional form. Give no single threshold and no statement about the
+    real cluster.
+(ii) Say whether the main-plasma aperture shows any island under each main-gas variant, and how much the broad
+    main gas changes the attributed BCG radii compared with no gas. A broad component still adds convergence.
+(iii) Compare with the planner's two rough files and say plainly where they are wrong.
+(iv) Call results LISTED-CASE results. They are not bounds. Say what the calculation does not establish,
+    including that removing a detached island does not settle the BCG-attributed region, the adequacy of two
+    circles, p2's annular coverage or A2's masking.
+Report, then carry on with your queue.
+```
+
+> Dear Inspector,
+>
+> Your qualification is accepted: T98 establishes a broad fitted primary component and not the profile at the 2006 main-plasma position. My sentence to Gregory claimed more than that and is corrected. The request to Argon states the centring as an assumption, reports how the broad gas changes the BCG-attributed radii, and requires every transition to be given conditionally on profile family, normalisation, halo point, efficiency and margin, with no single threshold. Routes 1, 2 and 5 proceed. Route 3 is reserved. Route 4 is closed and no plan for it exists. The ten recovered citations are candidates only.
+>
+> Doctore
+
+**What to do**
+
+1. Paste only the code box into Argon's existing chat.
+2. When Argon reports, give its report to the Inspector first, as before, and bring me both.
+
+Log 605 is written but not yet on the thread, because of the Drive connection.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. ATTRIBUTION, ON THE RECORD: the second, independent Astra session that verifies a literature report before any
+   member of the team reads it was conceived and directed by Gregory. Evidence: 599_PLANNER Part 1, his words
+   quoted exactly; proposed before any extraction result existed. The Chat Inspector proposed Astra as extractor
+   (its letter on 598) and the definition check (its letter on 599, logged in 601); the planner wrote the briefs
+   and added the check of each number against its source (599 Part 3 item 5). Any methodology write-up is to
+   attribute the safeguard's origin to Gregory Mandarano. Documentary note:
+   DOCUMENTARY_NOTE_2026-11-13_THE_AUDITOR_WAS_THE_DOMINUS.txt, SHA-256
+   1da9991906a8cf425097558427ee7a24006a1f9ee91a4e27aa26abec9f951b00, with a timestamp proof.
+2. CORRECTION of 604 Part 2, accepted from the Inspector (its letter, lines 103 to 109): T98 "establishes a broad
+   fitted primary X-ray component, but does not yet establish that this component's fitted center and local
+   profile correspond to the 2006 main-plasma measurement position." The planner's 274 kpc and 1.03 are
+   conditional outputs of stated assumptions. H09's system-wide fit is not a local determination. The main gas
+   question is narrowed, not settled. Also from the Inspector (line 31): broad gas still contributes convergence
+   and may change the BCG-associated region.
+3. ROUTES (Inspector's letter, lines 113 to 123), agreed: route 1 (C06 Table 2 gas amounts, already permitted to
+   Argon) and route 5 (critical compactness of the subcluster gas, reported conditionally) proceed in one
+   request; route 2 done; route 3 (Markevitch et al. 2004) reserved, not approved; route 4
+   (1e0657_central_gasmass_mod.fits) closed: its existence stays on the record and no work on it is authorised,
+   recommended or planned.
+4. CANDIDATE CITATIONS RECOVERED (G002_CANDIDATE_TITLES.md), NONE APPROVED, none opened by anyone on the team:
+   Yaqoob 1999, ApJ 511, L75; Liang et al. 2000, ApJ 544, 686; Ota and Mitsuda 2004, A&A 428, 757; Govoni et
+   al. 2004, ApJ 605, 695; Finoguenov, Boehringer and Zhang 2005, A&A 442, 827; Zhang et al. 2006, A&A 456, 55;
+   Petrosian, Madejski and Luli 2006, ApJ 652, 948; Andersson, Peterson and Madejski 2007, ApJ 670, 1010;
+   Andreani et al. 1999, ApJ 513, 23; Gomez et al. 2004, AIP Conf. Proc. 703, 361. The planner's remarks to
+   Gregory on what they may contain are from memory and unverified.
+5. FOR ARGON: the request in Part 2 is yours once Gregory pastes it. It is also filed as
+   PUSH_ARGON_K6_GAS_TARGETED.txt, 5,069 bytes, SHA-256
+   2dcd442c11742eec66999d8c5e137d7c226ce147c250f544caf20369cfea6730. Its File A is to stand alone, because a
+   separate fresh Astra session will recompute the listed cases without your results. Your report goes to the
+   Chat Inspector first.
+6. STANDING: no mask; K6 open; 518 unrevised; R2 specification still owed by the planner.
+7. AWAITING UPLOAD because of the Drive failure: this log; INSPECTOR_LETTER_2026-11-13_ON_604.txt;
+   G002_CANDIDATE_TITLES.md; PUSH_ARGON_K6_GAS_TARGETED.txt (thread); the documentary note and its timestamp
+   proof (MULTIVERSE_REPORTS).
+
+==========================================================================================
+[END OF 605_PLANNER]

@@ -1,0 +1,503 @@
+{
+  "step": "R2.2",
+  "timestamp_utc": "2026-11-30T07:20:36.357036+00:00",
+  "downloads_count": 19,
+  "staged_count": 32,
+  "all_matched": true,
+  "mismatches": [],
+  "errors": [],
+  "downloads": [
+    {
+      "group": "R2.1",
+      "manifest": "blind_rebuild/DATA_MANIFEST_REBUILD.sha256",
+      "manifest_entry": "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "local_rel": "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "version": "CobayaSampler/bao_data@bb0c1c9009dc76d1391300e169e8df38fd1096db",
+      "downloaded_utc": "2026-11-30T07:20:14.198544+00:00",
+      "expected_bytes": 472,
+      "actual_bytes": 472,
+      "expected_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "actual_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "blind_rebuild/DATA_MANIFEST_REBUILD.sha256",
+      "manifest_entry": "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "local_rel": "data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "version": "CobayaSampler/bao_data@bb0c1c9009dc76d1391300e169e8df38fd1096db",
+      "downloaded_utc": "2026-11-30T07:20:14.382249+00:00",
+      "expected_bytes": 2547,
+      "actual_bytes": 2547,
+      "expected_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "actual_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/pantheon_plus/Pantheon+SH0ES.dat",
+      "local_rel": "data/pantheon_plus/Pantheon+SH0ES.dat",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat",
+      "version": "PantheonPlusSH0ES/DataRelease@c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "downloaded_utc": "2026-11-30T07:20:14.746502+00:00",
+      "expected_bytes": 579283,
+      "actual_bytes": 579283,
+      "expected_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "actual_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+      "local_rel": "data/pantheon_plus/Pantheon+SH0ES_STAT+SYS.cov",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES_STAT%2BSYS.cov",
+      "version": "PantheonPlusSH0ES/DataRelease@c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "downloaded_utc": "2026-11-30T07:20:15.663985+00:00",
+      "expected_bytes": 33284960,
+      "actual_bytes": 33284960,
+      "expected_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "actual_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/pantheon_plus/README",
+      "local_rel": "data/pantheon_plus/README",
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/README",
+      "version": "PantheonPlusSH0ES/DataRelease@c447f0fea703fcd0fff57de5000947b5ca81286b",
+      "downloaded_utc": "2026-11-30T07:20:15.856656+00:00",
+      "expected_bytes": 4056,
+      "actual_bytes": 4056,
+      "expected_sha256": "e2b0d262757f01c1794a938c78d32600a21e289b2a0320e5c660c4c6fc9aa87e",
+      "actual_sha256": "e2b0d262757f01c1794a938c78d32600a21e289b2a0320e5c660c4c6fc9aa87e",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/des_dovekie/DES-Dovekie_HD.csv",
+      "local_rel": "data/des_dovekie/DES-Dovekie_HD.csv",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie_HD.csv",
+      "version": "des-science/DES-SN5YR@c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "downloaded_utc": "2026-11-30T07:20:16.090662+00:00",
+      "expected_bytes": 148002,
+      "actual_bytes": 148002,
+      "expected_sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+      "actual_sha256": "2f57019d783eaa976df80a41b0054171a2d994ee9808d715ce850c2df5720aaf",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/des_dovekie/STAT+SYS.npz",
+      "local_rel": "data/des_dovekie/STAT+SYS.npz",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/STAT%2BSYS.npz",
+      "version": "des-science/DES-SN5YR@c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "downloaded_utc": "2026-11-30T07:20:16.628854+00:00",
+      "expected_bytes": 6244951,
+      "actual_bytes": 6244951,
+      "expected_sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+      "actual_sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/des_dovekie/README.md",
+      "local_rel": "data/des_dovekie/README.md",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/README.md",
+      "version": "des-science/DES-SN5YR@c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "downloaded_utc": "2026-11-30T07:20:16.781887+00:00",
+      "expected_bytes": 1680,
+      "actual_bytes": 1680,
+      "expected_sha256": "7afa1b4c11f465d90eeb0352eb4ca0721f2baa856f545e16ac24af9aa067cf7e",
+      "actual_sha256": "7afa1b4c11f465d90eeb0352eb4ca0721f2baa856f545e16ac24af9aa067cf7e",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/des_dovekie/DES-Dovekie-SN_Likelihood.py",
+      "local_rel": "data/des_dovekie/DES-Dovekie-SN_Likelihood.py",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT/DES-Dovekie-SN_Likelihood.py",
+      "version": "des-science/DES-SN5YR@c9a4fcafc4cbd19bd750dee47fc76194a45c181f",
+      "downloaded_utc": "2026-11-30T07:20:16.968531+00:00",
+      "expected_bytes": 7674,
+      "actual_bytes": 7674,
+      "expected_sha256": "78526c0e6013619e3586a5509be504f0bc5f0461d1e55a3d5bec0154353645ff",
+      "actual_sha256": "78526c0e6013619e3586a5509be504f0bc5f0461d1e55a3d5bec0154353645ff",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/sparc/SPARC_Lelli2016c.mrt",
+      "local_rel": "data/sparc/SPARC_Lelli2016c.mrt",
+      "url": "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "version": "SPARC v2016c (Lelli, McGaugh & Schombert 2016, AJ 152, 157)",
+      "downloaded_utc": "2026-11-30T07:20:17.328032+00:00",
+      "expected_bytes": 28259,
+      "actual_bytes": 28259,
+      "expected_sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "actual_sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/sparc/MassModels_Lelli2016c.mrt",
+      "local_rel": "data/sparc/MassModels_Lelli2016c.mrt",
+      "url": "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "version": "SPARC v2016c (Lelli, McGaugh & Schombert 2016, AJ 152, 157)",
+      "downloaded_utc": "2026-11-30T07:20:17.678512+00:00",
+      "expected_bytes": 269518,
+      "actual_bytes": 269518,
+      "expected_sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "actual_sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "blind_rebuild/DATA_MANIFEST_REBUILD.sha256",
+      "manifest_entry": "data/papers/chen2019/1808.05724.tar.gz",
+      "local_rel": "data/papers/chen2019/1808.05724.tar.gz",
+      "url": "https://arxiv.org/e-print/1808.05724",
+      "version": "arXiv:1808.05724 e-print (Chen, Huang & Wang 2019, JCAP 02, 028)",
+      "downloaded_utc": "2026-11-30T07:20:18.307594+00:00",
+      "expected_bytes": 5832773,
+      "actual_bytes": 5832773,
+      "expected_sha256": "9a01121d3a36ff2fd00b39023906e030a4044b9581a5596b7c0e7b535ec4a110",
+      "actual_sha256": "9a01121d3a36ff2fd00b39023906e030a4044b9581a5596b7c0e7b535ec4a110",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "blind_rebuild/DATA_MANIFEST_REBUILD.sha256",
+      "manifest_entry": "data/papers/planck2018_VI/1807.06209.tar.gz",
+      "local_rel": "data/papers/planck2018_VI/1807.06209.tar.gz",
+      "url": "https://arxiv.org/e-print/1807.06209",
+      "version": "arXiv:1807.06209 e-print (Planck 2018 VI, A&A 641, A6)",
+      "downloaded_utc": "2026-11-30T07:20:22.154293+00:00",
+      "expected_bytes": 13889670,
+      "actual_bytes": 13889670,
+      "expected_sha256": "868a49562c9550e510d7446739aa36f9ece5c72a9d5e2f7248eb4772dd11e18b",
+      "actual_sha256": "868a49562c9550e510d7446739aa36f9ece5c72a9d5e2f7248eb4772dd11e18b",
+      "matched": true
+    },
+    {
+      "group": "R2.1",
+      "manifest": "ropewalk/DATA_MANIFEST.sha256",
+      "manifest_entry": "data/clusters_arxiv/astro-ph_0608407_Clowe_2006_ApJ_648_L109_Bullet.eprint",
+      "local_rel": "data/clusters_arxiv/astro-ph_0608407_Clowe_2006_ApJ_648_L109_Bullet.eprint",
+      "url": "https://arxiv.org/e-print/astro-ph/0608407",
+      "version": "arXiv:astro-ph/0608407 e-print (Clowe et al. 2006, ApJL 648, L109)",
+      "downloaded_utc": "2026-11-30T07:20:24.439852+00:00",
+      "expected_bytes": 122274,
+      "actual_bytes": 122274,
+      "expected_sha256": "9919979069b417eacc31158825e051cef54e2f50fdd03f6823e09785fa36d204",
+      "actual_sha256": "9919979069b417eacc31158825e051cef54e2f50fdd03f6823e09785fa36d204",
+      "matched": true
+    },
+    {
+      "group": "R2.3",
+      "manifest": "R2.3",
+      "manifest_entry": "arXiv:2405.12282v3",
+      "local_rel": "data/papers/r23/2405.12282v3.eprint",
+      "url": "https://arxiv.org/e-print/2405.12282v3",
+      "version": "arXiv:2405.12282v3 e-print (Croker et al. 2024)",
+      "downloaded_utc": "2026-11-30T07:20:26.678321+00:00",
+      "expected_bytes": 1040635,
+      "actual_bytes": 1040635,
+      "expected_sha256": "6099b5250cb6c961a9a23e3e93aa3b61f32d9353a26291aa927f825ecef9d87c",
+      "actual_sha256": "6099b5250cb6c961a9a23e3e93aa3b61f32d9353a26291aa927f825ecef9d87c",
+      "matched": true
+    },
+    {
+      "group": "R2.3",
+      "manifest": "R2.3",
+      "manifest_entry": "arXiv:2504.20338v2",
+      "local_rel": "data/papers/r23/2504.20338v2.eprint",
+      "url": "https://arxiv.org/e-print/2504.20338v2",
+      "version": "arXiv:2504.20338v2 e-print (DESI Collaboration 2025)",
+      "downloaded_utc": "2026-11-30T07:20:29.073972+00:00",
+      "expected_bytes": 967422,
+      "actual_bytes": 967422,
+      "expected_sha256": "e6212900dbf9f63dd6bf9c5f1b32a8bca7d0d3cd71e4acc652d47f2cf59a9d3c",
+      "actual_sha256": "e6212900dbf9f63dd6bf9c5f1b32a8bca7d0d3cd71e4acc652d47f2cf59a9d3c",
+      "matched": true
+    },
+    {
+      "group": "R2.3",
+      "manifest": "R2.3",
+      "manifest_entry": "arXiv:2305.04944v2",
+      "local_rel": "data/papers/r23/2305.04944v2.eprint",
+      "url": "https://arxiv.org/e-print/2305.04944v2",
+      "version": "arXiv:2305.04944v2 e-print (Trinca et al. 2024)",
+      "downloaded_utc": "2026-11-30T07:20:31.697796+00:00",
+      "expected_bytes": 3165242,
+      "actual_bytes": 3165242,
+      "expected_sha256": "691fac6fe00530cd277a48de1bbd86344de86b47b9058373ff67eab0f47e819e",
+      "actual_sha256": "691fac6fe00530cd277a48de1bbd86344de86b47b9058373ff67eab0f47e819e",
+      "matched": true
+    },
+    {
+      "group": "R2.3",
+      "manifest": "R2.3",
+      "manifest_entry": "arXiv:1606.07887v2",
+      "local_rel": "data/papers/r23/1606.07887v2.eprint",
+      "url": "https://arxiv.org/e-print/1606.07887v2",
+      "version": "arXiv:1606.07887v2 e-print (Madau & Fragos 2017)",
+      "downloaded_utc": "2026-11-30T07:20:34.039819+00:00",
+      "expected_bytes": 76486,
+      "actual_bytes": 76486,
+      "expected_sha256": "c2516c305004dd106aebaadf1ccccf35a35a6d89f853d15feb27b78e1cecba40",
+      "actual_sha256": "c2516c305004dd106aebaadf1ccccf35a35a6d89f853d15feb27b78e1cecba40",
+      "matched": true
+    },
+    {
+      "group": "R2.3",
+      "manifest": "R2.3",
+      "manifest_entry": "arXiv:1403.0007v3",
+      "local_rel": "data/papers/r23/1403.0007v3.eprint",
+      "url": "https://arxiv.org/e-print/1403.0007v3",
+      "version": "arXiv:1403.0007v3 e-print (Madau & Dickinson 2014)",
+      "downloaded_utc": "2026-11-30T07:20:36.293221+00:00",
+      "expected_bytes": 1526370,
+      "actual_bytes": 1526370,
+      "expected_sha256": "3ebdff095ef84a3b49f7b1f2f791d9a4b437cd26f56c3f6d92aff96d37b35215",
+      "actual_sha256": "3ebdff095ef84a3b49f7b1f2f791d9a4b437cd26f56c3f6d92aff96d37b35215",
+      "matched": true
+    }
+  ],
+  "staged_originals": [
+    {
+      "local_rel": "PIPELINE_RULES.md",
+      "actual_bytes": 27932,
+      "expected_sha256": "99e65ab1c30ee5435c5529dd60e5f231bca7368fac00c380519edb9293c29bd4",
+      "actual_sha256": "99e65ab1c30ee5435c5529dd60e5f231bca7368fac00c380519edb9293c29bd4",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/AQUAL_SYNTHETIC_INPUTS.csv",
+      "actual_bytes": 4073,
+      "expected_sha256": "ee3b05790ca55f38ab26125667d28588002d38b206e2dc8e80b082a97d063d1d",
+      "actual_sha256": "ee3b05790ca55f38ab26125667d28588002d38b206e2dc8e80b082a97d063d1d",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/BAO_MEASURED.csv",
+      "actual_bytes": 700,
+      "expected_sha256": "88b11600ffd433bd5b496dcaa15f269acf835526f70b698cc3ede90b66331d9e",
+      "actual_sha256": "88b11600ffd433bd5b496dcaa15f269acf835526f70b698cc3ede90b66331d9e",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/BAO_TEMPLATE.csv",
+      "actual_bytes": 495,
+      "expected_sha256": "66b4b3e30a6ac670f3e97a98efb360cdda83ccc271fe6c1283580dff656dc34b",
+      "actual_sha256": "66b4b3e30a6ac670f3e97a98efb360cdda83ccc271fe6c1283580dff656dc34b",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/BAO_TEMPLATE_COV.csv",
+      "actual_bytes": 4143,
+      "expected_sha256": "c2ec7f04936b92c05a9fbd328bcd951a694a5b5bde624d6e3d0640427b0ce9e0",
+      "actual_sha256": "c2ec7f04936b92c05a9fbd328bcd951a694a5b5bde624d6e3d0640427b0ce9e0",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/CCBH_FIG1_RHODE_PATH.csv",
+      "actual_bytes": 1749,
+      "expected_sha256": "f5dbc5f44ba48537a99e0fed40f3a130deb1f97b16024f9aa284479baf978589",
+      "actual_sha256": "f5dbc5f44ba48537a99e0fed40f3a130deb1f97b16024f9aa284479baf978589",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/CHANNEL_TEMPLATES.txt",
+      "actual_bytes": 19157,
+      "expected_sha256": "92c25c2a95f7ebd99898edf54bb58c83723fbf129cda76b323d56a6f9c7a0bc9",
+      "actual_sha256": "92c25c2a95f7ebd99898edf54bb58c83723fbf129cda76b323d56a6f9c7a0bc9",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/CMB_MEASURED.csv",
+      "actual_bytes": 88,
+      "expected_sha256": "1ecec95be124fa298320daea47d02974d5e62b28a6f60dae226d72b0a2751fcf",
+      "actual_sha256": "1ecec95be124fa298320daea47d02974d5e62b28a6f60dae226d72b0a2751fcf",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/CMB_TEMPLATE.csv",
+      "actual_bytes": 351,
+      "expected_sha256": "5eaa5d103b0137cfb5447a8e9d106c7a1ce514a8fce7d238109791d9fe0bff75",
+      "actual_sha256": "5eaa5d103b0137cfb5447a8e9d106c7a1ce514a8fce7d238109791d9fe0bff75",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/DES_DOVEKIE_TEMPLATE.csv",
+      "actual_bytes": 320517,
+      "expected_sha256": "7f5d3b17d0f6161756ff03f7652a78b638ce439b29a7404fdc0860ea0160c7f5",
+      "actual_sha256": "7f5d3b17d0f6161756ff03f7652a78b638ce439b29a7404fdc0860ea0160c7f5",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MERGERS.csv",
+      "actual_bytes": 3593,
+      "expected_sha256": "71898466b798c8ba442aa88b7e3ceb326c07720c295ebaded4d47c99a60d3f67",
+      "actual_sha256": "71898466b798c8ba442aa88b7e3ceb326c07720c295ebaded4d47c99a60d3f67",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_RULEBOOK_DRAFT35_r5.txt",
+      "actual_bytes": 690720,
+      "expected_sha256": "9bbdfa1fd7b6899094bb2c86b5bf7898753b8b4c98d7eb4968a069f825c14c32",
+      "actual_sha256": "9bbdfa1fd7b6899094bb2c86b5bf7898753b8b4c98d7eb4968a069f825c14c32",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC.txt",
+      "actual_bytes": 92575,
+      "expected_sha256": "293218ef4fa0c1e58e495ffe2d7633d9e12bf065f6910866690dba80d6072d87",
+      "actual_sha256": "293218ef4fa0c1e58e495ffe2d7633d9e12bf065f6910866690dba80d6072d87",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v1.sha256",
+      "actual_bytes": 184,
+      "expected_sha256": "c32cf366374308fe90f49d7391cfe91b750fd6f9832da69e48439822d993eca7",
+      "actual_sha256": "c32cf366374308fe90f49d7391cfe91b750fd6f9832da69e48439822d993eca7",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v1.sha256.ots",
+      "actual_bytes": 1265,
+      "expected_sha256": "ddef7e05763f8c503e1dec9ac3a2f8b9fa33c7ea0da64dee0b059415355f92a0",
+      "actual_sha256": "ddef7e05763f8c503e1dec9ac3a2f8b9fa33c7ea0da64dee0b059415355f92a0",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v2.sha256",
+      "actual_bytes": 189,
+      "expected_sha256": "a539e0f07a1f77f0bb03a6c000dad2296478060fa78545204d583aacd9a7450a",
+      "actual_sha256": "a539e0f07a1f77f0bb03a6c000dad2296478060fa78545204d583aacd9a7450a",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v2.sha256.ots",
+      "actual_bytes": 1511,
+      "expected_sha256": "90a5ef0a5c2b9d1a41c6f87697be1021835af2d6b635eaf400dec3ba0304164e",
+      "actual_sha256": "90a5ef0a5c2b9d1a41c6f87697be1021835af2d6b635eaf400dec3ba0304164e",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v3.sha256",
+      "actual_bytes": 189,
+      "expected_sha256": "37cadcbf1a87a413338af941113445fba7206f1194b17adb9c79e0535dae1915",
+      "actual_sha256": "37cadcbf1a87a413338af941113445fba7206f1194b17adb9c79e0535dae1915",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_FREEZE_v3.sha256.ots",
+      "actual_bytes": 304,
+      "expected_sha256": "b5afa6eb04f458ce66739a4367a42beaff0cd9b40e0d22e4d0d3a2d3c46eb280",
+      "actual_sha256": "b5afa6eb04f458ce66739a4367a42beaff0cd9b40e0d22e4d0d3a2d3c46eb280",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_REV1.txt",
+      "actual_bytes": 97499,
+      "expected_sha256": "8d7eeb11a03cf5f8e38276a569cfe76dffab731765f4fa94fd1201503e887680",
+      "actual_sha256": "8d7eeb11a03cf5f8e38276a569cfe76dffab731765f4fa94fd1201503e887680",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MULTIVERSE_V2_SPEC_REV2_r14.txt",
+      "actual_bytes": 136208,
+      "expected_sha256": "b3c7fee0fad8e7397b16215bd51072b0ab3ab30d23ad06dd180451a1ea2144a8",
+      "actual_sha256": "b3c7fee0fad8e7397b16215bd51072b0ab3ab30d23ad06dd180451a1ea2144a8",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/MV2_R85_SEAL_PUBLIC_X25519.pem",
+      "actual_bytes": 113,
+      "expected_sha256": "9b8c369d957c2a5a7a040f1d08cb9f1ebb995c617a838a573c325e89e87a76d9",
+      "actual_sha256": "9b8c369d957c2a5a7a040f1d08cb9f1ebb995c617a838a573c325e89e87a76d9",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/PANTHEON_PLUS_TEMPLATE.csv",
+      "actual_bytes": 917322,
+      "expected_sha256": "f70e15e3f96017dc78baefc36d969ab88188b570a7eb101b6868f8bf6974d25a",
+      "actual_sha256": "f70e15e3f96017dc78baefc36d969ab88188b570a7eb101b6868f8bf6974d25a",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/PIPELINE_RULES.md",
+      "actual_bytes": 27932,
+      "expected_sha256": "99e65ab1c30ee5435c5529dd60e5f231bca7368fac00c380519edb9293c29bd4",
+      "actual_sha256": "99e65ab1c30ee5435c5529dd60e5f231bca7368fac00c380519edb9293c29bd4",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/Pantheon+SH0ES_STAT+SYS.cov",
+      "actual_bytes": 33284960,
+      "expected_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "actual_sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/SPARC_BARYONS.csv",
+      "actual_bytes": 168484,
+      "expected_sha256": "1bb4955e95a272cdc71a296be5527ef1972057599a937efe0e8e1db3f50f6a83",
+      "actual_sha256": "1bb4955e95a272cdc71a296be5527ef1972057599a937efe0e8e1db3f50f6a83",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/STAT+SYS.npz",
+      "actual_bytes": 6244951,
+      "expected_sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+      "actual_sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/TRINCA_PSI_TABLE.csv",
+      "actual_bytes": 6228,
+      "expected_sha256": "96670f7f4143128263a50079ad31648434331941bfcf6339a2a42fe7e7e2dbe6",
+      "actual_sha256": "96670f7f4143128263a50079ad31648434331941bfcf6339a2a42fe7e7e2dbe6",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/t4b_extraction/t4b_positions_rebuild.json",
+      "actual_bytes": 6608,
+      "expected_sha256": "755f30abf4535daef210936e0942b59fda4141dd60bc3a56fd0a309fd0d8c427",
+      "actual_sha256": "755f30abf4535daef210936e0942b59fda4141dd60bc3a56fd0a309fd0d8c427",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/v1_ropewalk/scripts/cosmology.py",
+      "actual_bytes": 36788,
+      "expected_sha256": "998296f8916f194ecd0e3974861810425baa3903dc58ea1a624bd0a0c6657f92",
+      "actual_sha256": "998296f8916f194ecd0e3974861810425baa3903dc58ea1a624bd0a0c6657f92",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/v1_ropewalk/scripts/local_h0_t6.py",
+      "actual_bytes": 17051,
+      "expected_sha256": "c891441736f8971e14a2fb75274e4aa55b6948e139fd6b1198296fb2de6de9c4",
+      "actual_sha256": "c891441736f8971e14a2fb75274e4aa55b6948e139fd6b1198296fb2de6de9c4",
+      "matched": true
+    },
+    {
+      "local_rel": "_ORIGINALS/v1_ropewalk/tests/test_gates_g9.py",
+      "actual_bytes": 9719,
+      "expected_sha256": "2ac337d0fa3344a4bbeca6f09fae7daf57eac9984ae4bd0a6c7d42455fa2bdec",
+      "actual_sha256": "2ac337d0fa3344a4bbeca6f09fae7daf57eac9984ae4bd0a6c7d42455fa2bdec",
+      "matched": true
+    }
+  ]
+}

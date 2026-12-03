@@ -1,0 +1,42 @@
+549_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, suggesting an Astra project rooted in the Ropewalk folder.
+Subject: planner advises against; Ropewalk stays closed; context for a cold reader is supplied by packet.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"well i could open astra and make a project where its root folder is ropewalk"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+I'd steer you away from that one, and it's worth saying why plainly.
+
+Ropewalk, going by the record, is the v1 working folder at D:\Argon_Code\Ropewalk: the v1 scripts, the v1 data files, the activity log, the claims check. It's the one folder that every push we've written tells the reader never to open or touch. Rooting an Astra project there would do three things we don't want:
+
+1. **It ends the cold read before it starts.** A cold reader is valuable because it knows only what we hand it. With Ropewalk as its root, Astra can read the whole v1 pipeline and its results, and it would also be reading things that sit behind your fences.
+2. **It puts a full-access agent inside a protected folder.** Codex projects default to full access, as we saw this morning. Ropewalk and its activity log are meant to stay exactly as they are.
+3. **It could spoil Astra for the rebuild.** Astra is our provisional choice for the blind rebuild, and the rule there is that the rebuilder never sees a primary pipeline. We don't yet know what Codex carries between threads, so the less Astra has seen, the better.
+
+If what you're after is giving Astra more context so its opinion is better informed, there are two clean ways to get that. The fully briefed GPT voice is the Inspector, and you already have its picks. And for a cold reader, context comes by selection: a P003 folder under D:\Astra_ColdRead holding exactly the files we choose, such as the neutral write-up of the seven decisions, the register, the author's email and my argument for it to attack. Nothing else.
+
+What were you hoping Ropewalk would give it? If there's something specific in there you think Astra needs, tell me what and I'll see whether it can go into the packet safely.
+
+Logged as 549.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. PLANNER'S ADVICE (Gregory decides): no Codex project is rooted in D:\Argon_Code\Ropewalk. Reasons: the standing
+   rule in every push ("Never touch D:\Argon_Code\Ropewalk, its ACTIVITY_LOG.md", e.g. 517 Part 2, 544 Part 2); the
+   folder holds the v1 scripts, data and logs (as cited in the thread, e.g. ropewalk/scripts/clusters_t4.py,
+   ropewalk/data/MERGERS.csv, ropewalk/CLAIMS_CHECK.md); Codex projects run with full access by default
+   (PROBE_A_REPORT_2026-11-12.txt; 535); a cold read is defined by its packet (523 Part 3 §2); and D3's provisional
+   blind rebuilder must not see a primary pipeline, while what Codex carries between threads is unknown (537).
+2. P003, if Gregory wants it, is built as a packet in its own folder under D:\Astra_ColdRead, as proposed in 548.
+3. No ruling. No action for Argon. Ropewalk untouched.
+
+==========================================================================================
+[END OF 549_PLANNER]

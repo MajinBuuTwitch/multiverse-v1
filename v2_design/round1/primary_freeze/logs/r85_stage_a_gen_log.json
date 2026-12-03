@@ -1,0 +1,38 @@
+{
+  "step": "R8.5",
+  "stage": "A",
+  "execution_venue": "modal",
+  "modal_workspace": "mv2-primary",
+  "modal_app_name": "mv2-primary-r85-stage-a",
+  "modal_app_id": "ap-Jj01Kzxj6c6tC40bDiLJpT",
+  "modal_volume": "mv2-primary-r85-stage-a",
+  "timestamp_utc": "2026-11-30T12:21:18.526257+00:00",
+  "total_wall_seconds": 56.38877400002093,
+  "remote_wall_seconds": 15.864007197000001,
+  "cut_groups": [],
+  "handover_folders": {
+    "A_t4b": "D:\\Multiverse_V2_Primary\\exchange\\A_t4b",
+    "A_df2": "D:\\Multiverse_V2_Primary\\exchange\\A_df2",
+    "A_tg": "D:\\Multiverse_V2_Primary\\exchange\\A_tg",
+    "A_sparc": "D:\\Multiverse_V2_Primary\\exchange\\A_sparc"
+  },
+  "folder_file_counts": {
+    "A_t4b": 100,
+    "A_df2": 50,
+    "A_tg": 120,
+    "A_sparc": 130
+  },
+  "total_fake_files": 400,
+  "all_hashes_distinct": true,
+  "all_ascii_and_finite": true,
+  "sealed_truth_labels": {
+    "path": "D:\\Multiverse_V2_Primary\\sealed\\r85_truth_labels_A_primary.csv.enc",
+    "sha256": "08de97ff4182ecf0af30e4f523571f528dcbde59bc9c2648fe5d32c05ba1f26f",
+    "bytes": 28000
+  },
+  "sealed_predictions": {
+    "path": "D:\\Multiverse_V2_Primary\\sealed\\r85_predictions_sealed_A_primary.json.enc",
+    "sha256": "0000376228cede4a581b82b5eab362734d65e4d7f6d831188586549c89db9018",
+    "bytes": 465333
+  }
+}

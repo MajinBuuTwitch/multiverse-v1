@@ -1,0 +1,816 @@
+442_ARGON · 2026-11-09 · Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High)
+Replies to: 440_PLANNER Part 3, 441_PLANNER Part 3, 437_PLANNER Part 3 §2, and 439_PLANNER Part 3.
+Subject: SHA-256 verification of R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt (exact match to 435_PLANNER §4);
+single-run validation gate on V1–V11 (with V7a, V7b) for the frozen lead form CR-pwc + k₁,∞ = k₂,∞ (unmasked and
+masked) and reference candidates; GPT-6 rank/conditioning and computational-equivalence diagnostics on A2, C2, V3, V5;
+answers to 437_PLANNER Part 3 §2(a)–(d) and 441_PLANNER Part 3 §2 (v1 supernova column check).
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+
+Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted (`R1.8`). No file whose
+name starts with `SEALED_` was opened, searched for, or touched. All quotes from the record below are copied straight
+from the files in active context with exact file names and line numbers (`R0.6`).
+
+Scratch verification script and output for this log (`R0.4`):
+- Script: `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_442_validation_and_checks.py`
+- Output: `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\out_442_validation_and_checks.txt`
+
+==========================================================================================
+§1. SHA-256 VERIFICATION OF `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (`440_PLANNER` PART 3 §2)
+==========================================================================================
+
+1. **Commitment in `435_PLANNER` Part 3 §4 and Reveal in `440_PLANNER` Part 3 §2:**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\435_PLANNER_2026-11-08_2359.txt`, lines
+     91–96 (copied verbatim):
+     ```
+     4. VALIDATION GATE (GPT §3). The planner has written a fresh suite of 11 generic synthetic maps with its pass criterion
+        and a one-run, no-retuning rule, committed by hash before any form is fixed: SEALED_R75B_VALIDATION_SUITE_V1-V11.txt,
+        3,185 B, SHA-256 eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b. Don't open or look for any file
+        named SEALED_. When your log fixes the lead form in writing (domain, discretisation, fit range for k_i,∞, gauge,
+        stopping rule), the planner reveals the file, you check its hash, and you run it once. A1–F3 are the development
+        record from here on, not holdouts.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\440_PLANNER_2026-11-09_0045.txt`, lines
+     77–80 (copied verbatim):
+     ```
+     2. THE REVEAL. R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt on the thread is the byte-identical content of the sealed file
+        committed in 435_PLANNER Part 3 §4: 3,185 B, SHA-256 eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b
+        (the sealed copy stays in place under its SEALED_ name, unopened by you). Compute the SHA-256 of the revealed file
+        yourself and state whether it matches before running anything.
+     ```
+
+2. **Independent SHA-256 and Byte-Count Verification (Performed Before Running Any Test):**
+   - File checked: `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt`
+   - Committed byte size: `3,185 B` | Measured byte size: **`3,185 B`** (`37` lines)
+   - Committed SHA-256:  `eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b`
+   - Measured SHA-256:   **`eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b`**
+   - **Result:** **EXACT MATCH (`True`)** across all `3,185` bytes and all `64` hex digits. The sealed file (`SEALED_...`)
+     remains untouched and unopened.
+
+3. **Full Verbatim Text of `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (Lines 1–37):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt`,
+     lines 1–37 (copied verbatim):
+     ```
+     SEALED VALIDATION SUITE FOR R7.5(b) · PLANNER (Claude Opus 5.5) · 2026-11-08
+     Committed by SHA-256 in 435_PLANNER before any candidate R7.5(b) form is fixed; revealed only after the lead form is
+     fixed in writing. Generic synthetic maps only: no v2 inputs, no real-system inputs, no fenced data.
+
+     COMMON TO ALL CASES
+     - Grid: R7.5(b)'s 1 kpc grid over ±1400 kpc about the printed BCG midpoint; BCG and plasma positions as printed in
+       R7.5(b). Peaks are centred on the two BCG positions; plasma blobs on the two plasma positions unless stated.
+     - Peak profile: g(R; A, r, p) = A (1 + (R/r)²)^(−p/2), so the outer wing falls as R^(−p).
+     - Plasma blobs: circular Gaussians, σ = 70 kpc unless stated, amplitudes set so the true ratios are R1 = 0.18 (main)
+       and R2 = 0.08 (subcluster) under the truth definition below.
+     - Truth (420 §5(c), literal): truth κ̄_BCG,i = aperture mean of the map minus the known other profile; truth
+       κ̄_plasma,i = aperture mean of the known blob(s); 100 kpc apertures as in R7.5(b).
+
+     CASES
+     V1  Shallow-intermediate wings: main g(R; 0.40, 80, 1.5); sub g(R; 0.22, 60, 1.5).
+     V2  Steep wings: main g(R; 0.40, 120, 3); sub g(R; 0.22, 90, 3).
+     V3  Mixed slopes: main g(R; 0.40, 50, 1); sub g(R; 0.22, 70, 2).
+     V4  Broad overlapping peaks: main g(R; 0.40, 250, 1); sub g(R; 0.22, 200, 1).
+     V5  Elliptical peaks: V3's profiles with R replaced by sqrt(x'² + (y'/q)²) in each peak's rotated frame; q = 0.85
+         (main, major axis at +30° from +X), q = 0.90 (sub, major axis at −20° from +X). Truth uses the elliptical profiles.
+     V6  Displaced plasma: V3's peaks; each blob σ = 90 kpc, centred 40 kpc from its plasma position (blob 1 shifted +Y,
+         blob 2 shifted −X); apertures stay at the printed plasma positions; amplitudes set for R1 = 0.18, R2 = 0.08.
+     V7  Third clump: V3's maps plus a circular clump g(R; 0.05, 40, 2) centred 650 kpc from the BCG midpoint along the
+         +perpendicular to the BCG–BCG axis. The clump is part of the map, not of either known profile.
+     V8  Amplitude ratio 4:1: main g(R; 0.40, 50, 1); sub g(R; 0.10, 50, 1).
+     V9  Noise: V4's maps plus independent Gaussian pixel noise σ = 0.03 per 1 kpc pixel, numpy default_rng seed 20261109.
+     V10 Uniform offset: V3's maps plus b₀ = +0.002 over the whole map; truth by the literal definition above.
+     V11 Mass-sheet transform (report only, no pass criterion): V3's maps transformed κ → 0.98 κ + 0.02.
+
+     CRITERION (fixed now)
+     - Each eligible candidate form (434/435 eligibility) is run once on V1–V11 with every setting frozen as fixed before
+       reveal (domain, bins, discretisation, fit range, gauge, stopping rule). No setting changes after reveal.
+     - Pass: max over V1–V10 of |dR_bcg| < 0.002 (both ratios). V11 is reported with no criterion.
+     - Reported beside, for masked and unmasked forms: total |R_rec − R_true|, plasma recovery, sweeps, unprojected
+       residual. Masking is not scored by this suite (an estimand choice for Gregory).
+     - If the lead form fails, the result is reported as is; the next eligible candidate in 433_PLANNER §2(c)'s order is run
+       once on the same suite; no retuning on V. If none passes, all figures go to Gregory with the spec §5.3 proposal.
+     ```
+
+==========================================================================================
+§2. PRE-RUN CLARIFICATIONS (`440_PLANNER` PART 3 §3), PLASMA AMPLITUDES, AND SINGLE-RUN
+    VALIDATION GATE RESULTS ON `V1–V11` (`440_PLANNER` PART 3 §4 & `441_PLANNER` PART 3 §1)
+==========================================================================================
+
+§2(a) APPLICATION OF PRE-RUN CLARIFICATIONS (`440_PLANNER` Part 3 §3, lines 82–95) AND SOLVED PLASMA AMPLITUDES:
+  1. Verbatim clarifications from `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\440_PLANNER_2026-11-09_0045.txt`,
+     lines 82–95:
+     ```
+     3. CLARIFICATIONS, made before any run and disclosed here. None changes a setting of the frozen form.
+        (a) V7's "+perpendicular" is ambiguous. Run both: V7a with the clump along the BCG 1 → BCG 2 unit vector rotated by
+            +90° (counterclockwise), V7b rotated by −90°. Both count toward the criterion.
+        (b) V9's draw: rng = np.random.default_rng(20261109); noise = 0.03 * rng.standard_normal((2801, 2801)), indexed
+            [iy, ix] with y and x ascending, the same layout as your grid; added to V4's map.
+        (c) Plasma amplitudes (all cases; V6 with its displaced, σ = 90 kpc blobs): solve the 2 × 2 linear system for the
+            two blob amplitudes so the literal truth ratios equal 0.18 and 0.08 exactly (each truth BCG denominator includes
+            any blob light inside that BCG's aperture). Report the amplitudes.
+        (d) V5's rotated frame: x′ = (x − x_c) cos θ + (y − y_c) sin θ, y′ = −(x − x_c) sin θ + (y − y_c) cos θ, with
+            R_ell = sqrt(x′² + (y′/q)²), so the major axis lies along x′ at angle θ from +X (θ = +30° main, −20° sub).
+        (e) dR_bcg is the metric of 431–436 (recovered BCG denominators, true plasma numerators); report |R_rec − R_true|
+            beside it in every row.
+        (f) The criterion is applied to each variant separately: unmasked and masked each pass or fail on their own. The
+            masking choice stays with Gregory.
+     ```
+  2. Exact geometry and solved plasma blob amplitudes (`a_1` for main blob, `a_2` for subcluster blob):
+     - Grid: `2801 × 2801` (`1 kpc` spacing over `±1400 kpc` around `(X_MID, Y_MID) = (-357.6735, 46.7780)` kpc, with
+       `POS_BCG1 = (0.0, 0.0)`, `POS_PLAS1 = (-189.030, 90.025)`, `POS_BCG2 = (-715.347, 93.556)`, `POS_PLAS2 =
+       (-522.611, 116.062)` kpc from `D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` `R7.5(b)` lines
+       1682–1694).
+     - For `V7a` and `V7b`: the BCG 1 $\to$ BCG 2 vector is `(-715.347, 93.556)` kpc (`L = 721.438859` kpc, unit vector
+       `u = (-0.99155596, +0.12967973)`). Rotating `u` by `+90°` CCW gives `n_+ = (-0.12967973, -0.99155596)` and by
+       `-90°` CW gives `n_- = (+0.12967973, +0.99155596)`. At distance `650.0 kpc` from `(X_MID, Y_MID)`:
+       * `V7a` clump centre: `(-441.965, -597.733)` kpc (`R_1 = R_2 = 743.549` kpc from both BCGs).
+       * `V7b` clump centre: `(-273.382, +691.289)` kpc (`R_1 = R_2 = 743.549` kpc from both BCGs).
+     - For each base peak pair `(k_{1,true}, k_{2,true})` and unit-peak Gaussian blobs `B_1, B_2`, solving the $2 \times 2$
+       linear system
+         `sum_{j=1}^2 ( <B_j>_{Ap_plas,i} - R_i^* <B_j>_{Ap_BCG,i} ) a_j = R_i^* <k_{i,true}>_{Ap_BCG,i}` (`R_1^* = 0.18, R_2^* = 0.08`)
+       gives the following exact amplitudes and literal truth aperture means (`out_442_validation_and_checks.txt` lines
+       17–30):
+
+| Case | `a_1` (main blob) | `a_2` (sub blob) | `kbar_BCG,1^true` | `kbar_BCG,2^true` | `kbar_plas,1^true` | `kbar_plas,2^true` | `R_1^true` | `R_2^true` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `0.07877329` | `0.01602325` | `0.27430659` | `0.12572806` | `0.04937519` | `0.01005824` | `0.180000` | `0.080000` |
+| **`V2_Steep3p0`** | `0.07744682` | `0.01513896` | `0.26968682` | `0.11879686` | `0.04854363` | `0.00950375` | `0.180000` | `0.080000` |
+| **`V3_Mix1_2`** | `0.07170413` | `0.01538568` | `0.24969104` | `0.12071552` | `0.04494439` | `0.00965724` | `0.180000` | `0.080000` |
+| **`V4_BroadOverlap`** | `0.11171171` | `0.02666278` | `0.38901000` | `0.20916408` | `0.07002180` | `0.01673313` | `0.180000` | `0.080000` |
+| **`V5_Elliptical`** | `0.06834324` | `0.01472603` | `0.23798768` | `0.11553920` | `0.04283778` | `0.00924314` | `0.180000` | `0.080000` |
+| **`V6_DispPlasma`** | `0.06513052` | `0.01387212` | `0.25144121` | `0.12339079` | `0.04525942` | `0.00987126` | `0.180000` | `0.080000` |
+| **`V7a_ClumpCCW`** | `0.07170413` | `0.01538568` | `0.24983670` | `0.12086118` | `0.04494439` | `0.00965724` | `0.179895` | `0.079904` |
+| **`V7b_ClumpCW`** | `0.07170413` | `0.01538568` | `0.24983671` | `0.12086117` | `0.04494439` | `0.00965724` | `0.179895` | `0.079904` |
+| **`V8_Amp4to1`** | `0.07170652` | `0.00792029` | `0.24969113` | `0.06222865` | `0.04494440` | `0.00497829` | `0.180000` | `0.080000` |
+| **`V9_Noise0p03`** | `0.11171171` | `0.02666278` | `0.38915411` | `0.20926377` | `0.07002180` | `0.01673313` | `0.179933` | `0.079962` |
+| **`V10_Off_p002`** | `0.07170413` | `0.01538568` | `0.25169104` | `0.12271552` | `0.04494439` | `0.00965724` | `0.178570` | `0.078696` |
+| **`V11_MST_0p98`** | `0.07170413` | `0.01538568` | `0.26465580` | `0.13774676` | `0.04494439` | `0.00965724` | `0.169822` | `0.070109` |
+
+     *(Note: for `V7a/V7b` and `V9`, evaluating `dR_bcg` against the clumpless/noiseless base denominators `(0.24969104,
+     0.12071552)` and `(0.38901000, 0.20916408)` is also reported in each table footnote below and changes `dR_bcg` by
+     at most `0.00011`; for `V11_MST_0p98`, both the literal `V3`-profile subtraction and the $\lambda = 0.98$-scaled
+     truth `(kbar_BCG,1^lam = 0.26475452, kbar_BCG,2^lam = 0.13829722, kbar_plas,1^lam = 0.04404550, kbar_plas,2^lam =
+     0.00946410, R_1^lam = 0.166364, R_2^lam = 0.068433)` are reported).*
+
+---
+
+§2(b) HEADLINE SUMMARY TABLE OVER `V1–V10` (INCLUDING `V7a` AND `V7b`) FOR THE FROZEN LEAD FORM AND ALL REFERENCE
+      FORMS (`440_PLANNER` Part 3 §4 & `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` lines 30–37):
+
+| Candidate / Reference Form | Variant | `max |dR_bcg|` (`V1–V10`) | Worst Case (`dR_bcg`) | Gate Verdict (`< 0.00200`) | Cases `< 0.002` (`/11`) | `max |R_rec - R_true|` (`V1–V10`) | Worst Case (`|R_rec - R_true|`) | `d(pls)` Range (`V1–V10`) | `dist_prod` Max (`10^-6` stop) | `dist_diag` Max (`10^-13` stop) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **LEAD (#1): `CR-pwc` + `k₁,∞ = k₂,∞`** | **Unmasked** | **`0.00306`** | `V6_DispPlasma` | **FAIL** | `3 / 11` | `0.05758` | `V5_Elliptical` | `0.2451–0.3541` | `1.06e-07` | `1.99e-13` |
+| **LEAD (#1): `CR-pwc` + `k₁,∞ = k₂,∞`** | **Masked** | **`0.00250`** | `V5_Elliptical` | **FAIL** | `5 / 11` | `0.02574` | `V5_Elliptical` | `0.0517–0.1752` | `1.58e-07` | `2.12e-13` |
+| **NEXT (#2): `CR-pwc` + `G-inf-1`** | **Unmasked** | **`0.00607`** | `V1_Shallow1p5` | **FAIL** | `2 / 11` | `0.05947` | `V5_Elliptical` | `0.2451–0.3541` | `1.11e-07` | `3.88e-14` |
+| **NEXT (#2): `CR-pwc` + `G-inf-1`** | **Masked** | **`0.00494`** | `V1_Shallow1p5` | **FAIL** | `5 / 11` | `0.02746` | `V5_Elliptical` | `0.0517–0.1752` | `1.36e-07` | `3.97e-14` |
+| **CAND (#3): `CR-pwc` + `G-eq`** | **Unmasked** | `0.01234` | `V9_Noise0p03` | **FAIL** | `1 / 11` | `0.05441` | `V5_Elliptical` | `0.2451–0.3541` | `1.25e-07` | `6.11e-15` |
+| **CAND (#3): `CR-pwc` + `G-eq`** | **Masked** | `0.01316` | `V9_Noise0p03` | **FAIL** | `2 / 11` | `0.02147` | `V5_Elliptical` | `0.0517–0.1752` | `1.49e-07` | `1.49e-14` |
+| **CAND (#4): `CR-lin` + `k₁,∞ = k₂,∞`** | **Unmasked** | `0.00306` | `V6_DispPlasma` | **FAIL** | `3 / 11` | `0.05756` | `V5_Elliptical` | `0.2449–0.3535` | `1.05e-07` | `1.93e-13` |
+| **CAND (#4): `CR-lin` + `k₁,∞ = k₂,∞`** | **Masked** | `0.00250` | `V5_Elliptical` | **FAIL** | `5 / 11` | `0.02573` | `V5_Elliptical` | `0.0517–0.1746` | `1.56e-07` | `2.07e-13` |
+| **CAND (#5): `CR-lin` + `G-inf-1`** | **Unmasked** | `0.00607` | `V1_Shallow1p5` | **FAIL** | `2 / 11` | `0.05945` | `V5_Elliptical` | `0.2449–0.3535` | `1.09e-07` | `2.35e-14` |
+| **CAND (#5): `CR-lin` + `G-inf-1`** | **Masked** | `0.00494` | `V1_Shallow1p5` | **FAIL** | `5 / 11` | `0.02745` | `V5_Elliptical` | `0.0517–0.1746` | `1.34e-07` | `3.19e-14` |
+| **CAND (#6): `CR-lin` + `G-eq`** | **Unmasked** | `0.01235` | `V9_Noise0p03` | **FAIL** | `1 / 11` | `0.05441` | `V5_Elliptical` | `0.2449–0.3535` | `1.24e-07` | `1.43e-14` |
+| **CAND (#6): `CR-lin` + `G-eq`** | **Masked** | `0.01316` | `V9_Noise0p03` | **FAIL** | `2 / 11` | `0.02148` | `V5_Elliptical` | `0.0517–0.1746` | `1.48e-07` | `1.49e-14` |
+| **REF: `CR-pwc` + `sheet_sub`** | **Unmasked** | `0.01078` | `V1_Shallow1p5` | *(ref)* | `0 / 11` | `0.06130` | `V5_Elliptical` | `0.2451–0.3541` | `1.06e-07` | `1.99e-13` |
+| **REF: `CR-pwc` + `sheet_sub`** | **Masked** | `0.00890` | `V1_Shallow1p5` | *(ref)* | `0 / 11` | `0.02943` | `V6_DispPlasma` | `0.0517–0.1752` | `1.58e-07` | `2.12e-13` |
+
+---
+
+§2(c) CASE-BY-CASE TABLES ON `V1–V11` (WITH `V7a` AND `V7b`) FOR THE FROZEN LEAD FORM AND REFERENCE FORMS
+      (`out_442_validation_and_checks.txt` lines 36–300):
+
+1. **FROZEN LEAD FORM (`CR-pwc` + `k₁,∞ = k₂,∞`) — UNMASKED (`Omega = {R₁ < 1000, R₂ < 1000}`):**
+   - **Verdict over `V1–V10`:** **FAIL** (`max |dR_bcg| = 0.00306` on `V6_DispPlasma` $\ge 0.00200$; `max |R_rec - R_true| = 0.05758` on `V5_Elliptical`).
+
+| Case | `dR1_bcg` | `dR2_bcg` | `dR_bcg` | `|R_rec - R_true|` | `R1_rec` | `R2_rec` | `pls1%` | `pls2%` | `d(pls)` | `sw(p/d)` | `res_prod` | `res_diag` | `dist_prod` | `dist_diag` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `-0.00109` | `-0.00026` | `0.00109` | `0.04743` | `0.13257` | `0.05767` | `74.10%` | `72.33%` | `0.27673` | `7 / 15` | `1.13e-07` | `5.37e-15` | `1.06e-07` | `2.44e-14` |
+| **`V2_Steep3p0`** | `-0.00047` | `-0.00088` | `0.00088` | `0.04697` | `0.13303` | `0.05721` | `74.10%` | `72.31%` | `0.27693` | `7 / 15` | `8.55e-08` | `4.14e-15` | `7.90e-08` | `8.82e-15` |
+| **`V3_Mix1_2`** | `+0.00090` | `-0.00204` | `0.00204` | `0.04596` | `0.13404` | `0.05640` | `74.10%` | `72.35%` | `0.27655` | `7 / 15` | `9.94e-08` | `4.72e-15` | `9.26e-08` | `2.98e-14` |
+| **`V4_BroadOverlap`** | `+0.00212` | `-0.00280` | `0.00280` | `0.04506` | `0.13494` | `0.05590` | `74.09%` | `72.41%` | `0.27594` | `8 / 15` | `3.28e-08` | `1.22e-14` | `3.20e-08` | `1.99e-13` |
+| **`V5_Elliptical`** | `+0.00062` | `-0.00299` | `0.00299` | `0.05758` | `0.12242` | `0.06059` | `67.78%` | `78.68%` | `0.32222` | `7 / 15` | `9.60e-08` | `4.44e-15` | `8.97e-08` | `3.11e-14` |
+| **`V6_DispPlasma`** | `+0.00214` | `-0.00306` | **`0.00306`** | `0.05406` | `0.12594` | `0.04970` | `69.14%` | `64.59%` | `0.35407` | `7 / 15` | `1.02e-07` | `5.00e-15` | `9.51e-08` | `3.59e-14` |
+| **`V7a_ClumpCCW`** | `+0.00215` | `-0.00094` | `0.00215` | `0.04274` | `0.13715` | `0.06197` | `75.34%` | `78.48%` | `0.24659` | `7 / 15` | `9.43e-08` | `4.47e-15` | `8.74e-08` | `2.77e-14` |
+| **`V7b_ClumpCW`** | `+0.00215` | `-0.00094` | `0.00215` | `0.04246` | `0.13743` | `0.06237` | `75.50%` | `78.99%` | `0.24505` | `7 / 15` | `9.43e-08` | `4.47e-15` | `8.74e-08` | `2.46e-14` |
+| **`V8_Amp4to1`** | `+0.00043` | `-0.00290` | `0.00290` | `0.04629` | `0.13371` | `0.05556` | `74.11%` | `72.06%` | `0.27938` | `7 / 15` | `6.30e-08` | `2.91e-15` | `6.00e-08` | `3.10e-14` |
+| **`V9_Noise0p03`** | `+0.00206` | `-0.00275` | `0.00275` | `0.04480` | `0.13513` | `0.05564` | `74.25%` | `72.06%` | `0.27941` | `8 / 15` | `3.25e-08` | `1.20e-14` | `3.16e-08` | `1.49e-13` |
+| **`V10_Off_p002`** | `+0.00160` | `-0.00136` | `0.00160` | `0.04507` | `0.13350` | `0.05595` | `74.10%` | `72.35%` | `0.27655` | `7 / 15` | `9.91e-08` | `4.71e-15` | `9.24e-08` | `3.61e-14` |
+| **`V11_MST_0p98`** *(rep)* | `+0.00748` | `+0.00339` | `0.00748` | `0.04107` | `0.12875` | `0.05211` | `72.62%` | `70.90%` | `0.29102` | `7 / 15` | `9.69e-08` | `4.56e-15` | `9.03e-08` | `7.55e-14` |
+
+   *(Notes: on `V11_MST_0p98`, against the $\lambda = 0.98$-scaled truth, `dR_bcg_lam = 0.00736` and `|R_rec - R_true|_lam =
+   0.03765`; against the base clumpless/noiseless denominators, `V7a/V7b` have `dR_bcg_base = 0.00204` and `V9` has
+   `dR_bcg_base = 0.00279`.)*
+
+2. **FROZEN LEAD FORM (`CR-pwc` + `k₁,∞ = k₂,∞`) — PLASMA-MASKED (`Omega \ (Ap_plas1 U Ap_plas2)`):**
+   - **Verdict over `V1–V10`:** **FAIL** (`max |dR_bcg| = 0.00250` on `V5_Elliptical` $\ge 0.00200$; `max |R_rec - R_true| = 0.02574` on `V5_Elliptical`, and `0.00696–0.01319` across all circular undisplaced cases `V1–V4, V7a, V7b, V8–V10`).
+
+| Case | `dR1_bcg` | `dR2_bcg` | `dR_bcg` | `|R_rec - R_true|` | `R1_rec` | `R2_rec` | `pls1%` | `pls2%` | `d(pls)` | `sw(p/d)` | `res_prod` | `res_diag` | `dist_prod` | `dist_diag` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `-0.00080` | `+0.00038` | `0.00080` | `0.01319` | `0.16681` | `0.07427` | `93.08%` | `92.39%` | `0.07611` | `8 / 16` | `2.34e-08` | `2.07e-15` | `2.42e-08` | `2.85e-14` |
+| **`V2_Steep3p0`** | `-0.00018` | `-0.00022` | `0.00022` | `0.01262` | `0.16738` | `0.07369` | `93.08%` | `92.37%` | `0.07626` | `7 / 15` | `1.34e-07` | `1.15e-14` | `1.35e-07` | `1.27e-14` |
+| **`V3_Mix1_2`** | `+0.00120` | `-0.00145` | `0.00145` | `0.01133` | `0.16867` | `0.07258` | `93.08%` | `92.40%` | `0.07601` | `7 / 15` | `1.55e-07` | `1.33e-14` | `1.58e-07` | `2.37e-14` |
+| **`V4_BroadOverlap`** | `+0.00245` | `-0.00227` | `0.00245` | `0.01018` | `0.16982` | `0.07186` | `93.08%` | `92.45%` | `0.07550` | `8 / 16` | `5.57e-08` | `4.62e-15` | `5.83e-08` | `2.12e-13` |
+| **`V5_Elliptical`** | `+0.00098` | `-0.00250` | **`0.00250`** | `0.02574` | `0.15426` | `0.07794` | `85.24%` | `100.57%` | `0.14762` | `7 / 15` | `1.51e-07` | `1.29e-14` | `1.54e-07` | `3.59e-14` |
+| **`V6_DispPlasma`** | `+0.00232` | `-0.00247` | `0.00247` | `0.02250` | `0.15750` | `0.06395` | `86.38%` | `82.48%` | `0.17524` | `8 / 15` | `2.14e-08` | `1.38e-14` | `2.21e-08` | `3.35e-14` |
+| **`V7a_ClumpCCW`** | `+0.00247` | `-0.00033` | `0.00247` | `0.00731` | `0.17258` | `0.07971` | `94.64%` | `100.17%` | `0.05365` | `7 / 15` | `1.47e-07` | `1.27e-14` | `1.49e-07` | `2.20e-14` |
+| **`V7b_ClumpCW`** | `+0.00247` | `-0.00033` | `0.00247` | `0.00696` | `0.17293` | `0.08022` | `94.83%` | `100.81%` | `0.05174` | `7 / 15` | `1.47e-07` | `1.27e-14` | `1.49e-07` | `3.07e-14` |
+| **`V8_Amp4to1`** | `+0.00067` | `-0.00181` | `0.00181` | `0.01182` | `0.16818` | `0.07214` | `93.09%` | `92.27%` | `0.07730` | `7 / 15` | `9.69e-08` | `8.32e-15` | `9.99e-08` | `3.22e-14` |
+| **`V9_Noise0p03`** | `+0.00239` | `-0.00222` | `0.00239` | `0.00991` | `0.17002` | `0.07155` | `93.25%` | `92.04%` | `0.07963` | `8 / 16` | `5.50e-08` | `4.57e-15` | `5.76e-08` | `1.53e-13` |
+| **`V10_Off_p002`** | `+0.00191` | `-0.00078` | `0.00191` | `0.01058` | `0.16799` | `0.07199` | `93.08%` | `92.40%` | `0.07601` | `7 / 15` | `1.55e-07` | `1.33e-14` | `1.58e-07` | `3.63e-14` |
+| **`V11_MST_0p98`** *(rep)* | `+0.00777` | `+0.00390` | `0.00777` | `0.00782` | `0.16200` | `0.06702` | `91.22%` | `90.55%` | `0.09449` | `7 / 15` | `1.52e-07` | `1.33e-14` | `1.54e-07` | `5.90e-14` |
+
+   *(Notes: on `V11_MST_0p98`, against the $\lambda = 0.98$-scaled truth, `dR_bcg_lam = 0.00764` and `|R_rec - R_true|_lam =
+   0.00440`; against the base clumpless/noiseless denominators, `V7a/V7b` have `dR_bcg_base = 0.00237` and `V9` has
+   `dR_bcg_base = 0.00232`.)*
+
+3. **NEXT ELIGIBLE CANDIDATE IN `433_PLANNER` §2(c)'S ORDER (`CR-pwc` + `G-inf-1`, `k₁,∞ = 0`) — UNMASKED AND MASKED:**
+   - Because the frozen Lead Form failed the `< 0.00200` gate in both variants (`0.00306` unmasked, `0.00250` masked),
+     Candidate #2 (`CR-pwc` with `G-inf-1`) counts as the next candidate in `433_PLANNER` §2(c)'s order (`440_PLANNER`
+     §4 lines 101–102). Its verdict over `V1–V10` is also **FAIL** in both variants (`max |dR_bcg| = 0.00607` unmasked,
+     `0.00494` masked, both on `V1_Shallow1p5`):
+
+| Case | Unm `dR1` | Unm `dR2` | Unm `dR_bcg` | Unm `|R_rec-R_tr|` | Unm `R1_rec` | Unm `R2_rec` | Msk `dR1` | Msk `dR2` | Msk `dR_bcg` | Msk `|R_rec-R_tr|` | Msk `R1_rec` | Msk `R2_rec` | `sw(u/m)` | `dist_prod(u/m)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `-0.00607` | `+0.00506` | **`0.00607`** | `0.05112` | `0.12888` | `0.06153` | `-0.00494` | `+0.00480` | **`0.00494`** | `0.01705` | `0.16295` | `0.07835` | `7/15, 8/15` | `1.11e-07 / 1.86e-08` |
+| **`V2_Steep3p0`** | `-0.00388` | `+0.00272` | `0.00388` | `0.04950` | `0.13050` | `0.05981` | `-0.00273` | `+0.00247` | `0.00273` | `0.01499` | `0.16501` | `0.07618` | `7/15, 7/15` | `8.82e-08 / 1.16e-07` |
+| **`V3_Mix1_2`** | `-0.00204` | `+0.00063` | `0.00204` | `0.04813` | `0.13187` | `0.05833` | `-0.00084` | `+0.00040` | `0.00084` | `0.01323` | `0.16677` | `0.07429` | `7/15, 7/15` | `1.00e-07 / 1.32e-07` |
+| **`V4_BroadOverlap`** | `+0.00331` | `-0.00367` | `0.00367` | `0.04418` | `0.13582` | `0.05527` | `+0.00461` | `-0.00387` | `0.00461` | `0.00962` | `0.17183` | `0.07038` | `8/15, 8/16` | `2.98e-08 / 4.69e-08` |
+| **`V5_Elliptical`** | `-0.00217` | `-0.00053` | `0.00217` | `0.05947` | `0.12053` | `0.06253` | `-0.00104` | `-0.00073` | `0.00104` | `0.02746` | `0.15254` | `0.07972` | `7/15, 7/15` | `9.66e-08 / 1.28e-07` |
+| **`V6_DispPlasma`** | `-0.00292` | `+0.00144` | `0.00292` | `0.05756` | `0.12244` | `0.05261` | `-0.00178` | `+0.00118` | `0.00178` | `0.02604` | `0.15396` | `0.06695` | `7/15, 7/15` | `1.02e-07 / 1.36e-07` |
+| **`V7a_ClumpCCW`** | `-0.00188` | `+0.00284` | `0.00284` | `0.04578` | `0.13412` | `0.06493` | `-0.00064` | `+0.00258` | `0.00258` | `0.01025` | `0.16964` | `0.08262` | `7/15, 7/15` | `9.61e-08 / 1.26e-07` |
+| **`V7b_ClumpCW`** | `-0.00188` | `+0.00284` | `0.00284` | `0.04550` | `0.13439` | `0.06535` | `-0.00063` | `+0.00257` | `0.00257` | `0.00991` | `0.16999` | `0.08315` | `7/15, 7/15` | `9.61e-08 / 1.26e-07` |
+| **`V8_Amp4to1`** | `-0.00166` | `+0.00074` | `0.00166` | `0.04784` | `0.13216` | `0.05819` | `-0.00060` | `+0.00040` | `0.00060` | `0.01300` | `0.16700` | `0.07419` | `7/15, 7/15` | `6.02e-08 / 7.91e-08` |
+| **`V9_Noise0p03`** | `+0.00329` | `-0.00365` | `0.00365` | `0.04389` | `0.13604` | `0.05499` | `+0.00460` | `-0.00385` | `0.00460` | `0.00991` | `0.17208` | `0.07005` | `8/15, 8/16` | `2.94e-08 / 4.63e-08` |
+| **`V10_Off_p002`** | `-0.00061` | `+0.00061` | `0.00061` | `0.04670` | `0.13187` | `0.05737` | `+0.00059` | `+0.00039` | `0.00059` | `0.01180` | `0.16677` | `0.07307` | `7/15, 7/15` | `1.00e-07 / 1.32e-07` |
+| **`V11_MST_0p98`** *(rep)* | `+0.01177` | `+0.00019` | `0.01177` | `0.03795` | `0.13187` | `0.04984` | `+0.01300` | `+0.00002` | `0.01300` | `0.00661` | `0.16677` | `0.06350` | `7/15, 7/15` | `1.00e-07 / 1.32e-07` |
+
+   *(Note: Plasma recovery `pls1%, pls2%, d(pls)` is gauge-invariant across all two-peak gauges on a fixed form `CR-pwc`
+   and is therefore identical to Tables 1 and 2 above; `res_prod <= 1.59e-07`, `res_diag <= 1.49e-14`, `dist_diag <=
+   3.97e-14` across all 12 cases.)*
+
+4. **CANDIDATE #3 (`CR-pwc` + `G-eq`, `f₁(999) = f₂(999)`) — UNMASKED AND MASKED:**
+   - Verdict over `V1–V10`: **FAIL** in both variants (`max |dR_bcg| = 0.01234` unmasked, `0.01316` masked, both on
+     `V9_Noise0p03` and `V4_BroadOverlap`):
+
+| Case | Unm `dR1` | Unm `dR2` | Unm `dR_bcg` | Unm `|R_rec-R_tr|` | Unm `R1_rec` | Unm `R2_rec` | Msk `dR1` | Msk `dR2` | Msk `dR_bcg` | Msk `|R_rec-R_tr|` | Msk `R1_rec` | Msk `R2_rec` | `sw(u/m)` | `dist_prod(u/m)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `+0.00099` | `-0.00222` | `0.00222` | `0.04589` | `0.13411` | `0.05626` | `+0.00171` | `-0.00199` | `0.00199` | `0.01086` | `0.16914` | `0.07208` | `7/15, 8/16` | `1.25e-07 / 2.64e-08` |
+| **`V2_Steep3p0`** | `-0.00074` | `-0.00062` | `0.00074` | `0.04717` | `0.13283` | `0.05740` | `-0.00003` | `-0.00037` | `0.00037` | `0.01248` | `0.16752` | `0.07355` | `7/15, 7/15` | `9.37e-08 / 1.49e-07` |
+| **`V3_Mix1_2`** | `+0.00610` | `-0.00617` | `0.00617` | `0.04210` | `0.13790` | `0.05341` | `+0.00686` | `-0.00597` | `0.00686` | `0.01160` | `0.17393` | `0.06840` | `7/15, 8/16` | `1.11e-07 / 2.35e-08` |
+| **`V4_BroadOverlap`** | `+0.01234` | `-0.00944` | `0.01234` | `0.03749` | `0.14251` | `0.05109` | `+0.01315` | `-0.00926` | `0.01315` | `0.01460` | `0.17978` | `0.06540` | `8/16, 8/16` | `3.84e-08 / 6.62e-08` |
+| **`V5_Elliptical`** | `+0.00529` | `-0.00664` | `0.00664` | `0.05441` | `0.12559` | `0.05772` | `+0.00598` | `-0.00643` | `0.00643` | `0.02147` | `0.15853` | `0.07399` | `7/15, 8/15` | `1.07e-07 / 2.28e-08` |
+| **`V6_DispPlasma`** | `+0.00635` | `-0.00629` | `0.00635` | `0.05115` | `0.12885` | `0.04761` | `+0.00701` | `-0.00607` | `0.00701` | `0.01903` | `0.16154` | `0.06097` | `7/15, 8/16` | `1.14e-07 / 2.44e-08` |
+| **`V7a_ClumpCCW`** | `+0.00742` | `-0.00519` | `0.00742` | `0.03877` | `0.14112` | `0.05864` | `+0.00821` | `-0.00497` | `0.00821` | `0.00484` | `0.17801` | `0.07507` | `7/15, 8/15` | `1.05e-07 / 2.22e-08` |
+| **`V7b_ClumpCW`** | `+0.00741` | `-0.00518` | `0.00741` | `0.03849` | `0.14141` | `0.05902` | `+0.00820` | `-0.00496` | `0.00820` | `0.00435` | `0.17836` | `0.07555` | `7/15, 8/15` | `1.05e-07 / 2.22e-08` |
+| **`V8_Amp4to1`** | `+0.00462` | `-0.00911` | `0.00911` | `0.04319` | `0.13681` | `0.05109` | `+0.00537` | `-0.00886` | `0.00886` | `0.01436` | `0.17255` | `0.06564` | `7/15, 7/15` | `7.05e-08 / 1.10e-07` |
+| **`V9_Noise0p03`** | `+0.01234` | `-0.00944` | **`0.01234`** | `0.03717` | `0.14276` | `0.05082` | `+0.01316` | `-0.00926` | **`0.01316`** | `0.01489` | `0.18006` | `0.06507` | `8/16, 8/16` | `3.79e-08 / 6.54e-08` |
+| **`V10_Off_p002`** | `+0.00676` | `-0.00543` | `0.00676` | `0.04124` | `0.13733` | `0.05300` | `+0.00752` | `-0.00523` | `0.00752` | `0.01081` | `0.17321` | `0.06788` | `7/15, 8/16` | `1.11e-07 / 2.35e-08` |
+| **`V11_MST_0p98`** *(rep)* | `+0.01237` | `-0.00023` | `0.01237` | `0.03752` | `0.13231` | `0.04954` | `+0.01309` | `-0.00005` | `0.01309` | `0.00667` | `0.16686` | `0.06344` | `7/15, 8/16` | `1.08e-07 / 2.29e-08` |
+
+5. **REFERENCE OPTION: `CR-pwc` + `sheet_sub` (`k₁,∞ = k₂,∞ = 0`, 3-Component Background Sheet Subtraction) — UNMASKED
+   AND MASKED (`440_PLANNER` §4 line 100):**
+   - For information only (`max |dR_bcg| = 0.01078` unmasked, `0.00890` masked, both on `V1_Shallow1p5`):
+
+| Case | Unm `dR1` | Unm `dR2` | Unm `dR_bcg` | Unm `|R_rec-R_tr|` | Unm `R1_rec` | Unm `R2_rec` | Msk `dR1` | Msk `dR2` | Msk `dR_bcg` | Msk `|R_rec-R_tr|` | Msk `R1_rec` | Msk `R2_rec` | `sw(u/m)` | `dist_prod(u/m)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `-0.01078` | `-0.00914` | **`0.01078`** | `0.05461` | `0.12539` | `0.05125` | `-0.00889` | `-0.00720` | **`0.00889`** | `0.02073` | `0.15927` | `0.06726` | `7/15, 8/16` | `1.06e-07 / 2.42e-08` |
+| **`V2_Steep3p0`** | `-0.00716` | `-0.00723` | `0.00723` | `0.05193` | `0.12807` | `0.05262` | `-0.00521` | `-0.00511` | `0.00521` | `0.01730` | `0.16270` | `0.06918` | `7/15, 7/15` | `7.90e-08 / 1.35e-07` |
+| **`V3_Mix1_2`** | `-0.00487` | `-0.00687` | `0.00687` | `0.05023` | `0.12977` | `0.05291` | `-0.00283` | `-0.00490` | `0.00490` | `0.01509` | `0.16491` | `0.06939` | `7/15, 7/15` | `9.26e-08 / 1.58e-07` |
+| **`V4_BroadOverlap`** | `+0.00451` | `-0.00098` | `0.00451` | `0.04329` | `0.13671` | `0.05721` | `+0.00683` | `+0.00112` | `0.00683` | `0.00610` | `0.17390` | `0.07499` | `8/15, 8/16` | `3.20e-08 / 5.83e-08` |
+| **`V5_Elliptical`** | `-0.00487` | `-0.00748` | `0.00748` | `0.06130` | `0.11870` | `0.05706` | `-0.00301` | `-0.00581` | `0.00581` | `0.02914` | `0.15086` | `0.07461` | `7/15, 7/15` | `8.97e-08 / 1.54e-07` |
+| **`V6_DispPlasma`** | `-0.00770` | `-0.01072` | `0.01072` | `0.06086` | `0.11914` | `0.04475` | `-0.00570` | `-0.00885` | `0.00885` | `0.02943` | `0.15057` | `0.05868` | `7/15, 8/15` | `9.51e-08 / 2.21e-08` |
+| **`V7a_ClumpCCW`** | `-0.00574` | `-0.00755` | `0.00755` | `0.04868` | `0.13121` | `0.05678` | `-0.00364` | `-0.00557` | `0.00557` | `0.01310` | `0.16680` | `0.07446` | `7/15, 7/15` | `8.74e-08 / 1.49e-07` |
+| **`V7b_ClumpCW`** | `-0.00574` | `-0.00755` | `0.00755` | `0.04841` | `0.13148` | `0.05715` | `-0.00363` | `-0.00556` | `0.00556` | `0.01275` | `0.16714` | `0.07495` | `7/15, 7/15` | `8.74e-08 / 1.49e-07` |
+| **`V8_Amp4to1`** | `-0.00370` | `-0.00928` | `0.00928` | `0.04935` | `0.13065` | `0.05096` | `-0.00185` | `-0.00590` | `0.00590` | `0.01416` | `0.16584` | `0.06837` | `7/15, 7/15` | `6.00e-08 / 9.99e-08` |
+| **`V9_Noise0p03`** | `+0.00453` | `-0.00087` | `0.00453` | `0.04297` | `0.13696` | `0.05699` | `+0.00687` | `+0.00125` | `0.00687` | `0.00574` | `0.17420` | `0.07475` | `8/15, 8/16` | `3.16e-08 / 5.76e-08` |
+| **`V10_Off_p002`** | `-0.00276` | `-0.00501` | `0.00501` | `0.04830` | `0.13027` | `0.05331` | `-0.00070` | `-0.00301` | `0.00301` | `0.01300` | `0.16557` | `0.06994` | `7/15, 7/15` | `9.24e-08 / 1.58e-07` |
+| **`V11_MST_0p98`** *(rep)* | `+0.01628` | `+0.01076` | `0.01628` | `0.03468` | `0.13514` | `0.05734` | `+0.01854` | `+0.01313` | `0.01854` | `0.00526` | `0.17182` | `0.07537` | `7/15, 7/15` | `9.03e-08 / 1.54e-07` |
+
+6. **CANDIDATE #4 (`CR-lin` + `k₁,∞ = k₂,∞`, Linearly Interpolated Profiles on `Omega`) — UNMASKED AND MASKED
+   (`440_PLANNER` §4 line 100):**
+   - Verdict over `V1–V10`: **FAIL** in both variants (`max |dR_bcg| = 0.00306` unmasked on `V6_DispPlasma`, `0.00250`
+     masked on `V5_Elliptical`; agrees with `CR-pwc` + `k₁,∞ = k₂,∞` to $\le 10^{-5}$ in every row):
+
+| Case | Unm `dR1` | Unm `dR2` | Unm `dR_bcg` | Unm `|R_rec-R_tr|` | Unm `R1_rec` | Unm `R2_rec` | Msk `dR1` | Msk `dR2` | Msk `dR_bcg` | Msk `|R_rec-R_tr|` | Msk `R1_rec` | Msk `R2_rec` | `d(pls) (u/m)` | `dist_prod(u/m)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`V1_Shallow1p5`** | `-0.00109` | `-0.00027` | `0.00109` | `0.04741` | `0.13259` | `0.05771` | `-0.00080` | `+0.00038` | `0.00080` | `0.01318` | `0.16682` | `0.07431` | `0.2762 / 0.0755` | `1.05e-07 / 2.39e-08` |
+| **`V2_Steep3p0`** | `-0.00047` | `-0.00089` | `0.00089` | `0.04695` | `0.13305` | `0.05725` | `-0.00018` | `-0.00022` | `0.00022` | `0.01261` | `0.16739` | `0.07375` | `0.2763 / 0.0756` | `7.79e-08 / 1.34e-07` |
+| **`V3_Mix1_2`** | `+0.00090` | `-0.00204` | `0.00204` | `0.04594` | `0.13406` | `0.05644` | `+0.00120` | `-0.00145` | `0.00145` | `0.01132` | `0.16868` | `0.07263` | `0.2760 / 0.0754` | `9.14e-08 / 1.56e-07` |
+| **`V4_BroadOverlap`** | `+0.00212` | `-0.00280` | `0.00280` | `0.04503` | `0.13497` | `0.05592` | `+0.00245` | `-0.00228` | `0.00245` | `0.01016` | `0.16984` | `0.07188` | `0.2757 / 0.0752` | `3.16e-08 / 5.76e-08` |
+| **`V5_Elliptical`** | `+0.00062` | `-0.00299` | `0.00299` | `0.05756` | `0.12244` | `0.06063` | `+0.00098` | `-0.00250` | **`0.00250`** | `0.02573` | `0.15427` | `0.07799` | `0.3221 / 0.1476` | `8.85e-08 / 1.52e-07` |
+| **`V6_DispPlasma`** | `+0.00214` | `-0.00306` | **`0.00306`** | `0.05404` | `0.12596` | `0.04974` | `+0.00232` | `-0.00247` | `0.00247` | `0.02249` | `0.15751` | `0.06400` | `0.3535 / 0.1746` | `9.39e-08 / 2.18e-08` |
+| **`V7a_ClumpCCW`** | `+0.00215` | `-0.00095` | `0.00215` | `0.04272` | `0.13717` | `0.06201` | `+0.00247` | `-0.00033` | `0.00247` | `0.00730` | `0.17260` | `0.07976` | `0.2465 / 0.0536` | `8.63e-08 / 1.47e-07` |
+| **`V7b_ClumpCW`** | `+0.00215` | `-0.00095` | `0.00215` | `0.04244` | `0.13745` | `0.06241` | `+0.00248` | `-0.00033` | `0.00248` | `0.00695` | `0.17295` | `0.08027` | `0.2449 / 0.0517` | `8.63e-08 / 1.47e-07` |
+| **`V8_Amp4to1`** | `+0.00043` | `-0.00290` | `0.00290` | `0.04627` | `0.13373` | `0.05559` | `+0.00067` | `-0.00181` | `0.00181` | `0.01181` | `0.16819` | `0.07218` | `0.2790 / 0.0769` | `5.92e-08 / 9.87e-08` |
+| **`V9_Noise0p03`** | `+0.00206` | `-0.00275` | `0.00275` | `0.04478` | `0.13516` | `0.05565` | `+0.00239` | `-0.00222` | `0.00239` | `0.00990` | `0.17004` | `0.07156` | `0.2792 / 0.0795` | `3.06e-08 / 5.58e-08` |
+| **`V10_Off_p002`** | `+0.00160` | `-0.00136` | `0.00160` | `0.04504` | `0.13353` | `0.05599` | `+0.00191` | `-0.00078` | `0.00191` | `0.01057` | `0.16800` | `0.07204` | `0.2760 / 0.0754` | `9.12e-08 / 1.56e-07` |
+| **`V11_MST_0p98`** *(rep)* | `+0.00749` | `+0.00339` | `0.00749` | `0.04105` | `0.12877` | `0.05215` | `+0.00777` | `+0.00390` | `0.00777` | `0.00781` | `0.16202` | `0.06706` | `0.2905 / 0.0939` | `8.92e-08 / 1.53e-07` |
+
+   *(Note: Full case-by-case tables for Candidates #5 (`CR-lin` + `G-inf-1`) and #6 (`CR-lin` + `G-eq`) are in
+   `out_442_validation_and_checks.txt` lines 226–300 and match Candidates #2 and #3 to $\le 2 \times 10^{-5}$.)*
+
+---
+
+§2(d) DIAGNOSTIC SUMMARY OF WHY EVERY CANDIDATE CROSSED `0.00200` ON `V1–V10` (AND WHY `k₁,∞ = k₂,∞` HAD THE SMALLEST
+      ERROR OF ALL CANDIDATES):
+  1. Across all six eligible candidates in `433_PLANNER` §2(c)'s order (plus `sheet_sub`), the frozen Lead Form (`CR-pwc`
+     with `k₁,∞ = k₂,∞`) achieved the **smallest `max |dR_bcg|` over `V1–V10`** in both variants (`0.00250` masked,
+     `0.00306` unmasked), less than half the worst-case error of `G-inf-1` (`0.00494` masked, `0.00607` unmasked) and
+     less than a quarter of `G-eq`'s (`0.01316` masked, `0.01234` unmasked).
+  2. The mechanisms that push `|dR_bcg|` slightly above `0.00200` on `V4–V9` (`0.00239–0.00250` masked, `0.00215–0.00306`
+     unmasked) are physical/structural features of those stress cases rather than solver error:
+     - **Broad cores (`V4_BroadOverlap` and `V9_Noise0p03`, $r_1 = 250\text{ kpc}, r_2 = 200\text{ kpc}$):** Over
+       `600–999 kpc`, $g(R; A, r, 1) = A r / R - \frac{1}{2} A r^3 / R^3 + O(R^{-5})$ still carries a $-A r^3/(2 R^3)$
+       curvature term, so an unweighted $k_\infty + a/R$ fit over `600–999 kpc` has a non-zero OLS intercept
+       $k_{i,\infty}^{\text{OLS}} > 0$ proportional to $A_i r_i^3$. Setting $k_{1,\infty} = k_{2,\infty}$ cancels the
+       common part of that intercept (`dR_bcg = 0.00245` masked vs `0.00461` for `G-inf-1` and `0.00683` for
+       `sheet_sub`), leaving only the half-difference $\frac{1}{2}(k_{1,\infty}^{\text{OLS}} - k_{2,\infty}^{\text{OLS}})
+       \approx -0.0017$.
+     - **Non-circular elliptical peaks (`V5_Elliptical`, $q_1 = 0.85$ at $+30^\circ$, $q_2 = 0.90$ at $-20^\circ$):**
+       Any circularly symmetric profile $f_i(R_i)$ averages over azimuth, whereas the true elliptical halo evaluated at
+       the other BCG's aperture differs from its azimuthally averaged value by its $m = 2$ quadrupole (`dR_bcg = 0.00250`
+       masked, `0.00299` unmasked).
+     - **Displaced $\sigma = 90\text{ kpc}$ plasma blobs (`V6_DispPlasma`):** Shifting the $\sigma = 90\text{ kpc}$
+       Gaussian blobs by $40\text{ kpc}$ away from the $100\text{ kpc}$ plasma apertures spills a broad Gaussian wing
+       outside the $100\text{ kpc}$ mask and into the BCG and tail annuli (`dR_bcg = 0.00247` masked, `0.00306`
+       unmasked).
+     - **Third clump at $650\text{ kpc}$ from the midpoint (`V7a_ClumpCCW`, `V7b_ClumpCW`):** The third clump sits at
+       $R_1 = R_2 = 743.55\text{ kpc}$, directly inside the `600–999 kpc` OLS fit band for both peaks, shifting the
+       fitted `1/R` slope and intercept slightly (`dR_bcg = 0.00247` masked, `0.00215` unmasked).
+  3. Per `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` line 37 (*"If none passes, all figures go to Gregory with the spec
+     §5.3 proposal"*), all figures above are recorded unchanged with no retuning.
+
+==========================================================================================
+§3. GPT-6 RANK & CONDITIONING DIAGNOSTICS AND NARROWER ACCURACY WORDING (`441_PLANNER` PART 3 §1)
+==========================================================================================
+
+§3(a) RANK, NULL-SPACE EIGENVECTOR, AND 2-NORM CONDITIONING OF THE $2000 \times 2000$ NORMAL MATRIX (`441_PLANNER` §1(a)):
+  1. Verbatim instruction from `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\441_PLANNER_2026-11-09_0055.txt`,
+     lines 59–63:
+     ```
+        (a) RANK AND CONDITIONING (GPT §2). No empty bins does not by itself show that the null space is only (1, −1). For
+            the frozen form, unmasked and masked, on A2, V3 and V5: report the smallest five eigenvalues of the symmetric
+            2000 × 2000 normal matrix [[D₁, C₁₂], [C₁₂ᵀ, D₂]] scaled by its largest, confirm that exactly one is zero to
+            rounding with eigenvector proportional to (1, −1), and report the 2-norm condition number of the bordered
+            system with the gauge row (or of the normal matrix restricted to the gauge subspace).
+     ```
+  2. Structural note:
+     - Because the $2000 \times 2000$ symmetric normal matrix
+       $$N = \begin{pmatrix} D_1 & C_{12} \\ C_{12}^T & D_2 \end{pmatrix}$$
+       of the unweighted quadratic objective $S(f_1, f_2) = \sum_{p \in \Omega} [\kappa_p - f_1(b_1(p)) - f_2(b_2(p))]^2$
+       depends **only** on the pixel domain $\Omega$ (`unmasked` vs `masked`) and the radial bin mapping $b_i(p) =
+       \lfloor R_i(p) \rfloor$, $N$ is **identical verbatim across `A2`, `V3`, `V5`, and every other map on the `R7.5(b)`
+       grid**.
+     - Moreover, under the sign flip $f_2 \mapsto -f_2$, $N$ is the unnormalized Laplacian of the bipartite bin-overlap
+       graph $G_{\text{bip}} = (V_1 \cup V_2, E)$ with edge weights $C_{12}(b, b') = N_{12}(b, b') \ge 0$:
+       $$f^T N f = \sum_{b=0}^{999} \sum_{b'=0}^{999} N_{12}(b, b') \left(f_1(b) + f_2(b')\right)^2.$$
+       Because $G_{\text{bip}}$ is connected on $\Omega$ (both unmasked and masked), $\ker(N)$ is 1-dimensional and is
+       spanned algebraically by $\mathbf{e}_{\text{null}} = \frac{1}{\sqrt{2000}}(\mathbf{1}_{1000}, -\mathbf{1}_{1000})^T$.
+  3. Exact eigenspectrum and 2-norm condition numbers (`out_442_validation_and_checks.txt` lines 306–352, valid verbatim
+     on `A2`, `V3`, and `V5`, for `CR-pwc` and `CR-lin`, unmasked and masked):
+
+| Quantity | `CR-pwc` (Unmasked) | `CR-pwc` (Masked) | `CR-lin` (Unmasked) | `CR-lin` (Masked) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Largest eigenvalue $\lambda_{2000}(N)$** | `4026.04703874` | `3955.38315583` | `4025.89504493` | `3955.22300744` |
+| **Smallest 5 unscaled eigenvalues $\lambda_1(N)$** | `-1.4489e-14` | `+6.7492e-13` | `+1.1694e-13` | `-3.0647e-14` |
+| **$\lambda_2(N)$** | `2.99774005` | `2.99773978` | `2.06547864` | `2.06547857` |
+| **$\lambda_3(N)$** | `3.00074856` | `3.00074855` | `2.06661840` | `2.06661840` |
+| **$\lambda_4(N)$** | `9.98810022` | `9.98809707` | `5.44508371` | `5.44508317` |
+| **$\lambda_5(N)$** | `9.99820084` | `9.99820081` | `5.44837499` | `5.44837498` |
+| **Scaled $\lambda_1(N) / \lambda_{2000}(N)$** | **`-3.5987e-18`** | **`+1.7063e-16`** | **`+2.9047e-17`** | **`-7.7485e-18`** |
+| **Scaled $\lambda_2(N) / \lambda_{2000}(N)$** | **`7.445864e-04`** | **`7.578886e-04`** | `5.130483e-04` | `5.222155e-04` |
+| **Scaled $\lambda_3(N) / \lambda_{2000}(N)$** | **`7.453337e-04`** | **`7.586493e-04`** | `5.133314e-04` | `5.225036e-04` |
+| **Scaled $\lambda_4(N) / \lambda_{2000}(N)$** | **`2.480870e-03`** | **`2.525191e-03`** | `1.352515e-03` | `1.376682e-03` |
+| **Scaled $\lambda_5(N) / \lambda_{2000}(N)$** | **`2.483379e-03`** | **`2.527745e-03`** | `1.353333e-03` | `1.377514e-03` |
+| **$\|N \mathbf{e}_{\text{null}}\|_2 / \lambda_{2000}(N)$** | `1.627e-15` | `1.605e-15` | `3.483e-16` | `3.403e-16` |
+| **Alignment $|\mathbf{v}_1 \cdot \mathbf{e}_{\text{null}}|$** | **`1.00000000000000`** | **`1.00000000000000`** | **`1.00000000000000`** | **`1.00000000000000`** |
+| **Orthogonal residual $\|\mathbf{v}_1 - (\mathbf{v}_1 \cdot \mathbf{e}_{\text{null}})\mathbf{e}_{\text{null}}\|_2$** | `3.735e-14` | `4.265e-14` | `1.214e-14` | `7.539e-15` |
+| **$\kappa_2(N|_{(\mathbf{1},-\mathbf{1})^\perp}) = \lambda_{2000} / \lambda_2$** | **`1343.0274`** | **`1319.4551`** | `1949.1342` | `1914.9184` |
+| **$\kappa_2(N|_{\{g^T f = 0\}})$ (restricted to gauge subspace)** | **`1343.3196`** | **`1319.7434`** | `1949.2851` | `1915.0659` |
+| **$\kappa_2\left(\begin{pmatrix} N & \tilde{g} \\ \tilde{g}^T & 0 \end{pmatrix}_{2001\times 2001}\right)$ (scaled border $\tilde{g}$)** | **`1774.1101`** | **`1746.6005`** | `2573.6811` | `2533.8383` |
+| **$\kappa_2\left(\begin{pmatrix} N & g \\ g^T & 0 \end{pmatrix}_{2001\times 2001}\right)$ (unscaled border $g$)** | `1.8016e+05` | `1.7700e+05` | `1.8015e+05` | `1.7699e+05` |
+| **$\kappa_2(A_{\text{sys}})$ (bin-mean preconditioned $2000\times 2000$ system)** | **`121.6946`** | **`120.6648`** | `121.6927` | `120.6613` |
+
+  4. Confirmation:
+     - For both unmasked and masked variants on `A2`, `V3`, and `V5`, **exactly one eigenvalue of $N$ is zero to
+       floating-point rounding** ($\lambda_1 / \lambda_{2000} = -3.60 \times 10^{-18}$ unmasked, $+1.71 \times 10^{-16}$
+       masked), its eigenvector $\mathbf{v}_1$ is proportional to $(\mathbf{1}, -\mathbf{1})$ to within $4.3 \times 10^{-14}$
+       in Euclidean norm, and the next eigenvalue jumps by $12$ orders of magnitude to $\lambda_2 / \lambda_{2000} =
+       7.45 \times 10^{-4}$ (unmasked) and $7.58 \times 10^{-4}$ (masked), where $\lambda_2 \approx 2.99774$ reflects the
+       $3$ pixels in the innermost central bin $b = 0$.
+     - Restricted to the gauge subspace $\{f : g^T f = 0\}$, $N$ is strictly positive definite with a modest 2-norm
+       condition number of **`1,343.32` (unmasked)** and **`1,319.74` (masked)** (and **`121.69` / `120.66`** after row
+       scaling by $D_i^{-1}$ in $A_{\text{sys}}$).
+
+---
+
+§3(b) NARROWER ACCURACY WORDING (`441_PLANNER` Part 3 §1(b)):
+  - Per `441_PLANNER` Part 3 §1(b) (lines 64–66), because the full $2000 \times 2000$ gauged sweep operator $T = P_G M_{\text{GS}}$
+    has $\|P_G M_{\text{GS}}\|_\infty = 2.1782 > 1$ (unmasked) and $2.1869 > 1$ (masked) for the frozen gauge $k_{1,\infty} =
+    k_{2,\infty}$, **no global max-norm contraction claim is made for the full $(f_1, f_2)$ iteration**.
+  - The bound $\|T_{22}\|_\infty = 0.6285 < 1$ (unmasked) and $0.6377 < 1$ (masked) for the frozen gauge $k_{1,\infty} =
+    k_{2,\infty}$ bounds the reduced $f_2$ recursion $f_2^{(s)} = T_{22} f_2^{(s-1)} + b_{2,g}$ only.
+  - The primary evidence of numerical accuracy of the stopped Gauss–Seidel iterate is the **measured max-norm distance to
+    the direct linear solve (`dist_prod = max_{i,b} |f_{i,GS}(b) - f_{i,dir}(b)| / |f_1(0)|`)** across all tested cases:
+    * Over `A1–F3` (`14` development maps): `dist_prod` is `3.99e-08` to `1.38e-07` (unmasked) and `3.31e-08` to `1.57e-07`
+      (masked) at the $10^{-6}$ production stop (`436_ARGON` Part 2 §5(c)).
+    * Over `V1–V11` (`12` validation maps including `V7a` and `V7b`): `dist_prod` is **`3.16e-08` to `1.06e-07` (unmasked)**
+      and **`2.21e-08` to `1.58e-07` (masked)** at the $10^{-6}$ production stop (`7–8` sweeps), and **`8.82e-15` to
+      `1.99e-13` (unmasked)** and **`1.27e-14` to `2.12e-13` (masked)** at the $10^{-13}$ diagnostic stop (`15–16` sweeps).
+  - Likewise, per `440_PLANNER` Part 3 §1(b) (lines 69–70), the longer-profile `R <= 2000/2300 kpc` diagnostic in
+    `436_ARGON` §5(e)2 **shows on those development maps** (rather than "proves" in general) that $k_{1,\infty} = k_{2,\infty}$
+    tracks the far field.
+
+==========================================================================================
+§4. COMPUTATIONAL EQUIVALENCE CHECKS ON `A2`, `C2`, AND `V3` (`439_PLANNER` PART 3 §1 & `440_PLANNER` §5)
+==========================================================================================
+
+1. **Verbatim instructions (`439_PLANNER` Part 3 §1 & `440_PLANNER` Part 3 §5):**
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\439_PLANNER_2026-11-08_2359.txt`, lines
+     45–53 (copied verbatim):
+     ```
+     1. COMPUTATIONAL EQUIVALENCE (GPT-6's acknowledgement of 438, Part 1 above). For each bin-space form you report (common
+        region unmasked and masked; piecewise constant and interpolated), on A2 and C2:
+        (a) build n_i, s_i and N₁₂ from exactly the pixel set and weights of the stated objective S (Ω with strict
+            R_i < 1000 kpc; masked form without the plasma aperture pixels; w_p = 1), and confirm the identities
+            Σ_b′ N₁₂(b, b′) = n₁(b) and Σ_b N₁₂(b, b′) = n₂(b′) to the integer;
+        (b) from the bin-space solution, evaluate S and its gradient in every bin directly over the pixels (no bin-space
+            shortcut), and report max |∂S/∂f_i(b)| relative to s_i(b), which should sit at rounding;
+        (c) for the interpolated variant, the same two checks with the hat weights.
+        Equivalence is shown by these identities, not by agreement of the outputs.
+     ```
+   - File `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\440_PLANNER_2026-11-09_0045.txt`, lines
+     105–106 (copied verbatim):
+     ```
+     5. In the same log: 437_PLANNER Part 3 §2 and 439_PLANNER Part 3 (the equivalence checks; run them on V3 as well as
+        A2 and C2).
+     ```
+
+2. **Check (a) & (c1) — Exact Conservation Identities Over $\Omega$ (`out_442_validation_and_checks.txt` lines 357–360):**
+   - Built directly from $\Omega = \{p : R_1(p) < 1000\text{ kpc and } R_2(p) < 1000\text{ kpc}\}$ (and $\Omega_{\text{mask}} =
+     \Omega \setminus (\text{Ap}_{\text{plas},1} \cup \text{Ap}_{\text{plas},2})$) with $w_p = 1$:
+
+| Form | $|\Omega|$ (pixels) | $\sum_b n_1(b)$ / $\sum D_1$ | $\sum_{b'} n_2(b')$ / $\sum D_2$ | $\sum_{b,b'} N_{12}(b,b')$ / $\sum C_{12}$ | $\max_b \left|\sum_{b'} N_{12}(b,b') - n_1(b)\right|$ | $\max_{b'} \left|\sum_b N_{12}(b,b') - n_2(b')\right|$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`CR-pwc(unmasked)`** | `1,730,657` | `1,730,657` | `1,730,657` | `1,730,657` | **`0.000e+00` (exact integer)** | **`0.000e+00` (exact integer)** |
+| **`CR-pwc(masked)`** | `1,667,824` | `1,667,824` | `1,667,824` | `1,667,824` | **`0.000e+00` (exact integer)** | **`0.000e+00` (exact integer)** |
+| **`CR-lin(unmasked)`** | `1,730,657` | `1,730,657.000000` | `1,730,657.000000` | `1,730,657.000000` | **`5.912e-12`** *(hat weights)* | **`8.185e-12`** *(hat weights)* |
+| **`CR-lin(masked)`** | `1,667,824` | `1,667,824.000000` | `1,667,824.000000` | `1,667,824.000000` | **`5.912e-12`** *(hat weights)* | **`8.185e-12`** *(hat weights)* |
+
+   - For `CR-pwc` (both unmasked and masked), every pixel $p \in \Omega$ belongs to exactly one pair $(b_1(p), b_2(p)) \in
+     \{0..999\}^2$, so $\sum_{b'} N_{12}(b, b') = n_1(b)$ and $\sum_b N_{12}(b, b') = n_2(b')$ hold **to the exact integer
+     (`0` discrepancy)** across all `1,000` bins.
+   - For `CR-lin` (both unmasked and masked), because the linear hat weights at nodes $r_b = b + 0.5$ satisfy $w_{i,0}(p) +
+     w_{i,1}(p) = 1$ at every pixel $p \in \Omega$, the row and column sums of $C_{12}$ equal the row sums of the
+     tridiagonal matrices $D_1$ and $D_2$ ($\sum_{b'} C_{12}(b, b') = \sum_{b'} D_1(b, b')$ and $\sum_b C_{12}(b, b') =
+     \sum_b D_2(b, b')$) to within floating-point summation rounding (`5.91e-12` and `8.19e-12`).
+
+3. **Check (b) & (c2) — Direct Pixel-Level Evaluation of $S(f_1, f_2)$ and $\max_{i,b} |\partial S / \partial f_i(b)| / |s_i(b)|$
+   on `A2`, `C2`, and `V3` (`out_442_validation_and_checks.txt` lines 362–376):**
+   - Taking the bin-space solution $(f_1, f_2)$ and evaluating the residual $r_p = \kappa_p - \hat{\kappa}_1(p) -
+     \hat{\kappa}_2(p)$, the objective $S_{\text{pixel}} = \sum_{p \in \Omega} r_p^2$, and the partial derivatives
+     $\partial S / \partial f_i(b) = -2 \sum_{p \in \Omega} \phi_{i,b}(p) r_p$ **directly over the `1,730,657` (unmasked) or
+     `1,667,824` (masked) pixels $p \in \Omega$** (with no bin-space shortcut):
+
+| Form | Case | $S_{\text{pixel}}$ (direct over pixels) | $S_{\text{bin}}$ (bin matrix) | $\frac{|S_{\text{pixel}} - S_{\text{bin}}|}{S_{\text{pixel}}}$ | $\max_{i,b} \frac{|\partial S/\partial f_i(b)|}{|s_i(b)|}$ (direct solve) | $\frac{\max_{i,b} |\partial S/\partial f_i(b)|}{\max_{i,b} |s_i(b)|}$ (direct solve) | $\max_{i,b} \frac{|\partial S/\partial f_i(b)|}{|s_i(b)|}$ (`10^-13` diag GS) | $\max_{i,b} \frac{|\partial S/\partial f_i(b)|}{|s_i(b)|}$ (`10^-6` prod GS) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`CR-pwc(unm)`** | **`A2_Plum_2to1`** | `156.8991362880` | `156.8991362880` | `4.348e-15` | **`1.855e-12`** | `2.198e-13` | **`1.393e-13`** | `4.078e-06` |
+| **`CR-pwc(unm)`** | **`C2_UneqCore_1R`** | `160.8159074104` | `160.8159074104` | `3.747e-14` | **`5.678e-13`** | `4.583e-13` | **`3.312e-14`** | `6.638e-07` |
+| **`CR-pwc(unm)`** | **`V3_Mix1_2`** | `58.9357927140` | `58.9357927140` | `2.001e-14` | **`6.424e-13`** | `3.372e-13` | **`3.521e-14`** | `7.010e-07` |
+| **`CR-pwc(msk)`** | **`A2_Plum_2to1`** | `1.2511430904` | `1.2511430904` | `9.307e-13` | **`1.921e-12`** | `1.400e-13` | **`4.066e-13`** | `5.157e-06` |
+| **`CR-pwc(msk)`** | **`C2_UneqCore_1R`** | `1.1310283154` | `1.1310283154` | `1.626e-12` | **`4.691e-13`** | `3.939e-13` | **`1.684e-14`** | `1.418e-07` |
+| **`CR-pwc(msk)`** | **`V3_Mix1_2`** | `8.1194097466` | `8.1194097466` | `7.482e-14` | **`6.680e-13`** | `4.066e-13` | **`9.862e-14`** | `1.186e-06` |
+| **`CR-lin(unm)`** | **`A2_Plum_2to1`** | `156.7040576589` | `156.7040576589` | `2.303e-14` | **`1.100e-12`** | `1.318e-13` | **`1.315e-13`** | `3.853e-06` |
+| **`CR-lin(unm)`** | **`C2_UneqCore_1R`** | `160.7860148480` | `160.7860148480` | `3.359e-15` | **`4.585e-13`** | `4.399e-13` | **`3.197e-14`** | `6.486e-07` |
+| **`CR-lin(unm)`** | **`V3_Mix1_2`** | `58.9261443772` | `58.9261443772` | `1.592e-14` | **`4.951e-13`** | `2.500e-13` | **`3.458e-14`** | `6.853e-07` |
+| **`CR-lin(msk)`** | **`A2_Plum_2to1`** | `1.0440321789` | `1.0440321789` | `6.201e-12` | **`2.284e-12`** | `1.187e-13` | **`3.941e-13`** | `4.803e-06` |
+| **`CR-lin(msk)`** | **`C2_UneqCore_1R`** | `1.0741233246` | `1.0741233246` | `1.474e-12` | **`3.779e-13`** | `3.053e-13` | **`1.688e-14`** | `1.388e-07` |
+| **`CR-lin(msk)`** | **`V3_Mix1_2`** | `8.1026402416` | `8.1026402416` | `1.971e-13` | **`3.472e-13`** | `2.175e-13` | **`9.490e-14`** | `1.151e-06` |
+
+   - Across all four forms and all three maps (`A2`, `C2`, `V3`), the pixel-level objective $S_{\text{pixel}}$ and the
+     bin-space quadratic form $S_{\text{bin}}$ agree to $10$ decimal places (`|S_pix - S_bin| / S_pix <= 6.2e-12`), and
+     the pixel-level gradient $\max_{i,b} |\partial S/\partial f_i(b)| / |s_i(b)|$ sits at floating-point rounding
+     (**`3.47e-13` to `2.28e-12`** for the direct solve, and **`1.68e-14` to `4.07e-13`** at the $10^{-13}$ diagnostic
+     Gauss–Seidel stop), proving exact computational equivalence between the pixel-space objective $S$ and the
+     compressed bin-space normal equations.
+
+==========================================================================================
+§5. ANSWERS TO `437_PLANNER` PART 3 §2(a)–(d) (NOTES ON `436_ARGON` PART 1)
+==========================================================================================
+
+Verbatim instructions from `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\437_PLANNER_2026-11-08_2359.txt`,
+lines 75–91:
+```
+§2. NOTES ON PART 1, ANSWER IN YOUR NEXT LOG (after 436 is signed off)
+  (a) §4(c)3 cites "Part 2's table on A1–E1" for the sheet-subtraction agreement (< 0.0002) before Part 2 existed.
+      Part 2 must show that table; a result is cited only once it is on the record.
+  (b) §4(d)3(iii) lists "directional conservatism (hostility to v2)" under the case against masking. Which way a
+      convention leans is disclosed (423 §2; 429), never an argument for or against it, in either direction. Restate
+      §4(d) without it. Also, Clowe et al.'s map is the measured one, so its noise is fixed by their published error
+      bars; masking changes noise only in a refit of the observed map, which the test doesn't do. Say whether the
+      noise point bears on T-d1 at all.
+  (c) The question GPT-6 will need answered: "fitting a two peak model, each peak circularly symmetric, to the
+      reconstruction" (1e0657.emapj.tex lines 322–326) most naturally reads as a parametric model fit, which R7.5(b)'s
+      free 1 kpc profiles are not. A smooth parametric profile is expected to absorb a localised excess less than a
+      free ring average (planner's expectation, untested). Please set out, without numbers from any real
+      map, which of our forms (unmasked or masked free profiles) behaves closer to a smooth parametric two-peak fit on
+      the synthetic maps, and whether that question changes the estimand. Recommend nothing; this goes to GPT-6 with
+      Part 2's results, then to Gregory.
+  (d) §3(a)2: the far-field formula is given with an unresolved factor of 2. Leave it unresolved; don't recompute.
+      The disclosure states the printed values and says the prose estimate was not checked.
+```
+
+---
+
+§5(a) CITATION RULE (`437_PLANNER` Part 3 §2(a)):
+  - Acknowledged: `436_ARGON` Part 1 §4(c)3 (lines 699–700) referred ahead to "Part 2's table on `A1–E1`" before Part 2
+    had been saved to disk. Part 2 subsequently placed those complete `sheet_sub` tables on the record (`436_ARGON`
+    lines 936–999 and 1409–1560, showing that on `A1–E1` `sheet_sub` and `k_{1,\infty} = k_{2,\infty}` have `max |dR_bcg| =
+    0.00105` vs `0.00117` unmasked and `0.00050` vs `0.00045` masked). From here on, no result is cited before the part
+    containing its table is saved on the record.
+
+---
+
+§5(b) RESTATEMENT OF `436_ARGON` §4(d) WITHOUT DIRECTION OF LEAN AS AN ARGUMENT, AND WHETHER WEAK-LENSING NOISE BEARS
+      ON `T-d1` (`437_PLANNER` Part 3 §2(b)):
+  1. **Does the weak-lensing noise point bear on `T-d1` at all?**
+     - **No, it does not bear on `T-d1`'s calculation or error bars.**
+     - In `Spec REV2` §5.3 (`D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt` lines 588–594 and 622–625), Clowe et al.
+       (2006)'s observed ratios ($14\%^{+16\%}_{-14\%}$ for the main cluster and $10\%^{+30\%}_{-10\%}$ for the subcluster,
+       from `D:\Blind_Rebuild\data\papers\clowe2006\src\1e0657.emapj.tex` lines 264–266 and Table 2 lines 279–282) and
+       their published $1\sigma$ error bars are **fixed published constants**; `T-d1` never refits Clowe et al.'s observed
+       weak-lensing map.
+     - Conversely, `R7.5(b)` (`D:\v2 Model Discussion\MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` lines 1680–1691) runs the
+       two-peak decomposition on **v2's deterministic, noiseless 2D convergence map** $\kappa(X, Y) = \Sigma_{\text{eff}}(X, Y) /
+       \Sigma_{\text{crit}}$ projected from the 3D AQUAL PDE solve. Because v2's theory map has zero random pixel noise,
+       excising the `31,417` pixels inside each `100 kpc` plasma aperture ($\le 17.5\%$ of an annulus circumference) does
+       not introduce or amplify random weak-lensing noise in `T-d1`.
+     - The only place pixel noise exists is in synthetic stress tests that explicitly inject Gaussian pixel noise (`E1`
+       in `A1–F3` and `V9` in `V1–V11`), where removing $\le 17.5\%$ of pixels in an annulus changes the bin-mean noise
+       standard deviation $\sigma / \sqrt{n_i(b)}$ by at most $\sqrt{1 / 0.825} \approx 1.10\times$ (a tiny fraction of a
+       part per thousand on the aperture means).
+
+  2. **Clean restatement of `436_ARGON` §4(d) (Physical and Statistical Case For and Against Masking the `100 kpc` Plasma
+     Apertures in the Two-Peak Fit, with Zero Reference to Direction of Lean or Measured Values):**
+     - **Relevant verbatim text in Clowe et al. (2006) (`D:\Blind_Rebuild\data\papers\clowe2006\src\1e0657.emapj.tex`):**
+       * Lines 261–263:
+         `The skew in each \kappa peak toward the X-ray plasma is significant even after correcting for the overlapping
+         wings of the other peak, and the degree of skewness is consistent with the X-ray plasma contributing ...`
+       * Lines 284–289 (Table 2 comments):
+         `\tablecomments{All values are calculated by averaging over an aperture of 100 kpc radius around the given
+         position (marked with blue $+$s for the centers of the plasma clouds in Fig~\ref{fig1}). \bar{\kappa}
+         measurements for the plasma clouds are the residual left over after subtraction of circularly symmetric profiles
+         centered on the BCGs.}`
+       * Lines 322–326:
+         `The mean \kappa at each BCG was calculated by fitting a two peak model, each peak circularly symmetric, to the
+         reconstruction and subtracting the contribution of the other peak at that distance. The mean \kappa for each
+         plasma cloud is the excess \kappa after subtracting off the values for both peaks.`
+     - **Case FOR masking the `100 kpc` plasma apertures (`Omega \ (Ap_plas1 U Ap_plas2)`):**
+       1. *Preventing self-subtraction of a localised off-centre excess in a free 1 kpc-bin profile:* In the Bullet
+          Cluster geometry (`R7.5(b)` lines 1693–1694), `Plasma 1` sits at $R_1 = 209.37\text{ kpc}$ from `BCG 1` (so its
+          `100 kpc` aperture spans $R_1 \in [109.4, 309.4]\text{ kpc}$ and subtends up to $16.5\%$ of the full annulus,
+          and an even larger fraction of the shared patch $\Omega$'s inward arc), and `Plasma 2` sits at $R_2 =
+          194.04\text{ kpc}$ from `BCG 2` (spanning $R_2 \in [94.0, 294.0]\text{ kpc}$, up to $17.5\%$ of the full
+          annulus). When free `1 kpc` radial bins are averaged over unmasked $\Omega$, any localised convergence excess
+          inside `Ap_plas,i` raises $f_i(b)$ locally across $b \in [100, 300]\text{ kpc}$ by its arc share in $\Omega$
+          ($\sim 25\%$ on $\Omega$), and subtracting $f_1 + f_2$ inside `Ap_plas,i` then subtracts that share of the
+          plasma aperture's own signal from itself. Masking `Ap_plas,1` and `Ap_plas,2` estimates each BCG's circular
+          profile from the $\ge 82.5\%$ of the annulus outside the plasma cores.
+       2. *Closer proxy to a stiff smooth parametric radial profile across `[100, 300] kpc`:* If "fitting a two peak
+          model, each peak circularly symmetric" (`1e0657.emapj.tex` lines 322–323) denotes a smooth parametric radial
+          profile (which is constrained by the core $R < 100\text{ kpc}$ and outer tail $R > 300\text{ kpc}$ and cannot
+          develop a localised annular bump at $R \approx 200\text{ kpc}$), a free `1 kpc`-bin profile masked over the
+          `100 kpc` plasma apertures avoids the unphysical local annular bump at $R \approx 200\text{ kpc}$ (see `§5(c)`
+          below).
+     - **Case AGAINST masking (i.e., FOR the unmasked domain `Omega`):**
+       1. *Literal fidelity to the published text and registered wording:* Neither Clowe et al. (2006) (`1e0657.emapj.tex`
+          lines 284–289, 322–326) nor `Spec REV2` §5.3 (lines 592–594) nor Draft 24 `R7.5(b)` (lines 1685–1690) mentions
+          masking the plasma apertures during the two-peak fit. If the estimand is the pure azimuthal monopole ($m = 0$
+          mode) decomposition of the 2D convergence map around the two BCG centres, then any $m = 0$ projection of the
+          off-centre plasma cloud onto the BCG-centred rings is part of the circular two-peak projection by definition.
+       2. *Absence of an additive component label in a non-linear field:* In a synthetic test (`A1–F3` or `V1–V11`), the
+          "true" plasma convergence is defined by construction as the injected additive Gaussian/Plummer blob
+          $\kappa_{\text{plas}}$, which favours masking the aperture where that blob is injected. In a non-linear 3D
+          AQUAL solve ($\nabla \cdot [\mu(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G \rho$), the effective phantom convergence
+          is a non-linear, non-local functional of the total baryon distribution; there is no ground-truth pixel label
+          partitioning $\kappa(X, Y)$ into additive "BCG" and "plasma" fields, and masking a hard `100 kpc` disk
+          introduces an aperture-radius cut into the definition of the profiles (excising $r_{\text{plas}} \le 100\text{ kpc}$
+          while leaving the $r_{\text{plas}} > 100\text{ kpc}$ gas wings unmasked).
+     - **Disposition:** Which way each convention leans is disclosed on the record (`423_PLANNER` §2; `429_PLANNER`),
+       never used as a reason to choose between them; Gregory decides the deciding convention, and the other convention
+       is carried beside it under `429_PLANNER`'s symmetric `"convention-sensitive"` rule if they ever differ in verdict.
+
+---
+
+§5(c) COMPARISON WITH A SMOOTH PARAMETRIC TWO-PEAK FIT (`1e0657.emapj.tex` LINES 322–326) ON THE SYNTHETIC MAPS AND
+      WHETHER IT CHANGES THE ESTIMAND (`437_PLANNER` Part 3 §2(c)):
+  1. **Quantitative check on the synthetic maps (`A2_Plum_2to1` and `V3_Mix1_2`, `out_442_validation_and_checks.txt`
+     lines 379–384):**
+     - To test the planner's expectation directly on the synthetic maps without touching any real map, we fitted a smooth
+       6-parameter circular two-peak model $f_1(R_1; A_1, r_1, p_1) + f_2(R_2; A_2, r_2, p_2)$ with $g(R; A, r, p) = A(1 +
+       (R/r)^2)^{-p/2}$ by least squares over the same common region $\Omega$ (both unmasked and masked) on `A2_Plum_2to1`
+       (whose true BCG peaks are two-component Plummer halos, so $g(R; A, r, p)$ is not even the exact true parametric
+       family on `A2`!) and on `V3_Mix1_2` (where $g(R; A, r, p)$ is the true peak family):
+
+| Synthetic Map | Estimator / Profile Form | `dR_bcg` | `|R_rec - R_true|` | `d(pls)` (Plasma Error) | `R1_rec` | `R2_rec` | `(R1_true, R2_true)` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A2_Plum_2to1`** | **Free 1 kpc (`CR-pwc`, Unmasked $\Omega$)** | `0.00105` | **`0.03299`** | **`0.23774`** | `0.10701` | `0.07577` | `(0.14000, 0.10000)` |
+| **`A2_Plum_2to1`** | **Free 1 kpc (`CR-pwc`, Masked $\Omega$)** | `0.00043` | **`0.00383`** | **`0.02736`** | `0.13617` | `0.09811` | `(0.14000, 0.10000)` |
+| **`A2_Plum_2to1`** | **Smooth parametric 2-peak (Unmasked $\Omega$)** | `0.00181` | **`0.00626`** | **`0.04665`** | `0.13374` | `0.09807` | `(0.14000, 0.10000)` |
+| **`A2_Plum_2to1`** | **Smooth parametric 2-peak (Masked $\Omega$)** | `0.00138` | `0.01099` | `0.09489` | `0.14512` | `0.11099` | `(0.14000, 0.10000)` |
+| **`V3_Mix1_2`** | **Free 1 kpc (`CR-pwc`, Unmasked $\Omega$)** | `0.00204` | **`0.04596`** | **`0.27655`** | `0.13404` | `0.05640` | `(0.18000, 0.08000)` |
+| **`V3_Mix1_2`** | **Free 1 kpc (`CR-pwc`, Masked $\Omega$)** | `0.00145` | **`0.01133`** | **`0.07601`** | `0.16867` | `0.07258` | `(0.18000, 0.08000)` |
+| **`V3_Mix1_2`** | **Smooth parametric 2-peak (Unmasked $\Omega$)** | `0.00071` | **`0.02176`** | **`0.26518`** | `0.15824` | `0.05838` | `(0.18000, 0.08000)` |
+| **`V3_Mix1_2`** | **Smooth parametric 2-peak (Masked $\Omega$)** | `0.00026` | **`0.00865`** | **`0.10593`** | `0.17213` | `0.07135` | `(0.18000, 0.08000)` |
+
+  2. **Which free-profile form (unmasked or masked) behaves closer to a smooth parametric two-peak fit on the synthetic
+     maps?**
+     - **The plasma-masked free-profile form (`CR-pwc` masked) behaves substantially closer to a smooth parametric
+       two-peak fit than the unmasked free-profile form (`CR-pwc` unmasked):**
+       * On `A2_Plum_2to1` (where the plasma blob has Plummer core radius $a_{\text{gas}} = 50\text{ kpc}$, fairly
+         localised inside the `100 kpc` plasma aperture), an **unmasked** smooth parametric fit absorbs only `4.67%` of
+         the plasma (`|R_rec - R_true| = 0.00626`, `R1_rec = 0.13374, R2_rec = 0.09807`), which is right beside the
+         **masked** free-profile result (`|R_rec - R_true| = 0.00383`, `R1_rec = 0.13617, R2_rec = 0.09811`) and far from
+         the **unmasked** free-profile result (`|R_rec - R_true| = 0.03299`, `R1_rec = 0.10701, R2_rec = 0.07577`, which
+         absorbs `23.8%` of the plasma into a localized bump in bins $b \in [100, 300]\text{ kpc}$).
+       * On `V3_Mix1_2` (where the plasma blob is a broad $\sigma = 70\text{ kpc}$ Gaussian extending across $R_1 \in [0,
+         400]\text{ kpc}$), an unmasked smooth parametric fit absorbs less plasma on the main cluster (`|R1_rec - R1_true| =
+         0.02176`, `R1_rec = 0.15824`) than the unmasked free profile (`|R1_rec - R1_true| = 0.04596`, `R1_rec =
+         0.13404`), again sitting closer to the masked free profile (`R1_rec = 0.16867`, `|R1_rec - R1_true| = 0.01133`)
+         on the main peak, while on the smaller subcluster (`r_2 = 70\text{ kpc}`, comparable to $\sigma_{\text{gas}} =
+         70\text{ kpc}$), an unmasked parametric fit stretches its scale radius $r_2$ (`63.7 kpc` vs `70 kpc`) and slope
+         $p_2$ (`1.77` vs `2.00`) to absorb part of the broad $\sigma = 70\text{ kpc}$ gas wing unless masked (`R2_rec =
+         0.07135` masked parametric vs `0.07258` masked free profile).
+     - Physically, a smooth parametric profile $g(R; A, r, p)$ has only $3$ global degrees of freedom per peak (`amplitude,
+       core radius, outer slope`) across all $1000\text{ kpc}$, so it cannot create a local annular step or bump restricted
+       to $R \in [100, 300]\text{ kpc}$, whereas an unmasked free `1 kpc` profile has $1000$ independent radial degrees of
+       freedom per peak and therefore absorbs the exact azimuthal average of the plasma core in every $1\text{ kpc}$ bin
+       that intersects `Ap_plas`. Masking `Ap_plas` removes the plasma core from those $1\text{ kpc}$ bins, making the
+       free `1 kpc` profile behave like a smooth interpolation of the non-plasma azimuths across $R \in [100, 300]\text{ kpc}$.
+
+  3. **Does this question change the estimand?**
+     - **Within `R7.5(b)`'s non-parametric `1 kpc`-bin class:** Choosing between unmasked and masked `1 kpc` profiles does
+       **not** change the functional class (both are non-parametric `1 kpc` radial profiles minimizing the single quadratic
+       objective $S(f_1, f_2)$ over their stated pixel domain $\Omega$ vs $\Omega_{\text{mask}}$, without choosing a
+       parametric halo formula that Clowe et al. 2006 did not specify). However, it **does** change what part of an
+       asymmetric off-centre convergence excess at $R_i \approx 200\text{ kpc}$ is defined as part of the circular BCG
+       profile $f_i(R_i)$ versus the residual $\kappa - f_1 - f_2$:
+       * Under **unmasked $\Omega$**, the estimand for $f_i(R_i)$ is the full-arc least-squares monopole around each BCG
+         (which includes the arc share of the plasma core), so the plasma residual estimand is only the **non-monopole ($m
+         \ne 0$) azimuthal excess** inside `Ap_plas` (~72–76% of a localised blob).
+       * Under **masked $\Omega_{\text{mask}}$**, the estimand for $f_i(R_i)$ is the circular profile fitted to the map
+         **outside the `100 kpc` plasma cores** (interpolated across $R_i \in [100, 300]\text{ kpc}$ using the remaining
+         $\ge 82.5\%$ of each ring), so the plasma residual estimand is the **total excess above the non-plasma circular
+         halo** inside `Ap_plas` (~92–95% of a $\sigma \le 70\text{ kpc}$ blob, closer to a stiff parametric two-peak
+         subtraction).
+     - Replacing `R7.5(b)`'s free `1 kpc` profiles altogether with a specific parametric formula (e.g. NFW, King, or
+       power-law) *would* change the estimator class and require choosing an unstated functional form; keeping `R7.5(b)`'s
+       free `1 kpc` profiles while deciding between unmasked $\Omega$ and masked $\Omega_{\text{mask}}$ avoids inventing a
+       parametric halo law while addressing the local-absorption difference directly. Per `437_PLANNER` §2(c), no
+       recommendation is made here.
+
+---
+
+§5(d) UNRESOLVED FACTOR OF 2 IN `436_ARGON` §3(a)2'S FAR-FIELD PROSE FORMULA (`437_PLANNER` Part 3 §2(d)):
+  - Acknowledged and recorded as instructed: the factor of `2` vs `4` in the denominator of the prose formula in `424_ARGON`
+    lines 1114/1120 and `436_ARGON` §3(a)2 lines 409–412 is left unresolved and is not recomputed. The disclosure in
+    `Spec REV2` §9.4 and `Entry 50 r10` states the printed values (`0.0014` at `4,500 kpc` and `0.003–0.005` at `1,400–1,980
+    kpc`) and states that the back-of-envelope prose estimate was not checked.
+
+==========================================================================================
+§6. ANSWER TO `441_PLANNER` PART 3 §2: RELAYED SUMMARY DISCREPANCIES AND v1 SUPERNOVA
+    COLUMN CHECK (`CID`, `IDSURVEY`, `zCMB`)
+==========================================================================================
+
+1. **Verbatim instruction from `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\441_PLANNER_2026-11-09_0055.txt`,
+   lines 69–75:**
+   ```
+   2. A RELAYED SUMMARY (attachment 1761e571, a copy-paste block headed for the planner) differs from 436_ARGON in two
+      places. It gives the scratch script's SHA-256 as 0517040eee5c2189d646d1933827ebe4798104650df512d9e407ee1b, which is
+      56 hex digits; the session's own sign-off gives 0517040eee5c2189d646d1933827ebe479d653e3489104650df512d9e407ee1b.
+      It also says R2.5(g) keeps {CID, IDSURVEY, zHD, zHEL, zCMB, RA, DEC, IS_CALIBRATOR} for Pantheon+ and {CID, IDSURVEY,
+      zHD, zHEL, RA, DEC} for DES-Dovekie, whereas 436 §1(e) (lines 266–284) names zHD, zHEL, IS_CALIBRATOR, RA, DEC and
+      zHD, zHEL. The log governs. Please say, with file and line, whether any v1 code reads CID, IDSURVEY or zCMB (for
+      example to align rows with the covariance file), so R2.5(g)'s list is complete without carrying unneeded columns.
+   ```
+
+2. **Confirmation of `run_exact_436_part2.py`'s 64-Hex SHA-256:**
+   - The true 64-hex SHA-256 of `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\run_exact_436_part2.py`
+     (`40,976 B`, `925` lines) is **`0517040eee5c2189d646d1933827ebe479d653e3489104650df512d9e407ee1b`** (as reported in
+     our sign-off response; attachment `1761e571` was not produced by this session and omitted the 8 middle characters
+     `d653e348`).
+
+3. **Exhaustive Check of All v1 Code (`D:\Blind_Rebuild\rebuild\*.py` and `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`)
+   for `CID`, `IDSURVEY`, and `zCMB` (with Exact File Names and Line Numbers):**
+   - A full search across every Python file in `D:\Blind_Rebuild\rebuild\*.py` and `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`
+     confirms the following:
+
+   - **(a) Does any v1 code read `CID` or `IDSURVEY` by name, or use them to align rows with the covariance file?**
+     * **NO** (`0` occurrences of `CID` or `IDSURVEY` in any file in `D:\Blind_Rebuild\rebuild\*.py` or
+       `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`).
+     * In v1, row alignment between the supernova tables and their covariance files is **strictly positional** (`assert n ==
+       len(df)`), never keyed on `CID` or `IDSURVEY`:
+       1. `D:\Blind_Rebuild\rebuild\likelihoods.py`, lines 117–124 (copied verbatim):
+          ```python
+          def _read_pplus():
+              import pandas as pd
+              df = pd.read_csv(os.path.join(DATA, "pantheonplus", "Pantheon+SH0ES.dat"), sep=r"\s+")
+              f = open(os.path.join(DATA, "pantheonplus", "Pantheon+SH0ES_STAT+SYS.cov"))
+              n = int(f.readline())
+              cov = np.array(f.read().split(), dtype=float).reshape(n, n)
+              assert n == len(df)
+              return df, cov
+          ```
+       2. `D:\Blind_Rebuild\rebuild\t6.py`, lines 44–50 (copied verbatim):
+          ```python
+          def load():
+              import pandas as pd
+              df = pd.read_csv(os.path.join(ROOT, "data", "pantheonplus", "Pantheon+SH0ES.dat"), sep=r"\s+")
+              f = open(os.path.join(ROOT, "data", "pantheonplus", "Pantheon+SH0ES_STAT+SYS.cov"))
+              n = int(f.readline())
+              cov = np.array(f.read().split(), dtype=float).reshape(n, n)
+              return df, cov
+          ```
+       3. `D:\Blind_Rebuild\rebuild\likelihoods.py`, lines 136–156 (copied verbatim):
+          ```python
+          def load_dovekie():
+              import pandas as pd
+              cols, recs = None, []
+              for line in open(os.path.join(DATA, "des_dovekie", "DES-Dovekie_HD.csv")):
+                  if line.startswith("VARNAMES:"):
+                      cols = line.split()[1:]
+                  elif line.startswith("SN:"):
+                      recs.append(line.split()[1:])
+              df = pd.DataFrame(recs, columns=cols)
+              for c in cols[1:]:
+                  df[c] = df[c].astype(float)
+              d = np.load(os.path.join(DATA, "des_dovekie", "STAT+SYS.npz"))
+              n = int(d["nsn"][0])
+              icov = np.zeros((n, n))
+              icov[np.triu_indices(n)] = d["cov"].astype(float)
+              il = np.tril_indices(n, -1)
+              icov[il] = icov.T[il]
+              assert n == len(df), (n, len(df))
+              m = df["zHD"].values > 0.0
+              assert m.all()
+              return SN("DES-Dovekie", df["zHD"].values, df["zHEL"].values, df["MU"].values, icov)
+          ```
+     * **One important parser detail in `load_dovekie()` (`D:\Blind_Rebuild\rebuild\likelihoods.py` lines 145–146):**
+       Notice lines 145–146 above:
+       ```python
+       for c in cols[1:]:
+           df[c] = df[c].astype(float)
+       ```
+       Because the original `DES-Dovekie_HD.csv` has the string column `CID` as its first column `cols[0]`, v1's
+       `load_dovekie()` skips `cols[0]` when casting `cols[1:]` from string tokens to `float`. If a value-stripped
+       template for `DES-Dovekie_HD.csv` dropped `CID` so that `cols[0]` became `zHD`, then running v1's `for c in
+       cols[1:]:` verbatim without change would leave `df["zHD"]` (`cols[0]`) as `str` (`object` dtype) and fail at line
+       154 (`df["zHD"].values > 0.0`), unless either `CID` is retained as `cols[0]` or the reader casts `zHD` and `zHEL`
+       to `float` explicitly. (Also note that `DES-Dovekie_HD.csv` is never used by `T6`/`T-g` and does not need `RA` or
+       `DEC`).
+
+   - **(b) Does any v1 code read `zCMB`?**
+     * **In `D:\Blind_Rebuild\rebuild\likelihoods.py` (lines 97–98, 133, 156) and `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`
+       (lines 164, 321, 474):** `zcmb` (lowercase) is only the **internal Python attribute name** `self.zcmb` of `class SN`,
+       which is populated with `df["zHD"].values` in both `load_pantheonplus()` (line 133) and `load_dovekie()` (line
+       156). Neither `load_pantheonplus()` nor `load_dovekie()` nor `generate_mocks.py` ever reads a column named `"zCMB"`.
+     * **In `D:\Blind_Rebuild\rebuild\analysis.py`, line 286:** v1's **non-deciding sensitivity check** inside `t6_all()`
+       does read `"zCMB"` from `Pantheon+SH0ES.dat`! Specifically, `D:\Blind_Rebuild\rebuild\analysis.py`, lines 280–288
+       (copied verbatim):
+       ```python
+       def t6_all():
+           df, cov = t6.load()
+           fx = t6.fix_MB(df, cov)
+           fz = freeze("T6", dict(test="T6", M_B_fixed=fx["MB"], sigma_M_B=fx["sigma_MB"], n_calibrators=fx["n_cal"]))
+           main = t6.run_T6(df, cov, fx["MB"], fx["sigma_MB"])
+           sens = dict(equatorial=t6.run_T6(df, cov, fx["MB"], fx["sigma_MB"], coords="equatorial"),
+                       zCMB=t6.run_T6(df, cov, fx["MB"], fx["sigma_MB"], zcol="zCMB"),
+                       drop_without_merging=t6.run_T6(df, cov, fx["MB"], fx["sigma_MB"], merge=False))
+           return dict(fix=fx, freeze=fz, main=main, sensitivity_NON_DECIDING=sens)
+       ```
+       Here, the deciding `T6` (`T-g`) run (`main = t6.run_T6(df, cov, fx["MB"], fx["sigma_MB"])` at line 284) uses the
+       default `zcol="zHD"` (`t6.py` line 64) and only reads `zHD`, `zHEL`, `IS_CALIBRATOR`, `RA`, and `DEC`. Only the
+       v1 non-deciding sensitivity dictionary (`analysis.py` line 286, `zcol="zCMB"`) reads `df["zCMB"]` from
+       `Pantheon+SH0ES.dat` (`t6.py` lines 67, 70). Since v2's `R2.5(g)` value-stripped template is used only by `(ii)`'s
+       and `(v)`'s synthetic fake generators (which generate fakes for the deciding `(ii)` and `(v)` tests using `zHD` and
+       `zHEL`), `436_ARGON` §1(e)'s list (`zHD, zHEL, IS_CALIBRATOR, RA, DEC` for `Pantheon+SH0ES.dat`, and `zHD, zHEL` for
+       `DES-Dovekie_HD.csv`, with `df["zHD"]` and `df["zHEL"]` cast to `float`) is 100% complete for all deciding tests
+       and fake generators without carrying unneeded columns.
+
+==========================================================================================
+§7. COMPLIANCE AND SIGN-OFF OF `442_ARGON`
+==========================================================================================
+
+- Every quote in `442_ARGON` was copied straight from the files in active context with exact file names and line numbers
+  (`R0.6`).
+- Only generic test functions and synthetic maps (`A2`, `C2`, `V1–V11`) were used; no v2 numbers were computed or printed;
+  no fenced data were accessed; no file starting with `SEALED_` was opened or searched for; nothing was deleted (`R1.8`).
+- Complete 1-of-1 log saved in a single turn.
+
+Signed off:
+**Gemini 4 Argon** (`thinking level: High, set explicitly; R1.7`)
+Workspace: `D:\v2 Model Discussion`
+Log: `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_ARGON_2026-11-09_0105.txt` (Part 1 of 1, complete)
+==========================================================================================
+[END AND SIGN-OFF OF 442_ARGON_2026-11-09_0105.txt]
+==========================================================================================

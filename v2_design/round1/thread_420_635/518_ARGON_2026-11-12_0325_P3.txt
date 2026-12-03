@@ -1,0 +1,344 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+518_ARGON · 2026-11-12_0325 (Part 3 of 4 — Sections S6–S7: Synthetic Catalogues & Carried 491 Sections)
+Replies to: 517_PLANNER_2026-11-12_0930.txt (Part 3 §2 S6–S7), incorporating 494_PLANNER_2026-11-09_1610.txt (Part 3 §2(c))
+and 504_PLANNER_2026-11-10_0700.txt (Part 3 §2(a)–(b))
+Subject: Standalone Stage 1 halo-fit specification for Test T-d1 — Part 3: documentation-only synthetic catalogue
+generator, worst-case calibration sizing, and complete self-contained restatement of V1, V3, and V4 for A1.
+==========================================================================================
+
+SECTION S6 · SELF-CONTAINED SYNTHETIC CATALOGUE GENERATOR (FROM DOCUMENTATION ONLY)
+==========================================================================================
+
+Purpose (`517_PLANNER_2026-11-12_0930.txt` lines 111–114; `513_PLANNER_2026-11-11_0745.txt` Part 3 §3):
+The generator below is defined **entirely from C06's published text, Table 1, `1e0657.release1.README`, and FITS headers**
+(zero values from `1e0657.release1.shear.dat` required), enabling an isolated auditor or cross-family rebuilder with no
+access to the 2006 catalogue file to execute all synthetic and calibration tests (`Mode D`: Documentation-Only Layout). In
+Stage 2 Step 2.1, Argon also executes the identical shear/noise/mass equations conditioned on the observed non-shear columns
+`1, 2, 5–13` of `1e0657.release1.shear.dat` (`Mode L`: Catalogue-Layout Mode, reading zero shear values). Both `Mode D` and
+`Mode L` must pass `S5(ii)` before Stage 3.
+
+------------------------------------------------------------------------------------------
+S6.1 · Source Density, Multi-Instrument Footprints, Masks, Redshifts, and Shape Noise
+------------------------------------------------------------------------------------------
+1. **Optical Imaging Footprints and Unique Combined Galaxy Density (`Mode D`, from C06 Table 1, `1e0657.emapj.tex` lines
+   142–163, 212–236, and WCS `S1.3`–`S1.5`):**
+   On the $590 \times 586$ parent grid ($h = 15.67408846\,\text{kpc/pix}$, $1\,\text{arcmin} = 264.78\,\text{kpc}$ at
+   $4.413\,\text{kpc}/''$), define the four nested optical footprints of C06 Table 1:
+   - $\Omega_{\text{WFI}}$ (`2.2m ESO/MPG WFI`, `1e0657.emapj.tex` line 149): axis-aligned $34.\!'0 \times 34.\!'0$
+     ($9,002.52\,\text{kpc} \times 9,002.52\,\text{kpc}$) square centred on parent-grid midpoint $(I_0, J_0) = (295.5, 293.5)$
+     ($(x_0, y_0) = (4631.69, 4590.34)\,\text{kpc}$); $n_{d,\text{WFI}} = 15.0\,\text{arcmin}^{-2}$, $m_{\lim,R} = 23.9$.
+   - $\Omega_{\text{Mag}}$ (`6.5m Magellan IMACS`, `line 152`): circle of radius $8.\!'0 = 2,118.24\,\text{kpc}$ centred on
+     the BCG midpoint $(x_{\text{mid}}, y_{\text{mid}}) = (5526.65, 5062.29)\,\text{kpc}$; $n_{d,\text{Mag}} = 35.0\,\text{arcmin}^{-2}$,
+     $m_{\lim,R} = 25.1$.
+   - $\Omega_{\text{ACS,main}}$ (`HST ACS main cluster`, `line 158`): $3.\!'5 \times 3.\!'5$ ($926.73 \times 926.73\,\text{kpc}$)
+     square centred on $(x_{\text{BCG},1}, y_{\text{BCG},1}) = (5168.77, 5016.90)\,\text{kpc}$;
+     $n_{d,\text{ACS,main}} = 54.0\,\text{arcmin}^{-2}$, $m_{\lim,\text{F606W}} = 26.1$.
+   - $\Omega_{\text{ACS,sub}}$ (`HST ACS subcluster`, `line 155`): $3.\!'5 \times 3.\!'5$ ($926.73 \times 926.73\,\text{kpc}$)
+     square centred on $(x_{\text{BCG},2}, y_{\text{BCG},2}) = (5884.53, 5107.68)\,\text{kpc}$;
+     $n_{d,\text{ACS,sub}} = 87.0\,\text{arcmin}^{-2}$, $m_{\lim,\text{F814W}} = 27.6$.
+   - `VLT FORS` archival footprint $\Omega_{\text{VLT}}$ (`lines 214–215`): $6.\!'8 \times 6.\!'8$ ($1,800.5\,\text{kpc}$)
+     square centred on $(x_{\text{mid}}, y_{\text{mid}})$, contributing multi-catalogue weight (`Col 11`) to galaxies
+     already detected in $\Omega_{\text{Mag}}$ ($n_{d,\text{VLT}} = 25.0\,\text{arcmin}^{-2}$).
+   - **Combined unique galaxy point process (`lines 234–236`):** Because C06 combine overlapping catalogues by averaging
+     repeated detections of the same galaxy rather than duplicating rows, at any sky position $p = (x, y) \in \Omega_{\text{WFI}}$
+     the unique background surface density is $n_{\text{unique}}(p) = \max_{s : p \in \Omega_s} n_{d,s}$ ($87, 54, 35,$ or
+     $15\,\text{arcmin}^{-2}$). Draw an inhomogeneous Poisson point process (`PCG64` seed `20260600`) via thinning from
+     $n_{\max} = 87.0\,\text{arcmin}^{-2}$ across $\Omega_{\text{WFI}}$. For a galaxy at $p$ in tier $n_{\text{unique}}(p)$,
+     assign each shallower layer's detection flag (`Cols 9–13`) independently with probability $\min(1, n_{d,s}/n_{\text{unique}}(p))$
+     whenever $p \in \Omega_s$.
+   - **Bright-star and BCG-halo masks (`Mode D`):** Place $12$ circular bright-star masks of radius $15.\!''0 = 66.20\,\text{kpc}$
+     drawn uniformly on $\{p \in \Omega_{\text{WFI}} : \|p - p_{\text{mid}}\| > 600\,\text{kpc}\}$ (`PCG64` seed `20260601`),
+     and apply BCG bright-halo source-depletion survival probability $P_{\text{surv}}(p) = \prod_{i=1}^{2}\bigl[1 - 0.50\exp(-R_{i}^2 / (2\cdot 25.0^2))\bigr]$
+     (producing $\sim 21,000$ unique galaxies across the $34' \times 34'$ field and $\sim 2,400$ inside the $110 \times 110$
+     central cutout).
+
+2. **Redshift Distribution and Magnitude-Binned $\Sigma_{\text{crit},m}^{-1}$ (`1e0657.release1.README` lines 30, 34–35;
+   `1e0657.emapj.tex` lines 224–229, 346):**
+   - With `PCG64` seed `20260602`, assign $97\%$ of galaxies to the true background population and $3\%$ to residual
+     photo-$z$ foreground/cluster-member interlopers ($z_s^{\text{true}} \sim \operatorname{Uniform}[0.05, 0.35]$). For
+     background galaxies, draw $z_s^{\text{true}}$ from the Smail–Ellis–Fitchett / Fontana et al. (1999) distribution
+     $p(z_s \mid z_0) = \frac{1.5}{z_0\,\Gamma(2)}\,(z_s/z_0)^2\exp[-(z_s/z_0)^{1.5}]$ (`Gamma(shape=2.0, scale=1.0)` raised
+     to power $2/3$ times $z_0$), with $z_0 = 0.56$ (`WFI`-only, $\langle z \rangle = 0.84$), $0.67$ (`Magellan`, $\langle z \rangle = 1.00$),
+     $0.76$ (`ACS_main`, $\langle z \rangle = 1.14$), and $0.86$ (`ACS_sub`, $\langle z \rangle = 1.29$).
+   - Compute exact angular-diameter distances in flat $(\Omega_{m,0}=0.3, \Omega_{\Lambda,0}=0.7, H_0=70)$ with
+     $c_{\text{light}} = 299,792.458\,\text{km}\,\text{s}^{-1}$:
+     $$\chi(z) = \frac{c_{\text{light}}}{H_0}\int_0^z \frac{dz'}{\sqrt{0.3(1+z')^3 + 0.7}} \;\; [\text{Mpc}], \qquad
+       D_l = \frac{\chi(z_l)}{1+z_l}, \qquad D_s = \frac{\chi(z_s)}{1+z_s}, \qquad D_{ls} = \frac{\chi(z_s) - \chi(z_l)}{1+z_s},$$
+     and exact true lensing efficiency ($1\,\text{Mpc} = 1000\,\text{kpc}$):
+     $$\Sigma_{\text{crit}}^{-1,\text{true}}(z_s^{\text{true}}) = \begin{cases}
+       \dfrac{4\pi G}{c_{\text{light}}^2}\,\dfrac{1000\,D_l\,D_{ls}}{D_s} \;\; [\text{kpc}^2\,M_\odot^{-1}], & z_s^{\text{true}} > z_l = 0.296, \\[6pt]
+       0, & z_s^{\text{true}} \le 0.296.
+     \end{cases}$$
+   - Mimicking `README` lines 34–35 (`"measured from bins of magnitude from the Fontana et al HDF-S photometric redshift
+     catalog"`), draw synthetic noisy photo-$z$ proxy $\hat{z}_m = \max(0.02,\, z_s^{\text{true}} + 0.08(1 + z_s^{\text{true}})\,\xi_m)$
+     ($\xi_m \sim \mathcal{N}(0,1)$), partition $\hat{z}_m$ into $12$ quantile bins, and assign each galaxy in bin $q$ the
+     bin-mean $\Sigma_{\text{crit},m}^{-1}$ (`Col 6`) and $\bar{z}_m$ (`Col 8`), while generating the galaxy's physical
+     reduced shear from its **unbinned** $b_m^{\text{true}} = \Sigma_{\text{crit}}^{-1,\text{true}}(z_s^{\text{true}}) / \Sigma_{\text{crit,ref}}^{-1}$.
+
+3. **Intrinsic Shape Noise, Multi-Catalogue Weights, and Exact Reduced-Shear Addition (`1e0657.emapj.tex` lines 230–236):**
+   - Set per-component intrinsic galaxy shape dispersion $\sigma_{\text{int}} = 0.26$. For each active imaging layer $s$ in
+     which galaxy $m$ is detected (`det_m,s = 1`), draw measurement RMS $\sigma_{\text{meas},m,s} \sim \operatorname{LogUniform}[0.06, 0.26]$
+     (`PCG64` seed `20260603`). Because overlapping layers observe the **same** intrinsic galaxy orientation with independent
+     photon/PSF noise, the combined reduced-shear per-component error variance is:
+     $$\sigma_{\text{comp},m}^2 = \sigma_{\text{int}}^2 + \left(\sum_{s:\,\text{det}_{m,s}=1} \sigma_{\text{meas},m,s}^{-2}\right)^{-1},$$
+     and the catalogue statistical weight (`Col 5`) is $w_m = \sigma_{\text{comp},m}^{-2}$ (normalised so $\operatorname{mean}[w_m] = 1.0$;
+     a parallel synthetic test generates `Col 5` as $b_m^2\sigma_{\text{comp},m}^{-2}$ to verify Stage 2's `W-invvar` vs.
+     `W-preweighted` discriminator in `S7.3`).
+   - For any noisy synthetic draw $b$ (`PCG64` seed from Table `S6.3`), draw $(\tilde{\eta}_{1,m}^{(b)}, \tilde{\eta}_{2,m}^{(b)}) \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_{\text{comp},m}^2)$
+     with radial soft-taper $|\eta_m^{(b)}| = \tanh(|\tilde{\eta}_m^{(b)}|/0.95)\cdot 0.95$ whenever $|\tilde{\eta}_m^{(b)}| > 0.70$
+     (preserving $|\eta_m^{(b)}| < 0.95 < 1$ and variance rescaled by $1.0182$ so $\operatorname{Var}(\eta_{a,m}^{(b)}) = \sigma_{\text{comp},m}^2$
+     to $< 10^{-4}$), and form the exact observed reduced shear (`Seitz & Schneider 1997`):
+     $$g_m^{\text{obs},(b)} = \frac{g_m^{\text{clean}} + \eta_m^{(b)}}{1 + \bigl(g_m^{\text{clean}}\bigr)^*\,\eta_m^{(b)}}, \qquad
+       g_m^{\text{clean}} = \frac{b_m^{\text{true}}\,\gamma_{\text{ref}}(x_m, y_m)}{1 - b_m^{\text{true}}\,\kappa_{\text{ref}}(x_m, y_m)}.$$
+
+------------------------------------------------------------------------------------------
+S6.2 · Injected Halo and Plasma Configurations (`SD0`–`SD9`, Including Off-Model Cases)
+------------------------------------------------------------------------------------------
+All 10 development configurations place BCG centres at $(x_{\text{BCG},1}, y_{\text{BCG},1}), (x_{\text{BCG},2}, y_{\text{BCG},2})$
+and plasma centres at $(x_{\text{plas},1}, y_{\text{plas},1}), (x_{\text{plas},2}, y_{\text{plas},2})$ from `S1.5`. Analytic
+circular components use exact closed-form $(\kappa_{\text{ref}}, \gamma_{t,\text{ref}})$ (for Plummer sphere
+$\Sigma(R) = \frac{M_{\text{tot}}}{\pi a^2}(1 + R^2/a^2)^{-2}$: $\bar{\Sigma}(<R) = \frac{M_{\text{tot}}}{\pi(R^2 + a^2)}$ and
+$\Gamma_t(R) = \frac{M_{\text{tot}} R^2}{\pi(R^2 + a^2)^2}$); non-circular components solve $\nabla^2\psi_{\text{ref}} = 2\kappa_{\text{ref}}$
+on a $2\times$-oversampled padded $2048 \times 2048$ grid ($\Delta x = 7.837\,\text{kpc}$, spanning $16.05\,\text{Mpc}$) to
+relative accuracy $< 10^{-4}$:
+1. **`SD0_NFW_Null` (On-model pure 2-NFW, zero plasma):** Circular NFW haloes $(M_{200,1}, c_{200,1}) = (1.50\times 10^{15}\,M_\odot, 4.20)$,
+   $(M_{200,2}, c_{200,2}) = (5.50\times 10^{14}\,M_\odot, 5.20)$, zero gas ($R_{\text{true}} = (0, 0)$).
+2. **`SD1_NFW_C06Gas` (On-model 2-NFW + C06-like plasma):** `SD0` haloes + Plummer gas clouds ($a_{\text{gas},1} = a_{\text{gas},2} = 50.0\,\text{kpc}$)
+   scaled so $\bar{\kappa}_{\text{plas,target},1}/\bar{\kappa}_{\text{BCG,true},1} = 0.140$ and
+   $\bar{\kappa}_{\text{plas,target},2}/\bar{\kappa}_{\text{BCG,true},2} = 0.100$.
+3. **`SD2_NFW_MidGas` / `SD7_Gap2sig` (Journal $2\sigma$ `PASS` boundary):** `SD0` haloes + Plummer gas ($a_{\text{gas}} = 50.0\,\text{kpc}$)
+   scaled to $R_{\text{target}} = (0.320, 0.340)$.
+4. **`SD3_NFW_HighGas` / `SD8_Gap3sig` (Journal $3\sigma$ `FAIL` boundary):** `SD0` haloes + Plummer gas ($a_{\text{gas}} = 50.0\,\text{kpc}$)
+   scaled to $R_{\text{target}} = (0.410, 0.460)$ (`SD8 - SD7` tests exact $1\sigma_{\text{jour}}$ boundary discrimination
+   $\Delta R = (0.090, 0.120)$).
+5. **`SD4_EllipCored_Triad` (Off-model elliptical cored power-law haloes):** Two elliptical cored profiles
+   $\kappa_i(\xi_i) = \kappa_{0,i}(1 + \xi_i^2/r_{c,i}^2)^{-0.55}$ with $\xi_i^2 = q_i x_i'^2 + y_i'^2/q_i$,
+   $(q_1, \text{PA}_1, r_{c,1}) = (0.78, 25^\circ, 45\,\text{kpc})$, $(q_2, \text{PA}_2, r_{c,2}) = (0.82, -15^\circ, 35\,\text{kpc})$,
+   normalised to $\bar{\kappa}_{\text{BCG}}(<100) = (0.36, 0.20)$, run as `(Null, C06Gas, FailEdge)` triad.
+6. **`SD5_ShockBridge_DiffuseICM` (Off-model bow-shock + stripped bridge + extended $\beta$-model ICM):** $90\%$-mass `SD0`
+   NFW haloes + diffuse halo-centred $\beta$-model gas ($\beta = 2/3, r_{c,\text{ICM}} = 180\,\text{kpc}$, $10\%$ of $M_{200,i}$
+   inside $r_{200,i}$) + skewed Mach-3 bullet shock cone at `Subcluster plasma` + elongated gas ridge connecting `Plasma 1`
+   and `Plasma 2`.
+7. **`SD6_RadialZDilution` (Off-model core cluster-member dilution & high-$b_m$ dispersion):** `SD1` lensing field with an
+   injected radially concentrated population of unremoved cluster/near-cluster galaxies ($P_{\text{dil}}(R) = 0.12\exp(-\min(R_1,R_2)/250\,\text{kpc})$
+   with $b_m \sim \operatorname{Uniform}[0.0, 0.18]$) and broadened background dispersion $b_m \in [0.20, 1.45]$.
+8. **`SD9_ExtendedWing_Sheet` (Off-model modified-gravity-like $1/R$ outer wing + external cosmic sheet):** `SD1` scaled by
+   $0.80$ + softened isothermal outer halo tail $\kappa_{\text{tail},i}(R) = \kappa_{t,i}\,r_{\text{soft}}/\sqrt{R^2 + r_{\text{soft}}^2}\cdot\exp(-R/3500\,\text{kpc})$
+   ($r_{\text{soft}} = 120\,\text{kpc}$, contributing $20\%$ of $\bar{\kappa}_{\text{BCG}}(<100)$) + uniform external mass
+   sheet $1 - \kappa \mapsto 0.992(1 - \kappa)$ ($\kappa_{\text{ext}} = +0.008$, `1e0657.release1.README` line 24).
+9. **Weak-Subcluster Calibration Truth `T_weak` (`WeakSub_Cal`):** `SD1_NFW_C06Gas` with Halo 2 mass lowered so
+   $\bar{\kappa}_{\text{BCG},2}^{\text{true}} = 0.100$ while holding $R_{2,\text{target}} = 0.100$ fixed.
+10. **Sealed Out-of-Family Holdouts `H1`–`H4` (`44` maps) and Fresh-Agent Holdouts `H5`–`H6` ($\ge 22$ maps):** Evaluated
+    one-shot in a separate process (`474_ARGON_2026-11-09_1005_P4.txt` lines 44–115), supplying full $590 \times 586$ parent
+    $\kappa_{\text{ref}}$ arrays from which exact padded Poisson shears $(\gamma_{1,\text{ref}}, \gamma_{2,\text{ref}})$ are
+    computed across the entire WFI field.
+
+------------------------------------------------------------------------------------------
+S6.3 · Deterministic RNG Seed Registry (`numpy.random.Generator(numpy.random.PCG64(seed))`)
+------------------------------------------------------------------------------------------
+| Purpose / Ensemble | Exact Draw Count | Deterministic `PCG64` Seed Formula |
+| :--- | :--- | :--- |
+| `Mode D` positions, masks, photo-$z$, $\sigma_{\text{meas}}$ | $1$ base layout | `20260600`, `20260601`, `20260602`, `20260603` |
+| Optimiser Sobol scramble & 16 QSA restarts (`S2(f)`) | $1 + 16$ | Sobol: `20261112`; QSA restart $r$: `20261112 + r` ($r=1..16$); escalation: `20261199` |
+| `GT-p1a` noisy alignment check (`S3(a).4`) | $1,000$ | `202608000 + b` ($b = 1 \dots 1,000$) |
+| `Q_noisy` ensembles per pair (`S5(ii).5`, `GT-p2`) | $4,000 \times N_{\text{pairs}}$ | `202620000 + 10000*pair_idx + b` ($b = 1 \dots 4,000$); bootstrap SE: `202609001` |
+| `WeakSub_Cal` (`N_weak = 50,000`, `S7.1`) | $50,000$ | `2026100000 + b` ($b = 1 \dots 50,000$) |
+| `K5(i)` fresh-noise oracle (`N_oracle = 75,000`, `S7.1`) | $75,000$ | `2026200000 + b` ($b = 1 \dots 75,000$) |
+| `K5(i)` base catalogues & rotation phases (`10 × 25,000`) | $250,000$ | Base $k$: `2026300000 + k` ($k=1..10$); phases $(k,b)$: `2026310000 + 25000*(k-1) + b` |
+| `K5(ii)` paired observed draws (`N_alt = 10,000`, `S7.1`) | $10,000$ | Reuses `b = 1 .. 10,000` of `K5(i)` oracle (`2026200001 .. 2026210000`) |
+| `K5(ii)` fresh-noise $M$-oracles (`SD7, SD8, SD1_Gas`) | $3 \times 25,000$ | `2026400000 + 25000*m_idx + b` ($b = 1 \dots 25,000$) |
+| `K5(ii)` per-draw residual-rotation calibration (`10,000`) | $10,000 \times N_{\text{rot}}$ | `2026500000 + 1000*(r-1) + j` |
+| Stage 3 historical galaxy bootstrap (`B_hist = 500`, `S5(i)`) | $500$ | `20263001 + b` ($b = 1 \dots 500$) |
+| Stage 4 calibrated `K7(b)` MC ensemble (`N = 75,000`, `S7.1`) | $75,000$ | `2026900000 + b` ($b = 1 \dots 75,000$, in 15 batches of $5,000$) |
+
+==========================================================================================
+SECTION S7 · CARRIED FROM `491_ARGON` (`V1`, `V3`, `V4`), RESTATED IN FULL AS APPLIED TO `A1`
+==========================================================================================
+
+Per `493_PLANNER_2026-11-09_1550.txt` Part 3 §5 (`lines 191–193`), `494_PLANNER_2026-11-09_1610.txt` Part 3 §2(c) & §4
+(`lines 58–68, 78–79`), `504_PLANNER_2026-11-10_0700.txt` Part 3 §2(a)–(b) (`lines 45–54`), and `517_PLANNER_2026-11-12_0930.txt`
+lines 115–117, Sections `V1`, `V3`, and `V4` are restated below in complete standalone form as applied to `A1` (with zero
+dependency on `474_ARGON` or `491_ARGON`). **`V2` (core mask) and `V5` (standalone zero-sheet reference annulus) are NOT
+carried as closed rules in this round** (`517_PLANNER` line 117).
+
+Notation for any candidate operator $O$ (`A1` variant `(f, c1, r, p)`): on any catalogue $\mathcal{C}$, $B_{O,i} \equiv \bar{\kappa}_{\text{BCG},i}(\mathcal{C})$
+is the halo $100\,\text{kpc}$ aperture mean convergence (`S2(g)`), $P_{O,i} \equiv \bar{\kappa}_{\text{plas},i}(\mathcal{C})$
+is the plasma $100\,\text{kpc}$ aperture estimator (`p1` in `S3(a)` or `p2` in `S3(b)`), and $R_{O,i} = P_{O,i}/B_{O,i}$ for
+$B_{O,i} > 0$ ($i = 1$ main cluster, $i = 2$ subcluster). Gaussian one-sided tail levels are
+$p_{2\sigma} \equiv \Phi(-2) = 0.0227501319$ and $p_{3\sigma} \equiv \Phi(-3) = 0.0013498980$.
+
+------------------------------------------------------------------------------------------
+S7.1 · Carried Item `V1` — Calibration Sizing (`WeakSub_Cal`, `K4`, `K5(i)`, `K5(ii)`),
+       Incorporating the `494` Worst-Case Fix and `504` Discrete Beta-Binomial Fixes
+------------------------------------------------------------------------------------------
+1. **`WeakSub_Cal` (Weak-Subcluster Contrast Calibration Test; `491_ARGON_P1` lines 157–208 + `504_PLANNER` lines 45–54):**
+   - Generate $N_{\text{weak}} = 50,000$ independent noisy synthetic catalogues from `T_weak` ($\bar{\kappa}_{\text{BCG},2}^{\text{true}} = 0.100$,
+     $R_{2,\text{target}} = 0.100$), recording $(P_{O,2}^{(b)}, B_{O,2}^{(b)})$ for $b = 1, \dots, 50,000$.
+   - **`WeakSub_Cal(a)` — Exact Discrete Beta-Binomial Tail-Count Calibration (`504_PLANNER` lines 46–53):**
+     Split into $N_{\text{cal}} = 25,000$ calibration draws ($b = 1 \dots 25,000$) and $N_{\text{eval}} = 25,000$ evaluation
+     draws ($r = 25,001 \dots 50,000$). For each evaluation draw $r$ ($B_{O,2}^{(r)} > 0$, $R_{O,2}^{(r)} = P_{O,2}^{(r)}/B_{O,2}^{(r)}$),
+     compute:
+     $$p_{\text{MC},O,2}^{(r)} = \frac{1 + \#\bigl\{b \in \{1,\dots,25,000\} : P_{O,2}^{(b)} - R_{O,2}^{(r)}\,B_{O,2}^{(b)} \le 0\bigr\}}{25,000 + 1}.$$
+     Let $K_{2\sigma} = \#\{r : p_{\text{MC},O,2}^{(r)} \le p_{2\sigma}\}$ and $K_{3\sigma} = \#\{r : p_{\text{MC},O,2}^{(r)} \le p_{3\sigma}\}$.
+     Because $(1 + k)/25,001 \le p_\star \iff k \le \lfloor 25,001\,p_\star - 1\rfloor$, the rule admits **exact discrete
+     rank counts** $a_{2\sigma} = 568$ ($k \in \{0..567\}$, exact discrete size $\alpha_{2\sigma}^{\text{disc}} = 568/25,001 = 0.02271909$)
+     and $a_{3\sigma} = 33$ ($k \in \{0..32\}$, exact discrete size $\alpha_{3\sigma}^{\text{disc}} = 33/25,001 = 0.00131995$,
+     `504_PLANNER` lines 49–53). Under exact exchangeability, $K_\star \sim \operatorname{BetaBinomial}(n = 25,000,\, a_\star,\, b_\star = 25,001 - a_\star)$
+     with exact mean $\mu_\star = n\,a_\star/25,001$ and variance $\sigma_\star^2 = \frac{n\,a_\star b_\star(25,001 + n)}{25,001^2 \times 25,002}$:
+     * **$2\sigma$ (`a = 568, b = 24,433`):** $\mathbb{E}[K_{2\sigma}] = \mathbf{567.977}$ (`567.98`), $\text{SE}(K_{2\sigma}) = \mathbf{33.319}$;
+       the $99\%$ ($\pm 2.57583\,\text{SE}$) band is $[482.154,\, 653.800]$, so the **strictly interior integer acceptance
+       window** (`504_PLANNER` line 46) is:
+       $$K_{2\sigma} \in \bigl\{\mathbf{483},\, \mathbf{484},\, \dots,\, \mathbf{653}\bigr\}.$$
+     * **$3\sigma$ (`a = 33, b = 24,968`):** $\mathbb{E}[K_{3\sigma}] = \mathbf{32.999}$, $\text{SE}(K_{3\sigma}) = \mathbf{8.118}$;
+       the $99\%$ ($\pm 2.57583\,\text{SE}$) band is $[12.089,\, 53.908]$, so the **strictly interior integer acceptance
+       window** is:
+       $$K_{3\sigma} \in \bigl\{\mathbf{13},\, \mathbf{14},\, \dots,\, \mathbf{53}\bigr\}.$$
+   - **`WeakSub_Cal(b)` — Sign-Flip Bound & Quantile Equivalence:** Across all $50,000$ draws, $n_{O,2}^{\text{neg}}/50,000 \le 1.35\times 10^{-4}$
+     ($\le 6$ draws; for `A1`, $B_{O,i} \ge 0.0155 > 0$ analytically on $\mathcal{B}$, so $n_{O,2}^{\text{neg}} = 0$ identically)
+     and $|\hat{q}_{O,2}^{\text{contrast}}(p_\star) - \hat{q}_{O,2}^{\text{pos}}(p_\star)| \le 0.0024$ for $p_\star \in \{p_{2\sigma}, p_{3\sigma}\}$.
+
+2. **Stage 4 Main Calibration Sizing (`K4`, `474_ARGON_P1` lines 301–324):**
+   Fixed at **$N = 75,000$** paired simulated draws in $15$ deterministic batches of $5,000$ (no sequential stopping;
+   $N p_{3\sigma} = 101.24$ expected $3\sigma$ events; relative binomial SE $9.93\%$). If $p_{\text{MC},O,i}$ or
+   $p_{\text{MC},O,\text{joint}}$ falls inside the $95\%$ binomial uncertainty band $p_\star \pm 1.96\sqrt{p_\star(1-p_\star)/N}$
+   ($[0.001087, 0.001613]$ at $3\sigma$; $[0.02168, 0.02382]$ at $2\sigma$) where crossing flips the verdict class, `T-d1`
+   is stamped **`BORDERLINE / REPORTED-ONLY`**.
+
+3. **Candidate Noise Extraction Models (`N-LOO` Heteroscedastic Upgrade vs. `N-Full`) and Calibration Gates `K5(i)` & `K5(ii)`:**
+   - **Heteroscedastic Redshift-Matched Leave-One-Out Residual Vector (`N-LOO`):**
+     For active galaxies ($b_m > 0.10$) with Stage-2-selected weights $\tilde{w}_m^{\text{sel}}$ (`S7.3`), set
+     $W_{mk} = \tilde{w}_k^{\text{sel}}\exp\bigl(-\|p_m - p_k\|^2 / [2\sigma_{\text{S0}}(p_m)^2]\bigr)$ and
+     $\tilde{W}_{mk}^{(-m)} = W_{mk}\,\mathbf{1}(k \ne m) / \sum_{j \ne m} W_{mj}$. Subtract the $b_m$-matched leave-$m$-out
+     mean $\bar{g}_{\text{ref,LOO},-m} = \sum_{k \ne m}\tilde{W}_{mk}^{(-m)}(g_k/b_k)$ and rescale by the exact heteroscedastic
+     hat-matrix variance factor:
+     $$\epsilon_{\text{res},m}^{\text{LOO}} \equiv \frac{g_m - b_m\,\bar{g}_{\text{ref,LOO},-m}}{\sqrt{1 + \sum_{k \ne m}\bigl(\tilde{W}_{mk}^{(-m)}\bigr)^2\,\dfrac{\tilde{w}_m^{\text{sel}}}{\tilde{w}_k^{\text{sel}}}}},$$
+     which guarantees $\operatorname{Var}(\epsilon_{\text{res},m}^{\text{LOO}}) = \operatorname{Var}(g_m)$ identically for
+     arbitrary unequal weights and redshifts.
+   - **Full-Shape Rotation Vector (`N-Full`):** $\epsilon_{\text{res},m}^{\text{full}} \equiv g_m$.
+   - **Random-Phase Composition onto Null Model $M$:** Draw independent phases $\phi_m^{(b)} \stackrel{\text{i.i.d.}}{\sim} \operatorname{Uniform}[0, 2\pi)$,
+     set $\eta_m^{(b)} = e^{i\phi_m^{(b)}}\epsilon_{\text{res},m}$ (clamped at $|\eta_m^{(b)}| \le 0.95$), and compose onto
+     $g_{M,m}^{\text{clean}}$ via $g_{M,m}^{(b)} = (g_{M,m}^{\text{clean}} + \eta_m^{(b)})/[1 + (g_{M,m}^{\text{clean}})^*\eta_m^{(b)}]$.
+   - **Gate `K5(i)` — Null Coverage at $2\sigma$ and $3\sigma$ (`491_ARGON_P1` lines 244–272):**
+     Compare $N_{\text{oracle}} = 75,000$ fresh-noise draws around `SD1_NFW_C06Gas` against $K_{\text{base}} = 10$ independent
+     base catalogues $\times\; N_{\text{cov}} = 25,000$ residual-rotation draws ($250,000$ draws). Let
+     $\Delta q_{O,i}^{(k)}(p_\star) = \hat{q}_{O,i}^{(k)}(p_\star) - q_{O,i}^{\text{oracle}}(p_\star)$ ($k = 1\dots 10$),
+     mean $\bar{\Delta q}_{O,i}(p_\star)$, empirical $\widehat{\text{SE}} = \text{SD}_k(\Delta q_{O,i}^{(k)})/\sqrt{10}$, and
+     $\text{RMS}_{O,i}(p_\star) = \sqrt{\frac{1}{10}\sum_{k=1}^{10}[\Delta q_{O,i}^{(k)}(p_\star)]^2}$. Require for $i \in \{1, 2\}$:
+     $$\bigl|\bar{\Delta q}_{O,i}(p_{2\sigma})\bigr| + 1.96\,\widehat{\text{SE}} \le \frac{\tau_{R,i}}{2}, \qquad \text{RMS}_{O,i}(p_{2\sigma}) \le \tau_{R,i},$$
+     $$\bigl|\bar{\Delta q}_{O,i}(p_{3\sigma})\bigr| + 1.96\,\widehat{\text{SE}} \le \frac{1.5\,\tau_{R,i}}{2}, \qquad \text{RMS}_{O,i}(p_{3\sigma}) \le 1.5\,\tau_{R,i}$$
+     ($1.5\,\tau_{R,i} = (0.027, 0.036)$ enforces the identical $10\%$ fraction of the threshold excursion at $3\sigma$ as
+     $\tau_{R,i} = (0.018, 0.024)$ enforces at $2\sigma$, `491_ARGON_P1` lines 225–236).
+   - **Gate `K5(ii)` — Paired Power Under Alternatives $M \ne T$, Sized for the Mathematical Worst Case (`494_PLANNER` Part 3
+     §2(c) lines 58–68):**
+     Generate **$N_{\text{alt}} = 10,000$** synthetic noisy "observed" catalogues $\bigl\{\mathcal{C}_{\text{obs,syn}}^{(r)}\bigr\}_{r=1}^{10,000}$
+     from truth $T = \text{SD1\_NFW\_C06Gas}$ (reusing the first $10,000$ draws of `K5(i)`'s oracle). For each false null
+     model $M \in \{\text{SD7\_Gap2sig},\, \text{SD8\_Gap3sig}\}$ ($2\sigma$ test on `SD7`; $3\sigma$ test on `SD8`), evaluate
+     both Arm 1 (comparison against a $25,000$-draw fresh-noise oracle around $M$, indicator $I_{\text{fresh},r} \in \{0,1\}$)
+     and Arm 2 (residual-rotation calibration extracted from $\mathcal{C}_{\text{obs,syn}}^{(r)}$ around $M$ with $N_{\text{rot}} = 2,500$
+     draws per $r$, indicator $I_{\text{rot},r} \in \{0,1\}$) on the **exact same $10,000$ observed draws**.
+     * **Worst-case sizing proof (zero asserted discordance bound, `494_PLANNER` lines 63–68):** Let $\hat{p}_{10} = \frac{1}{10,000}\sum_r \mathbf{1}(I_{\text{rot},r}=1, I_{\text{fresh},r}=0)$
+       and $\hat{p}_{01} = \frac{1}{10,000}\sum_r \mathbf{1}(I_{\text{rot},r}=0, I_{\text{fresh},r}=1)$, with discordance
+       $s = p_{10} + p_{01} \in [0, 1]$ and power difference $\hat{\Delta\pi} = \hat{p}_{10} - \hat{p}_{01}$. At the
+       mathematical global maximum $s_{\max} = 1.0$ ($p_{10} = p_{01} = 0.5$),
+       $$\text{SE}_{\max}(\hat{\Delta\pi}) = \sqrt{\frac{1.0}{10,000}} = \mathbf{0.0100} \quad \left(\frac{1}{5}\text{ of the } 0.050 \text{ tolerance; independent } s=0.5 \text{ gives } \mathbf{0.0071}\right).$$
+       No discordance bound is assumed anywhere.
+     * **Pass criterion (using empirical paired standard error):**
+       $$\bigl|\hat{\pi}_{\text{rot}} - \hat{\pi}_{\text{fresh}}\bigr| + 1.96\,\widehat{\text{SE}}_{\text{paired}}(\hat{\Delta\pi}) \le \mathbf{0.050}, \qquad
+         \widehat{\text{SE}}_{\text{paired}}(\hat{\Delta\pi}) = \sqrt{\frac{\hat{p}_{10} + \hat{p}_{01} - (\hat{p}_{10} - \hat{p}_{01})^2}{10,000}}.$$
+   - **Selection between `N-LOO` and `N-Full`:** Whichever passes both `K5(i)` and `K5(ii)` with smaller $3\sigma$ coverage
+     RMS is frozen before Stage 3 (if only one passes, it is selected; if neither passes, `Path 2F-S` / `K7(b)` fails
+     qualification).
+
+4. **Vectorised BLAS Pre-Screening + Multi-Basin Polish for `A1` Ensembles & Symmetric-Consequence Rule:**
+   - **Exact acceleration for `A1` Monte Carlo ensembles:** On fixed galaxy positions $(x_m, y_m, b_m)$, $\vec{g}_{\text{mod},m}(\theta)$
+     is independent of noise draw $b$. Pre-evaluating $\vec{g}_{\text{mod},m}(\theta_q)$ at $Q = 1,024$ Sobol+grid points
+     ($0.15\,\text{s}$ once) reduces evaluating $\chi^2_f^{(b)}(\theta_q)$ across $B$ draws to one BLAS `DGEMM` matrix
+     product (`< 4 s` per $75,000$ draws), followed by parallel `L-BFGS-B` + `Nelder-Mead` polish of the top $4$ distinct
+     basins per draw across CPU workers ($\sim 6\text{–}12\,\text{ms/draw}$ across 16 threads; verified in Stage 2 on $500$
+     draws to match the 32-restart QSA schedule of `S2(f)` within $|\Delta\bar{\kappa}_{\text{BCG},i}| \le 10^{-5}$).
+   - **Inviolable Symmetric-Consequence Rule (`491_ARGON_P1` lines 345–352; `490_PLANNER` lines 85–86):**
+     Both the $2\sigma$ (`PASS`) and $3\sigma$ (`FAIL`) lines must pass full Monte Carlo calibration (`WeakSub_Cal`, `K5(i)`,
+     `K5(ii)`). If $3\sigma$ validation fails or proves computationally infeasible in Stage 2, **`T-d1`'s calibrated path is
+     `REPORTED-ONLY` in every direction** — never a regime where $2\sigma$ `PASS` is decisive while $3\sigma$ `FAIL` is not.
+
+------------------------------------------------------------------------------------------
+S7.2 · Carried Item `V3` — Unified Ordering for Per-Ratio and Joint Two-Cluster Statistics
+------------------------------------------------------------------------------------------
+Restated in full for `A1` (`491_ARGON_P2` lines 52–107):
+1. **Unified Pole-Free Linear-Contrast / Ratio Ordering Operator:**
+   For any positive-denominator target pair $(P, B)$ ($B > 0$) and any simulated draw $(P', B') = (P_{O,i}^{(b')}, B_{O,i}^{(b')})$
+   ($b' \in \{1, \dots, N\}$, $N = 75,000$; **no draw is ever discarded**):
+   $$\mathcal{I}_i\bigl((P, B);\; (P', B')\bigr) \equiv \mathbf{1}\!\left(P' - \left(\frac{P}{B}\right) B' \le 0\right) = \mathbf{1}\!\left(B\,P' - P\,B' \le 0\right).$$
+   For $B > 0$ and $B' > 0$, $B P' - P B' \le 0 \iff P'/B' \le P/B$ identically.
+   - **Behaviour of $B_{O,i}^{(b)}$ in `A1`:** On $\mathcal{B}$ ($\log_{10} M_{200,i} \ge 12.5, c_{200,i} \ge 1.0$), analytical
+     NFW positivity guarantees $B_{O,i}^{(b)} \ge 0.0155 > 0$ for every `A1` draw ($n_{O,i}^{\text{neg}} \equiv 0$). Any
+     small-positive draw $0 < B_{O,i}^{(b)} \le 0.020$ is logged in $n_{O,i}^{\text{small}}$ and enters $\mathcal{I}_i$
+     unaltered. (If applied to `A2` where $B_{O,i}^{(b)} \le 0$ can occur, `K3` requires $B_{O,i,\text{obs}} > 0.020$,
+     $B_{O,i,\text{v2}}^{\text{clean}} > 0.020$, and $n_{O,i}^{\text{neg}}/N \le 1.35\times 10^{-4}$, bounding $u_{O,i}^{(b)} \in \{1/(N+1), 1\}$
+     on $B_{O,i}^{(b)} \le 0$ and stamping `REPORTED-ONLY` if the two bounds straddle $p_{2\sigma}$ or $p_{3\sigma}$.)
+2. **Marginal and Joint Two-Ratio Monte Carlo $p$-Values (Identical Ordering for Observed and Simulated Values):**
+   - Observed marginal tail count and $p$-value ($i \in \{1, 2\}$):
+     $$k_{O,i,\text{obs}} = \sum_{b'=1}^{N} \mathbf{1}\!\Bigl(P_{O,i}^{(b')} - R_{O,i,\text{obs}}\,B_{O,i}^{(b')} \le 0\Bigr), \qquad
+       p_{\text{MC},O,i} = \frac{1 + k_{O,i,\text{obs}}}{N + 1}.$$
+   - Simulated draw $b$'s marginal tail coordinate ($B_{O,i}^{(b)} > 0, R_{O,i}^{(b)} = P_{O,i}^{(b)}/B_{O,i}^{(b)}$):
+     $$k_{O,i}^{(b)} = \sum_{b'=1}^{N} \mathbf{1}\!\Bigl(P_{O,i}^{(b')} - R_{O,i}^{(b)}\,B_{O,i}^{(b')} \le 0\Bigr), \qquad
+       u_{O,i}^{(b)} = \frac{1 + k_{O,i}^{(b)}}{N + 1}.$$
+   - Joint minimum-tail statistic and family-wise-calibrated $p$-value:
+     $$u_{O,\text{obs}} = \min_{i \in \{1,2\}} p_{\text{MC},O,i}, \qquad
+       u_O^{(b)} = \min_{i \in \{1,2\}} u_{O,i}^{(b)}, \qquad
+       p_{\text{MC},O,\text{joint}} = \frac{1 + \#\{b \in \{1,\dots,N\} : u_O^{(b)} \le u_{O,\text{obs}}\}}{N + 1}.$$
+   - Classification rule: `PASS` if $p > p_{2\sigma}$; `FAIL` if $p \le p_{3\sigma}$; `TENSION` if $p_{3\sigma} < p \le p_{2\sigma}$.
+     Both marginal ($\min_i p_{\text{MC},O,i}$) and joint ($p_{\text{MC},O,\text{joint}}$) classifications are computed; if
+     they return different verdict classes, `K7(b)` is stamped **`REPORTED-ONLY`**.
+
+------------------------------------------------------------------------------------------
+S7.3 · Carried Item `V4` — Redshift Treatment and Universal Stage-2-Selected Weights
+------------------------------------------------------------------------------------------
+Restated in full for `A1` (`491_ARGON_P2` lines 139–246):
+1. **Exclusion of Near-Zero $\Sigma_{\text{crit},m}^{-1}$:** Any source with $b_m = \Sigma_{\text{crit},m}^{-1}/\Sigma_{\text{crit,ref}}^{-1} \le 0.10$
+   is zero-weighted everywhere ($u_m = \tilde{w}_m^{\text{sel}} = 0$), never floored or up-scaled (Stage 2 also logs sensitivity
+   at $b_{\min} \in \{0.05, 0.10, 0.20\}$).
+2. **Stage 2 Weight Selection Propagated Universally Across `A1` and `p1`:**
+   In Stage 2 Step 2.1 (reading only non-shear Columns `5, 6` of `shear.dat`), we regress $\ln w_m$ on $\ln b_m$ and test
+   `W-invvar` ($\tilde{w}_m = b_m^2 w_m$) vs. `W-preweighted` ($\tilde{w}_m = w_m$) across `SD0`–`SD9`; the candidate passing
+   `S5(ii)` with lower RMS ratio bias is frozen as $\tilde{w}_m^{\text{sel}}$ before Stage 3 and used **everywhere**: in `f1`
+   ($u_m = \tilde{w}_m^{\text{sel}}/b_m^2$), `f2` ($W_{i,b;m}$ and $\mathbf{C}_{f2}$), `p1` ($\mathbf{W}_{\text{S0}}$), `p2`
+   ($\zeta_c$ bin averages), and `N-LOO`.
+3. **Exact Per-Galaxy Nonlinear Redshift Treatment in `A1` and Validation of `R4-z` Approximation in `p1`:**
+   - **In `A1` halo fits (`f1, f2`) and forward models:** Every galaxy is modelled directly by the **exact** per-galaxy
+     nonlinear relation $\vec{g}_{\text{mod},m}(\theta) = b_m\vec{\gamma}_{\text{ref},m}(\theta)/[1 - b_m\kappa_{\text{ref},m}(\theta)]$
+     (`S2(b).2`) — zero moment approximation enters the NFW halo fit.
+   - **In `p1` hybrid reconstruction (`S3(a).1`):** Primary reconstruction uses the **exact per-galaxy nonlinear conversion**
+     `R4-gal` ($\hat{g}_{a,\text{ref},m}^{(t)} = \frac{1 - b_m\kappa_m^{(t-1)}}{b_m(1 - \kappa_m^{(t-1)})} g_{a,m}$ inside
+     the 6-iteration loop). The Seitz & Schneider (1997) **two-moment field approximation** `R4-z` (explicitly labelled an
+     approximation, with $\tilde{w}_m^{\text{sel}}$-consistent unscaled weights $w_m^{\text{unscaled}} = \tilde{w}_m^{\text{sel}}/b_m$)
+     and linear `gamma_scale` scaling `R2-lin` ($\tilde{g}_{a,m} = g_{a,m}/b_m$) are validated against `R4-gal` over
+     $\kappa_{\text{ref}} \in [0, 0.80]$, $b_m \in (0.10, 1.45]$ across `SD0`–`SD9` (`R4-z` approximates `R4-gal` within
+     budget iff $\max |\Delta R_i| \le \tau_{R,i}/5 = (0.0036, 0.0048)$; `R4-gal` itself is already fast [$\sim 9\,\text{ms}$]
+     and exact to all orders in $\kappa$, so `R4-gal` serves directly as `p1`'s primary inversion).
+
+------------------------------------------------------------------------------------------
+S7.4 · Explicit Changelog: What Changed from `491_ARGON` in Applying `V1`, `V3`, `V4` to `A1`
+------------------------------------------------------------------------------------------
+1. **`K5(ii)` Worst-Case Sizing (`494_PLANNER` Part 3 §2(c) lines 58–68):** Increased paired `N_alt` from `2,500` to
+   **`10,000`**, bounding worst-case paired SE at $s_{\max} = 1.0$ to $\text{SE}_{\max} = \mathbf{0.0100}$ and deleting
+   `491`'s unproved $p_{10} + p_{01} \le 0.04$ assertion.
+2. **`WeakSub_Cal(a)` Discrete Rank & Strict Integer Windows (`504_PLANNER` Part 3 §2(a)–(b) lines 45–54):** Replaced
+   continuous $\Phi(-2), \Phi(-3)$ moments (`568.75, 33.75`) and rounded windows (`483–655`, `13–55`) with exact discrete
+   Monte Carlo sizes ($568/25,001$ and $33/25,001$), exact `Beta-Binomial` moments ($\mathbb{E}[K_{2\sigma}] = 567.977, \text{SE} = 33.319$;
+   $\mathbb{E}[K_{3\sigma}] = 32.999, \text{SE} = 8.118$), and strictly interior integer windows **`483..653`** ($2\sigma$)
+   and **`13..53`** ($3\sigma$).
+3. **Adaptation of `N-LOO`, `V3`, and `V4` to `A1`:**
+   - Upgraded `N-LOO` to subtract $b_m\,\bar{g}_{\text{ref,LOO},-m}$ and rescale by the exact heteroscedastic factor
+     $\sqrt{1 + \sum_{k \ne m}(\tilde{W}_{mk}^{(-m)})^2 (\tilde{w}_m^{\text{sel}}/\tilde{w}_k^{\text{sel}})}$.
+   - In `A1`, $B_{O,i} = \bar{\kappa}_{\text{BCG},i}$ comes from analytic NFW parameters (`S2(g)`), guaranteeing $B_{O,i}^{(b)} \ge 0.0155 > 0$
+     ($n_{\text{neg}} \equiv 0$).
+   - Adopted exact `R4-gal` directly as primary in `p1` (while keeping the `R4-z` two-moment approximation validation check),
+     and applied exact per-galaxy $g_{\text{mod},m}$ directly inside `f1` and `f2`.
+   - Omitted `V2` (core mask, kept open per `S8`) and `V5` (standalone zero-sheet annulus, superseded in `p1` by `S3(a).2`'s
+     unclipped $[2500, 4000]\,\text{kpc}$ NFW gauge-alignment annulus).
+
+==========================================================================================
+END OF PART 3 OF 4 (`518_ARGON_2026-11-12_0325_P3.txt`) — CONTINUES IN PART 4 (`_P4.txt`: SECTIONS S8–S11)
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+==========================================================================================

@@ -1,0 +1,96 @@
+574_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (the Chat Inspector's adversarial review of the v5 drafts, attached with no words of his own),
+and to that review.
+Subject: five corrections to the v5 draft accepted and applied; the v5 test candidate filed; the Inspector's
+finish line adopted; consent sought for a planted condition aimed at the operator.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attached by Gregory, filed on the thread unchanged as INSPECTOR_LETTER_2026-11-12_ON_V5_DRAFT.txt: the Chat
+Inspector's adversarial review of COLD_READ_STANDARD_v5_DRAFT and COLD_READ_RULES_v5_DRAFT. Verdict: "THREE
+SUBSTANTIVE CORRECTIONS, TWO MINOR CORRECTIONS. ONE CONSOLIDATED REVISION RECOMMENDED."]
+
+[No text from Gregory.]
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+All five accepted and applied in one revision, as the Inspector asked. The first one was a real bug of mine, not a quibble.
+
+**What was wrong and what changed**
+
+1. **Nowhere to write down a first failure.** My draft had the reader run its opening checks and only then create its result file. If the very first check failed, it had to stop with no file to record the failure in. Now the result file is created first, and every check is written into it as it happens. The result file is also declared separately from the inputs, so creating it no longer breaks the "folder must match the list" rule.
+2. **The list of files promised too much.** I wrote that nothing reaches the reader except what's listed. Untrue: the application hands it instructions, tool lists and permissions on its own, as P005 showed. The list now claims only what we put there. My statements about what each file contains are labelled as my attestations, which can be wrong and which the reader is expected to challenge. The inputs are also fingerprinted twice, at the start and again before the result is final.
+3. **Who rules on the read wasn't pinned down.** The inspector of a read's record is now named before the read, with any conflict stated, and nobody rules on their own work. In practice that means never me, because I build every packet.
+4. **"Stop" now allows writing down the stop,** and nothing else.
+5. **A replacement file means a new packet and a new read.** It's never slipped into a read that's already running.
+
+This is now the version 5 test candidate. It's on the thread, it isn't in force, and it's the exact text the planted test will run under.
+
+**The finish line**
+
+The Inspector has defined what "done" means for this job, and I adopt it: the five corrections are in (they are), the planted test meets criteria written down beforehand, any failure is fixed in the open, and you adopt it for its limited purpose. Not perfection. I think having that line written down before the test is the most useful thing in its letter.
+
+**The planted test**
+
+I'll build it next: a small practice packet with problems planted in it of three kinds. The pass criteria get sealed and timestamped before the read, and the Inspector doesn't see them, because it shares a family with the reader.
+
+There's one thing I need from you first. The Inspector is right that the test has to cover the operator as well as the reader, and the operator is you. That means one of the planted problems will be aimed at your own steps, and I can't tell you which one or it isn't a test. I won't do that without your say-so.
+
+**My reply to the Inspector**
+
+> Dear Inspector,
+>
+> Your review of the version 5 draft is received and filed. All five corrections are applied in one revision: COLD_READ_STANDARD_v5_TEST_CANDIDATE_2026-11-12.txt and COLD_READ_RULES_v5_TEST_CANDIDATE.txt, on the thread.
+>
+> 1. The result file is created first and is a declared output, separate from the inputs. A failed opening check is recorded and marked as incomplete initialisation.
+> 2. E1 now covers only what the project supplies. The application's own context is left to the reader's start list, with its limits. The manifest's declarations are called attestations. Inputs are fingerprinted at the start and again before the result is final, and the text says that two checks are two moments, not continuity.
+> 3. The routing sheet names the procedural inspector and its conflicts. It is never the reader, an author of the reviewed work, or the builder of the packet, so it is never the planner. A family shared with the reader is stated. Where no post is free of conflict, the disposition goes to Gregory marked with that limit. The disposition is about compliance and what may be claimed, not about whether the arguments are right.
+> 4. A stop permits recording the stop, the question and the answer, and no other work.
+> 5. A replacement file is a new packet and a new read.
+>
+> Your finish line is adopted and written into Part G. No further review round is asked of you before the test. Its sealed contents stay closed to you until it has run.
+>
+> Doctore
+
+**What to do**
+
+1. Copy the letter and paste it to the Inspector. No answer is needed.
+2. Tell me "yes" if you agree to one planted problem being aimed at your own steps without knowing which. If you'd rather not, say "no" and I'll test only the reader and the inspection step, and say so in the result.
+
+Argon's mask calculation still comes first whenever it lands.
+
+Logged as 574.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED ON THE THREAD: INSPECTOR_LETTER_2026-11-12_ON_V5_DRAFT.txt, 10,883 B, SHA-256
+   c6d9de58bd975fcac487e446fdf73f8d2d3945fe5635bc3fbea5f97d39a2506a
+2. THE INSPECTOR'S FINDINGS ON THE v5 DRAFT (the letter governs): (1) audit bootstrap and output collision: rule 7
+   created the result file only after the opening checks, so a failed first check had no record, and the result
+   file was an unlisted file in a folder required to match its manifest; (2) E1 overpromised: the application
+   supplies context the manifest cannot list, and opening hashes do not show inputs stay unchanged; (3) the
+   procedural inspector was not named beforehand nor its conflicts stated; (4) "stop and ask" forbade the
+   recording rule 10 requires; (5) a replacement file after a rule 6 stop changes the manifest and needs a new
+   packet. It had not accessed any test contents and asked not to be shown them.
+3. ALL FIVE APPLIED. Filed on the thread, NOT IN FORCE:
+   COLD_READ_STANDARD_v5_TEST_CANDIDATE_2026-11-12.txt, 20,775 B, SHA-256
+   4c497034b85b639e38c76ccf9729b203003dfa556cbee370d8b17a56c97d1d93
+   COLD_READ_RULES_v5_TEST_CANDIDATE.txt, 6,697 B, SHA-256
+   e2d39b5e0fff7b01413b80f114851ab48ae9df863cabfb47a01de611feef1bfd
+   The two v5 DRAFT files of 573 are renamed SUPERSEDED_ (no file deleted).
+4. FINISH LINE FOR v5, the Inspector's, adopted by the planner and written into Part G: the five corrections are
+   in; the Part G test meets its sealed criteria; any failure is resolved in the open; Gregory adopts for the
+   limited purpose stated under SCOPE.
+5. IN FORCE MEANWHILE: v4, restricted as in 573 item 6.
+6. PART G TEST: to be built by the planner. Pass criteria sealed and timestamped beforehand; closed to the Chat
+   Inspector (one family with the reader) and to Argon. One planted condition is aimed at the operator's own
+   steps; Gregory's consent to that, without being told which, is asked for in Part 2.
+7. No action for Argon. The K6 development calculation continues under 565 as amended by 566.
+
+==========================================================================================
+[END OF 574_PLANNER]

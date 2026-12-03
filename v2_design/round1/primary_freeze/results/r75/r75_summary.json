@@ -1,0 +1,161 @@
+{
+  "step": "R7.5",
+  "repeat_suffix": "",
+  "t4b": {
+    "k_fail": 1,
+    "strict": {
+      "n_gal": 1,
+      "n_gas": 0,
+      "n_unres": 0,
+      "n_class": 1,
+      "outcome": "INCONCLUSIVE",
+      "rows": [
+        {
+          "row": 13,
+          "designation": "MACS J0025.4-1222",
+          "delta_d_arcmin": 0.707505433431721,
+          "sigma_diff_arcmin": 0.2818687637891081,
+          "class": "gal"
+        }
+      ]
+    },
+    "lenient": {
+      "n_gal": 13,
+      "n_gas": 0,
+      "n_unres": 3,
+      "n_class": 13,
+      "outcome": "PASS",
+      "rows": [
+        {
+          "cluster_id": 1,
+          "cluster_name": "1E 0657-558",
+          "delta_d_kpc": 136.5,
+          "sigma_diff_kpc": 29.086079144497972,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 2,
+          "cluster_name": "ACT-CL J0102-4915",
+          "delta_d_kpc": 54.1,
+          "sigma_diff_kpc": 23.47019386370722,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 3,
+          "cluster_name": "Abell 1240",
+          "delta_d_kpc": 192.0,
+          "sigma_diff_kpc": 81.54753215150045,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 4,
+          "cluster_name": "Abell 1758N",
+          "delta_d_kpc": -25.30000000000001,
+          "sigma_diff_kpc": 51.190721815579046,
+          "class": "unres"
+        },
+        {
+          "cluster_id": 5,
+          "cluster_name": "Abell 2034",
+          "delta_d_kpc": 181.5,
+          "sigma_diff_kpc": 72.54543403964166,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 6,
+          "cluster_name": "Abell 2146",
+          "delta_d_kpc": 28.67,
+          "sigma_diff_kpc": 5.477225575051661,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 7,
+          "cluster_name": "Abell 2744",
+          "delta_d_kpc": 143.3,
+          "sigma_diff_kpc": 45.3608862347287,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 8,
+          "cluster_name": "Abell 3376",
+          "delta_d_kpc": -4.0,
+          "sigma_diff_kpc": 40.620192023179804,
+          "class": "unres"
+        },
+        {
+          "cluster_id": 9,
+          "cluster_name": "Abell 520",
+          "delta_d_kpc": 467.6,
+          "sigma_diff_kpc": 18.940960904874917,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 10,
+          "cluster_name": "Abell 754",
+          "delta_d_kpc": 137.0,
+          "sigma_diff_kpc": 45.70557952810576,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 11,
+          "cluster_name": "CIZA J2242.8+5301",
+          "delta_d_kpc": 331.0,
+          "sigma_diff_kpc": 99.37303457175895,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 12,
+          "cluster_name": "DLSCL J0916.2+2951",
+          "delta_d_kpc": 401.0,
+          "sigma_diff_kpc": 68.65129277733959,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 13,
+          "cluster_name": "MACS J0025.4-1222",
+          "delta_d_kpc": 281.0,
+          "sigma_diff_kpc": 111.86603595372458,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 14,
+          "cluster_name": "MACS J1149.5+2223",
+          "delta_d_kpc": 76.8,
+          "sigma_diff_kpc": 26.957188280679425,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 15,
+          "cluster_name": "RX J0603.3+4214",
+          "delta_d_kpc": 90.3,
+          "sigma_diff_kpc": 36.72873534441391,
+          "class": "gal"
+        },
+        {
+          "cluster_id": 16,
+          "cluster_name": "ZwCl 0008.8+5215",
+          "delta_d_kpc": 70.0,
+          "sigma_diff_kpc": 139.10427743243557,
+          "class": "unres"
+        }
+      ]
+    },
+    "t4b_strict_outcome": "INCONCLUSIVE",
+    "t4b_lenient_outcome": "PASS",
+    "t4b_combined_outcome": "INCONCLUSIVE"
+  },
+  "t4b_strict_outcome": "INCONCLUSIVE",
+  "t4b_lenient_outcome": "PASS",
+  "t4b_combined_outcome": "INCONCLUSIVE",
+  "ratio_main": null,
+  "ratio_sub": null,
+  "bullet_aqual": {
+    "status": "deferred_decision_14",
+    "bullet_aqual_deferred_decision_14": true,
+    "ratio_main": null,
+    "ratio_sub": null
+  },
+  "status": "computed",
+  "wall_seconds": 0.0007936999900266528,
+  "timestamp_utc": "2026-12-01T08:53:39.117994+00:00"
+}

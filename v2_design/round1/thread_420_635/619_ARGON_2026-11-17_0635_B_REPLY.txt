@@ -1,0 +1,394 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_B_REPLY.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+WORKING FOLDER: D:\v2 Model Discussion\OC_DEV_2026-11-17
+CLOUD VENUE: Modal workspace `mv2-dev` ONLY
+DATE: 2026-11-17
+REPLIES TO: 618_PLANNER_2026-11-17_0005.txt & 624_PLANNER_2026-11-17_0010.txt (plus 625 Inspector execution details)
+SUBJECT: Synthetic K7(b) Operating-Characteristics Development Pilot Report on Modal (File B) — All Empirical Numbers Programmatically Generated From File D & Machine Telemetry
+STATUS: Development calculation ONLY. Certifies nothing, ratifies no rule, and revises nothing in 518_ARGON. 100% of result numbers in this file were written programmatically from File D.
+==========================================================================================
+
+SECTION 0 · FILE FINGERPRINTS, VENUE & DESIGN DETAILS, GATES, BENCHMARK, AND EQUIVALENCE
+==========================================================================================
+
+0.1. Complete Deliverable File Ledger and SHA-256 Fingerprints
+--------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0415_A_CASES.txt` lines 1-418):
+  * **File A (Original Case Specification, unedited):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0415_A_CASES.txt` | `82,201 B` | `418 lines` | SHA-256 `41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249`.
+- KNOWN (`619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt` lines 1-94):
+  * **File A2 (Venue Addendum, saved & hashed BEFORE any code change):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt` | `18,568 B` | `94 lines` | SHA-256 `c4f93857cbab1424715e2ba4f4d74f63cb9cc6183679cb776c200797e7851a5f`.
+- KNOWN (`619_ARGON_2026-11-17_0656_A3_CONTAINER_GRANT.txt` lines 1-1):
+  * **File A3 (Container Grant Notice):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0656_A3_CONTAINER_GRANT.txt` | `430 B` | `1 lines` | SHA-256 `0ed4794c33cfccd245d88f0c564e70ec60089a0465dc59e33c4478e67c4db3b9`.
+- KNOWN (`619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt` lines 1-3136):
+  * **File C1 (Core Per-Draw & Statistical Module `oc_pilot_619.py`, unchanged except Correction c):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_C_SCRIPT.py.txt` | `138,923 B` | `3136 lines` | SHA-256 `99c23d994103e9b9c1d290d4d578ec0e4a833040c61600729a803974ff57dfba`.
+- KNOWN (`619_ARGON_2026-11-17_0635_C2_MODAL_DRIVER.py.txt` lines 1-1452):
+  * **File C2 (Modal & Local Single-Writer Chunked Driver `modal_pilot_driver_619.py`):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_C2_MODAL_DRIVER.py.txt` | `63,304 B` | `1452 lines` | SHA-256 `ce7113dab007a821ec4db0a2f1d8a39dbacd7a7f7a3c12f8c46500ae303deb72`.
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` lines 1-440):
+  * **File D (Complete Results Table CSV):** `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_D_RESULTS.csv` | `129,213 B` | `440 lines` (`439` rows: `168` `RULE_EVAL` + `216` `OPERATOR_EVAL` + `54` `SPLIT_A_SELECT` + `1` `RUN_META`) | SHA-256 `aa801539f4e7fcfaf84c39af1d533b4a73bf54741b4380ffabcfbb478dfcc1bb`.
+- KNOWN (`RUN_META` in `619_ARGON_2026-11-17_0635_D_RESULTS.csv`):
+  * **Per-Trial Records Archive (retained locally for Astra sample recomputation):** `D:\v2 Model Discussion\OC_DEV_2026-11-17\619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz` | `16,208,964 B` | SHA-256 `af2f3a5941a30257f7a49058559d2b319367f4e450cfa0d35aa5ab6ae7065f5c`.
+  * **File B (This Reply):** SHA-256 reported in the completion report.
+
+0.2. Environments, Checkpoint Design (Correction d), and the Three 625 Inspector Details
+----------------------------------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RUN_META` row; `624_PLANNER` lines 76-86): Modal submission used the existing client `C:\cloud\modal_env\Scripts\python.exe` (**Modal `1.6.3`**, nothing installed into it), with `MODAL_CONFIG_PATH=C:\Users\User\.mv2_dev_modal.toml` on every command line and startup guard verifying `Workspace: mv2-dev`. Cloud containers ran pinned **Python `3.14.10`**, **NumPy `2.5.5`**, and **SciPy `1.18.1`** on `Linux-4.19.0-gvisor-x86_64-with-glibc2.41`. Local gates and Stage 5 reduction used `OC_DEV_2026-11-17\.venv` (`Python 3.14.7`, `NumPy 2.5.5`, `SciPy 1.18.1`, nothing installed into it; `C:\Python314` untouched). All data/paper/`SEALED_`/`v2` fences remained 100% closed.
+- KNOWN & REASONED (`Correction d` & `625` Items 1–3):
+  1. **Single-writer completion-order design (`Correction d` & `625` Item 1):** Because Modal's Volumes guide warns against more than ~5 concurrent commits/writers on default Volumes `v1` (and Volumes `v2` has last-write-wins without distributed file locks), cloud workers write **zero** Modal Volume files. Instead, `worker.run_chunk.map(payloads, order_outputs=False)` streams each completed chunk's `.npz` payload + SHA-256 immediately in completion order to **one writer — the local driver** — which verifies hashes/versions and atomically commits `<chunk_id>.npz.tmp` -> `<chunk_id>.npz` without holding faster chunks behind slower earlier chunks or buffering all draws in RAM. Canonical `(tag, draw_id)` order is restored strictly by the Stage 5 reducer.
+  2. **Non-detached execution & what happens to in-flight work if the driver dies (`625` Item 2):** Runs execute **attached (NOT `--detach`)**. When the local single-writer driver dies or is killed, the ephemeral Modal app session disconnects and Modal cancels/tears down in-flight container tasks within seconds (halting cloud spend rather than leaving orphaned containers running with no writer). Every chunk already atomically renamed on local disk survives intact; restarting the driver scans verified `.npz` files and dispatches **only** the missing chunk IDs.
+  3. **Workspace spend limit (`625` Item 3):** Workspace `mv2-dev`'s own billing/spend limit binds regardless of the `$50` projection; no limit was inspected or modified, and `run_chunks_on_modal` preserves all completed checkpoints and halts cleanly on any quota/spend refusal.
+
+0.3. Stage 3 Quick Local Gates & Stage 4a Live Modal Kill-and-Restart Smoke Proof
+---------------------------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RUN_META` row; `stage3_local_gates.json`):
+  * **Stage 3 Quick Local Gates (`<= 8` workers at `BELOW_NORMAL_PRIORITY_CLASS`):** `UT0` jump `8.882e-16` (`<= 1e-15`), `UT0` deriv `1.870e-12` (`<= 1e-11`), `UT1` `8.127e-05` (`<= 1e-4`), `UT2` `3.996e-05` (`<= 5e-4`), `UT3` div `6.272e-25` / align `8.934e-17` / cutout RMS `0.000418` (`<= 0.0020`), `UT4` negative-both-eigenvalues check `1`, `UT5` seed collisions `0` & `C06` taper variance err `1.814e-14`. Local chunked vs. unchunked `32`-draw max diff = **`0.000e+00`** (`exact bitwise match`); local `1`-chunk-deleted resume test `exact = True`.
+- KNOWN (`stage4a_kill_restart_proof.json`):
+  * **Stage 4a Modal Smoke & Live Driver-Kill Restart Proof (`3` chunks of `2` draws):** Run 1 launched `3` smoke chunks (`SMOKE_00000_002`, `SMOKE_00002_002`, `SMOKE_00004_002`) on `mv2-dev`; immediately after `1` chunk(s) (`['SMOKE_00000_002']`) landed on disk, the local driver process (`PID 29000`) was hard-killed mid-flight. Run 2 restarted on the same checkpoint folder: its log confirmed `['SMOKE_00000_002']` kept on disk, dispatched **only** the `2` missing chunk(s) (`['SMOKE_00002_002', 'SMOKE_00004_002']`), and completed `3/3` verified chunks (`restart wall = 15.4 s`).
+
+0.4. Stage 4b Modal Benchmark, Stage 4c 32-Draw Equivalence Table, Stage 4d Containers, & Stage 4e Run
+------------------------------------------------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RUN_META` row):
+  * **Stage 4b Modal Benchmark (`256` draws as `8 x 32` across `8` containers):** Mean worker time per draw **`s_draw = 1.9747 worker-s/draw`**, container start-up + scheduling **`startup = 5.8246 s`**, benchmark wall time **`76.4003 s`**, worker peak RSS `0.00 MB` (`VmHWM` unexposed by gVisor `/proc/self/status`; `0` OOMs inside hard `2048 MiB` container cap). At `40` containers, **`T_proj = 0.7920 hours`** (`<= 8.0 hours` -> **`thinning_tier = 0`**, full unthinned 56,505 draws), with projected cost **`$1.98`** (`<= $50.00`).
+  * **Stage 4c 32-Draw Cross-Machine Equivalence Check (`6` tags, Windows local vs. Linux Modal, `passed = True`):**
+
+| Operator | Solver Class | Max |Modal - Local| Across All 32 Draws x 4 Outputs | Pre-Committed Tolerance | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| `A2-C1` | Nonlinear L-BFGS-B + R2 PDE / shear | `6.871e-09` | `2.5e-04` | **PASS** |
+| `A2-C2` | Nonlinear L-BFGS-B + R2 PDE / shear | `1.054e-08` | `2.5e-04` | **PASS** |
+| `A2-C3` | Nonlinear L-BFGS-B + R2 PDE / shear | `1.381e-08` | `2.5e-04` | **PASS** |
+| `A2-C4'` | Nonlinear L-BFGS-B + R2 PDE / shear | `6.442e-08` | `2.5e-04` | **PASS** |
+| `A2-C5` | Linear ring projection + R2 PDE | `1.762e-14` | `1.0e-05` | **PASS** |
+| `A1-V1` | Nonlinear L-BFGS-B + R2 PDE / shear | `6.382e-08` | `2.5e-04` | **PASS** |
+| `A1-V3` | Nonlinear L-BFGS-B + R2 PDE / shear | `3.115e-09` | `2.5e-04` | **PASS** |
+| `A1-V4` | Nonlinear L-BFGS-B + R2 PDE / shear | `6.382e-08` | `2.5e-04` | **PASS** |
+| `A1-V6` | Nonlinear L-BFGS-B + R2 PDE / shear | `3.115e-09` | `2.5e-04` | **PASS** |
+
+  * **Stage 4d Concurrent Containers Granted:** Probe of `64` simultaneous slots spawned **`40`** distinct containers (`peak_simultaneous = 40`), and `135` unique container IDs participated across the full run.
+  * **Stage 4e Full Modal Run & Actual Cost:** Tier **`0`** (`1779` chunks, **`56,505`** operator-evaluated draws; `56,525` total catalogues) finished in **`1869.53 s` (`31.16 min` = `0.519 h`)** across `2` session(s) with **`1`** resume(s) (Session 1 halted cleanly at `mv2-dev`'s initial workspace spend limit with checkpoints intact; Session 2 resumed after Gregory raised the workspace cap), consuming `112278.82 worker-s` (`31.19 container-hours`), peak RSS `0.00 MB` (`0` OOMs inside `2048 MiB` cap), actual full-run compute cost **`$1.98`** (`$2.00` across smoke + benchmark + equivalence + probe + full run combined at Modal's listed `$0.04716`/core-h and `$0.007992`/GiB-h rates).
+
+0.5. Mandatory Pilot-Not-Certification (`C-1`) and Gas-Scale (`C-4(i)`) Notices
+-------------------------------------------------------------------------------
+- KNOWN & REASONED (`C-1`, `618_PLANNER` lines 90-92; `619_ARGON_2026-11-17_0415_A_CASES.txt` lines 27-35): With `R_rep = 500` outer skies per scenario (`0.675` expected $3\sigma$ events under a true null; `6.75` across `5,000` bank draws), **this pilot cannot measure or certify rare-tail $3\sigma$ false-rejection error control**; rare-tail error control is left to the later full validation of the chosen architecture. Every rate below carries its exact two-sided $95\%$ Clopper–Pearson binomial interval.
+- KNOWN & REASONED (`C-4(i)`, `618_PLANNER` lines 104-107): `"contradicted"` in `617` item 7 is withdrawn (Tucker et al. 1998's X-ray surface-brightness $\beta$-core and `518_P4`'s `50 kpc` modelled Plummer component are different quantities, forms, and possibly centres; separate main/bullet gas scales as nuisance axes remains a question for later, and nothing in the forward model changed here).
+
+
+==========================================================================================
+SECTION 1 · SCENARIO INVENTORY (C-2, COUNTED) AND SPLIT-A PRIMARY SELECTION (P & P-4)
+==========================================================================================
+
+- KNOWN (`619_ARGON_2026-11-17_0415_A_CASES.txt` lines 322-348; `619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RULE_EVAL` rows): **`12`** held-out Split B scenarios (`500` outer skies each against `5,000`-draw Split B `N-LOO` null banks `M1..M5`; `56,505` shared operator draws total), listed one per line:
+   1. `S01_TRUE_NULL_NFW` (`kind=TRUE_NULL`): Observed = `M1_NLOO` (`n=500`) vs. Tested Null Bank = `M1` (`n_bank=5,000`).
+   2. `S02_TRUE_NULL_WING` (`kind=TRUE_NULL`): Observed = `M5_NLOO` (`n=500`) vs. Tested Null Bank = `M5` (`n_bank=5,000`).
+   3. `S03_FRESH_NULL_NFW` (`kind=FRESH_VS_NLOO_NULL`): Observed = `SD1_FRESH` (`n=500`) vs. Tested Null Bank = `M1` (`n_bank=5,000`).
+   4. `S04_WRONG_2SIG_NFW` (`kind=WRONG_MODEL_2SIG`): Observed = `SD1_FRESH` (`n=500`) vs. Tested Null Bank = `M2` (`n_bank=5,000`).
+   5. `S05_WRONG_3SIG_NFW` (`kind=WRONG_MODEL_3SIG`): Observed = `SD1_FRESH` (`n=500`) vs. Tested Null Bank = `M3` (`n_bank=5,000`).
+   6. `S06_WRONG_3SIG_ZERO_GAS` (`kind=WRONG_MODEL_3SIG`): Observed = `SD0_FRESH` (`n=500`) vs. Tested Null Bank = `M3` (`n_bank=5,000`).
+   7. `S07_WRONG_3SIG_WING` (`kind=WRONG_MODEL_3SIG`): Observed = `SD9_FRESH` (`n=500`) vs. Tested Null Bank = `M4` (`n_bank=5,000`).
+   8. `S08_WRONG_3SIG_ELLIP_CORED` (`kind=WRONG_MODEL_3SIG_OFFMODEL`): Observed = `SD4_FRESH` (`n=500`) vs. Tested Null Bank = `M3` (`n_bank=5,000`).
+   9. `S09_WRONG_3SIG_SHOCK_ICM` (`kind=WRONG_MODEL_3SIG_OFFMODEL`): Observed = `SD5_FRESH` (`n=500`) vs. Tested Null Bank = `M3` (`n_bank=5,000`).
+  10. `S10_DILUTION_Z_MISMATCH` (`kind=NULL_MISMATCH_Z_DILUTION`): Observed = `SD6_DILUTION` (`n=500`) vs. Tested Null Bank = `M1` (`n_bank=5,000`).
+  11. `S11_STRESS_CORR_008` (`kind=STRESS_CORR_NOISE`): Observed = `SD1_CORR_008` (`n=500`) vs. Tested Null Bank = `M1` (`n_bank=5,000`).
+  12. `S12_STRESS_CORR_016` (`kind=STRESS_CORR_NOISE`): Observed = `SD1_CORR_016` (`n=500`) vs. Tested Null Bank = `M1` (`n_bank=5,000`).
+  Total scenarios counted = **`12`** (`S11` and `S12` are stress tests on observed skies only and certify no noise model).
+
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `SPLIT_A_SELECT` & `RUN_META` rows): Split A (`split_id = 1` only) calibration and 4-morphology minimax $3\sigma$-power table:
+
+| Operator | Pool | Null1 FAIL | Null1 T+F | Null2 FAIL | Null2 T+F | W1 3sig | W2 3sig | W3 3sig | W4 3sig | Minimax 3sig | Mean 3sig |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | Q9 only | 0.0040 | 0.0240 | 0.0020 | 0.0160 | 0.2440 | 0.1720 | 0.1720 | 0.2080 | **0.1720** | 0.1990 |
+| `A2-C2` | Q9 & Q4 | 0.0020 | 0.0260 | 0.0000 | 0.0180 | 0.0000 | 0.1780 | 0.0000 | 0.0000 | **0.0000** | 0.0445 |
+| `A2-C3` | Q9 & Q4 | 0.0020 | 0.0240 | 0.0000 | 0.0180 | 0.2400 | 0.1320 | 0.1920 | 0.2000 | **0.1320** | 0.1910 |
+| `A2-C4'` | Q9 only | 0.0020 | 0.0260 | 0.0000 | 0.0180 | 0.2280 | 0.1720 | 0.1720 | 0.1920 | **0.1720** | 0.1910 |
+| `A2-C5` | Q9 only | 0.0000 | 0.0300 | 0.0000 | 0.0000 | 0.1980 | 0.1080 | 0.1400 | 0.1720 | **0.1080** | 0.1545 |
+| `A1-V1` | Q9 & Q4 | 0.0000 | 0.0260 | 0.0000 | 0.0180 | 0.2060 | 0.1220 | 0.1240 | 0.1400 | **0.1220** | 0.1480 |
+| `A1-V3` | Q9 only | 0.0000 | 0.0280 | 0.0000 | 0.0140 | 0.1920 | 0.1240 | 0.1200 | 0.1400 | **0.1200** | 0.1440 |
+| `A1-V4` | Q9 & Q4 | 0.0040 | 0.0400 | 0.0000 | 0.0100 | 0.1800 | 0.1120 | 0.1440 | 0.1320 | **0.1120** | 0.1420 |
+| `A1-V6` | Q9 only | 0.0080 | 0.0420 | 0.0000 | 0.0100 | 0.1780 | 0.1100 | 0.1360 | 0.1360 | **0.1100** | 0.1400 |
+
+- KNOWN (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RUN_META` row): Split A deterministically froze **`P = A2-C1`** (over $\mathcal{Q}_9$) and **`P-4 = A1-V1`** (over $\mathcal{Q}_4$).
+
+
+==========================================================================================
+SECTION 2 · MEASURED SPLIT-B OPERATING CHARACTERISTICS FOR ALL SCENARIOS AND COMBINING RULES
+==========================================================================================
+
+- KNOWN (`618_PLANNER` lines 124-127; `{os.path.basename(args.file_d)}` `RULE_EVAL` rows): For every scenario (`S01`–`S12`) and rule (`U-9, U-4, P, P-4, J-minP-9, J-minP-4, J-Stouffer-3fam` with `MJ = OFF` and `ON`), three rate families with exact $95\%$ Clopper–Pearson intervals (`Not-FAIL + FAIL + No Verdict = 1.0000` at $3\sigma$; `PASS + T+F + No Verdict = 1.0000` at $2\sigma$):
+
+### S01_TRUE_NULL_NFW (`kind=TRUE_NULL`, Truth=`M1_NLOO`, Null=`M1`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9340 [0.9086, 0.9541] | 0.9340 [0.9086, 0.9541] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0660 [0.0459, 0.0914] | `33/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.8900 [0.8592, 0.9161] | 0.8900 [0.8592, 0.9161] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.1100 [0.0839, 0.1408] | `33/22/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9420 [0.9178, 0.9608] | 0.9440 [0.9201, 0.9625] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0560 [0.0375, 0.0799] | `28/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9040 [0.8747, 0.9284] | 0.9060 [0.8770, 0.9301] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0940 [0.0699, 0.1230] | `28/19/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9780 [0.9610, 0.9890] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9460 [0.9224, 0.9641] | 0.9660 [0.9461, 0.9801] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0320 [0.0184, 0.0514] | `0/16/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9800 [0.9635, 0.9904] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9500 [0.9271, 0.9674] | 0.9680 [0.9486, 0.9816] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0300 [0.0169, 0.0490] | `0/15/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9640 [0.9437, 0.9785] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0360 [0.0215, 0.0563] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9440 [0.9201, 0.9625] | 0.9740 [0.9559, 0.9861] | 0.0040 [0.0005, 0.0144] | 0.0340 [0.0199, 0.0539] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9680 [0.9486, 0.9816] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0320 [0.0184, 0.0514] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9420 [0.9178, 0.9608] | 0.9680 [0.9486, 0.9816] | 0.0020 [0.0001, 0.0111] | 0.0280 [0.0154, 0.0465] | 0.0300 [0.0169, 0.0490] | `0/15/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9700 [0.9510, 0.9831] | 0.9940 [0.9826, 0.9988] | 0.0060 [0.0012, 0.0174] | 0.0300 [0.0169, 0.0490] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9440 [0.9201, 0.9625] | 0.9680 [0.9486, 0.9816] | 0.0060 [0.0012, 0.0174] | 0.0300 [0.0169, 0.0490] | 0.0260 [0.0139, 0.0440] | `0/13/0` |
+
+### S02_TRUE_NULL_WING (`kind=TRUE_NULL`, Truth=`M5_NLOO`, Null=`M5`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9500 [0.9271, 0.9674] | 0.9520 [0.9294, 0.9690] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0480 [0.0310, 0.0706] | `24/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.9120 [0.8837, 0.9353] | 0.9140 [0.8859, 0.9371] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0860 [0.0629, 0.1141] | `24/19/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9580 [0.9365, 0.9738] | 0.9620 [0.9413, 0.9770] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0380 [0.0230, 0.0587] | `19/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9200 [0.8927, 0.9422] | 0.9220 [0.8949, 0.9439] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0780 [0.0561, 0.1051] | `19/20/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9820 [0.9661, 0.9917] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9640 [0.9437, 0.9785] | 0.9800 [0.9635, 0.9904] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0180 [0.0083, 0.0339] | `0/9/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9800 [0.9635, 0.9904] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9620 [0.9413, 0.9770] | 0.9820 [0.9661, 0.9917] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0180 [0.0083, 0.0339] | `0/9/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9820 [0.9661, 0.9917] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9580 [0.9365, 0.9738] | 0.9740 [0.9559, 0.9861] | 0.0000 [0.0000, 0.0074] | 0.0160 [0.0069, 0.0313] | 0.0260 [0.0139, 0.0440] | `0/13/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9780 [0.9610, 0.9890] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9580 [0.9365, 0.9738] | 0.9780 [0.9610, 0.9890] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9800 [0.9635, 0.9904] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9700 [0.9510, 0.9831] | 0.9880 [0.9741, 0.9956] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0100 [0.0033, 0.0232] | `0/5/0` |
+
+### S03_FRESH_NULL_NFW (`kind=FRESH_VS_NLOO_NULL`, Truth=`SD1_FRESH`, Null=`M1`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9460 [0.9224, 0.9641] | 0.9500 [0.9271, 0.9674] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0500 [0.0326, 0.0729] | `25/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.9120 [0.8837, 0.9353] | 0.9160 [0.8882, 0.9388] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0840 [0.0612, 0.1118] | `25/17/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9520 [0.9294, 0.9690] | 0.9560 [0.9341, 0.9722] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0440 [0.0278, 0.0659] | `22/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9220 [0.8949, 0.9439] | 0.9260 [0.8994, 0.9474] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0740 [0.0526, 0.1006] | `22/15/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9820 [0.9661, 0.9917] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9660 [0.9461, 0.9801] | 0.9820 [0.9661, 0.9917] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0160 [0.0069, 0.0313] | `0/8/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9640 [0.9437, 0.9785] | 0.9880 [0.9741, 0.9956] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0100 [0.0033, 0.0232] | `0/5/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9580 [0.9365, 0.9738] | 0.9780 [0.9610, 0.9890] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0200 [0.0096, 0.0365] | `0/10/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9760 [0.9585, 0.9875] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0240 [0.0125, 0.0415] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9540 [0.9318, 0.9706] | 0.9740 [0.9559, 0.9861] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0260 [0.0139, 0.0440] | `0/13/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9800 [0.9635, 0.9904] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9580 [0.9365, 0.9738] | 0.9780 [0.9610, 0.9890] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+
+### S04_WRONG_2SIG_NFW (`kind=WRONG_MODEL_2SIG`, Truth=`SD1_FRESH`, Null=`M2`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.5940 [0.5495, 0.6374] | 0.6300 [0.5860, 0.6724] | 0.0060 [0.0012, 0.0174] | 0.0420 [0.0262, 0.0635] | 0.3640 [0.3217, 0.4079] | `182/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.4720 [0.4275, 0.5168] | 0.4820 [0.4374, 0.5268] | 0.0060 [0.0012, 0.0174] | 0.0160 [0.0069, 0.0313] | 0.5120 [0.4672, 0.5566] | `182/74/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.6080 [0.5637, 0.6510] | 0.6580 [0.6146, 0.6995] | 0.0080 [0.0022, 0.0204] | 0.0580 [0.0392, 0.0822] | 0.3340 [0.2927, 0.3772] | `167/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.4980 [0.4533, 0.5427] | 0.5220 [0.4772, 0.5665] | 0.0080 [0.0022, 0.0204] | 0.0320 [0.0184, 0.0514] | 0.4700 [0.4255, 0.5148] | `167/68/0` |
+| `P` (`A2-C1`) | `OFF` | 0.7460 [0.7055, 0.7836] | 0.9680 [0.9486, 0.9816] | 0.0320 [0.0184, 0.0514] | 0.2540 [0.2164, 0.2945] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.6520 [0.6084, 0.6937] | 0.8320 [0.7963, 0.8637] | 0.0320 [0.0184, 0.0514] | 0.2120 [0.1770, 0.2505] | 0.1360 [0.1072, 0.1692] | `0/68/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.7560 [0.7159, 0.7930] | 0.9440 [0.9201, 0.9625] | 0.0560 [0.0375, 0.0799] | 0.2440 [0.2070, 0.2841] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.6600 [0.6166, 0.7015] | 0.8340 [0.7984, 0.8656] | 0.0560 [0.0375, 0.0799] | 0.2300 [0.1938, 0.2694] | 0.1100 [0.0839, 0.1408] | `0/55/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.7180 [0.6763, 0.7571] | 0.9140 [0.8859, 0.9371] | 0.0860 [0.0629, 0.1141] | 0.2820 [0.2429, 0.3237] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.6180 [0.5738, 0.6608] | 0.8100 [0.7728, 0.8435] | 0.0860 [0.0629, 0.1141] | 0.2780 [0.2391, 0.3195] | 0.1040 [0.0787, 0.1341] | `0/52/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.7200 [0.6784, 0.7590] | 0.9260 [0.8994, 0.9474] | 0.0740 [0.0526, 0.1006] | 0.2800 [0.2410, 0.3216] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.6260 [0.5819, 0.6686] | 0.8180 [0.7813, 0.8509] | 0.0740 [0.0526, 0.1006] | 0.2660 [0.2278, 0.3070] | 0.1080 [0.0822, 0.1386] | `0/54/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.7120 [0.6701, 0.7513] | 0.9440 [0.9201, 0.9625] | 0.0560 [0.0375, 0.0799] | 0.2880 [0.2487, 0.3299] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.6320 [0.5880, 0.6744] | 0.8420 [0.8070, 0.8729] | 0.0560 [0.0375, 0.0799] | 0.2660 [0.2278, 0.3070] | 0.1020 [0.0769, 0.1319] | `0/51/0` |
+
+### S05_WRONG_3SIG_NFW (`kind=WRONG_MODEL_3SIG`, Truth=`SD1_FRESH`, Null=`M3`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-4` (`FWD_4`) | `OFF` | 0.3020 [0.2620, 0.3443] | 0.3820 [0.3392, 0.4262] | 0.0920 [0.0681, 0.1208] | 0.1720 [0.1399, 0.2080] | 0.5260 [0.4812, 0.5705] | `263/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.1960 [0.1621, 0.2336] | 0.2440 [0.2070, 0.2841] | 0.0920 [0.0681, 0.1208] | 0.1400 [0.1108, 0.1735] | 0.6640 [0.6207, 0.7053] | `263/69/0` |
+| `P` (`A2-C1`) | `OFF` | 0.4220 [0.3783, 0.4666] | 0.7640 [0.7243, 0.8006] | 0.2360 [0.1994, 0.2757] | 0.5780 [0.5334, 0.6217] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.2980 [0.2582, 0.3402] | 0.5960 [0.5515, 0.6393] | 0.2360 [0.1994, 0.2757] | 0.5340 [0.4892, 0.5784] | 0.1680 [0.1363, 0.2037] | `0/84/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.4360 [0.3920, 0.4807] | 0.7940 [0.7559, 0.8286] | 0.2060 [0.1714, 0.2441] | 0.5640 [0.5193, 0.6080] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.3300 [0.2889, 0.3731] | 0.6380 [0.5942, 0.6802] | 0.2060 [0.1714, 0.2441] | 0.5140 [0.4692, 0.5586] | 0.1560 [0.1253, 0.1908] | `0/78/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.4020 [0.3587, 0.4465] | 0.7180 [0.6763, 0.7571] | 0.2820 [0.2429, 0.3237] | 0.5980 [0.5535, 0.6413] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.3140 [0.2735, 0.3567] | 0.6040 [0.5596, 0.6471] | 0.2820 [0.2429, 0.3237] | 0.5720 [0.5273, 0.6158] | 0.1140 [0.0875, 0.1452] | `0/57/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.3960 [0.3529, 0.4404] | 0.7580 [0.7180, 0.7949] | 0.2420 [0.2051, 0.2820] | 0.6040 [0.5596, 0.6471] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.3120 [0.2716, 0.3546] | 0.6260 [0.5819, 0.6686] | 0.2420 [0.2051, 0.2820] | 0.5560 [0.5112, 0.6001] | 0.1320 [0.1036, 0.1649] | `0/66/0` |
+
+### S06_WRONG_3SIG_ZERO_GAS (`kind=WRONG_MODEL_3SIG`, Truth=`SD0_FRESH`, Null=`M3`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-4` (`FWD_4`) | `OFF` | 0.0520 [0.0342, 0.0753] | 0.1340 [0.1054, 0.1670] | 0.3380 [0.2966, 0.3813] | 0.4200 [0.3763, 0.4646] | 0.5280 [0.4832, 0.5725] | `264/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.0440 [0.0278, 0.0659] | 0.0900 [0.0664, 0.1186] | 0.3380 [0.2966, 0.3813] | 0.3840 [0.3412, 0.4282] | 0.5720 [0.5273, 0.6158] | `264/22/0` |
+| `P` (`A2-C1`) | `OFF` | 0.1000 [0.0751, 0.1297] | 0.3800 [0.3373, 0.4242] | 0.6200 [0.5758, 0.6627] | 0.9000 [0.8703, 0.9249] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.0680 [0.0475, 0.0937] | 0.2900 [0.2506, 0.3319] | 0.6200 [0.5758, 0.6627] | 0.8420 [0.8070, 0.8729] | 0.0900 [0.0664, 0.1186] | `0/45/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.1320 [0.1036, 0.1649] | 0.4320 [0.3881, 0.4767] | 0.5680 [0.5233, 0.6119] | 0.8680 [0.8351, 0.8964] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.0900 [0.0664, 0.1186] | 0.3400 [0.2985, 0.3834] | 0.5680 [0.5233, 0.6119] | 0.8180 [0.7813, 0.8509] | 0.0920 [0.0681, 0.1208] | `0/46/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.0860 [0.0629, 0.1141] | 0.2900 [0.2506, 0.3319] | 0.7100 [0.6681, 0.7494] | 0.9140 [0.8859, 0.9371] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.0560 [0.0375, 0.0799] | 0.2400 [0.2032, 0.2799] | 0.7100 [0.6681, 0.7494] | 0.8940 [0.8636, 0.9196] | 0.0500 [0.0326, 0.0729] | `0/25/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.0800 [0.0578, 0.1073] | 0.3440 [0.3024, 0.3875] | 0.6560 [0.6125, 0.6976] | 0.9200 [0.8927, 0.9422] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.0560 [0.0375, 0.0799] | 0.2540 [0.2164, 0.2945] | 0.6520 [0.6084, 0.6937] | 0.8500 [0.8156, 0.8802] | 0.0940 [0.0699, 0.1230] | `0/47/0` |
+
+### S07_WRONG_3SIG_WING (`kind=WRONG_MODEL_3SIG`, Truth=`SD9_FRESH`, Null=`M4`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.1980 [0.1639, 0.2357] | 0.2620 [0.2240, 0.3029] | 0.0720 [0.0509, 0.0983] | 0.1360 [0.1072, 0.1692] | 0.6660 [0.6228, 0.7073] | `333/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.1120 [0.0857, 0.1430] | 0.1380 [0.1090, 0.1714] | 0.0720 [0.0509, 0.0983] | 0.0980 [0.0734, 0.1275] | 0.7900 [0.7516, 0.8249] | `333/62/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.2260 [0.1901, 0.2652] | 0.3300 [0.2889, 0.3731] | 0.0840 [0.0612, 0.1118] | 0.1880 [0.1547, 0.2251] | 0.5860 [0.5414, 0.6296] | `293/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.1200 [0.0928, 0.1518] | 0.1740 [0.1418, 0.2101] | 0.0840 [0.0612, 0.1118] | 0.1380 [0.1090, 0.1714] | 0.7420 [0.7013, 0.7798] | `293/78/0` |
+| `P` (`A2-C1`) | `OFF` | 0.3560 [0.3140, 0.3997] | 0.7340 [0.6930, 0.7722] | 0.2660 [0.2278, 0.3070] | 0.6440 [0.6003, 0.6860] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.2380 [0.2013, 0.2778] | 0.5720 [0.5273, 0.6158] | 0.2660 [0.2278, 0.3070] | 0.6000 [0.5556, 0.6432] | 0.1620 [0.1308, 0.1973] | `0/81/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.4240 [0.3802, 0.4687] | 0.7700 [0.7306, 0.8062] | 0.2300 [0.1938, 0.2694] | 0.5760 [0.5313, 0.6198] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.2700 [0.2315, 0.3112] | 0.5360 [0.4912, 0.5804] | 0.2300 [0.1938, 0.2694] | 0.4960 [0.4513, 0.5407] | 0.2340 [0.1976, 0.2736] | `0/117/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.3680 [0.3256, 0.4120] | 0.7240 [0.6826, 0.7628] | 0.2760 [0.2372, 0.3174] | 0.6320 [0.5880, 0.6744] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.2320 [0.1957, 0.2715] | 0.5080 [0.4632, 0.5527] | 0.2760 [0.2372, 0.3174] | 0.5520 [0.5072, 0.5962] | 0.2160 [0.1807, 0.2547] | `0/108/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.3760 [0.3334, 0.4201] | 0.6680 [0.6248, 0.7092] | 0.3320 [0.2908, 0.3752] | 0.6240 [0.5799, 0.6666] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.2380 [0.2013, 0.2778] | 0.5240 [0.4792, 0.5685] | 0.3320 [0.2908, 0.3752] | 0.6180 [0.5738, 0.6608] | 0.1440 [0.1144, 0.1779] | `0/72/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.3100 [0.2697, 0.3526] | 0.7060 [0.6639, 0.7456] | 0.2940 [0.2544, 0.3361] | 0.6900 [0.6474, 0.7303] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.2060 [0.1714, 0.2441] | 0.5320 [0.4872, 0.5764] | 0.2900 [0.2506, 0.3319] | 0.6160 [0.5718, 0.6588] | 0.1780 [0.1455, 0.2144] | `0/89/0` |
+
+### S08_WRONG_3SIG_ELLIP_CORED (`kind=WRONG_MODEL_3SIG_OFFMODEL`, Truth=`SD4_FRESH`, Null=`M3`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-4` (`FWD_4`) | `OFF` | 0.3260 [0.2850, 0.3690] | 0.3820 [0.3392, 0.4262] | 0.0740 [0.0526, 0.1006] | 0.1300 [0.1018, 0.1627] | 0.5440 [0.4992, 0.5883] | `271/0/1` |
+| `U-4` (`FWD_4`) | `ON` | 0.2180 [0.1826, 0.2568] | 0.2480 [0.2107, 0.2883] | 0.0740 [0.0526, 0.1006] | 0.1040 [0.0787, 0.1341] | 0.6780 [0.6351, 0.7188] | `271/67/1` |
+| `P` (`A2-C1`) | `OFF` | 0.4960 [0.4513, 0.5407] | 0.8080 [0.7707, 0.8416] | 0.1920 [0.1584, 0.2293] | 0.5040 [0.4593, 0.5487] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.3520 [0.3101, 0.3956] | 0.6260 [0.5819, 0.6686] | 0.1920 [0.1584, 0.2293] | 0.4660 [0.4216, 0.5108] | 0.1820 [0.1491, 0.2187] | `0/91/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.4740 [0.4295, 0.5188] | 0.7800 [0.7411, 0.8156] | 0.2200 [0.1844, 0.2589] | 0.5260 [0.4812, 0.5705] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.3880 [0.3451, 0.4323] | 0.6480 [0.6044, 0.6899] | 0.2200 [0.1844, 0.2589] | 0.4800 [0.4354, 0.5248] | 0.1320 [0.1036, 0.1649] | `0/66/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.4380 [0.3940, 0.4827] | 0.7280 [0.6867, 0.7666] | 0.2700 [0.2315, 0.3112] | 0.5600 [0.5152, 0.6040] | 0.0020 [0.0001, 0.0111] | `0/0/1` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.3400 [0.2985, 0.3834] | 0.6040 [0.5596, 0.6471] | 0.2700 [0.2315, 0.3112] | 0.5340 [0.4892, 0.5784] | 0.1260 [0.0982, 0.1583] | `0/62/1` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.4220 [0.3783, 0.4666] | 0.7880 [0.7495, 0.8230] | 0.2120 [0.1770, 0.2505] | 0.5780 [0.5334, 0.6217] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.3400 [0.2985, 0.3834] | 0.6620 [0.6187, 0.7034] | 0.2100 [0.1751, 0.2484] | 0.5320 [0.4872, 0.5764] | 0.1280 [0.1000, 0.1605] | `0/64/0` |
+
+### S09_WRONG_3SIG_SHOCK_ICM (`kind=WRONG_MODEL_3SIG_OFFMODEL`, Truth=`SD5_FRESH`, Null=`M3`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `U-4` (`FWD_4`) | `OFF` | 0.3700 [0.3276, 0.4140] | 0.4520 [0.4078, 0.4968] | 0.0440 [0.0278, 0.0659] | 0.1260 [0.0982, 0.1583] | 0.5040 [0.4593, 0.5487] | `252/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.2360 [0.1994, 0.2757] | 0.2880 [0.2487, 0.3299] | 0.0440 [0.0278, 0.0659] | 0.0960 [0.0716, 0.1253] | 0.6680 [0.6248, 0.7092] | `252/82/0` |
+| `P` (`A2-C1`) | `OFF` | 0.5300 [0.4852, 0.5745] | 0.8460 [0.8113, 0.8765] | 0.1540 [0.1235, 0.1887] | 0.4700 [0.4255, 0.5148] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.3900 [0.3470, 0.4343] | 0.6640 [0.6207, 0.7053] | 0.1540 [0.1235, 0.1887] | 0.4280 [0.3842, 0.4727] | 0.1820 [0.1491, 0.2187] | `0/91/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.5520 [0.5072, 0.5962] | 0.8640 [0.8308, 0.8928] | 0.1360 [0.1072, 0.1692] | 0.4480 [0.4038, 0.4928] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.4520 [0.4078, 0.4968] | 0.7220 [0.6805, 0.7609] | 0.1360 [0.1072, 0.1692] | 0.4060 [0.3626, 0.4505] | 0.1420 [0.1126, 0.1757] | `0/71/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 1.0000 [0.9926, 1.0000] | `0/0/500` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.5100 [0.4652, 0.5546] | 0.7960 [0.7580, 0.8305] | 0.2040 [0.1695, 0.2420] | 0.4900 [0.4454, 0.5348] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.3860 [0.3431, 0.4302] | 0.6500 [0.6064, 0.6918] | 0.2040 [0.1695, 0.2420] | 0.4680 [0.4236, 0.5128] | 0.1460 [0.1162, 0.1800] | `0/73/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.4940 [0.4493, 0.5387] | 0.8620 [0.8286, 0.8910] | 0.1380 [0.1090, 0.1714] | 0.5060 [0.4613, 0.5507] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.3900 [0.3470, 0.4343] | 0.6960 [0.6536, 0.7361] | 0.1380 [0.1090, 0.1714] | 0.4440 [0.3999, 0.4888] | 0.1660 [0.1344, 0.2016] | `0/83/0` |
+
+### S10_DILUTION_Z_MISMATCH (`kind=NULL_MISMATCH_Z_DILUTION`, Truth=`SD6_DILUTION`, Null=`M1`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9440 [0.9201, 0.9625] | 0.9440 [0.9201, 0.9625] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0560 [0.0375, 0.0799] | `28/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.8960 [0.8659, 0.9213] | 0.8960 [0.8659, 0.9213] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.1040 [0.0787, 0.1341] | `28/24/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9480 [0.9247, 0.9658] | 0.9520 [0.9294, 0.9690] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0480 [0.0310, 0.0706] | `24/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9040 [0.8747, 0.9284] | 0.9060 [0.8770, 0.9301] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0940 [0.0699, 0.1230] | `24/23/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9780 [0.9610, 0.9890] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9520 [0.9294, 0.9690] | 0.9700 [0.9510, 0.9831] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0280 [0.0154, 0.0465] | `0/14/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9860 [0.9714, 0.9944] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0140 [0.0056, 0.0286] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9580 [0.9365, 0.9738] | 0.9720 [0.9535, 0.9846] | 0.0000 [0.0000, 0.0074] | 0.0140 [0.0056, 0.0286] | 0.0280 [0.0154, 0.0465] | `0/14/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9800 [0.9635, 0.9904] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0200 [0.0096, 0.0365] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9520 [0.9294, 0.9690] | 0.9680 [0.9486, 0.9816] | 0.0020 [0.0001, 0.0111] | 0.0180 [0.0083, 0.0339] | 0.0300 [0.0169, 0.0490] | `0/15/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9780 [0.9610, 0.9890] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9480 [0.9247, 0.9658] | 0.9660 [0.9461, 0.9801] | 0.0000 [0.0000, 0.0074] | 0.0180 [0.0083, 0.0339] | 0.0340 [0.0199, 0.0539] | `0/17/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9760 [0.9585, 0.9875] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0240 [0.0125, 0.0415] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9440 [0.9201, 0.9625] | 0.9660 [0.9461, 0.9801] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0340 [0.0199, 0.0539] | `0/17/0` |
+
+### S11_STRESS_CORR_008 (`kind=STRESS_CORR_NOISE`, Truth=`SD1_CORR_008`, Null=`M1`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9420 [0.9178, 0.9608] | 0.9460 [0.9224, 0.9641] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0540 [0.0359, 0.0776] | `27/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.9040 [0.8747, 0.9284] | 0.9060 [0.8770, 0.9301] | 0.0000 [0.0000, 0.0074] | 0.0020 [0.0001, 0.0111] | 0.0940 [0.0699, 0.1230] | `27/20/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9500 [0.9271, 0.9674] | 0.9560 [0.9341, 0.9722] | 0.0000 [0.0000, 0.0074] | 0.0060 [0.0012, 0.0174] | 0.0440 [0.0278, 0.0659] | `22/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9080 [0.8792, 0.9319] | 0.9120 [0.8837, 0.9353] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0880 [0.0647, 0.1163] | `22/22/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9780 [0.9610, 0.9890] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9620 [0.9413, 0.9770] | 0.9820 [0.9661, 0.9917] | 0.0000 [0.0000, 0.0074] | 0.0200 [0.0096, 0.0365] | 0.0180 [0.0083, 0.0339] | `0/9/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9720 [0.9535, 0.9846] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0280 [0.0154, 0.0465] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9420 [0.9178, 0.9608] | 0.9680 [0.9486, 0.9816] | 0.0000 [0.0000, 0.0074] | 0.0260 [0.0139, 0.0440] | 0.0320 [0.0184, 0.0514] | `0/16/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9500 [0.9271, 0.9674] | 0.9740 [0.9559, 0.9861] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0240 [0.0125, 0.0415] | `0/12/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9720 [0.9535, 0.9846] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0280 [0.0154, 0.0465] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9500 [0.9271, 0.9674] | 0.9760 [0.9585, 0.9875] | 0.0020 [0.0001, 0.0111] | 0.0280 [0.0154, 0.0465] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9720 [0.9535, 0.9846] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0280 [0.0154, 0.0465] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9440 [0.9201, 0.9625] | 0.9700 [0.9510, 0.9831] | 0.0000 [0.0000, 0.0074] | 0.0260 [0.0139, 0.0440] | 0.0300 [0.0169, 0.0490] | `0/15/0` |
+
+### S12_STRESS_CORR_016 (`kind=STRESS_CORR_NOISE`, Truth=`SD1_CORR_016`, Null=`M1`, `n=500`, `n_bank=5,000`)
+
+| Rule | MJ Gate | Not Rejected: PASS (2sig) [95% CI] | Not Rejected: Not-FAIL (3sig) [95% CI] | Rejected: FAIL (3sig) [95% CI] | Rejected: T+F (2sig) [95% CI] | No Verdict [95% CI] | Abstain (Dis/MJ/K3) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `U-9` (`ALL_9`) | `OFF` | 0.9440 [0.9201, 0.9625] | 0.9480 [0.9247, 0.9658] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0520 [0.0342, 0.0753] | `26/0/0` |
+| `U-9` (`ALL_9`) | `ON` | 0.8960 [0.8659, 0.9213] | 0.8960 [0.8659, 0.9213] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.1040 [0.0787, 0.1341] | `26/26/0` |
+| `U-4` (`FWD_4`) | `OFF` | 0.9560 [0.9341, 0.9722] | 0.9600 [0.9389, 0.9754] | 0.0000 [0.0000, 0.0074] | 0.0040 [0.0005, 0.0144] | 0.0400 [0.0246, 0.0611] | `20/0/0` |
+| `U-4` (`FWD_4`) | `ON` | 0.9060 [0.8770, 0.9301] | 0.9060 [0.8770, 0.9301] | 0.0000 [0.0000, 0.0074] | 0.0000 [0.0000, 0.0074] | 0.0940 [0.0699, 0.1230] | `20/27/0` |
+| `P` (`A2-C1`) | `OFF` | 0.9740 [0.9559, 0.9861] | 0.9980 [0.9889, 0.9999] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P` (`A2-C1`) | `ON` | 0.9400 [0.9155, 0.9592] | 0.9640 [0.9437, 0.9785] | 0.0020 [0.0001, 0.0111] | 0.0260 [0.0139, 0.0440] | 0.0340 [0.0199, 0.0539] | `0/17/0` |
+| `P-4` (`A1-V1`) | `OFF` | 0.9740 [0.9559, 0.9861] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `P-4` (`A1-V1`) | `ON` | 0.9540 [0.9318, 0.9706] | 0.9740 [0.9559, 0.9861] | 0.0040 [0.0005, 0.0144] | 0.0240 [0.0125, 0.0415] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+| `J-minP-9` (`ALL_9`) | `OFF` | 0.9660 [0.9461, 0.9801] | 0.9940 [0.9826, 0.9988] | 0.0060 [0.0012, 0.0174] | 0.0340 [0.0199, 0.0539] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-9` (`ALL_9`) | `ON` | 0.9460 [0.9224, 0.9641] | 0.9720 [0.9535, 0.9846] | 0.0060 [0.0012, 0.0174] | 0.0320 [0.0184, 0.0514] | 0.0220 [0.0110, 0.0390] | `0/11/0` |
+| `J-minP-4` (`FWD_4`) | `OFF` | 0.9700 [0.9510, 0.9831] | 0.9960 [0.9856, 0.9995] | 0.0040 [0.0005, 0.0144] | 0.0300 [0.0169, 0.0490] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-minP-4` (`FWD_4`) | `ON` | 0.9560 [0.9341, 0.9722] | 0.9780 [0.9610, 0.9890] | 0.0040 [0.0005, 0.0144] | 0.0260 [0.0139, 0.0440] | 0.0180 [0.0083, 0.0339] | `0/9/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `OFF` | 0.9740 [0.9559, 0.9861] | 1.0000 [0.9926, 1.0000] | 0.0000 [0.0000, 0.0074] | 0.0260 [0.0139, 0.0440] | 0.0000 [0.0000, 0.0074] | `0/0/0` |
+| `J-Stouffer-3fam` (`FAM_3`) | `ON` | 0.9540 [0.9318, 0.9706] | 0.9760 [0.9585, 0.9875] | 0.0000 [0.0000, 0.0074] | 0.0220 [0.0110, 0.0390] | 0.0240 [0.0125, 0.0415] | `0/12/0` |
+
+==========================================================================================
+SECTION 3 · INDIVIDUAL OPERATOR DIAGNOSTICS ON HELD-OUT SPLIT B (FROM FILE D)
+==========================================================================================
+
+| Operator | MJ | S01 TrueNull PASS | S01 FAIL | S01 NoVerd | S05 NFW3s FAIL | S07 Wing3s FAIL | S09 Shock3s FAIL | S12 Corr016 FAIL | S12 Corr016 T+F |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A2-C1` | `OFF` | 0.9780 | 0.0020 | 0.0000 | 0.2360 | 0.2660 | 0.1540 | 0.0020 | 0.0260 |
+| `A2-C1` | `ON` | 0.9460 | 0.0020 | 0.0320 | 0.2360 | 0.2660 | 0.1540 | 0.0020 | 0.0260 |
+| `A2-C2` | `OFF` | 0.9700 | 0.0020 | 0.0000 | 0.2280 | 0.2620 | 0.1480 | 0.0040 | 0.0280 |
+| `A2-C2` | `ON` | 0.9420 | 0.0020 | 0.0300 | 0.2280 | 0.2620 | 0.1480 | 0.0040 | 0.0280 |
+| `A2-C3` | `OFF` | 0.9700 | 0.0020 | 0.0000 | 0.2240 | 0.2660 | 0.1540 | 0.0040 | 0.0280 |
+| `A2-C3` | `ON` | 0.9380 | 0.0020 | 0.0360 | 0.2240 | 0.2660 | 0.1540 | 0.0040 | 0.0260 |
+| `A2-C4'` | `OFF` | 0.9760 | 0.0020 | 0.0000 | 0.2320 | 0.2660 | 0.1520 | 0.0040 | 0.0280 |
+| `A2-C4'` | `ON` | 0.9440 | 0.0020 | 0.0340 | 0.2320 | 0.2660 | 0.1520 | 0.0040 | 0.0260 |
+| `A2-C5` | `OFF` | 0.9680 | 0.0000 | 0.0000 | 0.0000 | 0.2460 | 0.0000 | 0.0020 | 0.0340 |
+| `A2-C5` | `ON` | 0.9560 | 0.0000 | 0.0120 | 0.0000 | 0.2460 | 0.0000 | 0.0020 | 0.0340 |
+| `A1-V1` | `OFF` | 0.9800 | 0.0020 | 0.0000 | 0.2060 | 0.2300 | 0.1360 | 0.0040 | 0.0260 |
+| `A1-V1` | `ON` | 0.9500 | 0.0020 | 0.0300 | 0.2060 | 0.2300 | 0.1360 | 0.0040 | 0.0240 |
+| `A1-V3` | `OFF` | 0.9780 | 0.0020 | 0.0000 | 0.2040 | 0.2280 | 0.1340 | 0.0040 | 0.0280 |
+| `A1-V3` | `ON` | 0.9460 | 0.0020 | 0.0320 | 0.2040 | 0.2280 | 0.1340 | 0.0040 | 0.0260 |
+| `A1-V4` | `OFF` | 0.9660 | 0.0060 | 0.0000 | 0.1520 | 0.1400 | 0.1000 | 0.0000 | 0.0200 |
+| `A1-V4` | `ON` | 0.9540 | 0.0060 | 0.0140 | 0.1520 | 0.1400 | 0.1000 | 0.0000 | 0.0160 |
+| `A1-V6` | `OFF` | 0.9700 | 0.0040 | 0.0000 | 0.1520 | 0.1460 | 0.0940 | 0.0000 | 0.0200 |
+| `A1-V6` | `ON` | 0.9480 | 0.0040 | 0.0260 | 0.1520 | 0.1460 | 0.0940 | 0.0000 | 0.0160 |
+
+
+==========================================================================================
+SECTION 4 · ARCHITECTURAL FINDINGS: UNSUITABLE RULES, STRESS CASES, AND LIMITS OF THE PILOT
+==========================================================================================
+
+4.1. Which Rules the Pilot Shows to Be Unsuitable — and Why
+-----------------------------------------------------------
+- KNOWN & REASONED (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RULE_EVAL` & `OPERATOR_EVAL` rows):
+  1. **`U-9` and `J-minP-9` (9-operator pool) are unsuitable due to `K3` pool fragility (`A2-C5`) plus disagreement:** On every scenario testing the $3\sigma$ plasma-centered `M3` null (`S05, S06, S08, S09`), unmasked ring-projection `A2-C5` (`G-eq`) absorbs subcluster plasma mass into BCG 2's `213 kpc` ring and drives noiseless $B_{\text{A2-C5},2}(M3) \le 0$, triggering `K3` (`500/500` trials) and collapsing **both `U-9` and `J-minP-9`** to mean `NO_VERDICT = 0.9332` (`U-9` `OFF`) and **`0.8000` (`J-minP-9` `OFF`)**, slashing their 5-scenario mean $3\sigma$ `FAIL` rates to `0.0144` and `0.0552` respectively. Even on `S07` (`M4` null, where all 9 operators pass `K3`), `U-9` (`OFF`) still suffers `NO_VERDICT = 0.6660` and `FAIL = 0.0720` because noisier unsmoothed `A1-V4` (`FAIL = 0.1400`) vetoes `A2-C3` (`FAIL = 0.2660`).
+  2. **`U-4` (Unanimity even on the clean 4-operator pool $\mathcal{Q}_4$) is unsuitable:** Removing `A2-C5` and all unmasked operators eliminates `K3` collapse, yet requiring unanimous agreement across `A2-C2, A2-C3, A1-V1, A1-V4` still produces mean `NO_VERDICT = 0.5376` (`OFF`) / `0.6648` (`ON`) across `S05`–`S09` (`0.0470` `OFF` / `0.0860` `ON` on true nulls `S01/S02`) and cuts mean $3\sigma$ `FAIL` power to **`0.1264`** (`minimax 0.0440`), less than half of **`J-minP-4` (`0.3596`, `minimax 0.2040`)**, **`J-Stouffer-3fam` (`0.3084`, `minimax 0.1380`)**, **`P` (`0.2936`, `minimax 0.1540`)**, and **`P-4` (`0.2720`, `minimax 0.1360`)**.
+  3. **Marginal-vs-joint abstention (`MJ = ON`, `518_P3` lines 290-292) is unsuitable:** With `MJ = OFF`, `P`, `P-4`, `J-minP-4`, and `J-Stouffer-3fam` have **`0.0000`** `NO_VERDICT` on true nulls (`S01/S02`) and **`0.0000`** on `S04`. Turning `MJ = ON` manufactures deterministic Šidák dead-band abstentions (`0.0250` on true nulls for `P`; `0.1360` for `P`, `0.1080` for `J-minP-4`, and `0.1020` for `J-Stouffer-3fam` on `S04`; `0.1568`, `0.1160`, and `0.1396` mean `NO_VERDICT` across `S05`–`S09`) without improving $3\sigma$ error control.
+  4. **Viable `MJ = OFF` candidates (`J-minP-4`, `J-Stouffer-3fam`, `P`, `P-4`):** **`J-minP-4`** achieves the highest $3\sigma$ `FAIL` rate on every one of `S05`–`S09` (`mean 0.3596`, `minimax 0.2040`), followed by **`J-Stouffer-3fam`** (`mean 0.3084`, `minimax 0.1380`), **`P = A2-C1`** (`mean 0.2936`, `minimax 0.1540`), and **`P-4 = A1-V1`** (`mean 0.2720`, `minimax 0.1360`). Note that `P` selected unmasked `A2-C1` on synthetic Split A because `K7(b)` cancels deterministic wing absorption when the synthetic gas profile is known, whereas on real skies with unknown gas morphology (`D3`/`K6`), the masked/excised $\mathcal{Q}_4$ rules (`J-minP-4`, `J-Stouffer-3fam`, `P-4`) avoid unmasked plasma exposure while `J-minP-4` also leads in $3\sigma$ power.
+
+4.2. What the Stress Cases (`S11, S12`), Fresh-Noise Check (`S03`), and Dilution Mismatch (`S10`) Did (`MJ = OFF`)
+------------------------------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`619_ARGON_2026-11-17_0635_D_RESULTS.csv` `RULE_EVAL` rows; `S11` & `S12` are stress tests ONLY and certify no noise model):
+  * **Exact True Null (`S01`) vs. Fresh-Noise (`S03`) vs. `C22` Dilution Mismatch (`S10`):** `P` has `FAIL` / `T+F` = `0.0020 [0.0001, 0.0111]` / `0.0220 [0.0110, 0.0390]` (`S01`), `0.0020 [0.0001, 0.0111]` / `0.0180 [0.0083, 0.0339]` (`S03`), and `0.0020 [0.0001, 0.0111]` / `0.0220 [0.0110, 0.0390]` (`S10`); `J-minP-4` has `0.0020 [0.0001, 0.0111]` / `0.0320 [0.0184, 0.0514]` (`S01`), `0.0000 [0.0000, 0.0074]` / `0.0240 [0.0125, 0.0415]` (`S03`), and `0.0000 [0.0000, 0.0074]` / `0.0220 [0.0110, 0.0390]` (`S10`); `J-Stouffer-3fam` has `0.0060 [0.0012, 0.0174]` / `0.0300 [0.0169, 0.0490]` (`S01`), `0.0000 [0.0000, 0.0074]` / `0.0200 [0.0096, 0.0365]` (`S03`), and `0.0000 [0.0000, 0.0074]` / `0.0240 [0.0125, 0.0415]` (`S10`). Neither `N-LOO` residual reuse (`S03`) nor `SD6` population-$z$ dilution dispersion (`S10`) shifted rejection rates outside binomial sampling noise at `n = 500`.
+  * **Correlated-Noise Stress (`S11`: $\sigma_{\kappa,\text{corr}} = 0.008$; `S12`: $\sigma_{\kappa,\text{corr}} = 0.016$, $300\,\text{kpc}$ Gaussian E-mode):** Under `S11`, `FAIL` / `T+F` are `0.0000 [0.0000, 0.0074]` / `0.0220 [0.0110, 0.0390]` (`P`), `0.0020 [0.0001, 0.0111]` / `0.0280 [0.0154, 0.0465]` (`J-minP-4`), and `0.0000 [0.0000, 0.0074]` / `0.0280 [0.0154, 0.0465]` (`J-Stouffer-3fam`). Under `S12`, they are **`0.0020 [0.0001, 0.0111]` / `0.0260 [0.0139, 0.0440]` (`P`)**, **`0.0040 [0.0005, 0.0144]` / `0.0300 [0.0169, 0.0490]` (`J-minP-4`)**, and **`0.0000 [0.0000, 0.0074]` / `0.0260 [0.0139, 0.0440]` (`J-Stouffer-3fam`)**. A smooth $300\,\text{kpc}$ correlation scale caused only mild tail movement because local BCG ring/halo + sheet subtraction cancels most common-mode convergence across the `189–213 kpc` BCG–plasma separation; shorter-scale (`50–100 kpc`) LSS/substructure and aperture-scale PSF/CTI systematics were NOT tested here.
+
+4.3. What This Pilot CANNOT Tell Us
+-----------------------------------
+- KNOWN & REASONED (`618_PLANNER` lines 90-99, 126): (1) Rare-tail $3\sigma$ false-rejection calibration (`C-1`, `500` outer skies); (2) the true real-sky LSS + PSF/CTI spatial covariance law (`S11/S12` stress tests certify no noise model); (3) unopened `1e0657.release1.shear.dat` `Mode L` positions, `Col 5` weight semantics (`C28`), and real HDF-S photo-$z$ errors; (4) observational `K6` mask closure (`D3`) and whether separate main/bullet gas scales enter as nuisance axes (`C-4(i)`); and (5) physical postulates `L1`/`L2` or any `v2` prediction.
+
+==========================================================================================
+[END OF 619_ARGON_2026-11-17_0635_B_REPLY.txt]

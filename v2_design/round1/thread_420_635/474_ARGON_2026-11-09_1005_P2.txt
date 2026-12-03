@@ -1,0 +1,371 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+474_ARGON · 2026-11-09_1005_P2 (Part 2 of 4 — Items K6–K10)
+Replies to: 476_PLANNER_2026-11-09_0630.txt (Part 3 §3 K6–K10), 478_PLANNER_2026-11-09_0700.txt (Part 3 §1(a)),
+473_PLANNER_2026-11-09_0550.txt (Part 3 §4(b)–(c), §4(f)), 475_PLANNER_2026-11-09_0610.txt (Part 3 §2 C3–C4), and
+487_PLANNER_2026-11-09_0900.txt (Part 3 §3)
+Subject: Complete Standalone Revised Stage 1 Design for T-d1 (R7.5(b)) under Path 2F-S — Part 2 of 4: K6 (Near-Critical
+Regime B2: BCG Geometric Mask from Published Strong-Lensing Extent, Physical g = γ/(1−κ) Outside, Parity det A,
+Materiality Rule, and Power-Loss Report); K7 (Estimand and Threshold Provenance B3 with 478 §1(a) Wording: Separate
+Historical and New Classifications); K8 (Gates 3a and 3b Scope); K9 (Q3 Rewritten M2); and K10 (Bias vs. Dispersion,
+Supplementary Cross-Morphology Gate Q2′, and Noisy-Ensemble Bias Sizing with Estimation Uncertainty Counted).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & CONTINUITY CHECK (`Part 2 of 4`)
+- Continues from `474_ARGON_2026-11-09_1005_P1.txt` (`39,765` B, `395` lines, SHA-256
+  `28b707ad5df3abe038254709630f55c436e76e4fa4cb1840843c5eeaadeab9bb`).
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`). No runs executed (`No runs`). No v2 numbers; no fenced data;
+  nothing deleted; nothing overwritten (`R1.8`). Never open any `SEALED_` file. Read no data value or pixel of any file in
+  `D:\v2 Model Discussion\clowe_release_2006`. All quotes and numbers copied straight from the files read into active context
+  in this turn (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+
+==========================================================================================
+§6. ITEM K6 — NEAR-CRITICAL REGIME (`B2`): BCG GEOMETRIC MASK, PHYSICAL $g = \gamma/(1 - \kappa)$,
+    PARITY $\det A$, MATERIALITY RULE, AND POWER-LOSS DIAGNOSTIC (`476_PLANNER` PART 3 §3 K6)
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 94 and 119–124:**
+     ```
+     94:    (c) 475 C3's negative-parity substitution is withdrawn (GPT-6 ruling 3).
+     ...
+     119:    K6  NEAR-CRITICAL REGIME (B2). A geometric mask around each BCG, radius from a cited published strong-lensing extent,
+     120:        fixed before Stage 2 and applied to identical positions in every catalogue. Elsewhere the physical g = γ/(1 − κ),
+     121:        with no clamp and no negative-parity substitution. Parity by det A = (1 − κ)² − |γ|². Report, per forward model,
+     122:        the galaxies outside the mask with det A ≤ 0 or |g| ≥ 1; a materiality rule from need (their effect on the
+     123:        statistic in synthetic tests); material and unmodelled means reported-only. Report how much statistical power the
+     124:        mask removes (synthetic dispersion of the statistic with and without it).
+     ```
+   - **Published Strong-Lensing Extent and Velocity Dispersion Sources in Bucket 1 (Copied Verbatim):**
+     * **`D:\Blind_Rebuild\data\papers\okabe_umetsu2008\okabe_umetsu2008_pdftext.txt`, lines 1775–1777 (`Bucket 1`):**
+       ```
+       1775: lensing convergence is obtained as
+       1776: κSIS(θ) = θE2θ , (A5)
+       1777: where θE = 4 π(σv/c)2(Dds/Ds) is the Einstein radius.
+       ```
+     * **`D:\Blind_Rebuild\data\papers\bradac2008_macs0025\src\ms.tex`, lines 300–302 (`Bucket 1`):**
+       ```
+       300: merger axis relative to the plane of the sky. For {\bullet},
+       301: \citet{barrena02} measure a velocity dispersion of
+       302: $1132^{+117}_{-106}$ km/s (from 52 early-type galaxy spectra) and
+       ```
+     * **`D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex`, lines 104–105 and 110–112 (`Bucket 1`):**
+       ```
+       104: a less massive ($T\sim 6$ keV) western subcluster and a more massive 
+       105: ($T\sim 14$ keV) eastern main cluster \citep{MA02.1}.   Both concentrations 
+       ...
+       110: moving away from the main cluster at $\sim$4700 km/s.  As the line-of-sight
+       111: velocity difference between the components is only 
+       112: $\sim 600 $ km/s \citep{BA02.1},
+       ```
+     * **`D:\Blind_Rebuild\data\papers\clowe2012_a520\pdf.txt`, lines 1152–1154 (`Bucket 1`):**
+       ```
+       1152: primarily by individual cluster galaxies rather than by a
+       1153: cluster core. These lenses are the two brightest elliptical
+       1154: galaxies in structure 2, and are shown in Fig. 6. The
+       ```
+     * **`D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt`, lines 610–611:**
+       ```
+       610:       (c) Shapes (stated choices; Clowe gives the plasma model's details "elsewhere"): each stellar mass a Plummer
+       611:           sphere of core radius 20 kpc, each gas mass one of 50 kpc, centred on its aperture and normalised so its
+       ```
+
+2. **Withdrawal of the Clamp and Negative-Parity Substitution (`476_PLANNER` lines 94, 120–121):**
+   - Both `471_ARGON` line 273's unconditional denominator clamp $\max(1 - \kappa_m, 0.05)$ and `475_PLANNER` C3's
+     negative-parity substitution $1/g^*$ are **withdrawn in full**.
+
+3. **Pre-Registered Geometric BCG Strong-Lensing Core Mask $\mathcal{M}_{\text{mask}}$, Derived from Published Strong-Lensing
+   Extent (`476_PLANNER` lines 119–120):**
+   - **Derivation from Bucket 1 Literature:**
+     In `okabe_umetsu2008_pdftext.txt` lines 1775–1777, the Singular Isothermal Sphere (SIS) Einstein radius is
+     $\theta_E = 4\pi(\sigma_v/c)^2(D_{ds}/D_s)$, and the critical convergence $\kappa_{\text{SIS}}(\theta) = \theta_E/(2\theta) = 1$
+     (where $1 - \kappa = 0$) occurs at $\theta_{\text{crit}} = \theta_E/2$.
+     For 1E0657-56 at $z_l = 0.296$ with background sources at $z_s = 1.0$ in Clowe et al.'s $\Omega_m = 0.3, \Omega_\Lambda = 0.7,
+     H_0 = 70\text{ km s}^{-1}\text{Mpc}^{-1}$ cosmology (`1e0657.emapj.tex` lines 131–134, 346; $4.413\text{ kpc}/\text{arcsec}$,
+     $D_{ds}/D_s = 0.6408$):
+     * **Main cluster BCG (`06:58:35.3, -55:56:56.3`, `1e0657.emapj.tex` line 279):** Using the Barrena et al. (2002) measured
+       velocity dispersion $\sigma_{v,1} = 1132^{+117}_{-106}\text{ km s}^{-1}$ (`bradac2008_macs0025\src\ms.tex` lines 301–302;
+       `\citep{BA02.1}` in `1e0657.emapj.tex` line 112), $\theta_{E,1} = 4\pi(1132/299792.458)^2(0.6408)\text{ rad} = \mathbf{23.70''}$
+       ($104.6\text{ kpc}$), so the critical radius is $\theta_{\text{crit},1} = \theta_{E,1}/2 = \mathbf{11.85''} = \mathbf{52.3\text{ kpc}}$.
+     * **Subcluster BCG (`06:58:16.0, -55:56:35.1`, `1e0657.emapj.tex` line 281):** From the temperature scaling $\sigma_v^2 \propto T$
+       between the $T \sim 6\text{ keV}$ subcluster and $T \sim 14\text{ keV}$ main cluster (`1e0657.emapj.tex` lines 104–105),
+       $\sigma_{v,2} \approx 1132\sqrt{6/14} = 741\text{ km s}^{-1}$ ($\sim 800\text{ km s}^{-1}$), giving $\theta_{E,2} \approx
+       \mathbf{10.2''\text{–}11.8''}$ ($45\text{–}52\text{ kpc}$) and critical radius $\theta_{\text{crit},2} = \theta_{E,2}/2 \approx
+       \mathbf{5.1''\text{–}5.9''} = \mathbf{22.5\text{–}26.1\text{ kpc}}$ (comparable to the $a_* = 20\text{ kpc}$ BCG stellar Plummer
+       core radius of `MULTIVERSE_V2_SPEC_REV2.txt` line 611 and the BCG strong-lensing scale noted in `clowe2012_a520\pdf.txt`
+       lines 1152–1154).
+   - **Pre-Frozen Geometric Mask Definition ($\mathcal{M}_{\text{mask}}$):**
+     Before Stage 2 begins, we fix the circular strong-lensing core excision radii around the two Table 2 BCG positions
+     $p_{\text{BCG},1}$ and $p_{\text{BCG},2}$:
+     $$R_{\text{mask},1} = \mathbf{55.0\text{ kpc}} \;\; (\theta_{\text{mask},1} = \mathbf{12.46''}), \qquad
+       R_{\text{mask},2} = \mathbf{30.0\text{ kpc}} \;\; (\theta_{\text{mask},2} = \mathbf{6.80''}),$$
+     and define the retained galaxy index set:
+     $$\mathcal{M}_{\text{mask}} \equiv \Bigl\{m \in \{1, \dots, 2,839\} : |p_m - p_{\text{BCG},1}| > R_{\text{mask},1}
+       \;\text{ and }\; |p_m - p_{\text{BCG},2}| > R_{\text{mask},2}\Bigr\}.$$
+     **Identical application across all catalogues (`476_PLANNER` line 120):** $\mathcal{M}_{\text{mask}}$ depends only on
+     galaxy sky positions $(\alpha_m, \delta_m)$ and is applied identically to the observed catalogue, every synthetic
+     development and holdout catalogue, and every v2 catalogue.
+
+4. **Physical Reduced-Shear Relation Outside $\mathcal{M}_{\text{mask}}$, Parity $\det A$, and Materiality Rule (`476_PLANNER` lines 120–124):**
+   - **Physical Weak-Lensing Formula Everywhere Outside the Mask:**
+     For every galaxy $m \in \mathcal{M}_{\text{mask}}$ under any forward model (synthetic or v2), reduced shear is computed by
+     the exact physical relation with **no clamp and no negative-parity substitution**:
+     $$\vec{g}_m^{\,\text{clean}} = \frac{\vec{\gamma}_m}{1 - \kappa_m}, \qquad
+       \det A_m \equiv (1 - \kappa_m)^2 - |\vec{\gamma}_m|^2 = (1 - \kappa_m)^2\bigl(1 - |\vec{g}_m^{\,\text{clean}}|^2\bigr).$$
+   - **Per-Model Reporting and Need-Based Materiality Rule for Outside-Mask Galaxies with $\det A_m \le 0$ or $|g_m^{\text{clean}}| \ge 1$ (`476_PLANNER` lines 121–123):**
+     For every synthetic and v2 forward model, the pipeline logs the exact count and indices of galaxies $m \in \mathcal{M}_{\text{mask}}$
+     with $\det A_m \le 0$, $1 - \kappa_m \le 0$, or $|\vec{g}_m^{\,\text{clean}}| \ge 1$:
+     $$\mathcal{S}_{\text{crit}} \equiv \bigl\{m \in \mathcal{M}_{\text{mask}} : \det A_m \le 0 \;\text{ or }\; 1 - \kappa_m \le 0 \;\text{ or }\; |\vec{g}_m^{\,\text{clean}}| \ge 1\bigr\}.$$
+     * **Case 1 ($\mathcal{S}_{\text{crit}} = \emptyset$):** Zero super-critical galaxies remain outside $\mathcal{M}_{\text{mask}}$;
+       all galaxies in $\mathcal{M}_{\text{mask}}$ lie strictly in the weak-lensing positive-parity regime ($\det A_m > 0$ and
+       $|\vec{g}_m^{\,\text{clean}}| < 1$).
+     * **Case 2 ($\mathcal{S}_{\text{crit}} \ne \emptyset$ — Materiality Rule Set from Need):**
+       If $\mathcal{S}_{\text{crit}}$ is non-empty for a forward model, we measure the exact effect of $\mathcal{S}_{\text{crit}}$
+       on the reconstructed ratios by comparing $\mathcal{R}$ evaluated on $\mathcal{M}_{\text{mask}} \setminus \mathcal{S}_{\text{crit}}$
+       (excluding $\mathcal{S}_{\text{crit}}$) against $\mathcal{R}$ evaluated with $\mathcal{S}_{\text{crit}}$ capped at the unit
+       circle $|\vec{g}_m| = 0.99\,\vec{g}_m/|\vec{g}_m|$:
+       $$\Delta_{\text{crit},O,i} \equiv \Bigl|R_{O,i}\bigl(\mathcal{R}(\mathcal{M}_{\text{mask}} \setminus \mathcal{S}_{\text{crit}})\bigr)
+         - R_{O,i}\bigl(\mathcal{R}(\mathcal{M}_{\text{mask}}\text{ capped})\bigr)\Bigr|.$$
+       **Need-based materiality threshold:** $\mathcal{S}_{\text{crit}}$ is **immaterial** if and only if both
+       $|\mathcal{S}_{\text{crit}}| \le 5$ and $\Delta_{\text{crit},O,i} \le \tau_{R,i}/5$ ($\mathbf{0.0036}$ main,
+       $\mathbf{0.0048}$ subcluster — at most one-fifth of `T-d1`'s operator budget $\tau_{R,i}$, i.e., $1/25$ of a $1\sigma$
+       journal error bar). If $\mathcal{S}_{\text{crit}}$ is **material** ($|\mathcal{S}_{\text{crit}}| > 5$ or
+       $\Delta_{\text{crit},O,i} > \tau_{R,i}/5$), the unmodelled strong-lensing regime outside the mask affects the statistic
+       beyond budget and `T-d1` is automatically stamped **`REPORTED-ONLY`** (`476_PLANNER` lines 122–123).
+   - **Mandatory Report of Statistical Power Removed by the Mask (`476_PLANNER` lines 123–124):**
+     In Stage 2, on sub-critical synthetic maps (`SD1_BCG`, `SD1_Gas`, `SD7_Gap2sig`, `SD8_Gap3sig`), the pipeline computes and
+     reports the number of galaxies removed by $\mathcal{M}_{\text{mask}}$ (positions only), the synthetic standard deviation
+     $\sigma(R_{O,i})$ and $\sigma(T_{O,i})$ across $1,000$ noise draws **with** $\mathcal{M}_{\text{mask}}$ vs. **without**
+     $\mathcal{M}_{\text{mask}}$ ($R_{\text{mask}} = 0$), and the resulting fractional change in statistical power at the
+     $2\sigma$ and $3\sigma$ line gaps (`K5(ii)`). Symmetric mask radii $R_{\text{mask}} = (30, 30)\text{ kpc}$ and
+     $(55, 55)\text{ kpc}$ are also reported in Axis 2 as sensitivity brackets.
+
+==========================================================================================
+§7. ITEM K7 — ESTIMAND AND THRESHOLD PROVENANCE (`B3`, WITH `478_PLANNER` §1(a) WORDING)
+    (`476_PLANNER` PART 3 §3 K7; `478_PLANNER` PART 3 §1(a))
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 125–131:**
+     ```
+     125:    K7  ESTIMAND AND THRESHOLD PROVENANCE (B3). Two classifications, defined separately: (a) historical, the registered
+     126:        T-d1 form (423 lines 95–97; Gregory's approval, 444 line 84): v2's ratio measured as the published one was, by
+     127:        the operator on v2's map processed to the published map (the Path 2 processing and its sensitivity axes), against
+     128:        the fixed journal lines 0.32/0.41 and 0.34/0.46; (b) new, the calibrated Path 2F-S statistic (K2). 471's S_jour
+     129:        lines around our own observed value (lines 630–633) are withdrawn as a classification. Decisive requires (a) and
+     130:        (b) to agree, with everything else. The change of decision procedure is registered before Stage 3 for Gregory's
+     131:        approval.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\478_PLANNER_2026-11-09_0700.txt`, lines 52–56:**
+     ```
+     52:    (a) K7(a) wording. Replace "v2's ratio measured as the published one was" with "a journal-anchored historical
+     53:        comparison, using a qualified approximation to the published observable". Exact reproduction of the authors'
+     54:        two-peak procedure is not established. The two classifications are not independent experiments; requiring them
+     55:        to agree is a conservative consistency rule and does not validate the approximation. If 474 already uses the
+     56:        older wording, the planner applies this in review; Argon is not interrupted.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\423_PLANNER_2026-11-08_0915.txt`, lines 95–97:**
+     ```
+     95:    (d) Consequence if (c)(i) confirms: the registered lines are built as 2σ and 3σ above the stated ratio. With the
+     96:        journal's upper errors, main PASS ≤ 0.14 + 2 × 0.09 = 0.32 and FAIL > 0.14 + 3 × 0.09 = 0.41 (Draft 24: 0.46
+     97:        and 0.62); subcluster PASS ≤ 0.10 + 2 × 0.12 = 0.34 and FAIL > 0.10 + 3 × 0.12 = 0.46 (0.70 and 1.00). The
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\444_PLANNER_2026-11-09_0125.txt`, line 84:**
+     ```
+     84:        - T-d1 lines (423, Gregory's approval): main PASS ≤ 0.32, FAIL > 0.41; subcluster PASS ≤ 0.34, FAIL > 0.46.
+     ```
+
+2. **Withdrawal of `471_ARGON` Lines 630–633's Hybrid Classification (`476_PLANNER` lines 128–129):**
+   - `471_ARGON` lines 630–633's hybrid threshold construction $\text{PASS}_{\text{jour},i} = R_{O,i}^{\text{obs}} + 2\sigma_{\text{jour},i}^+$
+     and $\text{FAIL}_{\text{jour},i} = R_{O,i}^{\text{obs}} + 3\sigma_{\text{jour},i}^+$ (which grafted the journal's $+0.09/+0.12$
+     errors onto our own reconstructed observed value $R_{O,i}^{\text{obs}}$) is **withdrawn as a classification**.
+
+3. **Separate Definition of the Two Classifications `(a)` Historical and `(b)` New (`476_PLANNER` lines 125–131; `478_PLANNER` lines 52–56):**
+   - **Classification (a) — Historical (`T-d1` Registered Form, `423_PLANNER` lines 95–97; `444_PLANNER` line 84; `478_PLANNER` lines 52–56):**
+     A **journal-anchored historical comparison, using a qualified approximation to the published observable**: for each qualified
+     operator $O \in \mathcal{Q}_{\text{qual}}$ that also passes Gate 3a (`K8`) on `1e0657.release1.kappa.fits`, evaluate $O$ on
+     v2's convergence map $\kappa_{\text{v2,comp}}$ processed to the published map's frame via the Path 2 comparability pipeline
+     (`458_ARGON` §3 Steps 1–4 and its sensitivity axes: `TAN` WCS projection, $r = 4\text{ Mpc}$ mass-sheet normalisation, and
+     `S0` variable Gaussian smoothing) to obtain $R_{O,i}^{\text{v2,hist}} \equiv R_{O,i}(\kappa_{\text{v2,comp}})$, and compare
+     $(R_{O,1}^{\text{v2,hist}},\, R_{O,2}^{\text{v2,hist}})$ directly against the fixed registered journal thresholds of
+     `423_PLANNER` lines 95–97 and `444_PLANNER` line 84:
+     * **`PASS`** if $R_{O,1}^{\text{v2,hist}} \le \mathbf{0.32}$ and $R_{O,2}^{\text{v2,hist}} \le \mathbf{0.34}$;
+     * **`FAIL`** if $R_{O,1}^{\text{v2,hist}} > \mathbf{0.41}$ or $R_{O,2}^{\text{v2,hist}} > \mathbf{0.46}$;
+     * **`TENSION` (intermediate)** otherwise.
+     *(Explicit disclosure per `478_PLANNER` lines 53–55: Exact reproduction of the authors' two-peak procedure is not
+     established. Classifications (a) and (b) are not independent experiments; requiring them to agree is a conservative
+     consistency rule and does not validate the approximation.)*
+   - **Classification (b) — New (Calibrated `Path 2F-S` Statistic, `K2`):**
+     The observation-level Monte Carlo comparison of $R_{O,i,\text{obs}} = R_{O,i}(\mathcal{R}(\mathcal{C}_{\text{obs}}))$ against
+     the $N = 75,000$ paired simulated v2 reconstructions $\mathcal{R}(\mathcal{C}_{\text{v2}}^{(b)})$ via the pole-free linear
+     contrast tail probabilities $p_{\text{MC},O,i}$ and $p_{\text{MC},O,\text{joint}}$ at $p_{2\sigma} = \Phi(-2) = 0.02275013$
+     and $p_{3\sigma} = \Phi(-3) = 0.00134990$ (`K2` §2.4).
+   - **Agreement Requirement and Registration for Gregory's Approval (`476_PLANNER` lines 129–131):**
+     A **DECISIVE** verdict for `T-d1` requires Classification (a) (**historical**) and Classification (b) (**new**) to return
+     the **identical 3-way verdict class** $\mathcal{V}_0 \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$, together with all
+     other Level 1–5 requirements (`K1`). If (a) and (b) return different verdict classes, `T-d1` is stamped
+     **`REPORTED-ONLY`**. This change of decision procedure is registered in writing in Stage 1 for Gregory's explicit approval
+     before Stage 2 and Stage 3.
+
+==========================================================================================
+§8. ITEM K8 — SCOPE OF GATES 3a AND 3b (`476_PLANNER` PART 3 §3 K8; `473_PLANNER` §4(f))
+==========================================================================================
+
+1. **Source Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, lines 132–133, copied verbatim):**
+   ```
+   132:    K8  GATES 3a AND 3b. Gate 3a (Table 2 consistency, 463 Draft (ii)) on O(κ_FITS): historical consistency of the
+   133:        operator. Gate 3b on R(obs) against the FITS map: loose sanity. Neither validates the new statistic; Stage 2 does.
+   ```
+2. **Exact Separation of Roles Between Gate 3a and Gate 3b ( correcting `471_ARGON` lines 648–664; `473_PLANNER` lines 98–102):**
+   - **Gate 3a — Historical Operator Consistency on the Published FITS Map $O(\kappa_{\text{obs}}^{\text{FITS}})$ (`463_ARGON`
+     `Draft (ii)`, lines 308–337):**
+     Gate 3a is applied to $O(\kappa_{\text{obs}}^{\text{FITS}})$ — the candidate two-peak operator $O$ evaluated directly on
+     Clowe et al.'s released convergence map `1e0657.release1.kappa.fits` — and checks whether $O$ is historically consistent
+     with Table 2's printed numbers within `Draft (ii)`'s six intervals (`463_ARGON` lines 329–336):
+     $$\bar{\kappa}_{\text{BCG},1} \in [\mathbf{0.3430},\, \mathbf{0.3770}], \quad
+       \bar{\kappa}_{\text{plas},1} \in [\mathbf{0.0385},\, \mathbf{0.0615}], \quad
+       \bar{\kappa}_{\text{BCG},2} \in [\mathbf{0.1850},\, \mathbf{0.2150}], \quad
+       \bar{\kappa}_{\text{plas},2} \in [\mathbf{0.0102},\, \mathbf{0.0298}],$$
+     $$R_1 \in [\mathbf{0.1053},\, \mathbf{0.1729}], \qquad R_2 \in [\mathbf{0.0492},\, \mathbf{0.1522}].$$
+     Gate 3a is **not** applied to our catalogue reconstruction $\mathcal{R}(\mathcal{C}_{\text{obs}})$, because `1e0657.release1.kappa.fits`
+     Card 7 (`makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_`) is truncated at byte 80 (`465_ARGON` §3;
+     `473_PLANNER` lines 98–101), so requiring $\mathcal{R}(\mathcal{C}_{\text{obs}})$ to match Table 2 to $0.0048\text{–}0.0120$
+     would demand exact replication of unrecorded IMCAT flags.
+   - **Gate 3b — Loose Map-Level Observational Sanity Check of $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{obs}})$
+     Against $\kappa_{\text{obs}}^{\text{FITS}}$ (`468_ARGON` lines 271–295):**
+     Applied in Stage 3 to verify that $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{obs}})$ has no gross
+     coordinate, sign, or unit blunder relative to `1e0657.release1.kappa.fits`:
+     $$r_{\Omega_{1000}}\bigl(\kappa_{\text{obs}}^{\text{rec}},\, \kappa_{\text{obs}}^{\text{FITS}}\bigr) \ge \mathbf{0.85}, \qquad
+       \text{RMS}_{\Omega_{1000}}\bigl(\kappa_{\text{obs}}^{\text{rec}} - \kappa_{\text{obs}}^{\text{FITS}}\bigr) \le \mathbf{0.050},$$
+     $$\bigl|\bar{\kappa}_a(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_a(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.060} \;\; (\forall a \in \{1..4\}), \qquad
+       \bigl|R_{O,1}(\kappa_{\text{obs}}^{\text{rec}}) - R_{O,1}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.090}, \qquad
+       \bigl|R_{O,2}(\kappa_{\text{obs}}^{\text{rec}}) - R_{O,2}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.120}.$$
+   - **Explicit Non-Validation Statement (`476_PLANNER` line 133):**
+     **Neither Gate 3a nor Gate 3b validates the new `Path 2F-S` statistic or its reconstruction $\mathcal{R}$; Stage 2's
+     synthetic qualification (`K5`, `K9`, `K10`, `K16`) alone validates the new statistic.**
+
+==========================================================================================
+§9. ITEM K9 — GATE Q3 REWRITTEN (`M2`: READING B FIDELITY ON NULL MAPS IN Q1; FALSE PLASMA
+    ATTRIBUTION REPORTED AS DIAGNOSTIC; `476_PLANNER` PART 3 §2(a) & §3 K9)
+==========================================================================================
+
+1. **Sources Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, lines 89–90 and 134–136, copied verbatim):**
+   ```
+   89:    (a) 473 Part 3 §1 accepted Q3 (471 lines 513–524). GPT-6's M2 is right: on a zero-plasma map with elliptical or
+   90:        skewed peaks, the Reading B truth is R_O(κ_null,S0), not zero.
+   ...
+   134:    K9  Q3 REWRITTEN (M2). On null maps, Reading B fidelity is part of Q1 (against R_O(κ_null,S0)). The false plasma
+   135:        attribution, R_O(κ_null,S0) and R_O(R(C_null)), is reported as a diagnostic. Record the redefinition and its
+   136:        reason; 471's Q3 stays in the record.
+   ```
+2. **Recorded Redefinition of Q3 and Its Reason (`476_PLANNER` lines 89–90, 134–136):**
+   - **Why `471_ARGON` lines 513–524's Q3 was an error (`M2`):**
+     In `471_ARGON` lines 513–524, Gate Q3 required $|R_{O,i}(\mathcal{R}(\mathcal{C}_{m,\text{Null}}))| \le \tau_{R,i}$ on
+     zero-plasma synthetic maps, stating that `"Reading A and Reading B Truths Are Identically Zero"`. As GPT-6's full-file audit
+     identified (`476_PLANNER` lines 32, 89–90), that statement is false whenever the zero-plasma BCG peaks are elliptical (`H1`)
+     or dipole-skewed (`H3`): under **Reading B** (`450_PLANNER` lines 121–122: the residual after subtracting two circularly
+     symmetric profiles centred on the BCGs), the true Reading B value on a directly smoothed null map $\kappa_{\text{Null,S0}}$
+     is $R_{O,i}(\kappa_{\text{Null,S0}})$, which is non-zero for asymmetric peaks, whereas $0$ is the **Reading A** (injected
+     gas component) truth. `471_ARGON`'s Q3 remains permanently in the record (`471_ARGON` lines 513–524), and its replacement
+     by the rule below is logged as a Stage 1 correction from GPT-6's audit.
+   - **Rewritten Rule (`K9`):**
+     1. **Reading B Reconstruction Fidelity on Null Maps (Part of Gate `Q1`):**
+        Every zero-plasma synthetic map $m_{\text{Null}}$ (`SD0_Null`, `SH1_Null..SH4_Null`, and the fresh-agent null maps in
+        `H5–H6`) is included in **Gate Q1**, which bounds the single-map reconstruction bias of $\mathcal{R}$ relative to the
+        Reading B truth $R_{O,i}(\kappa_{m,\text{Null,S0}})$:
+        $$\Bigl|R_{O,i}\bigl(\mathcal{R}(\mathcal{C}_{m,\text{Null}})\bigr) - R_{O,i}\bigl(\kappa_{m,\text{Null,S0}}\bigr)\Bigr| \le \tau_{R,i}
+          \qquad (\tau_{R,1} = \mathbf{0.018},\; \tau_{R,2} = \mathbf{0.024}).$$
+     2. **Reading A False-Plasma-Attribution Diagnostic (Reported Beside `Q1`, Never a Gate):**
+        On every null map $m_{\text{Null}}$, both the map-level false plasma attribution $R_{O,i}(\kappa_{m,\text{Null,S0}})$ and
+        the end-to-end reconstructed false plasma attribution $R_{O,i}(\mathcal{R}(\mathcal{C}_{m,\text{Null}}))$ are computed and
+        reported in full as Reading A diagnostics (`476_PLANNER` lines 134–135).
+
+==========================================================================================
+§10. ITEM K10 — BIAS VS. DISPERSION, SUPPLEMENTARY CROSS-MORPHOLOGY GATE `Q2'`, AND
+     NOISY-ENSEMBLE BIAS SIZING WITH ESTIMATION UNCERTAINTY COUNTED
+     (`476_PLANNER` PART 3 §3 K10; `473_PLANNER` §4(c); `475_PLANNER` C4)
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 137–140:**
+     ```
+     137:    K10 BIAS, DISPERSION, Q2′. Each gate states what it bounds (C4). Q2′ (max − min of single-map bias ≤ τ_R,i, per
+     138:        ratio) is supplementary to Q1 and Q2. The noisy-ensemble bias check is sized from need (475 C4: about 2,200 and
+     139:        4,000 draws for a standard error ≤ τ/4 at the propagated scale), on every pair if cost allows, with its estimation
+     140:        uncertainty counted: a point estimate just under τ is not a pass.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\473_PLANNER_2026-11-09_0550.txt`, lines 83–87:**
+     ```
+     83:    (c) Cross-morphology differential bias (471 lines 399–406, 498–508). Q2's pairs share BCG profiles and gas shapes
+     84:        and change only the gas amplitude. The observed-versus-v2 comparison may differ in BCG morphology (v2's peaks
+     85:        carry the AQUAL phantom term, L2). Add Gate Q2′: for each suite, the spread of single-map biases
+     86:        b(map) = R_O,i(R(C_map)) − R_O,i(κ_map,S0) over all maps, max − min ≤ τ_R,i. Q1 alone allows two maps' biases to
+     87:        differ by 2τ.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\475_PLANNER_2026-11-09_0610.txt`, lines 82–88:**
+     ```
+     82:    C4  BIAS, DISPERSION AND COVERAGE (GPT-6 5; 473 4(b)). Each gate says what it bounds: Q1, Q2, Q2′ and Q3 on noiseless
+     83:        catalogues bound R's sampling bias; the noisy-ensemble check bounds bias under noise; the coverage test checks
+     84:        dispersion (the residual-rotation distribution from one noisy synthetic catalogue against the true sampling
+     85:        distribution, at 2σ and 3σ, over several base catalogues). Sizing of the noisy-ensemble check (471 lines 509–512,
+     86:        500 draws): the median's standard error is about 1.2533 σ_R/√N, which at σ_R of the propagated scale
+     87:        (0.168, 0.301) gives 0.0094 and 0.0169, half of τ or more; a standard error ≤ τ/4 needs about 2,200 and 4,000
+     88:        draws (planner's run; illustration from published values). Size from that need, on every pair if cost allows.
+     ```
+
+2. **Complete Table of Stage 2 Synthetic Qualification Gates, Stating Explicitly What Each Gate Bounds (`476_PLANNER` lines 137–140;
+   `475_PLANNER` lines 82–88):**
+   Let $\tau_{R,1} = \mathbf{0.018}$ (main) and $\tau_{R,2} = \mathbf{0.024}$ (subcluster) (`450_PLANNER` lines 106, 112–113;
+   `423_PLANNER` lines 84, 95–97). For any noiseless synthetic map $m$ in a suite $\mathcal{S}$ (`Development` or `Holdout`),
+   define the single-map Reading B reconstruction bias:
+   $$b_{O,i}(m) \equiv R_{O,i}\bigl(\mathcal{R}(\mathcal{C}_m)\bigr) - R_{O,i}\bigl(\kappa_{m,\text{S0}}\bigr), \qquad i \in \{1, 2\}.$$
+   Every candidate operator $O \in \{C_1, C_2, C_3, C_4', C_5\}$ must pass all five gates below on the Development Suite and on
+   the Sealed Holdout Suites:
+   - **Gate `Q1` — Bounds Single-Map Noiseless Sampling & Reconstruction Bias Across All Maps (Including Null Maps, `K9`):**
+     $$\max_{m \in \mathcal{S}} \bigl|b_{O,1}(m)\bigr| \le \tau_{R,1} = \mathbf{0.018}, \qquad
+       \max_{m \in \mathcal{S}} \bigl|b_{O,2}(m)\bigr| \le \tau_{R,2} = \mathbf{0.024}.$$
+   - **Gate `Q2` — Bounds Within-Pair Differential Sampling & Reconstruction Bias Between Gas-Dominated and BCG-Dominated Maps:**
+     For every matched pair $p = (\text{BCG}, \text{Gas})$ in suite $\mathcal{S}$, where $\Delta R_{O,i}^{\text{rec}}(p) -
+     \Delta R_{O,i}^{\text{S0}}(p) = b_{O,i}(p,\text{Gas}) - b_{O,i}(p,\text{BCG})$:
+     $$\max_{p \in \mathcal{S}} \bigl|b_{O,1}(p,\text{Gas}) - b_{O,1}(p,\text{BCG})\bigr| \le \tau_{R,1} = \mathbf{0.018}, \qquad
+       \max_{p \in \mathcal{S}} \bigl|b_{O,2}(p,\text{Gas}) - b_{O,2}(p,\text{BCG})\bigr| \le \tau_{R,2} = \mathbf{0.024}.$$
+   - **Gate `Q2'` (Supplementary to `Q1` and `Q2`) — Bounds Cross-Morphology Differential Bias Across All Maps in a Suite
+     (`473_PLANNER` §4(c) lines 83–87; `476_PLANNER` lines 137–138):**
+     Because the real cluster and v2's AQUAL prediction may differ in peak morphology (`L2`), `Q1` alone would allow two maps with
+     different BCG morphologies to have biases of $+\tau_{R,i}$ and $-\tau_{R,i}$ (a differential bias of $2\tau_{R,i}$). Supplementary
+     Gate `Q2'` bounds the total peak-to-peak spread of single-map bias across **all** maps $m \in \mathcal{S}$ (spanning all BCG
+     halo profiles, ellipticities, skewness, gas shapes, and null maps in the suite), per ratio $i \in \{1, 2\}$:
+     $$\max_{m \in \mathcal{S}} b_{O,1}(m) - \min_{m \in \mathcal{S}} b_{O,1}(m) \le \tau_{R,1} = \mathbf{0.018}, \qquad
+       \max_{m \in \mathcal{S}} b_{O,2}(m) - \min_{m \in \mathcal{S}} b_{O,2}(m) \le \tau_{R,2} = \mathbf{0.024}.$$
+   - **Gate `Q_noisy` — Bounds Nonlinear Noise-Rectification Bias Under Realistic Shape Noise, Sized from Need with Estimation
+     Uncertainty Counted (`475_PLANNER` C4 lines 85–88; `476_PLANNER` lines 138–140):**
+     * **Sizing from Need:** For a sample median over $N_{\text{noisy}}$ noisy draws, the asymptotic standard error is
+       $\text{SE}(\text{median}) \approx 1.2533\,\sigma_{R,i}/\sqrt{N_{\text{noisy}}}$. At the propagated Table 2 scale
+       $\sigma_{\text{prop}} = (0.1683,\, 0.3010)$ (`475_PLANNER` lines 86–88, 94), requiring $\text{SE}(\text{median}) \le
+       \tau_{R,i}/4$ ($0.0045$ main, $0.0060$ subcluster) requires:
+       $$N_{\text{noisy},1} \ge \left(\frac{1.2533 \times 0.1683}{0.0045}\right)^2 = 2,197.4 \approx \mathbf{2,200}, \qquad
+         N_{\text{noisy},2} \ge \left(\frac{1.2533 \times 0.3010}{0.0060}\right)^2 = 3,952.9 \approx \mathbf{4,000}.$$
+       Because each reconstructed map yields both ratios $(i = 1, 2)$ simultaneously, we fix $\mathbf{N_{\text{noisy}} = 4,000}$
+       paired noisy draws per tested pair (giving $\text{SE} \le 0.185\,\tau_{R,1}$ on main and $\le 0.249\,\tau_{R,2}$ on
+       subcluster).
+     * **Scope Across Pairs:** Evaluated on every matched pair $p$ in the suite if the Stage 2 benchmark shows wall time $\le 45$
+       minutes; otherwise evaluated on the four representative pairs spanning the suite (`SD1`, `SD4_Ellip`, `SD7_Gap2sig`,
+       `SD8_Gap3sig` in Development, and `H1`, `H3`, `H5`, `H6` in Holdout).
+     * **Pass Criterion Counting Estimation Uncertainty (`476_PLANNER` lines 139–140: `"with its estimation uncertainty counted:
+       a point estimate just under τ is not a pass"`):**
+       Let $\hat{b}_{\text{noisy},O,i}(p) \equiv \text{median}_{b=1..4000}\bigl[\Delta R_{O,i}^{\text{rec},(b)}(p)\bigr] -
+       \Delta R_{O,i}^{\text{S0}}(p)$ be the estimated noisy differential bias and let $\widehat{\text{SE}}_{O,i}(p)$ be its
+       Maritz–Jarrett / bootstrap standard error across the $4,000$ draws. To pass `Q_noisy`, the **upper 95% confidence bound**
+       on the magnitude of the bias must lie within $\tau_{R,i}$:
+       $$\bigl|\hat{b}_{\text{noisy},O,1}(p)\bigr| + 1.96\,\widehat{\text{SE}}_{O,1}(p) \le \tau_{R,1} = \mathbf{0.018}, \qquad
+         \bigl|\hat{b}_{\text{noisy},O,2}(p)\bigr| + 1.96\,\widehat{\text{SE}}_{O,2}(p) \le \tau_{R,2} = \mathbf{0.024}.$$
+       Thus, a point estimate $|\hat{b}_{\text{noisy},O,i}(p)|$ just below $\tau_{R,i}$ fails automatically when its
+       $1.96\,\widehat{\text{SE}}_{O,i}(p)$ uncertainty margin is added.
+   - **Gates `K5(i)` and `K5(ii)` — Bound Tail Dispersion Accuracy (2σ/3σ Quantile Coverage) and Power Under Alternatives:**
+     As specified in `K5` (`Part 1`, §5.2), `K5(i)` bounds the dispersion error of the residual-rotation noise model at the
+     $2\sigma$ and $3\sigma$ tail quantiles across $K_{\text{base}} = 10$ base catalogues, and `K5(ii)` bounds power loss under
+     line-gap alternatives $M \ne T$.
+
+==========================================================================================
+END OF PART 2 OF 4 (`474_ARGON_2026-11-09_1005_P2.txt`) — CONTINUES IN PART 3 (`_P3.txt`: ITEMS K11–K15)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

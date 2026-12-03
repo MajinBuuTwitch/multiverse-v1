@@ -1,0 +1,166 @@
+599_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0003 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the Chat Inspector's proposal on the literature check attached; his own recommendation).
+Subject: the gas literature question assigned to two fresh Astra sessions, extractor (G001) and verifier (G002);
+briefs and pasted messages issued; nothing sealed, nothing planted.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attachment: the Chat Inspector's message proposing Astra as literature extractor, 136 lines. Filed whole on the
+thread as INSPECTOR_LETTER_2026-11-13_ON_598.txt, SHA-256
+aa334f1b9c702098742143a92b21d1a262f8c3a85d70a6de65192eabfc6a5cda. Its draft instruction is lines 43 to 104.]
+
+[Gregory's own words:]
+
+"My recommendation is - we use one astra to gather all of the information for us, and then once we have the
+downloadable packet of information, we feed that into another astra, to verify the information is clean, that way
+we have no accidental exposure"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Agreed, and it's built. One Astra gathers, a second Astra checks the packet, and none of us sees it until it's been checked.
+
+I added one thing to the second Astra's job, and it costs nothing extra. Besides checking that the packet is clean, it opens each cited paper at the cited place and confirms every number is really there. An AI doing literature work is more likely to hand us a number that isn't in the paper than to leak a protected one, and a wrong number would hurt us just as much.
+
+Three things I've taken as settled, so stop me if any is wrong:
+
+1. **The four papers are approved.** The message you forwarded names them. The fifth, the 2004 one, stays out.
+2. **Astra does this job**, not a Gemini session as the earlier decision said. Your call, and the Inspector agrees.
+3. **Neither Astra is told what we hope to find.** No sizes, no mask, no Argon results. The Inspector was right to insist on that, and the briefs contain none of it.
+
+> Dear Inspector,
+>
+> Adopted as you set it out: Astra as extractor, not verdict-maker; no K6 results, thresholds or preferred geometry in its brief; disagreements between papers reported and not resolved; a separate fresh session for the later numerical recomputation. Gregory has added a second session that checks the report before anyone reads it. I have given that session one more task, confirming each number against its cited source. Both briefs are on the thread. Nothing is planted in either and nothing is sealed.
+>
+> Doctore
+
+**Message 1, for the Astra that gathers**
+
+What this push does: starts a fresh Astra in its own folder and sends it to a brief in that folder. The brief has it confirm the four papers exist, pull out everything they report about the cluster's gas, with a page reference and a short quote for every number, and write one report file. It's told to stay away from anything about lensing.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a NEW Codex project whose root folder is D:\Astra_Lit\G001, and a NEW thread in it. Model:
+GPT-6 Astra, Extra High. Approval setting: Ask for approval. Memory for this chat: off, both choices. The only
+folder you may use is D:\Astra_Lit\G001.
+
+This is a literature extraction task.
+
+Until you have read your brief, these four rules apply:
+1. Use the application's shell-execution tool solely to run the cmd.exe command below. No PowerShell, no file
+   search, no web, no other tool.
+2. Read files only inside D:\Astra_Lit\G001. The programs that command needs are permitted.
+3. Use no saved memory and nothing from another chat.
+4. If you cannot follow these instructions, ask Gregory in the chat and wait for his typed answer. Do not
+   improvise another method.
+
+Your first command is exactly:
+type D:\Astra_Lit\G001\G001_BRIEF.txt
+
+Then do what that file says.
+```
+
+**Message 2, for the Astra that checks**
+
+What this push does: starts a second fresh Astra in a different folder holding the first one's report. It flags anything that shouldn't be there, checks every number against its source, and writes two files: a verdict, and a cleaned copy of the report.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a NEW Codex project whose root folder is D:\Astra_Lit\G002, and a NEW thread in it. Model:
+GPT-6 Astra, Extra High. Approval setting: Ask for approval. Memory for this chat: off, both choices. The only
+folder you may use is D:\Astra_Lit\G002.
+
+This is a verification task.
+
+Until you have read your brief, these four rules apply:
+1. Use the application's shell-execution tool solely to run the cmd.exe command below. No PowerShell, no file
+   search, no web, no other tool.
+2. Read files only inside D:\Astra_Lit\G002. The programs that command needs are permitted.
+3. Use no saved memory and nothing from another chat.
+4. If you cannot follow these instructions, ask Gregory in the chat and wait for his typed answer. Do not
+   improvise another method.
+
+Your first command is exactly:
+type D:\Astra_Lit\G002\G002_BRIEF.txt
+
+Then do what that file says.
+```
+
+**What to do**
+
+Part one, the gatherer:
+
+1. Make a new folder: D:\Astra_Lit\G001.
+2. Save the attached file G001_BRIEF.txt into it. Nothing else.
+3. Open a Command Prompt, paste this line, press Enter once. It should print a row of letters and numbers. If it prints NO MATCH, the file isn't where Astra will look, so fix that before going on.
+
+```
+certutil -hashfile D:\Astra_Lit\G001\G001_BRIEF.txt SHA256 | findstr /i 1c5bcfb5c6f19cffe254c82aea8bb7f4e69dc17b259d71c9fe9122d184bbf214 || echo NO MATCH
+```
+
+4. In Codex, make a new project whose root is D:\Astra_Lit\G001 and start a new thread. /memories with both choices off, approval "Ask for approval", GPT-6 Astra at Extra High.
+5. Paste Message 1. Check it shows as words, then send.
+6. Astra will ask your permission to use the web. Approve requests that go to arXiv, NASA ADS or a journal's own site. If it asks to go anywhere else, say no.
+7. When it says it's done, a file called G001_GAS_LITERATURE_REPORT.md will be in that folder. Don't open it. That's the whole point of the second Astra.
+
+Part two, the checker:
+
+8. Make a new folder: D:\Astra_Lit\G002.
+9. Copy G001_GAS_LITERATURE_REPORT.md from the first folder into it. Copy, don't move.
+10. Save the attached file G002_BRIEF.txt into it as well.
+11. Paste this line into the Command Prompt and press Enter once. Same rule as before.
+
+```
+certutil -hashfile D:\Astra_Lit\G002\G002_BRIEF.txt SHA256 | findstr /i 732786727ec1f4ac9acf3a3a760a7bf3320876e26d3cc6564263f49ddb83b397 || echo NO MATCH
+```
+
+12. In Codex, make a new project whose root is D:\Astra_Lit\G002, new thread, same settings.
+13. Paste Message 2. Check it shows as words, then send. Approve web requests the same way.
+14. When it's done, send me two files from the G002 folder: G002_VERIFICATION.md and G002_CLEAN_REPORT.md. Not the original report.
+
+If either Astra stops and asks you something, paste its question to me. These aren't cold reads, so I can answer.
+
+Logged as 599.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. DECISION RECORDED, Gregory's: one Astra session gathers the published gas observations; a second Astra session
+   verifies the packet before anyone else reads it. This replaces, for this question, D4's provision that the
+   checker be a fresh Gemini session. Astra and the Chat Inspector are one model family; neither session votes
+   on anything.
+2. PAPER LIST: the four of 598 Part 3 item 5 are TAKEN AS APPROVED on the strength of the forwarded message that
+   names them (Inspector's letter, line 74) and Gregory's recommendation built on it. Stated to Gregory as an
+   assumption he can stop. Markevitch et al. 2004 stays excluded. The citations remain unverified until the
+   extractor confirms them; the planner has opened none.
+3. FILES ISSUED, on the thread:
+   G001_BRIEF.txt, 5,045 bytes, 74 lines, SHA-256
+   1c5bcfb5c6f19cffe254c82aea8bb7f4e69dc17b259d71c9fe9122d184bbf214
+   G002_BRIEF.txt, 3,301 bytes, 49 lines, SHA-256
+   732786727ec1f4ac9acf3a3a760a7bf3320876e26d3cc6564263f49ddb83b397
+   PUSH_G001.txt, 903 bytes, SHA-256 eb9bc9410cc4916675374d306cbc9f33f80cde590b540eab331ae4e2536bbb26
+   PUSH_G002.txt, 894 bytes, SHA-256 ea0f797e20e4e44a7168349a34cbe72606551ff727e1511fc53c0f1136dd6065
+   Both pasted messages are under the 939 characters delivered as text in D002, and use the delivery of D002:
+   short message, one unquoted first command, the brief read from the session's own folder.
+4. WHAT THE BRIEFS CONTAIN AND OMIT: the scientific question in the Inspector's terms (extent, shape, profile,
+   amplitude, uncertainty, what kind of quantity each fit describes, assumptions for conversion, disagreements
+   reported and not resolved); the fence by category; the approved list. They contain no K6 result, no gas
+   scale threshold, no mask geometry, no Argon or planner number, nothing of the tested model, and no statement
+   of what the numbers are for.
+5. THE PLANNER'S ADDITION to the verifier's task: besides the clean check, every number is checked against its
+   cited source and marked. Reason: a fabricated or misread number is the likelier failure of an AI literature
+   extraction, and as damaging as a leak.
+6. ROUTE OF THE RESULT: the planner receives G002_VERIFICATION.md and G002_CLEAN_REPORT.md only, not the
+   extractor's original report. Then the Inspector, then Argon for the targeted run, then a separate fresh
+   Astra session recomputing selected cases without Argon's answers.
+7. LIMIT, as the Inspector states it (letter, line 35): instructions to an extractor are "a practical
+   information boundary, not a guarantee" against its own exposure. The boundary that matters here is between
+   the papers and the team.
+8. FOR ARGON: no action.
+
+==========================================================================================
+[END OF 599_PLANNER]

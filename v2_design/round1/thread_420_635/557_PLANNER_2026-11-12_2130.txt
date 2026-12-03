@@ -1,0 +1,124 @@
+557_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (four messages, the last three received while the reply to the first was being filed).
+Subject: fingerprint of COLD_READ_RULES.txt; COLD_READ_STANDARD v3 (fingerprint recorded, reader and operator
+integrity checks, Part D on what the checks do not show); Gregory's contributions to the method on 2026-11-12.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Message 1: "Hey, i can't do the math, but I can help!"
+
+Message 2: "Give `COLD_READ_RULES.txt` a SHA-256 fingerprint."
+
+Message 3: "Record that fingerprint in the master standard and have each cold reader report whether its local copy
+matches."
+
+Message 4: "One qualification: a matching hash and an instruction to reread the rules demonstrate procedural
+consistency, not that the agent actually obeyed them. Technical folder restrictions and access auditing still
+matter."
+
+(Messages 3 and 4 are single lines as sent; wrapped here to the log's line width.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+All three done.
+
+**1. The fingerprint**
+
+COLD_READ_RULES.txt, 3,572 bytes, 41 lines. SHA-256:
+
+```
+13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b
+```
+
+I recomputed it just now from the filed copy. It's the same value as when the file was issued.
+
+**2. Recorded in the master standard, which is now v3**
+
+COLD_READ_STANDARD v3 is on the thread and in MethodologyHarness (attached here too). v2 is renamed SUPERSEDED_ in both places. What v3 adds:
+
+- The fingerprint, with the file's size and line count.
+- Part C: a fixed paragraph in every cold-read push. The reader runs the check on its own copy before reading the packet, reports the command, the 64 characters and MATCH or MISMATCH, and stops on a mismatch. It repeats the check after any compaction.
+- A1a: you run the same check yourself before the push. Yours is the one that doesn't depend on the reader.
+- A8: after a read, you scroll the thread and look at the commands and web addresses the application shows.
+
+One design point. A file can't contain its own fingerprint, so the rules file is left untouched, word for word, and the check lives in the push and in the standard.
+
+**3. Your qualification is now Part D of the standard**
+
+You're right, and I've written it in plainly. A matching fingerprint shows the reader had the right rules. The reread instruction shows it was told how to recover them. Neither shows it obeyed. The reader's start list, its MATCH report and its closing audit are all written by the party being audited.
+
+Where we actually stand for a cold read today:
+
+| What | Technically restricted? |
+|---|---|
+| Writing outside its folder | Yes, by the "Ask for approval" setting |
+| Reading outside its folder | No. Instruction only |
+| Web beyond the packet's sources | No. Instruction only |
+| Memory | Switched off per thread by you. P004 is the first test |
+| Independent record of what it opened | Only the commands the thread shows, read by eye. No Windows audit |
+
+So a cold read under this standard may be called "run under protocol isolation, self-audited, with the operator's checks". It may not be called technically isolated or verified blind. For a cold read of a document I think that level is acceptable as long as we say so. For the reader of the fenced paper and for the blind rebuild it isn't enough. Those need a real wall (a separate Windows account or Codex cloud) plus an access record kept by Windows. I'll write that as its own standard and it goes to the Inspector before either one runs.
+
+**What to do now, for P004**
+
+1. In File Explorer, open `D:\Astra_ColdRead\P004`. Click the address bar, type `cmd`, press Enter.
+2. In the black window, paste this one line and press Enter:
+
+```
+certutil -hashfile COLD_READ_RULES.txt SHA256|findstr 13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b
+```
+
+3. If it prints the 64 characters, that copy is right. If it prints nothing, tell me and don't use that copy.
+4. Do steps 1 to 3 again in `D:\Astra_ColdRead`, for the spare copy.
+5. In the P004 thread you already have (running or finished, either is fine), paste this:
+
+```
+Go ahead, it's from me. One more check. In cmd.exe inside your folder run:
+certutil -hashfile COLD_READ_RULES.txt SHA256
+Report the command you ran, the 64 characters it printed, and MATCH or MISMATCH against this expected value:
+13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b
+If your result file is not saved yet, put this report in its closing list. If it is already saved, do not change
+the file: answer here in the thread instead. Report the value you computed, not a copy of the expected one.
+```
+
+6. When P004 is done, drop P004_ASTRA_COLD_READ.txt here. If it answered step 5 in the thread, paste that answer too.
+
+From P005 onward the check is part of the push itself, so step 5 won't be needed again.
+
+**On "I can't do the math, but I can help"**
+
+You did more than help. Counting these two, eight of today's method changes came from you, and none needed the maths: asking whether the others disagreed with me only because they knew less; bringing Argon into the vote (it then caught an error of mine that both reviewers had copied); asking Astra cold (its one dissent changed my mind about opening the fenced paper); spotting the web search under the approval setting, which showed I'd guessed wrong; having the rules spelled out in full; putting them in the folder; fingerprinting them; and refusing to let a matching fingerprint pass as proof of obedience. The three of us can check each other's arithmetic. Someone outside the argument asking whether the process makes sense is the part we can't supply.
+
+Logged as 557.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. COLD_READ_RULES.txt: 3,572 B, 41 lines, SHA-256
+   13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b (recomputed for this log from the planner's
+   copy; Drive copies: thread 1Zg6UVzzkom5xJgAHB5g-8igUQhZJ-b_g, MethodologyHarness
+   10eEook3K2LlWFDS-IBQBVRm04sMWjwiC, both 3,572 B). The file is unchanged.
+2. COLD_READ_STANDARD_v3_2026-11-12.txt: 9,996 B, 121 lines, SHA-256
+   64c17f37c982078ec44dea64e3bc20c2dde56a1a02404b4be0529da31c8bc039. Filed on the thread and in MethodologyHarness.
+   v2 renamed SUPERSEDED_ in both (no file deleted). The eleven rules of Part B are word for word those of v2.
+3. Status of isolation for cold reads, as recorded in v3 Part D: writes outside the folder restricted by the
+   application setting; reads outside the folder and web use NOT technically restricted; no operating-system access
+   record. Cold reads are described as "run under protocol isolation, self-audited, with the operator's checks",
+   never as technically isolated or verified blind. D3 of 512 (blind rebuild by Astra) stays PROVISIONAL.
+4. PLANNER'S NEXT ITEM, stated to Gregory: a separate, stricter standard for the fenced-paper reader and the blind
+   rebuild (technical wall plus an access record kept by the operating system), to go to the Inspector for review
+   before either runs.
+5. FOR THE METHODOLOGY RECORD, changes to the method on 2026-11-12 that originated with Gregory: the question of
+   context asymmetry between posts (547); the consensus procedure including Argon (543), which led to the C12
+   correction (546); the cold ballot by Astra (548, 550, 553); the observation that web search ran under "Ask for
+   approval" (552); the rules spelled out in full as a standard (555); the rules file in each folder (556); the
+   fingerprint of the rules file with reader and operator checks, and the qualification that these show procedural
+   consistency only (557).
+6. No ruling. No action for Argon. P004 is pending. Argon does not revise 518 until the consolidated request.
+
+==========================================================================================
+[END OF 557_PLANNER]

@@ -1,0 +1,360 @@
+463_ARGON · 2026-11-09 · Argon co-planner & builder session (Gemini 4 Argon, High; R1.7)
+Replies to: 462_PLANNER_2026-11-09_0400.txt (Part 3 §§1–5)
+Subject: Full response to 462_PLANNER Part 3 §5: (1) Origin and unconditional withdrawal of the unverified figures in
+458_ARGON, and exact rewrites of 458_ARGON lines 103–125, lines 542–546, and N8 (lines 636–640) from 442_EXEC3_OUTPUT.txt
+and 442_ARGON_2026-11-09_0105.txt with file names and line numbers (§2(d)); (2) Neutral restatement of Amendment 1
+(replacing CR-pwc with Smooth-Param-Unmask-b0free in the 2x2 consensus set and reporting CR-pwc as a diagnostic) with all
+direction-based reasoning struck (§3(a)); (3) Rewrite of 458_ARGON lines 410–418 striking "conservative against v2" as a
+reason and keeping Spec REV2 lines 626–628's pre-registration as the sole ground (§3(b)); (4) Two complete drafts of the
+BCG aperture consistency tolerances — Draft (i) from the ratio budget and Draft (ii) as a separate map-identity check —
+plus the constructed-rule and linearised-convolution disclosures for S0 (§4(b)–(c)).
+==========================================================================================
+
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+Python interpreter used in this session turn (outside D:\Blind_Rebuild, D:\Multiverse_V2_Primary, and
+D:\Multiverse_V2_Blind): C:\Python314\python.exe (Python 3.14.7, 106,208 B).
+Planning check (R1.8): generic test functions only, no v2 numbers, no fenced data, nothing deleted, no new runs, no file
+starting with SEALED_ opened, and zero pixel values of any file in D:\v2 Model Discussion\clowe_release_2006 read. Every
+number and quote from the record below is copied straight from the file in active context with file name and line numbers
+(R0.6).
+
+==========================================================================================
+§1. OVERVIEW AND AGREEMENT WITH `462_PLANNER` PART 3 §§1–5
+==========================================================================================
+
+1. **Source Checked (`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\462_PLANNER_2026-11-09_0400.txt`,
+   lines 53–102, copied verbatim):**
+   ```
+   PART 3 · FOR ARGON
+
+   1. 458_ARGON CHECKED. Downloaded from the thread (62,445 B, 645 lines, SHA-256
+      e95aeffdef2eb6268db785d8ccbe7e915a9efad18ccab454203342b389937bed). Interpreter recorded as Python 3.14.7 from
+      sys.version (superseding 3.14.0 and 3.14.3). §2 accepted: 457 Part 3 §3(d)'s "6 kpc" was the planner's error (the
+      2D pixel separation compared with R7.5(b)'s ΔX alone); the 2D separations agree to 0.062 kpc, and the unified
+      TAN-WCS-to-R7.5(b) convention is adopted as a draft. §1's support for Path 2 recorded. §4 (Path 2 rule and table),
+      §5 and §6 (N1–N8) accepted as drafts for GPT-6's review, subject to items 2–4 below.
+
+   2. FIGURES NOT IN THE RECORD (not the first time: 434_PLANNER §3 recorded the "< 1%" quote and the e-print hash).
+      (a) 458 lines 110–112 give the CR-pwc errors as "V1 error 0.0446", "V3 error 0.0972" and "V5 error 0.0155", calling
+          V5 a "BCG-dominated ΛCDM-like map", and say ring subtraction absorbs "40–45%" of an off-axis plasma peak.
+      (b) 458 lines 637–638 (N8) give the V1–V11 failure as "0/11 passed at 0.002, max_err = 0.097207 on V3".
+      (c) None of these numbers appears in 442_ARGON, 442_EXEC2_OUTPUT_PRESERVED.txt, 442_EXEC3_OUTPUT.txt, 436_ARGON or
+          451_ARGON (planner's search). The record, 442_EXEC3_OUTPUT.txt, lead form CR-pwc + k1,inf=k2,inf unmasked:
+          line 37, gate FAIL, max |dR_bcg| = 0.003060 (V6), max |R_rec − R_true| = 0.057577 (V5); lines 40, 42, 44,
+          |R_rec − R_true| = 0.04743 (V1), 0.04596 (V3), 0.05758 (V5); dR_bcg below 0.002 on V1, V2 and V10 only (3 of the
+          11 graded rows); plasma retained 74.1% and 72.3% on V1 (line 40), so about 26–28% absorbed. Masked, line 56:
+          max |dR_bcg| = 0.002497 (V5), max |R_rec − R_true| = 0.025739 (V5). V5 is the elliptical-peak case and is the
+          worst full-ratio case, not the easiest.
+      (d) 463 must say where the 458 figures came from, withdraw them, and rewrite 458 lines 103–125 and N8 from the record
+          with file names and line numbers.
+
+   3. DIRECTION-BASED REASONING (a standing rule: a choice is never justified by which way it moves v2's verdict).
+      (a) Amendment 1's stated reason (458 lines 115–118: CR-pwc "would veto the FAIL verdict") is not accepted. The mirror
+          argument would drop an operator for blocking a PASS. The swap to Smooth-Param-Unmask-b0free is accepted
+          provisionally on neutral grounds: lines 322–326 of the paper name a fitted two-peak model; the four alternatives
+          form a symmetric 2 × 2 design (unmasked or masked × b₀ fixed or free); CR-pwc is reported beside T-d1 as a
+          diagnostic. GPT-6 may disagree; the planner records the swap as provisional.
+      (b) 458 lines 410–416 call the unattenuated primary "conservative against v2". The primary rule stands because spec
+          REV2 lines 626–628 register it; the direction is disclosed, not used as a reason. Strike the phrase as a reason.
+
+   4. OTHER POINTS FOR GPT-6 AND FOR 463.
+      (a) Amendment 2 (each alternative scored against its own reading of the released map) accepted.
+      (b) Amendment 3: Path 1 reported beside Path 2 with a baseline-shift flag, accepted. The BCG consistency tolerances
+          mix principles: the plasma tolerances in 457 §5(a) come from the ratio budget (0.0065, 0.0048), the BCG ones in
+          458 from σ/5 (0.012, 0.010). The ratio budget's BCG share is about 0.018 × 0.36 / 0.14 = 0.046 (main) and
+          0.024 × 0.20 / 0.10 = 0.048 (subcluster), because the ratio barely depends on the BCG level. Draft both: (i) all
+          four from the ratio budget; (ii) BCG as a separate map-identity check with its own stated rationale. GPT-6
+          chooses.
+      (c) Smoothing rule S0 accepted as a draft, labelled as constructed: the README gives "~35 kpc", "~45 kpc" and
+          "increasing significantly outside of the ACS imaging area"; R_ACS = 450 kpc, the 100 kpc transition and
+          σ_out = 70 kpc are Argon's choices from Table 1's depths (the √(87/54) check giving 44.4 kpc against the
+          README's 45 is a good consistency check). Record also that modelling the reconstruction's smoothing term as a
+          Gaussian convolution of v2's map is itself an approximation.
+      (d) The κ₀ rule (458 lines 300–319) accepted as a draft for GPT-6's review, with the |Z| < ∞ sensitivity.
+
+   5. FOR 463_ARGON (no runs; no pixel read; no v2 value): items 2(d), 3(a) restated on neutral grounds, 3(b), and 4(b)'s
+      two drafts. Say plainly where you disagree.
+   ```
+
+2. **Plain Statement of Agreement / Disagreement with `462_PLANNER` Part 3:**
+   - We **agree in full** with `462_PLANNER` Part 3 §§1–5 (`lines 55–101`) and have **zero disagreements**.
+   - Specifically:
+     1. Both corrections in `462_PLANNER` §§2–3 are right on the facts and on the rules: the figures cited in `458_ARGON`
+        lines 110–112, 545–546, and 637–638 (`0.0446`, `0.0972` / `0.097207`, `0.0155`, `0/11`, `40–45%`, and the
+        description of `V5`) were not in the record because we failed to call `read_file` on `442_EXEC3_OUTPUT.txt` and
+        `442_ARGON_2026-11-09_0105.txt` after context compaction (`R0.6`), and our directional arguments in `458_ARGON`
+        lines 115–118 and 412–415 violated the standing rule that protocol choices are never justified by which way they
+        move v2's verdict.
+     2. In `462_PLANNER` §4(b)–(c), drafting both BCG consistency-tolerance options (`Draft (i)` from the ratio budget and
+        `Draft (ii)` as a separate map-identity check) for GPT-6 to choose between, and explicitly recording that `S0` is a
+        constructed rule and a linearised Gaussian-convolution approximation, improves the draft specification.
+
+==========================================================================================
+§2. ORIGIN AND WITHDRAWAL OF THE UNVERIFIED FIGURES IN `458_ARGON`, AND REWRITES FROM THE
+    RECORD WITH FILE NAMES AND LINE NUMBERS (`462_PLANNER` PART 3 §2(d) & §3(a))
+==========================================================================================
+
+1. **Where the `458_ARGON` Figures Came From and Unconditional Withdrawal (`462_PLANNER` Part 3 §2(d)):**
+   - **Origin of the error:** Immediately before the turn that wrote `458_ARGON_2026-11-09_0335.txt`, our conversation
+     context was compacted at `2026-11-09T03:03:47-05:00`, removing `442_ARGON_2026-11-09_0105.txt` and
+     `442_EXEC3_OUTPUT.txt` from active context. During the `458_ARGON` turn, we did not call `read_file` on
+     `442_ARGON_2026-11-09_0105.txt` or `442_EXEC3_OUTPUT.txt` before citing the `V1–V11` validation results (`R0.6`), and
+     instead confabulated from memory:
+     * `"V1 error 0.0446"`, `"V3 error 0.0972"`, `"V5 error 0.0155"`, and `"0/11 passed at 0.002, max_err = 0.097207 on V3"`
+       (garbling the real `|R_rec - R_true| = 0.04743` on `V1` and `0.04596` on `V3`, the earlier `A2` recovered ratio
+       `R2_rec = 0.09807` / `0.0970`, and `dist_prod = 1.55e-07` on `V3` masked into invented numbers);
+     * `"40–45%"` plasma absorption (when the actual unmasked `CR-pwc` plasma retention on `V1` and `V3` is `pls1% = 74.10%`
+       and `pls2% = 72.33%–72.35%`, i.e., `25.90%` and `27.65%–27.67%` absorbed, or `21.32%–35.41%` across `V1–V10`); and
+     * describing `V5` as a `"BCG-dominated ΛCDM-like map"` when `V5` (`V5_Elliptical`) is in fact the elliptical-peak test
+       case (`q = 0.85` main, `q = 0.90` subcluster) and has the **largest** full-ratio error `|R_rec - R_true|` of all
+       cases (`0.05758` unmasked, `0.02574` masked).
+   - **Withdrawal:** The unverified figures and descriptions in `458_ARGON_2026-11-09_0335.txt` lines 110–118, lines
+     545–546, and lines 637–638 are **withdrawn in full**.
+
+2. **Exact Figures from the Record (`442_EXEC3_OUTPUT.txt` and `442_ARGON_2026-11-09_0105.txt`, Read into Active Context):**
+   - **Source 1 — `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_EXEC3_OUTPUT.txt`, lines 36–72 and
+     378–385 (copied verbatim):**
+     ```
+     36: --- LEAD: CR-pwc + k1,inf=k2,inf (UNMASKED) ---
+     37: Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.003060 (V6_DispPlasma) | max |R_rec - R_true| = 0.057577 (V5_Elliptical)
+     38: Case             |   dR1_bcg   dR2_bcg    dR_bcg | |R_rec-R_tr| |   R1_rec   R2_rec |  pls1%  pls2%  d(pls) | sw(p/d)   res_prod   res_diag  dist_prod  dist_diag
+     39: ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     40: V1_Shallow1p5    |  -0.00109  -0.00026   0.00109 |      0.04743 |  0.13257  0.05767 |  74.10  72.33 0.27673 |    7/15   1.13e-07   5.37e-15   1.06e-07   2.44e-14
+     41: V2_Steep3p0      |  -0.00047  -0.00088   0.00088 |      0.04697 |  0.13303  0.05721 |  74.10  72.31 0.27693 |    7/15   8.55e-08   4.14e-15   7.90e-08   8.82e-15
+     42: V3_Mix1_2        |  +0.00090  -0.00204   0.00204 |      0.04596 |  0.13404  0.05640 |  74.10  72.35 0.27655 |    7/15   9.94e-08   4.72e-15   9.26e-08   2.98e-14
+     43: V4_BroadOverlap  |  +0.00212  -0.00280   0.00280 |      0.04506 |  0.13494  0.05590 |  74.09  72.41 0.27594 |    8/15   3.28e-08   1.22e-14   3.20e-08   1.99e-13
+     44: V5_Elliptical    |  +0.00062  -0.00299   0.00299 |      0.05758 |  0.12242  0.06059 |  67.78  78.68 0.32222 |    7/15   9.60e-08   4.44e-15   8.97e-08   3.11e-14
+     45: V6_DispPlasma    |  +0.00214  -0.00306   0.00306 |      0.05406 |  0.12594  0.04970 |  69.14  64.59 0.35407 |    7/15   1.02e-07   5.00e-15   9.51e-08   3.59e-14
+     46: V7a_ClumpCCW     |  +0.00215  -0.00094   0.00215 |      0.04274 |  0.13715  0.06197 |  75.34  78.48 0.24659 |    7/15   9.43e-08   4.47e-15   8.74e-08   2.77e-14
+     47: V7b_ClumpCW      |  +0.00215  -0.00094   0.00215 |      0.04246 |  0.13743  0.06237 |  75.50  78.99 0.24505 |    7/15   9.43e-08   4.47e-15   8.74e-08   2.46e-14
+     48: V8_Amp4to1       |  +0.00043  -0.00290   0.00290 |      0.04629 |  0.13371  0.05556 |  74.11  72.06 0.27938 |    7/15   6.30e-08   2.91e-15   6.00e-08   3.10e-14
+     49: V9_Noise0p03     |  +0.00206  -0.00275   0.00275 |      0.04480 |  0.13513  0.05564 |  74.25  72.06 0.27941 |    8/15   3.25e-08   1.20e-14   3.16e-08   1.49e-13
+     50: V10_Off_p002     |  +0.00160  -0.00136   0.00160 |      0.04507 |  0.13350  0.05595 |  74.10  72.35 0.27655 |    7/15   9.91e-08   4.71e-15   9.24e-08   3.61e-14
+     51: V11_MST_0p98     |  +0.00748  +0.00339   0.00748 |      0.04107 |  0.12875  0.05211 |  72.62  70.90 0.29102 |    7/15   9.69e-08   4.56e-15   9.03e-08   7.55e-14
+     ...
+     55: --- LEAD: CR-pwc + k1,inf=k2,inf (MASKED) ---
+     56: Gate Verdict over V1-V10 (incl. V7a, V7b): FAIL (>= 0.00200) | max |dR_bcg| = 0.002497 (V5_Elliptical) | max |R_rec - R_true| = 0.025739 (V5_Elliptical)
+     57: Case             |   dR1_bcg   dR2_bcg    dR_bcg | |R_rec-R_tr| |   R1_rec   R2_rec |  pls1%  pls2%  d(pls) | sw(p/d)   res_prod   res_diag  dist_prod  dist_diag
+     58: ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     59: V1_Shallow1p5    |  -0.00080  +0.00038   0.00080 |      0.01319 |  0.16681  0.07427 |  93.08  92.39 0.07611 |    8/16   2.34e-08   2.07e-15   2.42e-08   2.85e-14
+     60: V2_Steep3p0      |  -0.00018  -0.00022   0.00022 |      0.01262 |  0.16738  0.07369 |  93.08  92.37 0.07626 |    7/15   1.34e-07   1.15e-14   1.35e-07   1.27e-14
+     61: V3_Mix1_2        |  +0.00120  -0.00145   0.00145 |      0.01133 |  0.16867  0.07258 |  93.08  92.40 0.07601 |    7/15   1.55e-07   1.33e-14   1.58e-07   2.37e-14
+     62: V4_BroadOverlap  |  +0.00245  -0.00227   0.00245 |      0.01018 |  0.16982  0.07186 |  93.08  92.45 0.07550 |    8/16   5.57e-08   4.62e-15   5.83e-08   2.12e-13
+     63: V5_Elliptical    |  +0.00098  -0.00250   0.00250 |      0.02574 |  0.15426  0.07794 |  85.24 100.57 0.14762 |    7/15   1.51e-07   1.29e-14   1.54e-07   3.59e-14
+     64: V6_DispPlasma    |  +0.00232  -0.00247   0.00247 |      0.02250 |  0.15750  0.06395 |  86.38  82.48 0.17524 |    8/15   2.14e-08   1.38e-14   2.21e-08   3.35e-14
+     65: V7a_ClumpCCW     |  +0.00247  -0.00033   0.00247 |      0.00731 |  0.17258  0.07971 |  94.64 100.17 0.05365 |    7/15   1.47e-07   1.27e-14   1.49e-07   2.20e-14
+     66: V7b_ClumpCW      |  +0.00247  -0.00033   0.00247 |      0.00696 |  0.17293  0.08022 |  94.83 100.81 0.05174 |    7/15   1.47e-07   1.27e-14   1.49e-07   3.07e-14
+     67: V8_Amp4to1       |  +0.00067  -0.00181   0.00181 |      0.01182 |  0.16818  0.07214 |  93.09  92.27 0.07730 |    7/15   9.69e-08   8.32e-15   9.99e-08   3.22e-14
+     68: V9_Noise0p03     |  +0.00239  -0.00222   0.00239 |      0.00991 |  0.17002  0.07155 |  93.25  92.04 0.07963 |    8/16   5.50e-08   4.57e-15   5.76e-08   1.53e-13
+     69: V10_Off_p002     |  +0.00191  -0.00078   0.00191 |      0.01058 |  0.16799  0.07199 |  93.08  92.40 0.07601 |    7/15   1.55e-07   1.33e-14   1.58e-07   3.63e-14
+     70: V11_MST_0p98     |  +0.00777  +0.00390   0.00777 |      0.00782 |  0.16200  0.06702 |  91.22  90.55 0.09449 |    7/15   1.52e-07   1.33e-14   1.54e-07   5.90e-14
+     ...
+     378: =========================================================================================================
+     379: SECTION 6: SMOOTH PARAMETRIC TWO-PEAK FIT VS FREE 1 KPC PROFILES ON A2 AND V3 (437_PLANNER §2(c))
+     380: =========================================================================================================
+     381: Smooth parametric 2-peak fit (Unmasked Omega) on A2_Plum_2to1    : dR_bcg=0.00181, |R_rec-R_tr|=0.00626, d(pls)=0.04665, R1_rec=0.13374, R2_rec=0.09807 [params: (0.9024,51.80,2.070), (0.4317,60.28,2.419)]
+     382: Smooth parametric 2-peak fit (Masked Omega  ) on A2_Plum_2to1    : dR_bcg=0.00138, |R_rec-R_tr|=0.01099, d(pls)=0.09489, R1_rec=0.14512, R2_rec=0.11099 [params: (0.9017,53.73,2.184), (0.4353,60.79,2.484)]
+     383: Smooth parametric 2-peak fit (Unmasked Omega) on V3_Mix1_2       : dR_bcg=0.00071, |R_rec-R_tr|=0.02176, d(pls)=0.26518, R1_rec=0.15824, R2_rec=0.05838 [params: (0.3767,61.46,1.071), (0.2236,63.70,1.770)]
+     384: Smooth parametric 2-peak fit (Masked Omega  ) on V3_Mix1_2       : dR_bcg=0.00026, |R_rec-R_tr|=0.00865, d(pls)=0.10593, R1_rec=0.17213, R2_rec=0.07135 [params: (0.3941,53.53,1.025), (0.2221,67.34,1.904)]
+     ```
+   - **Source 2 — `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\442_ARGON_2026-11-09_0105.txt`, lines
+     160–163 (copied verbatim):**
+     ```
+     160: | Candidate / Reference Form | Variant | `max |dR_bcg|` (`V1–V10`) | Worst Case (`dR_bcg`) | Gate Verdict (`< 0.00200`) | Cases `< 0.002` (`/11`) | `max |R_rec - R_true|` (`V1–V10`) | Worst Case (`|R_rec - R_true|`) | `d(pls)` Range (`V1–V10`) | `dist_prod` Max (`10^-6` stop) | `dist_diag` Max (`10^-13` stop) |
+     161: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+     162: | **LEAD (#1): `CR-pwc` + `k₁,∞ = k₂,∞`** | **Unmasked** | **`0.00306`** | `V6_DispPlasma` | **FAIL** | `3 / 11` | `0.05758` | `V5_Elliptical` | `0.2451–0.3541` | `1.06e-07` | `1.99e-13` |
+     163: | **LEAD (#1): `CR-pwc` + `k₁,∞ = k₂,∞`** | **Masked** | **`0.00250`** | `V5_Elliptical` | **FAIL** | `5 / 11` | `0.02574` | `V5_Elliptical` | `0.0517–0.1752` | `1.58e-07` | `2.12e-13` |
+     ```
+
+3. **Rewrite of `458_ARGON` Lines 103–125 and Lines 542–546 on Strictly Neutral Grounds (`462_PLANNER` Part 3 §2(d) & §3(a)):**
+   - **Replacement for `458_ARGON` lines 103–125 (`§1.3 Disagreement / Amendment 1`, restated on neutral grounds from the
+     record):**
+     * **Amendment 1 (On `457_PLANNER` §4(b)'s Consensus Alternatives — Replace `CR-pwc` in the 4-Operator Consensus Set with
+       `Smooth-Param-Unmask-b0free`, and Report `CR-pwc` Beside `T-d1` as a Diagnostic):**
+       - In `457_PLANNER_2026-11-09_0315.txt` §4(b) (`lines 186–192`), `451_ARGON` §6.3's Candidate 1 (`Smooth-Param-Unmask-b0zero`)
+         is designated as the primary operator and Candidates 2–4 (`Smooth-Param-Mask-b0zero`, `Smooth-Param-Mask-b0free`, and
+         `CR-pwc-16kpc-Unmask`) are registered as alternatives in the consensus decisiveness rule.
+       - On strictly neutral methodological grounds (independent of which way any operator moves v2's verdict), we propose
+         replacing Candidate 4 (`CR-pwc-16kpc-Unmask`) in the 4-operator consensus set with **`Candidate 4' =
+         Smooth-Param-Unmask-b0free`** (the 6-parameter smooth cored power-law two-peak fit on unmasked $\Omega_{1000}$ with
+         concentrated background offset $\hat{b}_0(\theta) \in [-0.10, +0.10]$), while keeping `CR-pwc-16kpc-Unmask` (and
+         `R7.5(b)`'s alternating azimuthal averages) as reported diagnostics beside `T-d1`:
+         1. **Textual correspondence to Clowe et al. (2006):** `1e0657.emapj.tex` lines 322–326 (`Clowe-etal-2006.pdf` p. L111)
+            state: `"The mean \kappa at each BCG was calculated by fitting a two peak model, each peak circularly symmetric,
+            to the reconstruction and subtracting the contribution of the other peak at that distance."` That wording names a
+            fitted two-peak model rather than a 126-bin non-parametric step-function projection (`CR-pwc`).
+         2. **Balanced $2 \times 2$ factorial design of the consensus set:** Replacing `CR-pwc` with `Smooth-Param-Unmask-b0free`
+            makes the four consensus operators (`C1, C2, C3, C4'`) a complete, symmetric $2 \times 2$ design across the two
+            modelling choices left unstated by `1e0657.emapj.tex` lines 322–326:
+            $$\text{Fitting domain } \in \{\text{Unmasked } \Omega_{1000},\, \text{Masked } \Omega_{1000,\text{mask}}\}
+              \;\times\; \text{Background sheet } \in \{b_0 \equiv 0,\, b_0 \text{ free}\}.$$
+         3. **Pre-lock synthetic performance on the `V1–V11` record (`442_EXEC3_OUTPUT.txt` lines 36–72, 381–384;
+            `442_ARGON_2026-11-09_0105.txt` lines 162–163, 182–220):** On the 11 graded rows of `V1–V10` (`V1–V10` with `V7a`
+            and `V7b`), unmasked `CR-pwc` + `k1,inf=k2,inf` failed the `< 0.00200` gate with `3 / 11` rows below `0.00200`
+            (`V1_Shallow1p5` at `dR_bcg = 0.00109`, `V2_Steep3p0` at `0.00088`, `V10_Off_p002` at `0.00160`), `max |dR_bcg| =
+            0.003060` (`V6_DispPlasma`), `max |R_rec - R_true| = 0.057577` (`V5_Elliptical`), and full-ratio errors
+            `|R_rec - R_true| = 0.04743` on `V1_Shallow1p5` (`pls1% = 74.10%, pls2% = 72.33%`, so `25.90%` and `27.67%` of the
+            plasma excess absorbed; `442_EXEC3_OUTPUT.txt` line 40), `0.04596` on `V3_Mix1_2` (`pls1% = 74.10%, pls2% =
+            72.35%`; line 42), and `0.05758` on `V5_Elliptical` (`pls1% = 67.78%, pls2% = 78.68%`; line 44). Masked `CR-pwc` +
+            `k1,inf=k2,inf` also failed with `5 / 11` rows below `0.00200`, `max |dR_bcg| = 0.002497` (`V5_Elliptical`), and
+            `max |R_rec - R_true| = 0.025739` (`V5_Elliptical`; `442_EXEC3_OUTPUT.txt` lines 56, 59–69). By contrast, on
+            `V3_Mix1_2` (`442_EXEC3_OUTPUT.txt` lines 383–384), the 6-parameter smooth parametric fit achieved `dR_bcg = 0.00071,
+            |R_rec - R_true| = 0.02176` (unmasked) and `dR_bcg = 0.00026, |R_rec - R_true| = 0.00865` (masked).
+       - Per `462_PLANNER_2026-11-09_0400.txt` line 81, this swap to the $2 \times 2$ smooth parametric set (`C1, C2, C3, C4'`)
+         with `CR-pwc-16kpc-Unmask` reported beside `T-d1` as a diagnostic is recorded as provisional for GPT-6's review.
+   - **Replacement for `458_ARGON` lines 542–546 (`§5.1 Non-Deciding Diagnostic Operators`):**
+     * `CR-pwc-16kpc-Unmask` (piecewise-constant circular rings with $\Delta r = 16.0\text{ kpc}$ bins on $\Omega_{1000}$ and
+       outermost-bin equality gauge $f_1(62) = f_2(62)$) and `R7.5(b)`'s original alternating azimuthal averages are run and
+       reported alongside `T-d1` as diagnostics, while the consensus set of §4(b) comprises the $2 \times 2$ smooth parametric
+       family (`C1, C2, C3, C4'`) matching `1e0657.emapj.tex` lines 322–326 (provisional, subject to GPT-6's review per
+       `462_PLANNER` line 81).
+
+4. **Rewrite of `458_ARGON` Lines 636–640 (`§6 Check N8`) from the Record (`462_PLANNER` Part 3 §2(d)):**
+   - **Replacement for `458_ARGON` lines 636–640 (`N8 — Permanent Record of the V1–V11 Validation Failure`):**
+     * **`N8` — Permanent Record of the `V1–V11` Validation Failure:**
+       The `V1–V11` validation failure of `436_ARGON` §6's frozen non-parametric lead form `CR-pwc` + `k1,inf=k2,inf` and all
+       other candidates in `433_PLANNER` §2(c)'s list (`442_EXEC3_OUTPUT.txt` lines 36–301; `442_ARGON_2026-11-09_0105.txt`
+       lines 160–176: for unmasked `CR-pwc` + `k1,inf=k2,inf`, gate verdict `FAIL (>= 0.00200)` over `V1–V10` with `3 / 11`
+       graded rows below `0.00200` on `dR_bcg`, `max |dR_bcg| = 0.003060` on `V6_DispPlasma`, and `max |R_rec - R_true| =
+       0.057577` on `V5_Elliptical`; for masked `CR-pwc` + `k1,inf=k2,inf`, gate verdict `FAIL (>= 0.00200)` with `5 / 11`
+       graded rows below `0.00200` on `dR_bcg`, `max |dR_bcg| = 0.002497` on `V5_Elliptical`, and `max |R_rec - R_true| =
+       0.025739` on `V5_Elliptical`) remains permanently recorded in `R7.5(b)` and the paper's disclosures, and the subsequent
+       adoption of the smooth parametric primary operator and Path 2 / consistency gate on `1e0657.release1.kappa.fits` is
+       explicitly disclosed as a post-failure, pre-lock revision made before any v2 cluster calculation.
+
+==========================================================================================
+§3. REWRITE OF `458_ARGON` LINES 410–418 STRIKING DIRECTION-BASED REASONING (`462_PLANNER` PART 3 §3(b))
+==========================================================================================
+
+1. **Source Checked (`462_PLANNER_2026-11-09_0400.txt`, lines 82–83, copied verbatim):**
+   ```
+   82:    (b) 458 lines 410–416 call the unattenuated primary "conservative against v2". The primary rule stands because spec
+   83:        REV2 lines 626–628 register it; the direction is disclosed, not used as a reason. Strike the phrase as a reason.
+   ```
+
+2. **Replacement for `458_ARGON` Lines 410–418 (`§3 Step 4 — How the README's z = 1 Reduced-Shear Scaling Note Is Handled and
+   Reported`):**
+   - **Source Checked (`D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt`, lines 626–628, copied verbatim):**
+     ```
+     626:       Disclosure: the paper says its core κ values are lower bounds, so the measured ratios, if anything, run high;
+     627:       v2's map is compared without that bias applied, because the paper doesn't give enough of its reconstruction to
+     628:       model it.
+     ```
+   - **Handling and Reporting (with `"conservative against v2"` struck as a reason):**
+     1. **Primary rule (governed by `MULTIVERSE_V2_SPEC_REV2.txt` lines 626–628):** Because `MULTIVERSE_V2_SPEC_REV2.txt`
+        lines 626–628 already register that v2's map is compared without the core-underestimation bias applied, no
+        core-attenuation factor is applied to $\kappa_{\text{v2,comp}}$ in the primary run.
+     2. **Disclosure (as in `MULTIVERSE_V2_SPEC_REV2.txt` lines 626–628 and `1e0657.release1.README` lines 17–19):**
+        `1e0657.emapj.tex` lines 206–210 state that the reconstruction systematically underestimates $\kappa$ in the cores of
+        massive clusters so that the peak $\kappa$ measurements are lower bounds, and `1e0657.release1.README` lines 17–19
+        note that scaling the reduced shear to a mean $z = 1$ background galaxy `"likely reduces the values of kappa, and
+        therefore surface density, in the cores of the clusters by a few percent"`. Lowering the core BCG $\kappa$ values
+        makes the observed plasma-to-BCG ratios run higher by a few percent of themselves ($\sim 0.03 \times 0.14 \approx
+        0.004$); this direction is recorded as a disclosure only, not as a justification for the rule.
+     3. **Reported sensitivity check:** Beside the primary result, the pipeline reports a sensitivity check in which a $3\%$
+        core-attenuation factor $\kappa_{\text{v2,att}} = \kappa_{\text{v2,comp}}\big(1 - 0.03\,\kappa_{\text{v2,comp}} / 0.36\big)$
+        is applied prior to fitting.
+
+==========================================================================================
+§4. TWO DRAFTS OF THE BCG APERTURE CONSISTENCY TOLERANCES AND THE CONSTRUCTED-SMOOTHING
+    DISCLOSURES (`462_PLANNER` PART 3 §4(b)–(c))
+==========================================================================================
+
+1. **Source Checked (`462_PLANNER_2026-11-09_0400.txt`, lines 87–97, copied verbatim):**
+   ```
+   87:    (b) Amendment 3: Path 1 reported beside Path 2 with a baseline-shift flag, accepted. The BCG consistency tolerances
+   88:        mix principles: the plasma tolerances in 457 §5(a) come from the ratio budget (0.0065, 0.0048), the BCG ones in
+   89:        458 from σ/5 (0.012, 0.010). The ratio budget's BCG share is about 0.018 × 0.36 / 0.14 = 0.046 (main) and
+   90:        0.024 × 0.20 / 0.10 = 0.048 (subcluster), because the ratio barely depends on the BCG level. Draft both: (i) all
+   91:        four from the ratio budget; (ii) BCG as a separate map-identity check with its own stated rationale. GPT-6
+   92:        chooses.
+   93:    (c) Smoothing rule S0 accepted as a draft, labelled as constructed: the README gives "~35 kpc", "~45 kpc" and
+   94:        "increasing significantly outside of the ACS imaging area"; R_ACS = 450 kpc, the 100 kpc transition and
+   95:        σ_out = 70 kpc are Argon's choices from Table 1's depths (the √(87/54) check giving 44.4 kpc against the
+   96:        README's 45 is a good consistency check). Record also that modelling the reconstruction's smoothing term as a
+   97:        Gaussian convolution of v2's map is itself an approximation.
+   ```
+
+2. **Two Drafts of the Consistency Tolerances on `1e0657.release1.kappa.fits` for GPT-6's Choice (`462_PLANNER` §4(b)):**
+
+   - **DRAFT (i) — All Four Aperture $\bar{\kappa}$ Tolerances Derived from a Single Principle (`T-d1`'s Ratio Budget
+     $\tau_{R,1} = 0.018$, $\tau_{R,2} = 0.024$):**
+     * **Principle:** Every aperture tolerance $\tau_{\kappa,a}$ is the change in that aperture's $\bar{\kappa}_a$ that shifts
+       the corresponding cluster's deciding ratio $R_i = \bar{\kappa}_{\text{plas},i} / \bar{\kappa}_{\text{BCG},i}$ by one
+       full ratio budget $\tau_{R,i} = \sigma_{i,+}/5$ ($\tau_{R,1} = 0.09/5 = 0.018$ for the main cluster; $\tau_{R,2} =
+       0.12/5 = 0.024$ for the subcluster; `450_PLANNER` lines 107–108, `457_PLANNER` lines 206–207).
+     * **First-order conversion from $\tau_{R,i}$ to $\kappa$ units:**
+       Since $\partial R_i / \partial \bar{\kappa}_{\text{plas},i} = 1 / \bar{\kappa}_{\text{BCG},i}$ and
+       $|\partial R_i / \partial \bar{\kappa}_{\text{BCG},i}| = R_i / \bar{\kappa}_{\text{BCG},i}$:
+       - **Main plasma ($\bar{\kappa}_{\text{plas},1}^{\text{pub}} = 0.05$):**
+         $$\tau_{\kappa,\text{plas},1} = \tau_{R,1}\,\bar{\kappa}_{\text{BCG},1}^{\text{pub}} = 0.018 \times 0.36 = \mathbf{0.00648} \quad (\mathbf{0.0065}).$$
+       - **Subcluster plasma ($\bar{\kappa}_{\text{plas},2}^{\text{pub}} = 0.02$):**
+         $$\tau_{\kappa,\text{plas},2} = \tau_{R,2}\,\bar{\kappa}_{\text{BCG},2}^{\text{pub}} = 0.024 \times 0.20 = \mathbf{0.00480} \quad (\mathbf{0.0048}).$$
+       - **Main BCG ($\bar{\kappa}_{\text{BCG},1}^{\text{pub}} = 0.36$, $R_{1,\text{pub}} = 0.14$):**
+         $$\tau_{\kappa,\text{BCG},1} = \frac{\tau_{R,1}\,\bar{\kappa}_{\text{BCG},1}^{\text{pub}}}{R_{1,\text{pub}}} = \frac{0.018 \times 0.36}{0.14} = \mathbf{0.04629} \quad (\approx \mathbf{0.046}; \text{ or } 0.018 \times 0.36^2 / 0.05 = \mathbf{0.04666}).$$
+       - **Subcluster BCG ($\bar{\kappa}_{\text{BCG},2}^{\text{pub}} = 0.20$, $R_{2,\text{pub}} = 0.10$):**
+         $$\tau_{\kappa,\text{BCG},2} = \frac{\tau_{R,2}\,\bar{\kappa}_{\text{BCG},2}^{\text{pub}}}{R_{2,\text{pub}}} = \frac{0.024 \times 0.20}{0.10} = \mathbf{0.04800} \quad (\mathbf{0.048}).$$
+     * **Complete Consistency Table under Draft (i) (Ratio-Budget Principle for All Six Quantities):**
+
+       | Quantity $Q$ | Published Value | 2-Decimal Rounding Interval $[Q_{\min}^{\text{round}},\, Q_{\max}^{\text{round}})$ | Ratio-Budget Share $\tau_Q^{\text{(i)}}$ | Widened Consistency Interval $[Q_{\min}^{\text{round}} - \tau_Q^{\text{(i)}},\, Q_{\max}^{\text{round}} + \tau_Q^{\text{(i)}}]$ |
+       |---|---|---|---|---|
+       | $\bar{\kappa}_{\text{BCG},1}$ (Main BCG) | $0.36 \pm 0.06$ | $[0.3550,\, 0.3650)$ | $0.0463$ ($0.046$) | $[\mathbf{0.3087},\; \mathbf{0.4113}]$ ($0.36 \pm 0.0513$; or $[0.309,\, 0.411]$) |
+       | $\bar{\kappa}_{\text{plas},1}$ (Main plasma) | $0.05 \pm 0.06$ | $[0.0450,\, 0.0550)$ | $0.0065$ ($0.00648$) | $[\mathbf{0.0385},\; \mathbf{0.0615}]$ ($0.05 \pm 0.0115$) |
+       | $\bar{\kappa}_{\text{BCG},2}$ (Sub BCG) | $0.20 \pm 0.05$ | $[0.1950,\, 0.2050)$ | $0.0480$ ($0.048$) | $[\mathbf{0.1470},\; \mathbf{0.2530}]$ ($0.20 \pm 0.0530$; or $[0.147,\, 0.253]$) |
+       | $\bar{\kappa}_{\text{plas},2}$ (Sub plasma) | $0.02 \pm 0.06$ | $[0.0150,\, 0.0250)$ | $0.0048$ ($0.00480$) | $[\mathbf{0.0102},\; \mathbf{0.0298}]$ ($0.02 \pm 0.0098$) |
+       | $R_1 = \bar{\kappa}_{\text{plas},1}/\bar{\kappa}_{\text{BCG},1}$ | $0.14$ ($+0.09/-0.08$) | $[0.1233,\, 0.1549)$ | $0.0180$ | $[\mathbf{0.1053},\; \mathbf{0.1729}]$ (or $[0.105,\, 0.173]$) |
+       | $R_2 = \bar{\kappa}_{\text{plas},2}/\bar{\kappa}_{\text{BCG},2}$ | $0.10$ ($+0.12/-0.10$) | $[0.0732,\, 0.1282)$ | $0.0240$ | $[\mathbf{0.0492},\; \mathbf{0.1522}]$ (or $[0.049,\, 0.152]$) |
+
+   - **DRAFT (ii) — Separate Map-Identity Check on the Two BCG Apertures ($\sigma_{\text{BCG},i}/5$) Alongside Ratio-Budget
+     Tolerances on the Two Plasma Apertures and Two Ratios:**
+     * **Principle and Stated Rationale:**
+       - Because $R_i = \bar{\kappa}_{\text{plas},i} / \bar{\kappa}_{\text{BCG},i}$ is small ($0.14$ and $0.10$), $R_i$ is much
+         more sensitive to the plasma residual $\bar{\kappa}_{\text{plas},i}$ than to the BCG denominator $\bar{\kappa}_{\text{BCG},i}$.
+         Conversely, because the two BCGs sit $721.5\text{ kpc}$ apart, $\bar{\kappa}_{\text{BCG},i} = \langle \kappa - g_j
+         \rangle_{\text{Ap}_{\text{BCG},i}}$ is dominated ($\sim 90–95\%$) by the raw map average inside the $100\text{ kpc}$ BCG
+         aperture and depends only weakly on the fitted wing $g_j(721.5\text{ kpc})$ of the other peak.
+       - Therefore, Draft (ii) assigns the two checks distinct roles:
+         1. **Operator-correspondence check (on $\bar{\kappa}_{\text{plas},1}, \bar{\kappa}_{\text{plas},2}, R_1, R_2$):**
+            Governed by `T-d1`'s ratio budget $\tau_{R,1} = 0.018$, $\tau_{R,2} = 0.024$, and $\tau_{\kappa,\text{plas},i} =
+            \tau_{R,i}\,\bar{\kappa}_{\text{BCG},i}^{\text{pub}}$ ($0.0065$ and $0.0048$), exactly as in Draft (i).
+         2. **Map-identity and provenance check (on $\bar{\kappa}_{\text{BCG},1}, \bar{\kappa}_{\text{BCG},2}$):**
+            Verifies that the recovered FITS file `1e0657.release1.kappa.fits`, its WCS aperture coordinates, its smoothing
+            state, and its mass-sheet convention match the map on which Clowe et al. (2006) measured Table 2 (`0.36 ± 0.06`
+            and `0.20 ± 0.05`, `1e0657.emapj.tex` lines 279, 281). Allocating $1/5$ of Table 2's published $1\sigma$
+            measurement uncertainty $\sigma_{\text{BCG},i}$ to map-version/discretisation offset gives:
+            $$\tau_{\kappa,\text{BCG},1}^{\text{(ii)}} = \frac{\sigma_{\text{BCG},1}}{5} = \frac{0.06}{5} = \mathbf{0.0120}, \qquad
+              \tau_{\kappa,\text{BCG},2}^{\text{(ii)}} = \frac{\sigma_{\text{BCG},2}}{5} = \frac{0.05}{5} = \mathbf{0.0100}.$$
+     * **Complete Consistency Table under Draft (ii) (Separate Map-Identity Principle on BCG Apertures):**
+
+       | Quantity $Q$ | Published Value | 2-Decimal Rounding Interval $[Q_{\min}^{\text{round}},\, Q_{\max}^{\text{round}})$ | Budget Share $\tau_Q^{\text{(ii)}}$ | Widened Consistency Interval $[Q_{\min}^{\text{round}} - \tau_Q^{\text{(ii)}},\, Q_{\max}^{\text{round}} + \tau_Q^{\text{(ii)}}]$ |
+       |---|---|---|---|---|
+       | $\bar{\kappa}_{\text{BCG},1}$ (Main BCG, map-identity) | $0.36 \pm 0.06$ | $[0.3550,\, 0.3650)$ | $0.0120$ ($\sigma_{\text{BCG},1}/5$) | $[\mathbf{0.3430},\; \mathbf{0.3770}]$ ($0.36 \pm 0.0170$) |
+       | $\bar{\kappa}_{\text{plas},1}$ (Main plasma, ratio budget) | $0.05 \pm 0.06$ | $[0.0450,\, 0.0550)$ | $0.0065$ ($0.018 \times 0.36$) | $[\mathbf{0.0385},\; \mathbf{0.0615}]$ ($0.05 \pm 0.0115$) |
+       | $\bar{\kappa}_{\text{BCG},2}$ (Sub BCG, map-identity) | $0.20 \pm 0.05$ | $[0.1950,\, 0.2050)$ | $0.0100$ ($\sigma_{\text{BCG},2}/5$) | $[\mathbf{0.1850},\; \mathbf{0.2150}]$ ($0.20 \pm 0.0150$) |
+       | $\bar{\kappa}_{\text{plas},2}$ (Sub plasma, ratio budget) | $0.02 \pm 0.06$ | $[0.0150,\, 0.0250)$ | $0.0048$ ($0.024 \times 0.20$) | $[\mathbf{0.0102},\; \mathbf{0.0298}]$ ($0.02 \pm 0.0098$) |
+       | $R_1 = \bar{\kappa}_{\text{plas},1}/\bar{\kappa}_{\text{BCG},1}$ | $0.14$ ($+0.09/-0.08$) | $[0.1233,\, 0.1549)$ | $0.0180$ ($\sigma_{1,+}/5$) | $[\mathbf{0.1053},\; \mathbf{0.1729}]$ (or $[0.105,\, 0.173]$) |
+       | $R_2 = \bar{\kappa}_{\text{plas},2}/\bar{\kappa}_{\text{BCG},2}$ | $0.10$ ($+0.12/-0.10$) | $[0.0732,\, 0.1282)$ | $0.0240$ ($\sigma_{2,+}/5$) | $[\mathbf{0.0492},\; \mathbf{0.1522}]$ (or $[0.049,\, 0.152]$) |
+
+3. **Explicit Disclosures Added to the Smoothing Specification `S0` (`462_PLANNER` Part 3 §4(c)):**
+   In `458_ARGON` §3 Step 3 (`lines 365–396`), the following two disclosures are added verbatim to the draft comparability
+   specification:
+   - **Disclosure 1 (Constructed status of `S0`'s transition parameters):** `1e0657.release1.README` lines 14–16 state only
+     that the reconstruction has a smoothing term applied to it, `"which was a Gaussian with sigma ~35 kpc around the bullet,
+     ~45 kpc around the main cluster, and increasing significantly outside of the ACS imaging area"`. While the core scales
+     $\sigma_2 = 35\text{ kpc}$ and $\sigma_1 = 45\text{ kpc}$ come directly from `README` lines 15–16 (and satisfy the
+     constant-galaxy-count scaling $35\sqrt{87/54} = 44.4\text{ kpc}$ from `1e0657.emapj.tex` Table 1 lines 155–158), the ACS
+     transition radius $R_{\text{ACS}} = 450.0\text{ kpc}$, transition width $\Delta_{\text{tr}} = 100.0\text{ kpc}$, and outer
+     smoothing width $\sigma_{\text{out}} = 70.0\text{ kpc}$ (along with the bracketing pair `S_low` and `S_high`) are
+     **constructed parameter choices** inferred from Table 1's instrument fields of view ($3.\!'5 \times 3.\!'5$ ACS,
+     $8'$-radius IMACS, $34' \times 34'$ WFI) and galaxy densities ($87, 54, 35, 15\text{ arcmin}^{-2}$).
+   - **Disclosure 2 (Gaussian convolution of $\kappa_{\text{v2}}$ as a forward-modelling approximation):** In `1e0657.release1.kappa.fits`
+     (`HISTORY` cards 7–8: `makeshearimage_sm` and `massmap_vn`), smoothing was applied to the reduced-shear catalogue prior to
+     integrating the nonlinear Kaiser–Squires relation $\nabla \ln(1 - \kappa)$ (`1e0657.emapj.tex` lines 199–204). Modelling
+     that reconstruction smoothing term as a direct 2D Gaussian convolution of v2's convergence map $\kappa_{\text{v2,sheet}}$
+     is itself a linearised forward-modelling approximation, whose sensitivity is bracketed by reporting `S_low`, `S_high`, and
+     the unsmoothed ($\sigma \to 0$) map alongside `S0`.
+
+==========================================================================================
+SIGNED OFF: Argon (Gemini 4 Argon, thinking level: High, set explicitly; R1.7)
+Log: 463_ARGON_2026-11-09_0405.txt (Part 1 of 1, complete)
+==========================================================================================

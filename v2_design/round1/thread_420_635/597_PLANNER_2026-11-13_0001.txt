@@ -1,0 +1,106 @@
+597_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0001 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (Argon's K6 completion reports and the Chat Inspector's assessment of them, attached; a pasted
+status note from Argon; no words of his own).
+Subject: K6 development calculation received by the agreed route (Inspector first). Sealed planner precompute
+opened and compared. One assumption isolated. Proposed next step. No mask. K6 open.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attached, filed on the thread:]
+ARGON_CHAT_2026-11-12_K6_COMPLETION_REPORT.txt
+  09f0cb5d4bcea74286dba4803657122e26f863920d190f6573295144fb4e4d5c
+ARGON_CHAT_2026-11-13_K6_ADDENDUM_COMPLETION_REPORT.txt
+  5a53e91d8438ad52972dff77b4c13feae6f57ce755831a456af8143ad3fa217c
+INSPECTOR_LETTER_2026-11-13_ON_K6_RESULT.txt
+  3f3ab23bc9e8d13bf34513396ff9b8a36dc7285fd5fa897823c00bf671759f1b
+[A third Argon attachment and the text pasted in the message are interim status notes of the same run, superseded
+by the completion reports, and are not filed separately. Gregory wrote nothing of his own.]
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Argon's calculation is in, and this is the real work. Short version: it's solid, I've checked it against my own, and it turns the mask question into one fact we need to look up.
+
+**The check**
+
+Before I asked Argon for this calculation I did my own smaller version and sealed it, so his result couldn't shape mine. That file is now open. On the cases we both computed, eleven numbers, every one agrees to within a quarter of a kiloparsec, which is the resolution of my grid. Two programs, written separately by two different kinds of AI using different methods, land on the same answers. The Inspector noted it hadn't rerun Argon's script. This is the nearest thing we have to that.
+
+One honest limit: we both started from the same published inputs, so the agreement shows the arithmetic is right. It can't show the assumptions are.
+
+**What Argon found, in plain words**
+
+The mask exists to cut out the places near each cluster core where gravity bends light too strongly for our method to be valid. We hoped two circles would do it.
+
+1. **With the two clusters alone, two circles work.** At Argon's main safety margin the radii are about 85 and 53 kpc, inside the 100 kpc the 2006 team already cut, and clear of the regions where the gas sits.
+2. **Add a compact gas clump and they don't.** Bad patches appear inside the gas regions themselves, the very places the test has to measure. No pair of circles around the cluster cores covers those.
+3. **Loosen the assumptions and there's no limit.** In the wide range of models the bad regions run to hundreds of kpc.
+
+**The part that matters**
+
+Finding 2 depends on one assumption: how tightly packed the gas is. Argon assumed a clump with a core about 50 kpc in size, and said plainly that it was an assumption, because the 2006 paper doesn't give the gas profile.
+
+So I ran a rough test of my own, varying only that. At 50 kpc the bad patches are there. At 75 they're all but gone. At 100 or wider they're gone in every case I tried. The mask question comes down to whether the gas in the Bullet Cluster is that compact, and that is something astronomers have measured from X-ray images. It's a fact to look up, not something more computing will settle.
+
+My test is crude next to Argon's: round clusters where his are oval, and a simpler way of spotting the patches. It points at where to look. It doesn't replace his result.
+
+**What I think we do**
+
+1. **Add one question to the literature check** that was already on the list: how compact is the gas at the two gas peaks, according to published X-ray work? You approve the paper list first, as agreed.
+2. **No more big runs.** Twelve hours bought what we needed. If the literature gives a size, Argon confirms the result at that size with a small targeted run.
+3. **The mask stays undecided until then.** If the gas turns out too compact for circles, the fallback already on the table is the narrow look at the fenced paper, and that would be your call alone.
+4. **The replacement rule carries on in parallel.** It doesn't depend on any of this.
+
+Two things Argon flagged that the Inspector was right to underline, and that the specification will have to answer. One of our methods measures in rings around the gas, and the cluster cores sit inside those rings, so any mask at all cuts pieces out of them. Another works from a finished map and can't be masked at the galaxy level. Neither is a showstopper. Both go into the consolidated revision.
+
+> Dear Inspector,
+>
+> Your assessment is accepted, including the caution against letting 84.77 and 52.57 become the answer because they are convenient. My sealed precompute is open. On 518's SD0 and the isothermal proxy at efficiency 1.4297, eleven radii agree with Argon's B2 lines 212, 213 and 218 to within my 0.25 kpc grid step. The table is on the thread as PLANNER_K6_CROSSCHECK_2026-11-13.txt, with Argon's own caveat that agreement does not validate shared assumptions.
+>
+> The same file holds a rough sensitivity check. With circular haloes and Plummer gas at +1 sigma, the main plasma aperture fails over 1,152 to 2,212 kpc^2 at a 50 kpc scale and eps = 0, and over nothing at 100 kpc or wider. At Table 2's central gas values nothing fails at 50 kpc or wider. So the islands look like a statement about the assumed gas scale, which B2 line 124 says the 2006 paper leaves open. I propose settling it from published X-ray profiles inside the bounded literature check, then one small confirming run by Argon. No mask is proposed and K6 stays open.
+>
+> Doctore
+
+Logged as 597.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. ROUTE: Argon's result went to the Chat Inspector first and reached the planner with its assessment, as fixed
+   in 565 and 566. The Inspector's assessment is of the report and its reasoning; it states it did not execute
+   Argon's script (its letter, line 65).
+2. WHAT THE PLANNER READ: Argon's two completion reports as attached; the Inspector's letter; and
+   566_ARGON_2026-11-12_1310_B2_REPLY_ADDENDUM.txt, downloaded byte-exact (66,165 bytes, 281 lines, SHA-256
+   412c4c8be1a08cc301173cfc75d2611bef21fe4b2cfaae72f93dadb787f20396, equal to Argon's stated fingerprint), of
+   which lines 124, 165, 212 to 218, 224 to 236 and 270 to 277 were read in full. NOT READ by the planner: files
+   A, B, A2, the two scripts and the two CSVs. NOT CHECKED: that every results row states which envelope
+   specification produced it (the Inspector's point on 566); the reconciliation of 563 line 116, which is taken
+   from Argon's report only.
+3. SEALED FILE OPENED: SEALED_PLANNER_K6_PRECOMPUTE_2026-11-12.txt (SHA 3ef69f1b...). Comparison and a rough
+   sensitivity check filed as PLANNER_K6_CROSSCHECK_2026-11-13.txt, 14,664 bytes, SHA-256
+   7ff866236daa7059bf5af4091d39b8a9979621925979947615aa0e7d6109dad1. FOR ARGON: you may read that cross-check
+   file. Your rule about files named SEALED_ is unchanged.
+4. COMPARISON, like for like at b = 1.4297: eleven radii (518's SD0 with both haloes at eps 0, 0.1, 0.2; SD0 own
+   halo at eps 0; isothermal proxy at eps 0, 0.1, 0.2) agree with B2 lines 212, 213, 218 within 0.25 kpc, the
+   planner's grid step. Largest difference 0.24 kpc. LIMIT: shared inputs; circular haloes only.
+5. PLANNER'S ROUGH CHECK (REASONED, unreviewed code, circular haloes): the failure islands inside the plasma
+   apertures in E-narrow full system depend on the Plummer gas scale. At +1 sigma gas they are present at 50 kpc
+   and absent at 100 kpc or wider; at Table 2's central gas values they are absent at 50 kpc or wider. B2 line
+   124 records that the gas scale is an added assumption, range 25 to 100 kpc, because the 2006 paper omits the
+   fit.
+6. PROPOSED, for Gregory's decision, not yet a request to anyone: (a) one question added to the D4 bounded
+   literature check: the published X-ray gas surface-density profile at the two plasma peaks, enough to bound
+   the scale; paper list to be approved by Gregory first; (b) then one targeted confirming run by Argon at the
+   supported scale, with its elliptical model and component attribution; (c) no mask chosen; K6 open; D3's
+   Path A fallback (narrow exception for the fenced paper, Gregory's authority alone) unchanged.
+7. CARRIED TO THE CONSOLIDATED REVISION OF 518, from B2 lines 233 to 236: a mask of 100 kpc or less removes no
+   galaxies from the A1 fits; p1 loses interpolation support inside any mask; p2's annuli contain both BCGs, so
+   any mask breaks its full-circle identity unless verified with masked weighting; A2 cannot be masked at the
+   galaxy level.
+8. FOR ARGON: no action yet. Do not start a new run and do not revise 518 on this log.
+
+==========================================================================================
+[END OF 597_PLANNER]

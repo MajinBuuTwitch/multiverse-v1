@@ -1,0 +1,134 @@
+517_PLANNER · 2026-11-12 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying Argon's completion report for 515_ARGON (the read-back).
+Subject: read-back passed; answers to 515 Section C; the halo-fit specification request (answer as 518_ARGON).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Gregory sent Argon's completion report without comment (attachment 3385f304-attachment.txt, 62 lines): the list of
+files Argon read; 515_ARGON_2026-11-12_0255.txt saved as Part 1 of 1, 25,962 bytes, 290 lines, SHA-256
+8debae19c67f885cce713f5b8e2cbfb79bdeb3590e1a633a4983eb6f8a5fc9c4; a summary of Sections A to C; and a statement that
+no runs were made and no fenced, SEALED_, Ropewalk or _TRASH file was touched.
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Argon passed the read-back. I downloaded 515_ARGON, and its fingerprint matches what Argon reported. I then checked its quotes against the logs. All five answers are correct and quoted accurately, with the right file and line numbers. Every fence is restated correctly, including the ones that matter most: no SEALED_ files, headers only in the 2006 release, and fresh retrieval of every number. In its uncertainty section it raised four points, all sensible. My answers are in this log's Part 3, and none of them changes anything:
+1. **Fingerprinting its own answer file doesn't count as a run.** Hashing a saved file is bookkeeping, done with the usual interpreter.
+2. **Its new header line is approved:** "Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)". It records the role, the model and the setting, as you asked for in 516.
+3. **The late-reply rule stays labelled "proposed"** until GPT and you approve it. Argon had that right.
+4. **Its reading of "standing roles" is right.** There are three AI roles plus you, and Fable sits outside them.
+
+So the specification round can start. This is the main piece of work: the full written recipe for every listed method, plus the plan for testing each one on fake catalogues before any real data is touched. Because the request is long, it sits in this log's Part 3, and the push just points Argon at it, as we did in 490.
+
+**What this push does:** Argon writes the halo-fit specification as 518_ARGON, in saved parts. It covers every galaxy-shape method on the list in full, how each one is tested on fake catalogues, the three-part check against the 2006 paper, the parts carried over from 491, and how a fresh instance from another family could rebuild it from the document alone. No code runs, no data, no v2 numbers. When it's saved, I do my sealed review, then it goes to the Inspector, then Astra and Fable at the freeze.
+
+**Steps**
+1. Open Antigravity, then the existing Argon session in the workspace D:\v2 Model Discussion.
+2. Check that the model selector shows Gemini 4 Carbon at High.
+3. Paste the push below and send it.
+4. When Argon reports the last part of 518_ARGON saved, tell me here.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Carbon, High;
+the session that wrote 474_ARGON, 491_ARGON and 515_ARGON). Interpreter C:\Python314\python.exe. Specification only:
+no runs, no v2 numbers, no fenced data, nothing deleted, nothing overwritten. Never open any file whose name starts
+with SEALED_. Read no data value or pixel of any file in D:\v2 Model Discussion\clowe_release_2006; headers and
+documentation only. Never touch D:\Argon_Code\Ropewalk, its ACTIVITY_LOG.md, or anything in D:\CodeData\_TRASH.
+
+Your read-back passed. Read 517_PLANNER on the thread, Part 3 in full, and write the halo-fit specification it asks
+for as 518_ARGON, in as many parts as you need, saving each before you start the next, with "Part n of N" in its
+header and size, lines and SHA-256 reported on each save. Use the header line approved in 517 Part 3 §1(b). Copy
+every number and quote from the record straight from the file, with file name and line numbers; after any memory
+compaction, reread the file before using a number. Say plainly where you disagree or where something cannot be
+specified. Keep going until the last part is saved unless you're stopped.
+```
+
+Logged as 517.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. READ-BACK 515_ARGON: PASSED.
+   Received from Drive: 515_ARGON_2026-11-12_0255.txt, 25,962 B, 290 lines, SHA-256
+   8debae19c67f885cce713f5b8e2cbfb79bdeb3590e1a633a4983eb6f8a5fc9c4 (matches Argon's report). Section A restates every
+   fence correctly. Section B answers B.1-B.5 correctly; quotes checked by the planner against 493, 494, 498, 507 and
+   508 as held in the planner's copies. Answers to Section C:
+   (a) Computing size, lines and SHA-256 of a file Argon has just saved is bookkeeping, not a run; use
+       C:\Python314\python.exe as before.
+   (b) Approved header line for Argon files: "Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)".
+       It satisfies 516 Part 3 §1.
+   (c) Correct: 498 Part 3 §2 stays "proposed" until GPT-6 reviews it with this specification and Gregory approves.
+   (d) Correct: three standing AI roles (planner, implementer, auditor); the Dominus is the human principal; the
+       specialist sits outside them.
+
+2. HALO-FIT SPECIFICATION REQUEST (answer as 518_ARGON). Purpose: the full algorithms and qualification plan for the
+   revised candidate list (493 Part 3 §3), as a fresh specification (493 Part 3 §5), under the selection and gate
+   rules of 493 Part 3 §4 and the no-reply status of 507 Part 3 §1. Write it so that an instance of another model
+   family could implement it from 518 and the papers it cites alone, with no access to 474, 491 or this thread
+   (510 Part 3 §6). Sections:
+
+   S1 DATA PRODUCTS. From headers and documentation only: the released 2006 catalogue and maps you will use, each
+      column or extension by name, its units and meaning, the source of each quantity (file and header keyword or
+      documentation line). The published BCG positions used to centre the haloes, with the paper's location (table,
+      page) for each. No data value is read.
+   S2 A1 MODEL AND FIT, every axis written out:
+      (a) two circular NFW haloes: parameters, units, cosmology and distance conventions, bounds, any priors, and why;
+      (b) f1 per-galaxy two-component reduced-shear χ², and f2 binned tangential-shear profiles about each BCG with both
+          haloes' model shear projected per bin: binning rule, how the bin covariance is built, and how shape noise
+          and any cross-halo covariance enter;
+      (c) c1 concentration free; c2 concentration fixed by one named relation published by 2006, with citation,
+          equation and parameter values. If no relation can be justified for c2, say so: a variant may be removed if it
+          cannot be defined, never replaced by a new one (493 Part 3 §2);
+      (d) r1 and r2 radial ranges: the rule for each, including how "nearest data edge" is determined from
+          documentation;
+      (e) weights: the single convention selected in Stage 2 (K13/V4), with per-galaxy Σ_crit⁻¹ throughout;
+      (f) optimiser, starting points, number of restarts, the global-minimum check, convergence criteria, failure
+          handling;
+      (g) outputs: κ̄_BCG,i as each fitted halo's own mean κ within the 100 kpc aperture, and how it is computed from
+          the fitted parameters.
+   S3 PLASMA ESTIMATORS:
+      (a) p1 hybrid: reconstruction κ minus the two fitted NFW κ profiles, mean in the 100 kpc plasma aperture, after
+          an explicit gauge alignment of the reconstruction's mass sheet to the NFW model. State the alignment rule
+          exactly and the synthetic test that checks it;
+      (b) p2 shear-only: the aperture estimator on the shear after subtracting the fitted NFW model shears, with its
+          outer reference condition stated. State in advance the synthetic test and the tolerance that decide whether
+          it measures the Table 2 quantity (mean κ in the aperture); if it fails, it is removed (493 Part 3 §3).
+      These two are the hardest open questions in the round (GPT-6, 493 Part 3 §1 Q2); flag every assumption in them
+      for the specialist's sealed review at the freeze (507 Part 3 §4(a)).
+   S4 VARIANT TABLE. Every A1 combination to be run across f, c, r and p, with any combination that is impossible or
+      redundant named and the reason given. A2 is the map-fit family already registered (493 Part 3 §3: "the
+      registered reconstruction operators ... unchanged"); cite where it is registered and do not respecify it.
+   S5 QUALIFICATION, three separate criteria (493 Part 3 §4(d)), each with its tolerance derived from need:
+      (i) statistical compatibility with Table 2, with correlations where available;
+      (ii) numerical qualification on synthetic catalogues: recovery of the injected quantity;
+      (iii) cross-method agreement on the same historical data product.
+      Published errors are not an implementation tolerance. No tolerance or choice is justified by its effect on v2's
+      verdict (507 Part 3 §1).
+   S6 SYNTHETIC CATALOGUES. The generator from documentation only: source density, redshift distribution, shape
+      noise, masks and geometry, injected halo and plasma configurations including off-model cases. Size every
+      calibration for the worst case or derive the bound, per 494 Part 3 §2(c); no asserted discordance bound. Seeds
+      recorded.
+   S7 CARRIED FROM 491 (493 Part 3 §5): V1 calibration sizing with the 494 correction; V3 the joint statistic (one
+      ordering for observed and simulated values); V4 redshift treatment and weights. Restate each as it applies to A1,
+      and say what changed. V2 (core mask) and V5 (reference annulus) are not carried in this round.
+   S8 GATES. K7(a) and K7(b) use the same selected operator; non-selected families are labelled diagnostics
+      (493 Part 3 §4(e)). The K6 core mask stays open and is justified separately from the A1 fitting cut; do not
+      resolve it by the 100 kpc cut (493 Part 3 §4(f)). Selection with no author reply: every qualified variant runs
+      on the historical data product; disagreement beyond the cross-method tolerance on either ratio makes T-d1
+      reported-only (507 Part 3 §1).
+   S9 LATE AUTHOR REPLY. Restate 498 Part 3 §2 as the proposed rule, labelled "proposed".
+   S10 REBUILDABILITY. A list of everything an outside implementer needs: each paper with section and equation, each
+      constant with its source, each convention. Anything that depends on 474 or 491 is restated in 518, not
+      referenced.
+   S11 OPEN POINTS AND DISAGREEMENTS, said plainly, including anything in this request you think is wrong.
+
+3. AFTER 518: planner sealed review (recorded before GPT-6's); Chat Inspector review; then the freeze milestone of
+   507 Part 3 §4(a): Codex Inspector deep pass with Astra from a dedicated read-restricted workspace (513 Part 3 §3),
+   and the specialist's sealed review of S3. The proposed 498 Part 3 §2 goes to GPT-6 with 518.
+
+==========================================================================================
+[END OF 517_PLANNER]

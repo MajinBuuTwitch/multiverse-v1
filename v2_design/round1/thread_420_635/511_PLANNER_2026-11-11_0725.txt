@@ -1,0 +1,50 @@
+511_PLANNER · 2026-11-11 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, noting that the v1 rebuild by Opus stayed isolated by protocol without environment-level
+separation, and proposing research, questions to GPT and an empirical test at the point of verification.
+Subject: D3 changed (rebuild to a fresh Codex instance with Astra); protocol isolation as in v1; environment options
+optional; verification plan.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"well opus had access to everything without having to run either of those 3 options, and we were able to successfully
+run the rebuild in an isolated environment. by all metrics, astra is a closer to frontier model than opus, so it stands
+to reason that astra should be able to also follow strict isolation protocols. we can grill GPT about it, do research
+on it online, and run a test once we reach the point where it needs to be verified empirically."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Fair point, and I'll take it. The v1 rebuild ran on the same computer with everything reachable, and it stayed blind because it followed the protocol and the record showed it did. I was asking more of Astra than we asked of Opus, with no reason except that it's a different family. That's inconsistent. Protocol isolation, as in v1, is the standard. The three environment options become optional extras, not requirements.
+
+One small refinement to your reasoning, not a reversal. Being nearer the frontier doesn't by itself guarantee stricter rule-following, because capability and obedience to a fence are different traits. That's why your plan is the right one: we don't assume, we check. Your three steps cover it:
+1. **Grill GPT** on how Codex handles a strict "read only this folder" instruction, and what it logs.
+2. **Research it online:** Codex's file-access controls and any reports of instances wandering outside their workspace.
+3. **Run the empirical test at Stage 5.6,** before the rebuild sees the specification, and judge it by the same kind of record v1 produced.
+
+What carries over from my last message are the parts that are about protocol, not machinery. The rebuild is a fresh Codex instance, never either Inspector post, and it never reads the Inspector's memory folder. Disagreements between the primary and the rebuild are settled by tolerances fixed before either pipeline runs.
+
+I've recorded this as your decision: the rebuild moves to a fresh Codex instance with Astra, under v1's protocol isolation, verified by test before it starts. Tell me if you meant to hold the final call until after the research.
+
+Logged as 511.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. PLANNER CORRECTION to 510 Part 3 §4: the environment options (cloud, separate account, Windows Sandbox) are
+   optional extras, not requirements. The v1 rebuild was isolated by protocol and evidenced by its record; the same
+   standard applies to any rebuilder.
+2. DECISION (Gregory, 2026-11-11, recorded by the planner; Gregory may hold it pending research): master plan D3
+   (V2_TESTING_MASTER_PLAN.txt line 172; 3.1 at line 54) amended: the blind rebuild is a fresh Codex instance with
+   Astra, working from the specification alone under v1's protocol isolation. The original D3 text is preserved.
+3. CONDITIONS carried from 510 §3: the rebuild instance is never either Inspector post and never reads the Inspector
+   memory folder or briefings; primary/rebuild differences are settled by tolerances fixed before either pipeline
+   runs; Fable 5.2 sealed review at the verdict milestone.
+4. VERIFICATION PLAN: (a) questions to GPT-6 on Codex's handling of folder-restricted instructions and its file-access
+   logging; (b) online research on Codex file-access controls and reported out-of-workspace behaviour; (c) empirical
+   test before Stage 5.6 releases the specification to the rebuild, judged by the same kind of record v1 produced.
+
+==========================================================================================
+[END OF 511_PLANNER]

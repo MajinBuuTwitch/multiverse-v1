@@ -1,0 +1,51 @@
+454_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, asking whether Clowe is active, how likely a reply is, when to proceed without it, the cost of
+waiting, and the effect of guidance arriving after a lock.
+Subject: Clowe still holds his post (no 2025–26 paper found in a quick search); reply odds a guess only; proposed clock
+(send, follow up at one week, freeze the candidate list at two weeks); only 450 §3(e)'s candidate list waits; proposed
+late-guidance rule for Draft 25 (amend before the map is opened; after the map check, report beside and downgrade T-d1
+to reported-only on a correspondence failure; after v2's map exists, report only).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"is he even active? what are the likelyhood of him responding - and if he does - but dosnt do so for days - at what
+point might we move forward without his guidance, and without waiting for those answers, how long might it slow us
+down. and if we lock anything in then his guidance comes back how would that impact things."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+**Is he active?** Ohio University's current pages list him as Professor of Astrophysics and Director of its Astrophysical Institute, with a live directory email. A quick search didn't turn up a 2025 or 2026 paper of his, so I can't tell you how active his research is right now, only that he still holds the post.
+
+**Will he answer?** I can't give you a real probability, only a guess: somewhere around a coin flip for any reply, and lower for a full answer to all three fit questions. Three things work against us. It's a cold email about a fit he did twenty years ago, which he may not remember in detail. The Bullet Cluster is the paper modified-gravity people write to him about, so he's likely had many emails like this one. And the person who actually ran the fit may have been a co-author or student. Two things help: the questions are short and specific, and the second one (is the public map the one behind Table 2, and where is it) is easy to answer from memory.
+
+**When do we stop waiting?** We don't have to wait for anything except one step. Argon's map search, GPT's review, every other Draft 25 fix (the failed gate, the MU rule, the header-based reading, the audit record) and the cold-read preparation all go ahead now. His answer only touches the frozen list of candidate methods. So I'd set the clock like this:
+1. Send it as soon as GPT's notes are folded in.
+2. If there's no reply after a week, send one short, polite follow-up.
+3. Two weeks after the first send, the candidate list is frozen without him.
+
+**How much does it slow us down?** Probably not at all. The rest of Draft 25 plus a fresh round of cold reads has taken several days every time so far, so a two-week window mostly overlaps work we'd be doing anyway. The worst case is a few days where everything else is finished and we're waiting on the deadline.
+
+**What if his answer arrives after something is locked?** It depends on what's locked when it lands:
+1. **List frozen, map not yet opened.** We can amend openly: a dated change, logged with his email as the reason, made before anyone has computed anything on Clowe's map or v2's. Nobody can have tuned anything at that point, so this is clean.
+2. **Map check already run, v2 not yet computed.** The chosen method stands. His method gets run on the map and reported beside it as a check. If the two disagree by more than the pass mark, that's a correspondence failure, and the honest outcome is that T-d1 drops to reported-only.
+3. **After v2's map exists.** Nothing about the deciding method can change. His information can only be reported beside the result. To make that safe, we'd write the rule into Draft 25 now, before anyone knows which way it cuts: late author guidance is always reported, it never swaps the method, and it only ever triggers the downgrade in case 2. Because the trigger comes from outside and the consequence is fixed in advance, nobody gets a choice to make after seeing v2's result.
+
+That rule is worth putting to GPT with the email, since any rule that can take a falsifier away is exactly what it will want to stress-test.
+
+Sources: [Ohio University experts page: Douglas Clowe](https://www.ohio.edu/experts/expert/douglas-clowe); [Ohio University directory: Douglas Clowe](https://www.ohio.edu/directory/douglas-clowe).
+
+Logged as 454.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. No action; 450 Part 3 §3 stands. For 451 §3(e), note the proposed timing: the candidate list is not frozen before
+   a reply from the paper's first author is read, or two weeks after the email is sent, whichever comes first. Comment
+   on the late-guidance rule in Part 2 if you disagree with it.
+
+==========================================================================================
+[END OF 454_PLANNER]

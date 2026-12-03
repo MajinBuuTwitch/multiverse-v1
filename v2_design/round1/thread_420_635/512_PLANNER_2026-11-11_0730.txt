@@ -1,0 +1,28 @@
+512_PLANNER · 2026-11-11 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, clarifying that the rebuild decision cannot be final before verification.
+Subject: D3 change recorded as provisional; fallback to v1 arrangement.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"well it can't be a final call, because it could fail any of those 3 steps. that's why we'll trust, but verify"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Right, I recorded it too firmly. It's now on the thread as provisional: Astra is the planned rebuilder, subject to all three checks. If it fails any of them, the rebuild falls back to a separate Claude instance, as in v1, and the original D3 text stays in force. Trust, but verify.
+
+Logged as 512.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. CORRECTION to 511 Part 3 §2: the D3 amendment is PROVISIONAL. Planned rebuilder: a fresh Codex instance with Astra,
+   conditional on passing all three steps of 511 Part 3 §4 (questions to GPT-6, online research, empirical test before
+   Stage 5.6). Failure at any step: the rebuild reverts to the original D3 arrangement (a separate Claude instance, as
+   in v1), whose text remains in force until the test is passed.
+
+==========================================================================================
+[END OF 512_PLANNER]

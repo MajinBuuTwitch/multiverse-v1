@@ -1,0 +1,271 @@
+R16_LOCK_COVERAGE_rebuild · FOR THE PAPER (PLANNER_PUSH_134 items 4-5) · written by r16_lock_coverage_rb.py; not read by Code
+
+====================================================================================================
+4  round1_reports.py AND round1_stage_b.py: locked copy -> current
+----------------------------------------------------------------------------------------------------
+round1_reports.py | current sha256 f6fe5fd4fa5c4a544e98c778625dee6400248ab22738b35ecf545f6f57491b8d (modified 2026-12-01 22:52:19Z) | locked copy sha256 31e0f25a69b0c9032d5ac7d65ecedab6b54f23fb237e30621d024723473864b8 (in LOCK_MANIFEST_a2.sha256)
+  before_push_99\round1_reports.py sha256 31e0f25a69b0c9032d5ac7d65ecedab6b54f23fb237e30621d024723473864b8 | equals locked copy: True
+  named in _versions\LOCK_EXCEPTION_001\parts9_10.diff (sha256 b96210c79c1cab2778d064ad7736e30e44f8dd65c434a6694d04293630b5e358)
+  named in _versions\LOCK_EXCEPTION_001\part12.diff (sha256 00fa4b2c1a05cd5b630b8f498ee0a5384449edcb5ace55b746a6ed0d900a8fd7)
+  authorised by: LOCK_EXCEPTION_001 part 12 (PLANNER_PUSH_113)
+  diff-check record: 2026-12-01 22:59:51Z | Code | part 12 DIFF CHECK | Astra R_97 (7533c753..., REPLYING_TO PUSH_rebuild_99); part12.diff (00fa4b2c...; 282 lines) against before_push_99 | PASS, DISPATCH ONLY: round1_reports.py: R7.9's per-batch body moved unchanged into postkill_batch (same solve, classification, batch_<offset> file names and row check); postkill_task dispatches per-seed fits (fit_track_seed), the pool, and per-batch scans (offsets multiples of 32, the short last batch kept); R7.8's swap body moved into swap_report, swap_task prepares the common inputs once, runs each track's swap, and joins into the original reports.json; its one non-pure line points each concurrently running track at its own field-checkpoint directory (isolation of a cache, not a value). round1_worker.py (7 lines) and round1_cloud.py (25 lines): dispatch; registration (cd8e52dd...) and both launcher pins updated. Astra's synthetic check: serial and revised byte-identical for R7.9 (dynesty posteriors, ordered pools, full and short batches, resume) and R7.8 (both swaps). Both R7.1 jobs still running.
+  unified diff, locked -> current, changed lines only: 135 lines
+    --- locked/round1_reports.py
+    +++ current/round1_reports.py
+    @@ -178,0 +179,40 @@
+    +def postkill_batch(grid,track_dir,points,first):
+    +    batch=points[first:first+32]
+    +    destfile=track_dir/"shape_evaluation"/f"batch_{first:09d}.json"
+    +    if not destfile.exists():
+    +        items=[]
+    +        for p in batch:
+    +            s,log=solve(grid,"shape",2,*p[3:6],detailed=True)
+    +            flag=classification(grid,s,log,p[4])[0]["pass_full"]
+    +            items.append(dict(iteration=log,pass_full=int(flag),parameters=p.tolist()))
+    +        record(destfile,items)
+    +    items=load(destfile)
+    +    if len(items)!=len(batch) or any(not np.array_equal(r["parameters"],p) for r,p in zip(items,batch)):
+    +        raise ValueError("Post-kill posterior checkpoint differs")
+    +    return items
+    +
+    +
+    +def postkill_task(root,dest,division,config,job):
+    +    from round1_sampling import aggregate,fit_track_seed
+    +    t=job["postkill_track"]
+    +    if t not in TRACKS:raise ValueError("Unknown post-kill track")
+    +    target=dest/t
+    +    seeds=config["initial_seeds"]
+    +    fit=Fit("v2",2,"postkill")
+    +    if "seed" in job:
+    +        seed=job["seed"]
+    +        if seed not in seeds:raise ValueError("Unknown post-kill seed")
+    +        fit_track_seed(root,target,t,fit,division,seed,config)
+    +        return {}
+    +    summary=aggregate([load(target/str(s)/"status.json") for s in seeds])
+    +    if "scan_start" not in job:
+    +        summary=fit_track(root,target,t,fit,division,seeds,config)
+    +        samples=pool(target,summary)
+    +        return len(samples[0]) if samples else 0
+    +    samples=pool(target,summary)
+    +    first=job["scan_start"]
+    +    if samples is None or not 0<=first<len(samples[0]) or first%32:raise ValueError("Unknown post-kill batch")
+    +    postkill_batch(Grid(division),target,samples[0],first)
+    +    return {}
+    +
+    +
+    @@ -190,12 +230 @@
+    -            batch=pooldata[0][first:first+32]
+    -            destfile=dest/t/"shape_evaluation"/f"batch_{first:09d}.json"
+    -            if not destfile.exists():
+    -                items=[]
+    -                for p in batch:
+    -                    s,log=solve(grid,"shape",2,*p[3:6],detailed=True)
+    -                    flag=classification(grid,s,log,p[4])[0]["pass_full"]
+    -                    items.append(dict(iteration=log,pass_full=int(flag),parameters=p.tolist()))
+    -                record(destfile,items)
+    -            items=load(destfile)
+    -            if len(items)!=len(batch) or any(not np.array_equal(r["parameters"],p) for r,p in zip(items,batch)):
+    -                raise ValueError("Post-kill posterior checkpoint differs")
+    +            items=postkill_batch(grid,dest/t,pooldata[0],first)
+    @@ -235 +264 @@
+    -def nondeciding(root,dest,ev_dir,ev,stamp,gal,cuts,division,baseline=None):
+    +def swap_report(root,dest,ev_dir,ev,stamp,gal,cuts,baseline,tr,ratio,post,cfg):
+    @@ -236,0 +266,50 @@
+    +    route=galaxy_step(root,dest/tr,cfg,stamp,ev,ev_dir,cuts,ratio=ratio,swap=True)
+    +    free=route["free"]
+    +    postgal=pool(dest/tr/"free",free["fit"])
+    +    td,detail_cl=cluster_step(root,route,postgal[0] if postgal else None,cuts,ratio=ratio,swap=True)
+    +    te,detail_df=dwarf_step(free.get("medians"),ratio)
+    +    cross=crosscheck(log_prediction(post[0]),postgal[0][:,1]) if postgal else absent_cross()
+    +    swap=dict(sparc=free["outcome"],te=te["outcome"],a0_crosscheck=cross["outcome"],
+    +              td1=td,cluster=detail_cl,dwarf=detail_df,te_fields=te)
+    +    if baseline is not None:
+    +        o=stamp["stamped_option"]
+    +        original={"sparc":gal["free"]["outcome"],"te":baseline["te"],
+    +                  "a0_crosscheck":baseline["cross"].get(f"{tr}_opt{o}",{}).get("outcome")}
+    +        swap["changes"]={k:None if v in (None,"NOT RUN","NOT COMPUTED") or swap[k]=="NOT COMPUTED"
+    +                         else swap[k]!=v for k,v in original.items()}
+    +    return swap
+    +
+    +
+    +def swap_task(root,dest,ev_dir,ev,stamp,gal,cuts,division,baseline,cache,action):
+    +    base=cache/"base.json"
+    +    if action=="prepare" and not base.is_file():
+    +        record(base,nondeciding(root,dest,ev_dir,ev,stamp,gal,cuts,division,baseline,base_only=True))
+    +    report=load(base)
+    +    tracks=[t for t in TRACKS if "cloud_ratio_swap" not in cuts and "cloud_ratio" in report.get(t,{})]
+    +    if action=="prepare":return tracks
+    +    if action=="join":
+    +        for t in tracks:report[t]["swap"]=load(cache/(t+".json"))
+    +        record(dest/"reports.json",report)
+    +        return {}
+    +    if action not in tracks:raise ValueError("Unscheduled swap")
+    +    answer=cache/(action+".json")
+    +    if not answer.is_file():
+    +        import r44_solver
+    +        # Identical input ratios can generate identical field checkpoint names.
+    +        # Each concurrently running track owns its own checkpoint directory.
+    +        previous=r44_solver.STATE
+    +        checkpoint_dir=cache/action/"field_checkpoints"
+    +        checkpoint_dir.mkdir(parents=True,exist_ok=True)
+    +        try:
+    +            r44_solver.STATE=checkpoint_dir
+    +            n=f"v2_run2_opt{stamp['stamped_option']}"
+    +            post=pool(ev_dir/action/n,ev["all_fits"][action][n])
+    +            value=swap_report(root,dest,ev_dir,ev,stamp,gal,cuts,baseline,action,report[action]["cloud_ratio"],
+    +                              post,load(root/"r62_sampler.json"))
+    +            record(answer,value)
+    +        finally:
+    +            r44_solver.STATE=previous
+    +    return {}
+    +
+    +
+    +def nondeciding(root,dest,ev_dir,ev,stamp,gal,cuts,division,baseline=None,*,base_only=False):
+    @@ -242 +321 @@
+    -        record(dest/"reports.json",out)
+    +        if not base_only:record(dest/"reports.json",out)
+    @@ -271,15 +350,2 @@
+    -        if "cloud_ratio_swap" not in cuts:
+    -            route=galaxy_step(root,dest/tr,cfg,stamp,ev,ev_dir,cuts,ratio=ratio,swap=True)
+    -            free=route["free"]
+    -            postgal=pool(dest/tr/"free",free["fit"])
+    -            td,detail_cl=cluster_step(root,route,postgal[0] if postgal else None,cuts,ratio=ratio,swap=True)
+    -            te,detail_df=dwarf_step(free.get("medians"),ratio)
+    -            cross=crosscheck(log_prediction(post[0]),postgal[0][:,1]) if postgal else absent_cross()
+    -            detail["swap"]=dict(sparc=free["outcome"],te=te["outcome"],a0_crosscheck=cross["outcome"],
+    -                                td1=td,cluster=detail_cl,dwarf=detail_df,te_fields=te)
+    -            if baseline is not None:
+    -                original={"sparc":gal["free"]["outcome"],"te":baseline["te"],
+    -                          "a0_crosscheck":baseline["cross"].get(f"{tr}_opt{o}",{}).get("outcome")}
+    -                detail["swap"]["changes"]={k:None if v in (None,"NOT RUN","NOT COMPUTED") or
+    -                                          detail["swap"][k]=="NOT COMPUTED" else detail["swap"][k]!=v
+    -                                          for k,v in original.items()}
+    +        if not base_only and "cloud_ratio_swap" not in cuts:
+    +            detail["swap"]=swap_report(root,dest,ev_dir,ev,stamp,gal,cuts,baseline,tr,ratio,post,cfg)
+    @@ -287 +353 @@
+    -    record(dest/"reports.json",out)
+    +    if not base_only:record(dest/"reports.json",out)
+----------------------------------------------------------------------------------------------------
+round1_stage_b.py | current sha256 ededf97a473596b6998edc6ba17bc26e22a1254c4d66853cf5f949f62aa2bc50 (modified 2026-12-01 22:25:14Z) | locked copy sha256 2c81047001f29293050a0effafcf9d01472ae5f83af7dc7e3c1a751db3f99044 (in LOCK_MANIFEST_a2.sha256)
+  before_push_98\round1_stage_b.py sha256 2c81047001f29293050a0effafcf9d01472ae5f83af7dc7e3c1a751db3f99044 | equals locked copy: True
+  named in _versions\LOCK_EXCEPTION_001\parts9_10.diff (sha256 b96210c79c1cab2778d064ad7736e30e44f8dd65c434a6694d04293630b5e358)
+  named in _versions\LOCK_EXCEPTION_001\part12.diff (sha256 00fa4b2c1a05cd5b630b8f498ee0a5384449edcb5ace55b746a6ed0d900a8fd7)
+  authorised by: LOCK_EXCEPTION_001 parts 9 and 10 (PLANNER_PUSH_111)
+  diff-check record: 2026-12-01 22:36:58Z | Code | parts 9-10 DIFF CHECK; R7.9 flag | Astra R_96 (e022b35d..., REPLYING_TO PUSH_rebuild_98); parts9_10.diff (b96210c7...; 408 lines) and before_push_98 | PASS on reading: round1_sampling.py: the per-seed body moved unchanged into fit_track_seed; initial_trigger and ancillary_fits extracted (same rules, same order); evidence_wave builds the initial, extra and free waves' job lists by the same rules; the prior scan keeps the one fixed draw matrix (default_rng(20261112)) sliced by offset (serial batch names unchanged). round1_stage_b.py: fit_bundle takes only_model/seed (with neither, same models in the same order). round1_worker.py: dispatches evidence waves, fit tasks (per seed, then a per-fit aggregation that refuses until every seed is done) and prior batches to those functions. Per-seed generator: np.random.Generator(PCG64(seed)) at round1_sampling.py:127 (the condition holds; per seed approved). Astra's synthetic check: serial and fanned-out outputs byte-identical. Registration and launcher pins updated (REBUILD_ROUND1_SOURCE.sha256 6158cf2c...). Running R7.1 controllers keep the code they loaded. TIMES from Astra: all short except R7.8 with swaps (15-120 min) and R7.9 (3.5-35 days serial) -> CODE_REPORT_090 with a fan-out sketch (part 12). Blind-side guard entry 12 recorded (ctypes.dlopen blocked, not retried).
+  unified diff, locked -> current, changed lines only: 41 lines
+    --- locked/round1_stage_b.py
+    +++ current/round1_stage_b.py
+    @@ -18 +18 @@
+    -from round1_sampling import aggregate, fit_track, load, pool, record, registered_json, retain_pool, run_seed, serial
+    +from round1_sampling import aggregate, fit_track, fit_track_seed, load, pool, record, registered_json, retain_pool, run_seed, serial
+    @@ -155 +155 @@
+    -def fit_bundle(root,dest,folder,stem,stamp,division,cuts,failed_models=()):
+    +def fit_bundle(root,dest,folder,stem,stamp,division,cuts,failed_models=(),*,only_model=None,seed=None):
+    @@ -167,3 +167,7 @@
+    -    if folder=="B_a0":
+    -        if "sparc" in failed_models:summary=unavailable("sparc")
+    -        else:
+    +    models=("sparc",) if folder=="B_a0" else ("lcdm","cpl","v2")
+    +    def run_model(m):
+    +        if m in failed_models:return unavailable(m)
+    +        if only_model is not None and seed is None:
+    +            if any(not (dest/m/str(s)/"status.json").is_file() for s in seeds):
+    +                raise ValueError("Seed wave incomplete")
+    +        if m=="sparc":
+    @@ -172,4 +176,5 @@
+    -            summary=aggregate([run_seed(dest/"sparc"/str(s),model,full_prior,2,s,config) for s in seeds])
+    -            retain_pool(dest/"sparc",summary)
+    -        record(dest/"fits.json",dict(sparc=summary))
+    -    else:
+    +            if seed is not None:
+    +                return run_seed(dest/m/str(seed),model,full_prior,2,seed,config)
+    +            summary=aggregate([run_seed(dest/m/str(s),model,full_prior,2,s,config) for s in seeds])
+    +            retain_pool(dest/m,summary)
+    +            return summary
+    @@ -177,3 +182,8 @@
+    -        fits={m:unavailable(m) if m in failed_models else fit_track(root,dest/m,track,Fit(m,stamp["stamped_option"]),division,seeds,config,src)
+    -              for m in ("lcdm","cpl","v2")}
+    -        record(dest/"fits.json",fits)
+    +        fit=Fit(m,stamp["stamped_option"])
+    +        if seed is not None:return fit_track_seed(root,dest/m,track,fit,division,seed,config,src)
+    +        return fit_track(root,dest/m,track,fit,division,seeds,config,src)
+    +    if only_model is not None:
+    +        if only_model not in models or (seed is not None and seed not in seeds):raise ValueError("Unknown Stage B fit task")
+    +        run_model(only_model)
+    +        return
+    +    record(dest/"fits.json",{m:run_model(m) for m in models})
+
+====================================================================================================
+5  cloud_state SCRIPTS IN NEITHER MANIFEST
+----------------------------------------------------------------------------------------------------
+cloud_state\order002\independent_worker.py | sha256 8bae167b69e9eb65ac2c8c9851193d610d750a10d73697688e399402b60cf96c | 94 lines | created 2026-12-01 07:43:17Z | modified 2026-12-01 11:02:19Z | in lock: neither
+  imports: ['hashlib', 'pathlib', 'round1_aqual', 'round1_galaxy', 'round1_sampling']
+  locked modules imported: ['round1_aqual', 'round1_galaxy', 'round1_sampling']
+  top-level definitions: ['run', 'verify_upstream', 'measure_dwarf', 'measure_cluster', 'measure_free']
+  calls into locked modules (7 names): round1_aqual.cluster_step x1, round1_aqual.dwarf_step x1, round1_galaxy.galaxy_step x1, round1_galaxy.tg x1, round1_sampling.load x5, round1_sampling.pool x1, round1_sampling.record x7
+  calls into other imported modules: hashlib.file_digest x1, pathlib.Path x9
+  tool input row 11558 UTC 2026-12-01T07:42:27.773Z | exec | xt(await tools.apply_patch('*** begin patch/n'+add('cloud_state/order002/r73_free.py',controller)+'/n'+add('cloud_state/order002/independent_worker.py',worker)+'/n*** end patch'))
+  tool input row 11570 UTC 2026-12-01T07:44:52.394Z | exec | box/push_rebuild_90.txt","_originals/lock_exception_002_to_astra.txt"],["cloud_state/order002/r73_free.py","cloud_state/order002/independent_worker.py"]].map(files=>tools.exec_command({cmd:files.map(f=>`get-content -literalpath '${f}'`).join('/n'),workdir:load('cwd'),login:false,max_output_tokens:51
+  tool input row 11585 UTC 2026-12-01T07:45:04.657Z | exec | text(await tools.apply_patch(`*** begin patch *** update file: cloud_state/order002/independent_worker.py @@ - # no r7.2 posterior is available. the frozen route selector only reads - # the posterior only when evidence exists; the sentinel denotes t
+  tool input row 11879 UTC 2026-12-01T08:25:38.862Z | exec | er') @@ - print('template r7.3 free complete') + print('template', step, 'complete') *** update file: cloud_state/order002/independent_worker.py @@ -"""part of r7.3 independent of the r7.2 evidence products.""" +"""round 1 operations authorized to run independently of the r7.2 products.""" fr
+  tool input row 11973 UTC 2026-12-01T08:38:22.259Z | exec | json'}: + raise valueerror('incomplete independent cluster transfer inventory') *** update file: cloud_state/order002/independent_worker.py @@ -def run(step): +def run(step, upstream): @@ if step == 'r7.3_free': return measure_free() + if step == 'r7.5_free': + ret
+  tool input row 12671 UTC 2026-12-01T11:01:38.469Z | exec | e.json', 'field.json'}: + raise valueerror('incomplete t-e transfer inventory') *** update file: cloud_state/order002/independent_worker.py @@ if step == 'r7.5_free': return measure_cluster(upstream) + if step == 'r7.6': + return measure_dwarf(upstream) @@ -def mea
+  tool input row 22175 UTC 2026-12-02T21:33:09.639Z | exec | orkdir:load('cwd'),login:false,max_output_tokens:650}),tools.exec_command({cmd:"select-string -literalpath 'cloud_state/order002/independent_worker.py','cloud_state/order002/r73_free.py' -pattern 'galaxies.json|r7.3_free|td1.json|te.json|tg.json|journal|sha256|portable_copy' | select-object -last 52
+  tool input row 22201 UTC 2026-12-02T21:34:10.444Z | exec | await eval(load('readsec'))('cloud_state/order002/independent_worker.py',[[43,106]],650);await eval(load('readsec'))('_originals/multiverse_v2_rulebook_draft35_r8.txt',[[5326,5354]],700)
+  tool inputs naming it: 8
+----------------------------------------------------------------------------------------------------
+cloud_state\order002\r73_free.py | sha256 1b5dc4ba97ef95836d33e1fa7983a4a4a7b7ef65e5a84caf7c859f4b63cef60f | 189 lines | created 2026-12-01 07:43:17Z | modified 2026-12-01 22:57:55Z | in lock: neither
+  imports: ['asyncio', 'contextlib', 'hashlib', 'json', 'modal._image', 'modal._utils.async_utils', 'modal.app', 'modal.client', 'modal.config', 'modal.functions', 'modal.volume', 'modal_proto', 'os', 'pathlib', 'round1_cloud', 'runpy', 'sys', 'traceback', 'types']
+  locked modules imported: ['round1_cloud']
+  top-level definitions: ['guarded_job', 'launch']
+  calls into locked modules (2 names): round1_cloud.download x1, round1_cloud.event x1
+  calls into other imported modules: asyncio.sleep x1, contextlib.redirect_stderr x2, contextlib.redirect_stdout x2, hashlib.file_digest x2, hashlib.sha256 x1, json.loads x2, modal._image._Image.from_registry x1, modal._utils.async_utils.synchronizer._translate_in x1, modal._utils.async_utils.synchronizer.create_blocking x1, modal.app._App x1, modal.client._Client.from_env x1, modal.functions._FunctionCall.from_id x1, modal.volume._Volume.from_name x1, modal_proto.api_pb2.TokenInfoGetRequest x1, pathlib.Path x2, runpy.run_path x1, sys.exit x1, traceback.extract_tb x1, traceback.print_exc x1, types.ModuleType x1
+  tool input row 11558 UTC 2026-12-01T07:42:27.773Z | exec | '/n'+s.trimend().split('/n').map(l=>'+'+l).join('/n');text(await tools.apply_patch('*** begin patch/n'+add('cloud_state/order002/r73_free.py',controller)+'/n'+add('cloud_state/order002/independent_worker.py',worker)+'/n*** end patch'))
+  tool input row 11570 UTC 2026-12-01T07:44:52.394Z | exec | res=await promise.allsettled([["inbox/push_rebuild_90.txt","_originals/lock_exception_002_to_astra.txt"],["cloud_state/order002/r73_free.py","cloud_state/order002/independent_worker.py"]].map(files=>tools.exec_command({cmd:files.map(f=>`get-content -literalpath '${f}'`).join('/n'),workdir:load('cwd
+  tool input row 11595 UTC 2026-12-01T07:45:16.886Z | exec | // @exec: {"yield_time_ms":1000} const cmd=load('shape74').replace('cloud_state/r71_74/launch.py','cloud_state/order002/r73_free.py');store('r73freecmd',cmd);let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:120});store('r73freesession'
+  tool input row 11879 UTC 2026-12-01T08:25:38.862Z | exec | text(await tools.apply_patch(`*** begin patch *** update file: cloud_state/order002/r73_free.py @@ -step = 'r7.3_free' +step = sys.argv[1] if len(sys.argv) > 1 else 'r7.3_free' +if step not in ('r7.3_free', 'r7.7'): + raise valueerror('unknown independ
+  tool input row 11973 UTC 2026-12-01T08:38:22.259Z | exec | text(await tools.apply_patch(`*** begin patch *** update file: cloud_state/order002/r73_free.py @@ -if step not in ('r7.3_free', 'r7.7'): +if step not in ('r7.3_free', 'r7.7', 'r7.5_free'): @@ if step == 'r7.7': @@ } +if step == 'r7.5_free': + co
+  tool input row 12671 UTC 2026-12-01T11:01:38.469Z | exec | text(await tools.apply_patch(`*** begin patch *** update file: cloud_state/order002/r73_free.py @@ -if step not in ('r7.3_free', 'r7.7', 'r7.5_free'): +if step not in ('r7.3_free', 'r7.7', 'r7.5_free', 'r7.6'): @@ -if step == 'r7.5_free': +if step in ('r7
+  tool input row 15963 UTC 2026-12-01T22:23:05.976Z | exec | .py','round1_stage_b.py','lock_round1_rebuild/rebuild_round1_source.sha256','cloud_state/r71_74/launch.py','cloud_state/order002/r73_free.py'];store('paths98',paths);const prog=`from pathlib import path import hashlib,importlib.util base=path('_versions/lock_exception_001/before_push_98') base.mkdir
+  tool input row 16304 UTC 2026-12-01T22:50:39.969Z | exec | er.py','round1_cloud.py','lock_round1_rebuild/rebuild_round1_source.sha256','cloud_state/r71_74/launch.py','cloud_state/order002/r73_free.py'];store('paths99',names);const pr=`from pathlib import path import hashlib pre=path('_versions/lock_exception_001/before_push_99') pre.mkdir(parents=true,exist
+  tool input row 16496 UTC 2026-12-01T22:58:32.521Z | exec | ytes()).hexdigest().encode()) assert mf.read_bytes()==original for path in ('cloud_state/r71_74/launch.py','cloud_state/order002/r73_free.py'): assert (root/path).read_bytes().count(hashlib.sha256(original).hexdigest().encode())==1 print('both swap slots and all 96 scan slots exercised; pins ver
+  tool input row 17017 UTC 2026-12-01T23:55:49.904Z | exec | const r=await promise.allsettled([tools.exec_command({cmd:"get-content -literalpath 'cloud_state/order002/r73_free.py' -totalcount 94",workdir:load('cwd'),login:false,max_output_tokens:1600}),tools.exec_command({cmd:"@('_originals/r104_cuts.json','r62_sampler.json','_originals
+  tool input row 22175 UTC 2026-12-02T21:33:09.639Z | exec | ens:650}),tools.exec_command({cmd:"select-string -literalpath 'cloud_state/order002/independent_worker.py','cloud_state/order002/r73_free.py' -pattern 'galaxies.json|r7.3_free|td1.json|te.json|tg.json|journal|sha256|portable_copy' | select-object -last 52 | foreach-object {$_.tostring()}",workdir:lo
+  tool input row 22193 UTC 2026-12-02T21:33:54.548Z | exec | ,workdir:load('cwd'),login:false,max_output_tokens:472}),tools.exec_command({cmd:"get-content -literalpath 'cloud_state/order002/r73_free.py' | where-object {$_.readcount -ge 103 -and $_.readcount -le 168}; get-childitem -literalpath 'round1_results/r7.1_a2_part7/exchange' -file | where-object {$_.n
+  tool inputs naming it: 12
+----------------------------------------------------------------------------------------------------
+cloud_state\r82_A2\analyze.py | sha256 13739c5aa2f66fd497a381ed3a5f43d87719804d6914c0fdf0083abac5824d93 | 115 lines | created 2026-11-30 20:59:45Z | modified 2026-11-30 20:59:45Z | in lock: neither
+  imports: ['contextlib', 'hashlib', 'json', 'modal._utils.async_utils', 'modal._vendor', 'os', 'pathlib', 'r22_stamp', 'r82_cloud', 're', 'round1_io', 'sys', 'traceback']
+  locked modules imported: ['r22_stamp', 'r82_cloud', 'round1_io']
+  top-level definitions: ['delivery', 'freeze', 'main']
+  calls into locked modules (4 names): r22_stamp.verify x1, r82_cloud.event x1, r82_cloud.product_paths x1, round1_io.stamp_paths x1
+  calls into other imported modules: contextlib.redirect_stderr x1, contextlib.redirect_stdout x1, hashlib.file_digest x1, hashlib.sha256 x3, json.loads x1, modal._utils.async_utils.synchronizer.create_blocking x1, modal._vendor.cloudpickle.register_pickle_by_value x1, pathlib.Path x3, re.fullmatch x3, sys.exit x1, traceback.print_exc x1
+  tool input row 7654 UTC 2026-11-30T20:59:45.156Z | exec | text(await tools.apply_patch(`*** begin patch *** add file: cloud_state/r82_a2/analyze.py +"""bind the delivered stage a2 folders to the archived blind analysis and a fresh freeze.""" + +import contextlib +import hashlib +import json +import os +import
+  tool input row 7659 UTC 2026-11-30T20:59:52.688Z | exec | /.mv2_blind_modal.toml' & 'c:/python314/python.exe' -i -b 'c:/users/user/.codex/deleteguard/run_python.py' 'cloud_state/r82_a2/analyze.py'`;store('a2fit',cmd);let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:120});let out=r.output;while(r.sessi
+  tool input row 7693 UTC 2026-11-30T21:02:46.129Z | exec | 'push_rebuild_(39|40|65)/b' | select-object -last 4 | foreach-object {$_.line}","get-content -literalpath 'cloud_state/r82_a2/analyze.py'","select-string -literalpath 'r82_cloud.py' -pattern '^def |phase=.frozen' | foreach-object {$_.line}"]; for(const r of await promise.allsettled(cmds.map(cmd=>to
+  tool input row 7837 UTC 2026-11-30T21:23:49.716Z | exec | e a2. verified the six delivered seal receipts and four staged folder inventories. the operational launcher cloud_state/r82_a2/analyze.py checked the archived analysis source, t-g estimator and sampler configuration against the round 1 source manifest. bound the four new folders to their registered
+  tool input row 8209 UTC 2026-11-30T22:01:01.094Z | exec | // @exec: {"yield_time_ms": 1000} const cmd=load('a2fit').replace("'cloud_state/r82_a2/analyze.py'","'round1_cloud.py' 'r3.2'");store('r32run',cmd);let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:120});w
+  tool input row 8380 UTC 2026-11-30T22:19:04.003Z | exec | // @exec: {"yield_time_ms": 1000} const cmd=load('a2fit').replace("'cloud_state/r82_a2/analyze.py'","'cloud_state/r46_72/launch.py'");let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:120});while(r.session
+  tool input row 8551 UTC 2026-11-30T22:40:23.831Z | exec | // @exec: {"yield_time_ms": 1000} const cmd=load('a2fit').replace("'cloud_state/r82_a2/analyze.py'","'cloud_state/r71_74/launch.py'");store('shape74',cmd);let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:
+  tool inputs naming it: 7
+----------------------------------------------------------------------------------------------------
+cloud_state\r82_A2\score.py | sha256 2cbdf66c1ac9174b56b59c6aa4aea1f4ad4c3259ca2f65dfea0030ef6d4a2834 | 167 lines | created 2026-11-30 21:35:18Z | modified 2026-11-30 21:35:18Z | in lock: neither
+  imports: ['contextlib', 'hashlib', 'json', 'modal._utils.async_utils', 'os', 'pathlib', 'r22_stamp', 'r82_score_cloud', 're', 'runpy', 'sys', 'traceback', 'types']
+  locked modules imported: ['r22_stamp', 'r82_score_cloud']
+  top-level definitions: ['Sources', 'validate', 'guarded_score', 'check_exchange', 'main']
+  calls into locked modules (1 names): r22_stamp.verify x1
+  calls into other imported modules: contextlib.redirect_stderr x2, contextlib.redirect_stdout x2, hashlib.sha256 x5, json.loads x2, modal._utils.async_utils.synchronizer.create_blocking x1, pathlib.Path x2, re.fullmatch x1, runpy.run_path x1, sys.exit x1, traceback.extract_tb x1, traceback.print_exc x1, types.ModuleType x1
+  tool input row 7991 UTC 2026-11-30T21:34:59.297Z | exec | .exit(1) print('template r8.2 complete') `;text(await tools.apply_patch("*** begin patch/n*** add file: cloud_state/r82_a2/score.py/n"+code.trimend().split('/n').map(l=>'+'+l).join('/n')+"/n*** end patch"))
+  tool inputs naming it: 1
+----------------------------------------------------------------------------------------------------
+cloud_state\r85_A2\launch.py | sha256 140126aab74a033193fe0047b01a8dc7ceb9dfebc26c6a22047da89236575950 | 119 lines | created 2026-11-30 20:45:03Z | modified 2026-11-30 20:45:03Z | in lock: neither
+  imports: ['contextlib', 'hashlib', 'json', 'modal._image', 'modal._utils.async_utils', 'modal.app', 'modal.client', 'modal.config', 'modal.functions', 'modal.volume', 'modal_proto', 'os', 'pathlib', 'r85_generate_cloud', 'runpy', 'sys', 'traceback', 'types']
+  locked modules imported: ['r85_generate_cloud']
+  top-level definitions: ['guarded_generator', 'run']
+  calls into locked modules (2 names): r85_generate_cloud.download x1, r85_generate_cloud.event x3
+  calls into other imported modules: contextlib.redirect_stderr x1, contextlib.redirect_stdout x1, hashlib.sha256 x1, json.loads x2, modal._image._Image.from_registry x1, modal._utils.async_utils.synchronizer.create_blocking x1, modal.app._App x1, modal.client._Client.from_env x1, modal.functions._FunctionCall.from_id x1, modal.volume._Volume.from_name x1, modal_proto.api_pb2.TokenInfoGetRequest x1, pathlib.Path x1, runpy.run_path x1, sys.exit x1, traceback.extract_tb x1, traceback.print_exc x1, types.ModuleType x1
+  tool input row 7531 UTC 2026-11-30T20:45:02.358Z | exec | text(await tools.apply_patch(`*** begin patch *** add file: cloud_state/r85_a2/launch.py +"""execute the archived r8.5 generator with a fresh r0.2 a2 hand-over namespace.""" + +import contextlib +import hashlib +import json +import os +import sys +impo
+  tool input row 7538 UTC 2026-11-30T20:45:10.052Z | exec | /.mv2_blind_modal.toml' & 'c:/python314/python.exe' -i -b 'c:/users/user/.codex/deleteguard/run_python.py' 'cloud_state/r85_a2/launch.py'`; store('a2gen',cmd);let r=await tools.exec_command({cmd,workdir:load('cwd'),login:false,yield_time_ms:1000,max_output_tokens:100});let out=r.output;while(r.sessi
+  tool input row 7549 UTC 2026-11-30T20:46:16.195Z | exec | 8.5. in the pre-second-lock sequence, generated the fresh stage a2 set under r0.2. the operational launcher cloud_state/r85_a2/launch.py verifies the archived generator and transport source digests and supplies the new hand-over names and a separate mv2-blind volume. the registered generator drew it
+  tool input row 7972 UTC 2026-11-30T21:34:01.649Z | exec | text(await tools.exec_command({cmd:"get-content -literalpath 'cloud_state/r85_a2/launch.py' -encoding utf8",workdir:load('cwd'),login:false,max_output_tokens:2450}));text(load('a2fit'))
+  tool inputs naming it: 4

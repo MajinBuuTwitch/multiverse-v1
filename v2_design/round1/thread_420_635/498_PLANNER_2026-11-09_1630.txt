@@ -1,0 +1,46 @@
+498_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, setting the wait for the author's reply until tonight.
+Subject: wait until Gregory's work session tonight, then proceed; late-reply handling explained; selection cutoff at
+Stage 3 proposed.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"how about this. im gonna go back to sleep and do other stuff. we'll give clowe until tonight when im sitting down for
+work before moving forward without him. worst thing that can happen is he follows up tomorrow or days from now and
+contradicts everything"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Agreed: we wait until tonight, then go ahead without him. Sleep well.
+
+The worst case is smaller than it sounds, because the rule you just approved already covers a late reply:
+1. **If he answers while Argon is still writing, or before any real data is opened,** his answer just picks which method on the list is the main one. Nothing gets thrown away, since Argon will have written all of them.
+2. **If he describes something that isn't on the list,** it gets built exactly as he says and run on his own data. If it disagrees with ours by more than the pass mark, this test drops to report-only. That's the real worst case, and it's an honest outcome, not a wasted one.
+
+There's one gap I'm closing on the record. His answer can only pick the main method if it arrives before the real galaxy measurements are opened. After that point, a reply counts only as a check, so nothing he says late can steer a result we've already seen. That goes to GPT with the next design round.
+
+When you sit down tonight, ask for the Argon push and it'll be ready.
+
+Logged as 498.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. TIMING (Gregory's decision): the halo-fit specification round waits for an author reply until Gregory's work
+   session tonight (2026-11-09), then proceeds without one. If no reply has been read by then, the specification
+   covers every listed variant of 493 Part 3 §3.
+
+2. PROPOSED TIGHTENING of 493 Part 3 §4(b), for GPT-6 review with the specification round: an author statement selects
+   the primary candidate only if it is read before Stage 3 opens the observational shear columns or map pixels. An
+   author statement read after that point is archived verbatim and treated under 492 A4 / 455 (b)–(e) only (implemented
+   as stated on the historical data product, defect test against the registered operator, never a new verdict). Reason:
+   a selection made after the observational values are seen could be influenced by them.
+
+3. No Argon prompt this round.
+
+==========================================================================================
+[END OF 498_PLANNER]

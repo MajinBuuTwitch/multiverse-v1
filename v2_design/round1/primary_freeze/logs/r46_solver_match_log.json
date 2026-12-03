@@ -1,0 +1,99 @@
+{
+  "step": "R4.6",
+  "repeat_suffix": "",
+  "spacing_div": 1,
+  "replacements": {
+    "shape_opt3": 0,
+    "shape_opt1": 0,
+    "ev_opt3": 0,
+    "ev_opt1": 0
+  },
+  "n_points_solved": 4,
+  "per_point": {
+    "shape_opt3": {
+      "point_id": 0,
+      "point_key": "shape_opt3",
+      "rep_code": 0,
+      "spacing_div": 1,
+      "converged": true,
+      "passes": 13,
+      "lock_log": {
+        "lock_taken": false,
+        "lock_k0": null,
+        "lock_pass": null,
+        "lock_events": [],
+        "n_uncorrected_in_window_last_pass": 0
+      },
+      "elapsed_s": 0.12148939699999994,
+      "modal_image_id": "im-PegSWpJlUAf44UaRh1oa70",
+      "threads": 1
+    },
+    "shape_opt1": {
+      "point_id": 1,
+      "point_key": "shape_opt1",
+      "rep_code": 0,
+      "spacing_div": 1,
+      "converged": true,
+      "passes": 13,
+      "lock_log": {
+        "lock_taken": false,
+        "lock_k0": null,
+        "lock_pass": null,
+        "lock_events": [],
+        "n_uncorrected_in_window_last_pass": 0
+      },
+      "elapsed_s": 0.17599040000000032,
+      "modal_image_id": "im-PegSWpJlUAf44UaRh1oa70",
+      "threads": 1
+    },
+    "ev_opt3": {
+      "point_id": 2,
+      "point_key": "ev_opt3",
+      "rep_code": 0,
+      "spacing_div": 1,
+      "converged": true,
+      "passes": 13,
+      "lock_log": {
+        "lock_taken": false,
+        "lock_k0": null,
+        "lock_pass": null,
+        "lock_events": [],
+        "n_uncorrected_in_window_last_pass": 0
+      },
+      "elapsed_s": 0.182574169,
+      "modal_image_id": "im-PegSWpJlUAf44UaRh1oa70",
+      "threads": 1
+    },
+    "ev_opt1": {
+      "point_id": 3,
+      "point_key": "ev_opt1",
+      "rep_code": 0,
+      "spacing_div": 1,
+      "converged": true,
+      "passes": 13,
+      "lock_log": {
+        "lock_taken": false,
+        "lock_k0": null,
+        "lock_pass": null,
+        "lock_events": [],
+        "n_uncorrected_in_window_last_pass": 0
+      },
+      "elapsed_s": 0.151597223,
+      "modal_image_id": "im-PegSWpJlUAf44UaRh1oa70",
+      "threads": 1
+    }
+  },
+  "execution": {
+    "venue": "modal",
+    "modal_workspace": "mv2-primary",
+    "modal_app_name": "mv2-primary-r46-solver-match",
+    "modal_app_id": "ap-aMJW6qnL2sV3tqMtyBnt0c",
+    "modal_volume": "mv2-primary-r46",
+    "container_image_digests": [
+      "im-PegSWpJlUAf44UaRh1oa70"
+    ],
+    "threads_per_worker": 1,
+    "wall_seconds": 9.191321699996479,
+    "timestamp_utc": "2026-11-30T22:26:44.834249+00:00"
+  }
+}

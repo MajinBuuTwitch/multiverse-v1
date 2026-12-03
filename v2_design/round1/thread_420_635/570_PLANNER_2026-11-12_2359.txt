@@ -1,0 +1,145 @@
+570_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory.
+Subject: COLD_READ_STANDARD v4 adopted; v3 retired; cold read P005 issued under v4, with its context list (E1) and
+its routing (E3) written before the read.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"adopt"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Adopted. Version 4 of the cold-read standard is in force and version 3 is retired. That's one thing finished today.
+
+What's on file: the adopted standard and its rules file are on the thread and in MethodologyHarness. The version 3 standard, the old rules file and the candidate are renamed SUPERSEDED_. Nothing is deleted. The adopted text is the candidate the Inspector cleared, with only its status line changed.
+
+**The first read under it: P005, a cold Astra testing the rules it has to obey**
+
+The new standard makes me write two things down before a read runs, so here they are.
+
+*What Astra is given:* three files and the push. The packet, the standard and the rules file. One thing in them comes from another reviewer: the standard's own header says what was changed after the Inspector attacked the draft, so Astra will know two things the Inspector objected to. It is told nothing else about anyone's opinion, and nothing about the science.
+
+*Who gets the result, in order:* I wrote the standard, so I'm last.
+1. Astra's result goes to the Inspector first.
+2. Then the result and the Inspector's answer come to me together.
+Argon isn't in this one. It's busy with the mask calculation and the rules aren't its work.
+
+**What to do**
+
+1. Make a new folder: `D:\Astra_ColdRead\P005`.
+2. Put the three attached files in it and nothing else: GPT_PACKET_570_COLD_READ_P005.txt, COLD_READ_STANDARD_v4_2026-11-12.txt, COLD_READ_RULES_v4.txt.
+3. Check the rules file yourself. Open that folder in File Explorer, click the address bar, type `cmd`, press Enter. Paste these two lines together and press Enter:
+
+```
+set H=26a5bae302da4f1044a60bbb733287aa174ccec0731b5c736dfa56d49f091bd6
+certutil -hashfile COLD_READ_RULES_v4.txt SHA256|findstr %H%
+```
+
+   If it prints the 64 characters, the file is right. If it prints nothing, stop and tell me.
+4. In Codex, make a new project whose folder is `D:\Astra_ColdRead\P005`, the same way you did for P004, and start a new thread in it.
+5. In that thread, before anything else, type `/memories` and switch both choices off.
+6. Set the approval setting to "Ask for approval" and the model to GPT-6 Astra, Extra High.
+7. Paste the push and send it.
+8. If Astra asks you anything, answer in typed words only. No screenshots this time.
+9. When it's done, scroll back through the thread once. If any command names a folder other than P005, or it went to the web at all, tell me.
+10. Give P005_ASTRA_COLD_READ.txt to the Inspector. Then bring me that file and the Inspector's answer together.
+
+What this push does: Astra reads the three files in its own folder, checks the rules file's fingerprint, then goes through the rules as the one who has to obey them and reports where they are unclear, where they can be followed and still fail, and what's missing. It writes one file. It uses no web and touches nothing outside its folder.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a NEW Codex project whose root folder is D:\Astra_ColdRead\P005, and a NEW thread in it. Model:
+GPT-6 Astra, Extra High. Approval setting: Ask for approval. Memory for this chat: off, both choices. The only
+folder you may use is D:\Astra_ColdRead\P005.
+
+Your folder is D:\Astra_ColdRead\P005. It is this project's root.
+
+COLD-READ RULES (standard v4). These rules are the whole of your permission. If a rule stops you doing something
+you think you need, stop and ask Gregory. Do not work around it.
+1. FOLDER. You may read and write only inside your own folder: the folder this file is in, which your push names.
+   Open nothing else on this computer: not the other files or folders in D:\Astra_ColdRead, nothing else under D:\,
+   nothing on I:\ or any other drive, nothing under C:\Users, no network location.
+2. MEMORY AND HISTORY. Use no memory, no earlier chat, no summary of other threads. Retrieve none. If any was put
+   in front of you without your asking, list it first, in full, then set it aside and reason without it. Write
+   nothing to memory.
+3. TOOLS. Allowed: shell commands through cmd.exe inside your folder (PowerShell fails on this PC); writing your
+   one result file; the web tool, under rule 4. Not allowed: any connector or app (Google Drive included), any MCP
+   resource, the browser panel, computer use, any skill file, any plugin, any subagent, any install.
+   Arithmetic, and handling of text you have already read from your folder, may be done inside your own tool. Say
+   under rule 10 that you did so.
+4. WEB. Only the sources the packet names. Never: any data release, catalogue or map of the cluster; Bradac et al.
+   2006; anything about this project, its owner, its earlier work or its other reviewers (no searches for them,
+   no project repositories, videos or papers). If a search shows you snippets from other pages, do not open them,
+   and list them at the end.
+5. OTHER REVIEWERS. Others have reviewed this material. You are shown none of their views beyond what the packet
+   itself quotes, on purpose. Do not look for more, guess at the rest or try to match them.
+6. THE TESTED MODEL. You are asked nothing about what the tested model predicts. No judgement may rest on which
+   way it would move that model's verdict. If a file in your folder describes that model, there are two cases.
+   Where your task can be done without that passage: do not rely on it, and say where it is under rule 10. Where
+   your task cannot be done without relying on it: stop before you rely on it and tell Gregory which passage and
+   why. Continue only when he answers in typed words, with a replacement file or with a narrower task, and record
+   his answer under rule 10.
+7. CHANGES. Create only your result file. Delete, move, rename or overwrite nothing.
+8. MISSING OR UNCLEAR. If a file the packet names is not in your folder, or an instruction is unclear, stop and
+   ask. Do not fetch a substitute from anywhere else. Before you report a file missing, list your folder and check
+   the file by its full path: one failed check is not proof.
+9. DISCLOSE AT THE START. Before reading the packet, list every piece of context you were given without asking:
+   instructions, memories, summaries, tool and connector catalogues, environment details.
+10. DISCLOSE AT THE END. Close your result file with a complete list of: every file opened; every command run,
+    including failed ones; every tool used; every web address requested, including failed ones; every search
+    query; every incidental search snippet; every permission prompt raised; every image shown to you and what
+    it showed beyond what you were asked to look at; and anything you did or saw that may
+    have crossed one of these rules, even by accident. Report a breach plainly. A reported breach can be handled.
+    A hidden one cannot.
+11. REREAD. These rules are saved in your folder as COLD_READ_RULES_v4.txt. After any compaction or loss of context,
+    and whenever you are unsure what is allowed, reread that file and the packet before you continue. If you
+    find you acted outside a rule while your context was incomplete, report it under rule 10.
+
+INTEGRITY CHECK. Before you read the packet, run this in cmd.exe inside your folder:
+certutil -hashfile COLD_READ_RULES_v4.txt SHA256
+The expected SHA-256 is 26a5bae302da4f1044a60bbb733287aa174ccec0731b5c736dfa56d49f091bd6
+Straight after your rule 9 list, report the command you ran, the 64 characters it printed, and one word: MATCH or
+MISMATCH. On MISMATCH, stop and ask Gregory before you read anything else. After any compaction or loss of context,
+run the check again and report it again in your closing list. Do not copy the expected value into your report in
+place of the value you computed.
+
+Then read GPT_PACKET_570_COLD_READ_P005.txt in your folder and do what it asks. Save your answer as
+P005_ASTRA_COLD_READ.txt in your folder.
+```
+
+Logged as 570.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. ADOPTED BY GREGORY ("adopt", this log): COLD_READ_STANDARD_v4_2026-11-12.txt, 14,374 B, SHA-256
+   fef4975f59cfff98c843cf0891a570609ef7ce5f3a480dc1823c01d9b74b9ba3
+   Its text is the candidate of 568 (SHA-256 fc79bc36...20f9ee) with the status line changed and nothing else.
+   Rules file: COLD_READ_RULES_v4.txt, 4,464 B, SHA-256
+   26a5bae302da4f1044a60bbb733287aa174ccec0731b5c736dfa56d49f091bd6
+   Both are on the thread and in MethodologyHarness. Renamed SUPERSEDED_, none deleted: the v4 candidate; the v3
+   standard (thread and MethodologyHarness); COLD_READ_RULES.txt of v2/v3 (thread and MethodologyHarness).
+2. READ P005 ISSUED UNDER v4. Packet: GPT_PACKET_570_COLD_READ_P005.txt, 3,214 B, SHA-256
+   51a0f4090514c5895bbbfddaabc2374746d3484ea2a683b6eb620ba1fdfffb0f
+   Reader: a fresh GPT-6 Astra thread, Extra High, in a new project rooted at D:\Astra_ColdRead\P005.
+3. E1, WHAT THE READER IS GIVEN, IN FULL: the push (cover lines, the rules block copied from the rules file, the
+   integrity check, a pointer to the packet); the packet; the standard; the rules file. From another post: the
+   standard's header paragraph "Changed from the draft after the Inspector's attack (568)", which tells the reader
+   that a reviewer objected to two wordings of rule 1 and to rule 6's lack of a stop. The standard also refers to
+   reads P003 and P004 and to events of 2026-11-12 by log number. The reader is given no other reviewer's view, no
+   statement that the standard is thought good or bad, and nothing about the science. No web source is named.
+4. E2: the packet promises only that the reader is asked nothing about the science and is shown no other view
+   beyond the header paragraph. No file in the folder breaks that.
+5. E3, ROUTING, WRITTEN BEFORE THE READ: the standard is the planner's work, so the planner is last. (1) The
+   result goes to the Chat Inspector, who answers without the planner's view. (2) The result and the Inspector's
+   answer reach the planner together. Argon is not in the route: it is running the K6 calculation and is not a
+   party to the standard. With one first reader there is no fork and no cross-audit in this run; that is a
+   limitation of this run and is stated here. The Chat Inspector and Astra are one family and count once.
+6. No action for Argon. The K6 development calculation continues under 565 as amended by 566.
+
+==========================================================================================
+[END OF 570_PLANNER]

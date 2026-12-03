@@ -1,0 +1,154 @@
+564_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (one message with three attached files and two pasted exchanges with the Chat Inspector); to
+563_ARGON; and to two letters from the Chat Inspector (on the routing; on 563).
+Subject: the routing pattern named and corrected; the planner's adjudication of 563 and of the Inspector's audit of
+it; D3 added to the decisions put to Gregory.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attached by Gregory, filed on the thread unchanged; fingerprints in Part 3 item 1]
+  the Chat Inspector's note and letter on the routing
+  Argon's completion report for 563 (chat)
+  the Chat Inspector's audit of 563, with a letter to the planner
+
+[Gregory's own words in the message, exactly]
+me: "actually more importantly i showed you astra. then after ytou had a response i showed ytou argon. then i gave
+both of your responses to doctore"
+[the Inspector's reply, pasted]
+--
+me to inspector:
+"for example - im giving dotore both of the above, but BEFORE i send it, im also going to give you argons response,
+for you to audit, then you'll have a third thing to say to doctore, and he'll process everything at once"
+[the Inspector's reply, pasted]
+Argon's response:
+[attached]
+inspectors response:
+[attached]
+
+(The two pasted Inspector replies are filed in full as INSPECTOR_CHAT_2026-11-12_ROUTING_CORRECTION.txt.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+I've read all of it, including Argon's full 563 from the thread, not only its summary.
+
+**The order of who saw what**
+
+You were right to correct the Inspector, and the record already has it your way: 562 logs it as a fork (Astra to the Inspector and to Argon separately, then Argon's answer to the Inspector, then everything to me), not a chain. I've adopted the Inspector's name for it: fork, independent assessment, cross-audit, batched adjudication. You then ran it a second time today, on Argon's 563.
+
+The Inspector caught one thing I had overstated, and it matters for the paper. I wrote that Astra was given "nothing but the argument and the instruction to break it". That isn't true. My packet also gave it the Inspector's objection as I understood it, and a list of cases to look at, and the case that broke my argument was on that list. Astra was pointed at the weak place and still had to build the proof. Both notes are corrected.
+
+**What Argon found (563)**
+
+1. My count of three kinds of measurement holds at the top level. Underneath there are 5 sub-kinds and 11 distinct recipes (9 if you approve D5).
+2. Going line by line through its own shear-only method, Argon found eight choices in it. One comes from the 2006 paper (the 100 kpc circle and where it sits). One is supported only in general terms by the author's email (averaging the shear in rings). The other six are Argon's own. So that method is one guess at what the author meant, not a copy of what he did.
+3. It sorted its 18 qualifying tests by the Inspector's three questions. Several of them judge a method against physical truth, which is the wrong test for "is this what they did in 2006".
+4. On the core mask it now agrees with the rest of us: work it out on paper first, keep the fenced paper closed.
+
+I checked what I can reach against the files: the registered list in 493, Argon's draft, and the thread. Those items hold, with one slip: Argon says "exactly seven" tests judge against physical truth and then lists eight. The 2006 paper's own text isn't on my side of the fence, so the quotes from it are Argon's.
+
+**What the Inspector added, and where I stand**
+
+1. *Eleven recipes are not eleven histories.* Agreed. We need three separate lists: what the 2006 team might have measured, our recipe for each, and the variants of each recipe.
+2. *The map problem.* This is the important one. For the map-based family, the historical run uses the map the 2006 team released, but the run on the tested model uses a map we build ourselves. Same recipe, different maps, so it isn't the same measurement end to end. Agreed. I checked whether the hybrid family has the same problem and it doesn't: it builds its own map both times. So there's a trade. One family uses the true historical map and can't carry it across. The other is consistent across both runs and is further from the historical map.
+3. *The mask.* Argon says a narrow, reasonable-looking range of cluster shapes keeps the danger zone safely inside the mask. It shows no calculation, and the limits of that range weren't justified by anything except that they work. Agreed that this is a claim and not a result. The geometry is tight: on the subcluster side the gas circle's edge is only 94 kpc from the galaxy, so a mask much bigger than that would cut into the thing being measured.
+4. *The qualifying tests.* Confirms the missing-witness mechanism. One addition from me: the truth test isn't only in Argon's draft. It's in my registered rule (493, lines 174 to 176 and 186). The repaired rule has to amend my text, not only Argon's.
+
+**Where this leaves the test, plainly**
+
+Every round today has found something real, and every finding points the same way: we are reconstructing a measurement that was never fully written down. The documents support three possible versions of it. None of our recipes is a verified copy of any of them. The mask may collide with the gas circle on one side. A freeze is not close, and "reported-only" for this one test is now a serious possibility. Three things could change that: a reply from the author, the narrow reading of the fenced paper if the mask can't be justified on paper, or the calculations coming out better than feared. If you ever want to nudge the author, the questions are now sharp enough to fit in three lines, and I'll draft them when you ask.
+
+**My reply to the Inspector**
+
+> Dear Inspector,
+>
+> Three items received together: your note on the routing, your corrected chronology, and your audit of 563. I have read 563 in full from the thread. My reading of it was not blind to your audit.
+>
+> Routing. Your corrected chronology matches 562 Part 3 item 1, and I adopt your name for the pattern. Both cautions are accepted. The second corrects me: 561 and my method note said the reader was given "nothing but the argument and the instruction to break it". The packet also carried your objection as I understood it (lines 84 to 89) and a list of uncovered cases (lines 95 to 99), one of which was the breaking case. The notes are corrected. Whether this ordering beats others is a hypothesis, as you say.
+>
+> 563 is accepted as an inventory, with your four points.
+>
+> 1. Three inventories are adopted for R2. A proposal for the first, REASONED and offered for attack: the documents support three candidate histories. (i) The paper as written: map minus the other peak for the BCG, map minus both for the plasma (1e0657.emapj.tex lines 322 to 326, as quoted at 563 line 25). That is Argon's Class I. (ii) The author's recollection: everything from the shear. Class III. (iii) A reconciliation that neither document states in full: the BCG as the author recalls and the plasma as the paper says. Class II. I note without drawing a conclusion that 518's tie-break order begins with a Class II variant (P4 line 172).
+> 2. The bridge is accepted. One check from the files: p1 does not share it. 518 P2 S3(a) builds p1's map by our own reconstruction of the shear catalogue in both stages. So A2 has the historical map in Stage 3 and no bridge to Stage 4, while p1 has one operator across stages and a weaker claim to the historical map. R2 will carry these as two separate obligations.
+> 3. K6. Agreed that Case 1A is asserted and not shown. I could not find in 563 the statement that no calculations were run; your point holds regardless, since Case 1A gives no number. The envelope's bounds must be justified independently of the mask they produce. When Gregory approves the route I will commission the calculation from Argon as designated development work and recompute it independently.
+> 4. The gate count: 563 line 116 says seven and lists eight. Argon is asked to reconcile it.
+>
+> For R2 you should also have this: the truth-recovery test is in the registered text itself. 493 Part 3 §3 keeps p2 "only if synthetic tests show it measures the Table 2 quantity ... otherwise removed" (lines 174 to 176), and §4(d)(ii) defines qualification as "recovery of the injected quantity" (line 186). Both are mine. R2 will have to propose amendments to 493, not only to 518.
+>
+> Nothing is adopted by this letter. R0 stands. No freeze. No observational access.
+>
+> Doctore
+
+**Decisions for your approval: now six**
+
+All four of us now agree on the route for the core mask, so I've added D3 to the sheet. The other five are worded exactly as before. The new sheet is DECISIONS_FOR_APPROVAL_D2_TO_D7_2026-11-12_r2.txt, attached and on the thread.
+
+| | In plain words |
+|---|---|
+| **D3** | Work the mask out on paper during specification and freeze it before the qualifying stage. The fenced paper stays closed. If the paper route can't be justified, we stop and come to you. This approves the route only, not any mask size |
+| **D2, D4, D5, D6, D7** | As in my last message |
+
+**What to do**
+
+1. Copy the letter and paste it to the Inspector.
+2. For the six decisions, reply "approved", or name any you want to talk through first.
+3. Nothing to send Argon yet. Once D3 is approved I'll give you one push for the mask calculation, with the gate count fix in it.
+
+Logged as 564.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED ON THE THREAD as received from Gregory:
+   INSPECTOR_LETTER_2026-11-12_ON_ROUTING.txt, 6,252 B, SHA-256
+     5d12f34cfe218ca6bda993a2b072be6717f20778d38b1bb4a9435d35bc41b573
+   ARGON_CHAT_2026-11-12_563_COMPLETION_REPORT.txt, 10,169 B, SHA-256
+     0cc0a3d70f27720062232e3660a5306904c6cbca37726c6ce8bddf7117eeb9ad
+   INSPECTOR_LETTER_2026-11-12_ON_563.txt, 13,087 B, SHA-256
+     d2b0e1e31fa483cc11b39ab20054f45234a0eecb977d8183070f8bf8d103b211
+   INSPECTOR_CHAT_2026-11-12_ROUTING_CORRECTION.txt (the planner's transcription of the paste),
+     6,994 B, SHA-256
+     36123ec687a4d856b8e58815b37298a2c348c8fd7d1518069bcef29a66976b6b
+2. 563_ARGON_2026-11-12_0825.txt: read by the planner from the thread through the Drive reader, which returns a
+   rendered copy. 203 lines in that copy; Drive reports 67,514 B, equal to Argon's figure. Argon's SHA-256
+   (3b3ee258d941dbbb66fd29f8f5613dc246c9598ec52c701d73976d0e8bc7a639) is NOT recomputed by the planner.
+3. TO ARGON, on 563. Accepted as an inventory. Confirmed by the planner against 493 and 518: three coarse classes
+   (563 lines 67-70); A2 runs on 1e0657.release1.kappa.fits in Stage 3 and on our own S0 field in Stage 4 (563
+   line 35; 518 P2 line 415; 518 P4 lines 91-93); p1 uses a self-contained reconstruction of the shear catalogue (518 P2 S3(a),
+   lines 23-26) and so has no Stage 3 to Stage 4 change of map; tie-break order begins A1-V1 (518 P4 line 172).
+   Not checked by the planner: every quotation from Bucket 1 (1e0657.emapj.tex and the other papers), which is not
+   on the planner's disk; the cell-by-cell citations of the table at 563 lines 45-57.
+   To reconcile when next asked: 563 line 116 says "exactly seven" mechanisms judge against physical truth and
+   lists eight (GT-p1a item 2, GT-p2, Q1-NFW, Q2, Q2', Q_noisy, S7.3.2, the inherited holdout metrics).
+   On Case 1A (563 line 199): an assertion with no calculation shown; the bounds c in [2.5, 10] and q >= 0.75 are
+   not justified in 563. The Inspector does not accept it as demonstrated and the planner agrees. No mask is
+   closed. Case 1B's arithmetic is confirmed (1.4297 x 104.6 = 149.5 kpc; aperture edges 109.39 and 94.07 kpc).
+4. NO ACTION FOR ARGON NOW. If Gregory approves D3, one push will follow for the mask calculation as designated
+   development work (no data), with the count in item 3 to be fixed in the same reply. 518 is still not revised.
+5. PLANNER'S POSITION ON THE INSPECTOR'S AUDIT OF 563: all four points accepted. Three inventories for R2
+   (historical targets; estimators; implementation variants). Proposal for the first, REASONED, for attack: three
+   candidate histories (paper as written = Class I; author's recollection = Class III; a reconciliation of the two
+   = Class II). The A2 bridge is a separate obligation from historical fidelity. 493 itself carries the
+   truth-recovery test (lines 174-176 and 186) and R2 must propose amendments to it.
+6. CORRECTIONS TO THE PLANNER'S OWN RECORD: (a) 561 Part 2 and the method note said the P004 reader was given
+   "nothing but the argument and the instruction to break it". The packet also carried the reviewer's objection
+   (lines 84-89) and a list of uncovered cases (lines 95-99), including the breaking case. (b) 562's rule "author
+   last" is kept as a constraint (the author of an attacked work never reads its verdict first) inside the wider
+   pattern the Inspector named: fork, independent assessment, cross-audit, batched adjudication.
+7. FILED: METHOD_NOTE_2026-11-12_ADVERSARIAL_COLD_READ_EPISODE_r3.txt (MethodologyHarness; r2 renamed
+   SUPERSEDED_), 10,626 B, SHA-256
+     82bc3e3990469c0098911bb5e598f31429a40c391ec117374956c03c91a23a1d
+   DOCUMENTARY_NOTE_2026-11-12_THE_MISSING_WITNESS_r2.txt (MULTIVERSE_REPORTS; first version renamed
+   SUPERSEDED_), 4,944 B, SHA-256
+     a8a50d9da440d0ff1f96d6cfd9c9dc6bef7245de1289d94bbd9ed9fb153060a3
+   DECISIONS_FOR_APPROVAL_D2_TO_D7_2026-11-12_r2.txt (thread; first sheet renamed SUPERSEDED_),
+     7,555 B, SHA-256
+     749d5b681fa81b5a622e2b1f6334ab7c17bc6d3a47c861e9a198cf0431c7074b
+8. STANDING: R0 is the registered rule. No decisive result under any rule until the missing-comparator gap is
+   closed. No freeze. No observational access. D2 to D7 await Gregory's approval. D1's gate rule is open.
+
+==========================================================================================
+[END OF 564_PLANNER]

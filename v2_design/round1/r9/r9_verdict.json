@@ -1,0 +1,301 @@
+{
+  "stamped_outcome": "kill",
+  "stamped_option": null,
+  "other_options": [],
+  "tests": {
+    "shape_check": {
+      "number": "(i)",
+      "primary": "FAIL",
+      "rebuild": "FAIL",
+      "primary_as_reported": "FAIL",
+      "rebuild_as_reported": "FAIL",
+      "combined": "FAIL",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": true,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(i) shape_check: FAIL (primary FAIL, rebuild FAIL)"
+    },
+    "evidence": {
+      "number": "(ii)",
+      "primary": "NOT RUN",
+      "rebuild": "NOT RUN",
+      "primary_as_reported": "NOT RUN",
+      "rebuild_as_reported": "NOT RUN",
+      "combined": "NOT RUN",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": false,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(ii) evidence: NOT RUN (primary NOT RUN, rebuild NOT RUN)"
+    },
+    "td1": {
+      "number": "(iii)",
+      "primary": "INCONCLUSIVE",
+      "rebuild": "INCONCLUSIVE",
+      "primary_as_reported": "INCONCLUSIVE",
+      "rebuild_as_reported": "INCONCLUSIVE",
+      "combined": "INCONCLUSIVE",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": true,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(iii) td1: INCONCLUSIVE (primary INCONCLUSIVE, rebuild INCONCLUSIVE)"
+    },
+    "te": {
+      "number": "(iv)",
+      "primary": "FAIL",
+      "rebuild": "FAIL",
+      "primary_as_reported": "FAIL",
+      "rebuild_as_reported": "FAIL",
+      "combined": "FAIL",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": true,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(iv) te: FAIL (primary FAIL, rebuild FAIL)"
+    },
+    "tg": {
+      "number": "(v)",
+      "primary": "PASS",
+      "rebuild": "PASS",
+      "primary_as_reported": "PASS",
+      "rebuild_as_reported": "PASS",
+      "combined": "PASS",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": true,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(v) tg: PASS (primary PASS, rebuild PASS)"
+    },
+    "sparc": {
+      "number": "(vi)",
+      "primary": "PASS",
+      "rebuild": "PASS",
+      "primary_as_reported": "PASS",
+      "rebuild_as_reported": "PASS",
+      "combined": "PASS",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": true,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(vi) sparc: PASS (primary PASS, rebuild PASS)"
+    },
+    "a0_crosscheck": {
+      "number": "(vii)",
+      "primary": "NOT RUN",
+      "rebuild": "NOT RUN",
+      "primary_as_reported": "NOT RUN",
+      "rebuild_as_reported": "NOT RUN",
+      "combined": "NOT RUN",
+      "kind": "identical",
+      "r92_verdicts_agree": true,
+      "deciding": false,
+      "r93a_item": false,
+      "convention_sensitive": [],
+      "headline": "(vii) a0_crosscheck: NOT RUN (primary NOT RUN, rebuild NOT RUN)"
+    }
+  },
+  "r93a_items": [],
+  "departures_applied": [],
+  "comparisons": [
+    {
+      "test": "evidence",
+      "quantity": "ln_z pantheon lcdm",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "evidence",
+      "quantity": "ln_z pantheon cpl",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "evidence",
+      "quantity": "ln_z pantheon ccbh",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "evidence",
+      "quantity": "ln_z dovekie lcdm",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "evidence",
+      "quantity": "ln_z dovekie cpl",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "evidence",
+      "quantity": "ln_z dovekie ccbh",
+      "primary": null,
+      "rebuild": null,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": false,
+      "note": "not computed in a pipeline or absent"
+    },
+    {
+      "test": "sparc",
+      "quantity": "held_out_median",
+      "primary": 10.051569500813914,
+      "rebuild": 10.052243063594032,
+      "diff": -0.0006735627801184307,
+      "tolerance": 0.05,
+      "within": true,
+      "exploratory": false,
+      "note": ""
+    },
+    {
+      "test": "sparc",
+      "quantity": "g3_l95",
+      "primary": 0.041928239636581655,
+      "rebuild": 0.0420595116764968,
+      "diff": -0.00013127203991514236,
+      "tolerance": 0.45850961156926906,
+      "within": true,
+      "exploratory": false,
+      "note": "tolerance = 0.05 x B_RAR"
+    },
+    {
+      "test": "sparc",
+      "quantity": "g3_u95",
+      "primary": 0.3674623483066597,
+      "rebuild": 0.36888816725276286,
+      "diff": -0.0014258189461031634,
+      "tolerance": 0.45850961156926906,
+      "within": true,
+      "exploratory": false,
+      "note": "tolerance = 0.05 x B_RAR"
+    },
+    {
+      "test": "td1",
+      "quantity": "ratio_main",
+      "primary": null,
+      "rebuild": 0.5575446679642507,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": true,
+      "note": "EXPLORATORY: not a test result; tolerance = max(2% of mean |ratio|, 0.01)"
+    },
+    {
+      "test": "td1",
+      "quantity": "ratio_sub",
+      "primary": null,
+      "rebuild": 0.7500096043139405,
+      "diff": null,
+      "tolerance": null,
+      "within": null,
+      "exploratory": true,
+      "note": "EXPLORATORY: not a test result; tolerance = max(2% of mean |ratio|, 0.01)"
+    },
+    {
+      "test": "te",
+      "quantity": "m_pred_2p7",
+      "primary": 649973719.6864965,
+      "rebuild": 644475203.3932061,
+      "diff": 5498516.293290377,
+      "tolerance": 12944489.230797026,
+      "within": true,
+      "exploratory": false,
+      "note": "tolerance = 2% of mean |mass|"
+    },
+    {
+      "test": "te",
+      "quantity": "m_pred_3p1",
+      "primary": 771879661.2081338,
+      "rebuild": 766645184.6755279,
+      "diff": 5234476.532605886,
+      "tolerance": 15385248.458836617,
+      "within": true,
+      "exploratory": false,
+      "note": "tolerance = 2% of mean |mass|"
+    },
+    {
+      "test": "tg",
+      "quantity": "chi2_het",
+      "primary": 8.9347,
+      "rebuild": 8.93466354166635,
+      "diff": 3.6458333649846963e-05,
+      "tolerance": 0.05,
+      "within": true,
+      "exploratory": false,
+      "note": ""
+    },
+    {
+      "test": "tg",
+      "quantity": "p_het",
+      "primary": 0.34783764,
+      "rebuild": 0.3478376422882276,
+      "diff": -2.288227607394333e-09,
+      "tolerance": 0.01,
+      "within": true,
+      "exploratory": false,
+      "note": "tolerance = 0.01, or 5% of the smaller p when either p < 0.02"
+    }
+  ],
+  "numeric_misses": [],
+  "convention_sensitive_flags": [],
+  "r74_scaled_sigma_comb": {
+    "status": "NOT SUPPLIED: R8.4(c)'s r_pred and r_fit are in the sealed r86 files, not in r9_summary"
+  },
+  "td1_ratios_exploratory": {
+    "primary": {
+      "ratio_main": null,
+      "ratio_sub": null,
+      "label": "EXPLORATORY: not a test result"
+    },
+    "rebuild": {
+      "ratio_main": 0.5575446679642507,
+      "ratio_sub": 0.7500096043139405,
+      "label": "EXPLORATORY: not a test result"
+    }
+  },
+  "master": {
+    "verdict": "sunk",
+    "sentence": "Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.",
+    "fail_tests": [
+      "shape_check",
+      "te"
+    ],
+    "not_computed_tests": []
+  },
+  "anomalies": []
+}

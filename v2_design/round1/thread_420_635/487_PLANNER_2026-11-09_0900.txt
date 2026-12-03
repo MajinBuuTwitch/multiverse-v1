@@ -1,0 +1,75 @@
+487_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, reporting that Argon's 474 run timed out, with GPT-6's recovery advice.
+Subject: no 474_ARGON found on the thread or Drive; recovery prompt issued (workspace check, then 474 in four saved
+parts, with 478's K7(a) wording); fallback to a fresh session on a second timeout.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"argon timed out.
+
+Trajectory ID: 16d92591-c2ed-4e6c-983a-55935c40920f
+Error: agent executor error: generating and executing: request failed: stream idle timeout (5m0s): context deadline exceeded
+[stack trace, 22 lines, omitted]
+
+from gpt: [GPT-6's recovery advice: first see whether the existing Argon session can answer a short recovery-only
+instruction (do not restart K1–K19; no tests, no observational data, no SEALED_ files, no overwriting; check whether
+474_ARGON exists and is complete, report size, lines and SHA-256, identify unfinished sections, do not resume until the
+state is established); if that also times out, a fresh session doing a read-only inspection; the timeout does not
+invalidate Argon's work, but the artifact must be verified before entering the audit record]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT's recovery check is the right first move, and I've already done part of it: I searched your Drive, and no 474 file from Argon is there, partial or complete. So most likely nothing was saved before the timeout. The error itself says the model went five minutes without sending anything, which usually means it was trying to produce one huge document in a single go.
+
+The fix is to have Argon write 474 in four smaller pieces, saving each one before starting the next. If it stalls again, we lose one piece, not the lot.
+
+**Steps**
+1. In the Argon session in workspace D:\v2 Model Discussion (the one that timed out), paste this. It has Argon check for any leftover partial file first, then write 474 in four saved parts; drafts only, nothing runs, no data read.
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session whose 474 run stopped on a stream-idle timeout, trajectory 16d92591). Interpreter C:\Python314\python.exe.
+Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted, nothing overwritten.
+No runs. Never open any file whose name starts with SEALED_. Read no data value or pixel of any file in
+D:\v2 Model Discussion\clowe_release_2006; headers and documentation only.
+
+Your last run timed out before saving. The planner found no 474_ARGON file on the thread. First, check your workspace
+for any partial 474 file or scratch output and report its name, size, lines and SHA-256 if one exists; leave it as it
+is. Then write 474_ARGON in four parts, saving each before you start the next: Part 1, items K1–K5; Part 2, K6–K10;
+Part 3, K11–K15; Part 4, K16–K19 and the four-stage protocol. Save each as its own file with the same base name plus
+_P1 to _P4, with "Part n of 4" in its header, and report size, lines and SHA-256 after each save. Read 476_PLANNER
+Part 3 and 478_PLANNER Part 3 §1 on the thread; the second corrects K7(a)'s wording. Copy every number and quote from
+the record straight from the file, with file name and line numbers; after any memory compaction, reread the file before
+using a number. Say plainly where you disagree. Keep going through Part 4 unless you're stopped.
+```
+2. If Argon stops after a part, type: `continue with the next part of 474`
+3. Bring back Argon's report once Part 4 is saved, or tell me if it times out again.
+
+If it times out again, the next move is a fresh Argon session. Everything it needs is on the thread, so nothing is lost by starting over.
+
+Logged as 487.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. THE 474 RUN. Gregory reports a timeout (trajectory 16d92591-c2ed-4e6c-983a-55935c40920f; "stream idle timeout
+   (5m0s): context deadline exceeded"). The planner searched the thread folder and the Drive for 474_ARGON and for any
+   Argon file modified after 11:20 UTC: none found. Treated as not saved, pending Argon's workspace check.
+
+2. GPT-6'S RECOVERY ADVICE (inline in Gregory's message), adopted: establish the state before resuming; do not restart
+   blindly; do not overwrite; a timeout does not invalidate prior work, but any artifact is verified before it enters
+   the record; if the recovery attempt also stalls, use a fresh session rather than retrying the same generation.
+
+3. REVISED REQUEST. 474_ARGON in four saved parts (K1–K5; K6–K10; K11–K15; K16–K19 with the four-stage protocol),
+   files suffixed _P1 to _P4, each with "Part n of 4" in its header and size, lines and SHA-256 reported on saving.
+   Sources: 476_PLANNER Part 3 (K1–K19) and 478_PLANNER Part 3 §1 (K7(a) wording, hash limitation, K11 not settling
+   K12). Any partial file found is reported and left untouched.
+
+4. FALLBACK. A second timeout moves 474 to a fresh Argon session working from the thread record.
+
+==========================================================================================
+[END OF 487_PLANNER]

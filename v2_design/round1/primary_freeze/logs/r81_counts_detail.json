@@ -1,0 +1,515 @@
+{
+  "step": "R8.1",
+  "exchange_file": "D:\\Multiverse_V2_Primary\\exchange\\r81_counts.json",
+  "counts": {
+    "sparc_n_gal_train": 88,
+    "sparc_n_gal_test": 87,
+    "sparc_n_pts_train": 1747,
+    "sparc_n_pts_test": 1644,
+    "sparc_n_pts_test_r20": 227,
+    "t4b_lenient_n_gal": 13,
+    "t4b_lenient_n_gas": 0,
+    "t4b_lenient_n_unres": 3,
+    "t4b_strict_n_gal": 1,
+    "t4b_strict_n_gas": 0,
+    "t4b_strict_n_unres": 15,
+    "bullet_ap_centres_kpc": [
+      0.0,
+      0.0,
+      -189.02963432882433,
+      90.02519999994071,
+      -715.3474397151164,
+      93.55560000002028,
+      -522.6113419679559,
+      116.06189999997723
+    ],
+    "bullet_kappa_bar": [
+      0.36,
+      0.06,
+      0.05,
+      0.06,
+      0.2,
+      0.05,
+      0.02,
+      0.06
+    ],
+    "df2_m_obs_1e8": [
+      1.3,
+      0.8
+    ],
+    "tg_n_sn_per_region": [
+      66,
+      52,
+      69,
+      46,
+      20,
+      16,
+      77,
+      103,
+      42
+    ],
+    "bao_n": 13,
+    "cmb_n": 3,
+    "pantheon_n": 1580,
+    "dovekie_n": 1820
+  },
+  "sparc_detail": {
+    "total_galaxies": 175,
+    "total_points": 3391,
+    "pts_test_r_ge_20": 227,
+    "pts_test_r_gt_20": 227,
+    "pts_test_r_eq_20": 0,
+    "raw_vs_sparc_baryons_exact_match": true
+  },
+  "t4b_detail": {
+    "lenient_n_total": 16,
+    "strict_n_total": 16,
+    "strict_n_complete": 1,
+    "lenient_rows": [
+      {
+        "cluster_id": 1,
+        "cluster_name": "1E 0657-558",
+        "sigma_S_used_kpc": 14.0,
+        "delta_d_kpc": 136.5,
+        "sigma_diff_kpc": 29.086079144497972,
+        "z_score": 4.69296667047751,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 2,
+        "cluster_name": "ACT-CL J0102-4915",
+        "sigma_S_used_kpc": 7.7,
+        "delta_d_kpc": 54.1,
+        "sigma_diff_kpc": 23.47019386370722,
+        "z_score": 2.3050512626423902,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 3,
+        "cluster_name": "Abell 1240",
+        "sigma_S_used_kpc": 25.0,
+        "delta_d_kpc": 192.0,
+        "sigma_diff_kpc": 81.54753215150045,
+        "z_score": 2.354455063622269,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 4,
+        "cluster_name": "Abell 1758N",
+        "sigma_S_used_kpc": 5.0,
+        "delta_d_kpc": -25.30000000000001,
+        "sigma_diff_kpc": 51.190721815579046,
+        "z_score": -0.4942301866956753,
+        "class": "unresolved",
+        "csv_primary_class": "unclassified"
+      },
+      {
+        "cluster_id": 5,
+        "cluster_name": "Abell 2034",
+        "sigma_S_used_kpc": 5.0,
+        "delta_d_kpc": 181.5,
+        "sigma_diff_kpc": 72.54543403964166,
+        "z_score": 2.5018804064335916,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 6,
+        "cluster_name": "Abell 2146",
+        "sigma_S_used_kpc": 1.0,
+        "delta_d_kpc": 28.67,
+        "sigma_diff_kpc": 5.477225575051661,
+        "z_score": 5.234401907891038,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 7,
+        "cluster_name": "Abell 2744",
+        "sigma_S_used_kpc": 10.0,
+        "delta_d_kpc": 143.3,
+        "sigma_diff_kpc": 45.3608862347287,
+        "z_score": 3.159109353782604,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 8,
+        "cluster_name": "Abell 3376",
+        "sigma_S_used_kpc": 5.0,
+        "delta_d_kpc": -4.0,
+        "sigma_diff_kpc": 40.620192023179804,
+        "z_score": -0.09847319278346618,
+        "class": "unresolved",
+        "csv_primary_class": "unclassified"
+      },
+      {
+        "cluster_id": 9,
+        "cluster_name": "Abell 520",
+        "sigma_S_used_kpc": 10.0,
+        "delta_d_kpc": 467.6,
+        "sigma_diff_kpc": 18.940960904874917,
+        "z_score": 24.68723748221516,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 10,
+        "cluster_name": "Abell 754",
+        "sigma_S_used_kpc": 15.0,
+        "delta_d_kpc": 137.0,
+        "sigma_diff_kpc": 45.70557952810576,
+        "z_score": 2.9974458570370937,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 11,
+        "cluster_name": "CIZA J2242.8+5301",
+        "sigma_S_used_kpc": 45.0,
+        "delta_d_kpc": 331.0,
+        "sigma_diff_kpc": 99.37303457175895,
+        "z_score": 3.330883487924275,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 12,
+        "cluster_name": "DLSCL J0916.2+2951",
+        "sigma_S_used_kpc": 35.0,
+        "delta_d_kpc": 401.0,
+        "sigma_diff_kpc": 68.65129277733959,
+        "z_score": 5.841113601466833,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 13,
+        "cluster_name": "MACS J0025.4-1222",
+        "sigma_S_used_kpc": 79.4,
+        "delta_d_kpc": 281.0,
+        "sigma_diff_kpc": 111.86603595372458,
+        "z_score": 2.511933113605999,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 14,
+        "cluster_name": "MACS J1149.5+2223",
+        "sigma_S_used_kpc": 16.3,
+        "delta_d_kpc": 76.8,
+        "sigma_diff_kpc": 26.957188280679425,
+        "z_score": 2.848961813092487,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 15,
+        "cluster_name": "RX J0603.3+4214",
+        "sigma_S_used_kpc": 15.0,
+        "delta_d_kpc": 90.3,
+        "sigma_diff_kpc": 36.72873534441391,
+        "z_score": 2.4585654570797457,
+        "class": "with_galaxies",
+        "csv_primary_class": "with_galaxies"
+      },
+      {
+        "cluster_id": 16,
+        "cluster_name": "ZwCl 0008.8+5215",
+        "sigma_S_used_kpc": 30.0,
+        "delta_d_kpc": 70.0,
+        "sigma_diff_kpc": 139.10427743243557,
+        "z_score": 0.5032196082827126,
+        "class": "unresolved",
+        "csv_primary_class": "unclassified"
+      }
+    ],
+    "strict_rows": [
+      {
+        "row": 1,
+        "designation": "1E 0657-558",
+        "status": "unclassified: no numerical 1-sigma positional uncertainty for I, G or S (only qualitative significance statements and figure contours)",
+        "class": "unresolved"
+      },
+      {
+        "row": 2,
+        "designation": "ACT-CL J0102-4915",
+        "status": "unclassified: no galaxy position (no BCG coordinates; only a luminosity PEAK described qualitatively); no sigma_G",
+        "class": "unresolved"
+      },
+      {
+        "row": 3,
+        "designation": "Abell 1240",
+        "status": "unclassified: no coordinates for the weak-lensing peak or X-ray peak; no uncertainties",
+        "class": "unresolved"
+      },
+      {
+        "row": 4,
+        "designation": "Abell 1758N",
+        "status": "unclassified: no NW X-ray peak position; no sigma_G, sigma_S",
+        "class": "unresolved"
+      },
+      {
+        "row": 5,
+        "designation": "Abell 2034",
+        "status": "unclassified: paper states no gas concentration is associated with A2034N (no x_G); no per-position sigmas",
+        "class": "unresolved"
+      },
+      {
+        "row": 6,
+        "designation": "Abell 2146",
+        "status": "unclassified: no per-position uncertainty for the X-ray peak (separation only)",
+        "class": "unresolved"
+      },
+      {
+        "row": 7,
+        "designation": "Abell 2744",
+        "status": "unclassified: no per-position sigma for the X-ray peak (only the I-G separation error) and none for the BCG; NW alternative equally lacks G and S",
+        "class": "unresolved"
+      },
+      {
+        "row": 8,
+        "designation": "Abell 3376",
+        "status": "unclassified: no coordinates or separations for I, G, S",
+        "class": "unresolved"
+      },
+      {
+        "row": 9,
+        "designation": "Abell 520",
+        "status": "unclassified: no X-ray or galaxy position for P4",
+        "class": "unresolved"
+      },
+      {
+        "row": 10,
+        "designation": "Abell 754",
+        "status": "unclassified: no coordinates and no uncertainties for I, G, S",
+        "class": "unresolved"
+      },
+      {
+        "row": 11,
+        "designation": "CIZA J2242.8+5301",
+        "status": "unclassified: no tabulated positions or uncertainties; no X-ray position",
+        "class": "unresolved"
+      },
+      {
+        "row": 12,
+        "designation": "DLSCL J0916.2+2951",
+        "status": "unclassified: no galaxy position of any kind for the South subcluster; no X-ray position attributed to the South subcluster",
+        "class": "unresolved"
+      },
+      {
+        "row": 13,
+        "designation": "MACS J0025.4-1222",
+        "status": "complete",
+        "d_IG_arcmin": 0.8215229759416348,
+        "d_IS_arcmin": 0.11401754250991386,
+        "delta_d_arcmin": 0.707505433431721,
+        "sigma_I_arcmin": 0.18179658962697842,
+        "sigma_G_arcmin": 0.08,
+        "sigma_S_arcmin": 0.2,
+        "sigma_diff_arcmin": 0.2818687637891081,
+        "z_score": 2.510052635562949,
+        "class": "with_galaxies"
+      },
+      {
+        "row": 14,
+        "designation": "MACS J1149.5+2223",
+        "status": "unclassified: no lensing position measured in the paper; no X-ray coordinates; no BCG coordinates",
+        "class": "unresolved"
+      },
+      {
+        "row": 15,
+        "designation": "RX J0603.3+4214",
+        "status": "unclassified: no uncertainties for any position; no galaxy coordinates",
+        "class": "unresolved"
+      },
+      {
+        "row": 16,
+        "designation": "ZwCl 0008.8+5215",
+        "status": "unclassified: x_S = BCG (luminosity position is explicitly a map peak, D10 item 1) has no positional uncertainty and no optical centroiding error is stated",
+        "class": "unresolved"
+      }
+    ]
+  },
+  "bullet_detail": {
+    "plate_scale_kpc_per_arcsec": 4.413,
+    "cos_dec0": 0.5599310247319487,
+    "max_abs_diff_vs_r75b_check_kpc": 0.00043971511638574157,
+    "apertures": [
+      {
+        "component": "Main cluster BCG",
+        "ra_j2000": "06:58:35.3",
+        "dec_j2000": "-55:56:56.3",
+        "x_kpc": 0.0,
+        "y_kpc": 0.0,
+        "kappa_bar": 0.36,
+        "kappa_err": 0.06
+      },
+      {
+        "component": "Main cluster plasma",
+        "ra_j2000": "06:58:30.2",
+        "dec_j2000": "-55:56:35.9",
+        "x_kpc": -189.02963432882433,
+        "y_kpc": 90.02519999994071,
+        "kappa_bar": 0.05,
+        "kappa_err": 0.06
+      },
+      {
+        "component": "Subcluster BCG",
+        "ra_j2000": "06:58:16.0",
+        "dec_j2000": "-55:56:35.1",
+        "x_kpc": -715.3474397151164,
+        "y_kpc": 93.55560000002028,
+        "kappa_bar": 0.2,
+        "kappa_err": 0.05
+      },
+      {
+        "component": "Subcluster plasma",
+        "ra_j2000": "06:58:21.2",
+        "dec_j2000": "-55:56:30.0",
+        "x_kpc": -522.6113419679559,
+        "y_kpc": 116.06189999997723,
+        "kappa_bar": 0.02,
+        "kappa_err": 0.06
+      }
+    ]
+  },
+  "df2_detail": {
+    "source": "Danieli et al. 2019 (R8.1, R8.2(iv), R9.1a)",
+    "m_obs_1e8": [
+      1.3,
+      0.8
+    ]
+  },
+  "tg_detail": {
+    "n_hf_total": 496,
+    "n_hf_retained": 491,
+    "initial_counts": {
+      "0": 63,
+      "1": 52,
+      "2": 61,
+      "3": 46,
+      "4": 3,
+      "5": 20,
+      "6": 16,
+      "7": 8,
+      "8": 77,
+      "9": 103,
+      "10": 42,
+      "11": 5
+    },
+    "merge_actions": [
+      {
+        "from_pixel": 4,
+        "to_pixel": 0,
+        "count_moved": 3
+      },
+      {
+        "from_pixel": 7,
+        "to_pixel": 2,
+        "count_moved": 8
+      },
+      {
+        "from_pixel": 11,
+        "to_pixel": 4,
+        "count_moved": 5
+      }
+    ],
+    "dropped_sparse_pixels": [
+      4
+    ],
+    "regions_ordered": [
+      {
+        "rep_pixel": 0,
+        "min_member_pixel": 0,
+        "members": [
+          0,
+          4
+        ],
+        "n_sn": 66
+      },
+      {
+        "rep_pixel": 1,
+        "min_member_pixel": 1,
+        "members": [
+          1
+        ],
+        "n_sn": 52
+      },
+      {
+        "rep_pixel": 2,
+        "min_member_pixel": 2,
+        "members": [
+          2,
+          7
+        ],
+        "n_sn": 69
+      },
+      {
+        "rep_pixel": 3,
+        "min_member_pixel": 3,
+        "members": [
+          3
+        ],
+        "n_sn": 46
+      },
+      {
+        "rep_pixel": 5,
+        "min_member_pixel": 5,
+        "members": [
+          5
+        ],
+        "n_sn": 20
+      },
+      {
+        "rep_pixel": 6,
+        "min_member_pixel": 6,
+        "members": [
+          6
+        ],
+        "n_sn": 16
+      },
+      {
+        "rep_pixel": 8,
+        "min_member_pixel": 8,
+        "members": [
+          8
+        ],
+        "n_sn": 77
+      },
+      {
+        "rep_pixel": 9,
+        "min_member_pixel": 9,
+        "members": [
+          9
+        ],
+        "n_sn": 103
+      },
+      {
+        "rep_pixel": 10,
+        "min_member_pixel": 10,
+        "members": [
+          10
+        ],
+        "n_sn": 42
+      }
+    ],
+    "raw_vs_template_exact_match": true
+  },
+  "dark_energy_detail": {
+    "bao_raw": 13,
+    "bao_measured": 13,
+    "bao_template": 13,
+    "cmb_measured": 3,
+    "cmb_template": 3,
+    "pantheon_total_rows": 1701,
+    "pantheon_cut_raw": 1580,
+    "pantheon_cut_template": 1580,
+    "dovekie_total_rows": 1820,
+    "dovekie_cut_raw": 1820,
+    "dovekie_cut_template": 1820
+  }
+}

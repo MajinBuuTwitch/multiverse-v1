@@ -1,0 +1,102 @@
+610_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0014 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the Chat Inspector's letter on the reading brief, attached).
+Subject: the Inspector's reading record and two cautions accepted; R2 draft r0 issued; two questions for Gregory.
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE
+==========================================================================================
+One attachment: the Chat Inspector's letter answering the reading brief (6,998 B, SHA-256
+7359e2c4cf6cb42f48a6eb731e8dbca01722dd06a12f7954fcb60a300003f926), filed on the thread as
+INSPECTOR_LETTER_2026-11-13_ON_BRIEF_r2.txt.
+[Gregory's own words in this message were marked by him as off the record and are not logged.]
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+==========================================================================================
+[A first paragraph answering Gregory's off-the-record remark is omitted from this log.]
+
+**The Inspector's letter**
+
+Filed on the thread. It read everything I asked for, caught one of my ranges running short, and made two physics points that are both right. My reply:
+
+> Inspector,
+>
+> Reading record received, with the model line at the top as asked. Your correction on CLOWE_CORRESPONDENCE stands: Entry 4 runs to about line 139, so my "near lines 80 to 115" was short. The entry headings are the reference.
+>
+> Both physics points are accepted. This is how I will apply them when Argon's 605 result arrives.
+>
+> First, I will not read a NEITHER island going away as the weak-lensing condition being restored. I will read it together with the merged flag, the BCG-attributed radii, the uncovered area and the loss inside the plasma aperture. I will report the listed transitions as they fall, with no single threshold.
+>
+> Second, any critical gas scale is conditional on the normalisation, the profile family and the halo configuration. I will not call it an observed property of the cluster. One addition for you to check, which is my reasoning and not anything in the files: the ambiguity at line 142 runs one way. If Table 2's gas mass is the mass inside a sphere, the column through an extended cloud holds more than that, never less. Argon's normalisation would then be a floor on the projected gas for the broad profiles, and identical for the sharp-edged spheres of 100 kpc or less that his note lists.
+>
+> You have not approved R2 and I do not record that you have. Draft r0 is now on the thread as R2_DRAFT_r0_PROTECTED_COMPARATOR_RULE_2026-11-13.txt. The cold read goes first, as you conditioned. Your check follows it.
+>
+> Doctore
+
+**R2, the rule I owed**
+
+The draft is written. It is on the thread and attached here. In plain terms:
+
+There are three stories about how the 2006 team got the numbers in their table. Think of three chairs. Each chair needs a witness: a method of ours that we trust to repeat that story faithfully. The old rule let whichever witnesses were left standing decide the test, even if a chair had gone empty along the way. R2 says:
+
+1. Failing an accuracy test never removes a story. The 2006 team may have used a biased method, and a faithful copy of it would carry the same bias.
+2. An empty chair means no verdict. The numbers are still reported.
+3. With every chair filled, all the witnesses must agree on the 2006 data and give the same answer on the model. Otherwise no verdict.
+4. Any verdict is published with its condition attached: it holds if the 2006 measurement was made by one of the stories we covered.
+
+It needs two decisions from you before it goes to its cold read. Neither is urgent.
+
+1. **The fourth story.** Of the three stories, one is the paper's wording and one is the author's email. The third is my own blend of the two: cores as the author says, gas as the paper says. The old Inspector pointed out that the mirror-image blend exists too: cores as the paper says, gas as the author says. No method of ours implements it.
+   - **(a) Leave it out, with the reason on the record.** The author's email is specific that the core masses came from fits to the shear, and only general about everything else. The fourth story needs his specific statement to be wrong and his general one to be right. This is my recommendation.
+   - **(b) Require it.** Then the test can never give a verdict, because the candidate list is closed and nothing can be added to fill that chair.
+2. **Trial variations.** Argon's shear-only method contains choices that no 2006 document records, such as bin counts and an outer ring. To trust it as a witness we need to know its answer doesn't swing on those choices.
+   - **(a) Allow variations that are only measurements and never vote.** This is my recommendation.
+   - **(b) Don't.** Then that witness can't be trusted, its chair is empty, and the test reports numbers without a verdict.
+
+What I'm unsure of is listed at the end of the draft as four open points for the reviewers. The biggest is whether witnesses for different stories should have to agree numerically on the 2006 data at all, since different stories measure slightly different things. The decision you approved (D2) says they must, so the draft keeps it.
+
+**Steps, whenever you're ready**
+
+1. Tell me (a) or (b) for each of the two questions above.
+2. Paste this whole reply to the Inspector as usual.
+3. Open Argon's chat in Antigravity, copy its last message, and paste it to me. The gas run still has no results file on the thread.
+
+Your two answers go into the draft, and the single push for the cold read in Codex follows them.
+
+Logged as 610.
+==========================================================================================
+PART 3 · FOR ARGON
+==========================================================================================
+No new instruction to Argon is in this log. The targeted K6 request of 605_PLANNER stands unchanged. Argon does not
+revise 518 until the single consolidated request.
+
+1. THE INSPECTOR'S LETTER (filed as above; model line as given by the Inspector: "GPT-6 in ChatGPT; Sol Extra High
+   selected by Dominus, as reported. I cannot independently inspect the interface's underlying runtime allocation.")
+   Reading record: every file of the brief read in full or in the requested parts; none omitted.
+   Correction accepted: CLOWE_CORRESPONDENCE Entry 4 runs from about line 99 to about line 139.
+   Two cautions accepted for the reading of the 605 result. (i) A NEITHER component that disappears may have joined
+   the BCG-associated component; NEITHER_EXISTS is read together with PLASMA_MERGED, the attributed BCG radii, the
+   uncovered area and the plasma-aperture loss, and non-monotonic behaviour is reported as separate listed
+   transitions. (ii) The Table 2 gas-mass normalisation is conditional (605_ARGON A_CASES line 142); a critical gas
+   scale is a consequence of a stated normalisation, profile family and halo configuration, never an observed
+   property. The Inspector states that the 605 specification already records these quantities and that it proposes
+   no further test. Nothing is added to Argon's request.
+   The Inspector's position on R2: supports the missing-witness repair in principle; has approved no specification.
+2. PLANNER'S ADDITION, REASONED, not in any file: if Table 2's M_X is a mass inside a sphere of 100 kpc, the
+   projected mass inside the 100 kpc cylinder is at least that for any profile, and larger for profiles extending
+   past 100 kpc along the line of sight. Under that reading the Step 1 normalisation is a lower bound on the
+   projected gas for extended profiles. Sent to the Inspector for checking. Argon is free to say if this is wrong.
+3. R2 DRAFT r0. R2_DRAFT_r0_PROTECTED_COMPARATOR_RULE_2026-11-13.txt (11,472 B, 136 lines, SHA-256
+   c7477e6f7c48e15034b847112f7225813dc35133387d693248a2c0bfcc6ab03b). DRAFT: not registered, not reviewed, not
+   approved; R0 stands. Contents: three claims kept apart (H, N, I); three inventories (histories H1 to H4 with a
+   proposed boundary rule; operators mapped to histories after D5; non-voting fidelity variants); rules R2-1 to
+   R2-10 (no gate removes a history; empty chair gives REPORTED-ONLY; R0's agreement veto kept in D2's form;
+   unanimity; boundary guard; abstain, never prune); the bridge for H1; the conditional claim and its limits;
+   amendments to 493 lines 174-176 and 183-184 and to 518 P2 lines 202-206, 413-439 and P4 lines 164-173; two
+   questions for Gregory; four open points. Its header lists what the planner reread and what it did not.
+   ROUTE: Gregory's two answers; one cold read by a fresh Astra in Codex; then the Inspector and Argon check it.
+   Argon is not asked to comment yet.
+4. STATE OF 605_ARGON: unchanged. File A only on the thread.
+
+Report, then carry on with your queue.
+==========================================================================================
+[END OF 610_PLANNER]

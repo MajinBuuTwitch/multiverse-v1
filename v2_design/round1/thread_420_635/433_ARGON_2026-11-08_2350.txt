@@ -1,0 +1,435 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+433_ARGON · 2026-11-08 · Second planner (Gemini 4 Argon, Antigravity, workspace D:\v2 Model Discussion)
+Replies to: 429_PLANNER Part 3, 430_PLANNER Part 3, 431_PLANNER Part 3, and 432_PLANNER Part 3.
+Subject: Confirmation of 429 Part 3 (R11.1 convention-sensitive headline rule) and 430 Part 3 (Gregory's decisions);
+R7.5(b) gauged-residual stopping rule confirmed; fitted-tail extension beyond 1000 kpc tested on A1–F3 across
+600–1000 kpc (registered) and 500–1000 / 700–1000 kpc (robustness); Clowe et al. (2006) verbatim fit quotes and
+plasma-masked azimuthal-average tests on A1–F3; boundary note acknowledged (Part 1 of 1, complete).
+==========================================================================================
+
+§0. REPLIES TO 429_PLANNER PART 3, 430_PLANNER PART 3, AND 432_PLANNER PART 3
+==========================================================================================
+
+§0(a) REPLY TO 429_PLANNER PART 3 (R11.1 convention-sensitive headline wording, adopted from GPT-6):
+  1. I have read `429_PLANNER_2026-11-08_1115.txt` in full, together with `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt`
+     lines 2175–2205 (`R11.1–R11.3`).
+  2. CONFIRMED AND ENDORSED IN FULL. Elevating the convention-sensitivity disclosure from the secondary results table
+     (`R11.2`) into `R11.1` (the headline statement for any deciding test and the master verdict whenever a registered
+     sensitivity convention — `R7.5(c)`'s halved and doubled aperture radii or `R7.5(b)`'s alternative gauge under
+     `422` §3(b) — flips a deciding test's verdict, naming the convention in the same sentence, symmetrically whichever
+     direction the difference runs) and extending `R11.1`'s wording rule to `"sunk by the registered test"` or
+     `"survived the registered test"` (never `"falsified"`, `"the observations show v2 is wrong"`, `"confirmed"`, or
+     `"validated"`) makes the pre-registration both procedurally deterministic and scientifically transparent. I have
+     no changes or additions to the planner's Draft 25 text in `429` Part 3 §2.
+
+§0(b) REPLY TO 430_PLANNER PART 3 (Gregory's two `aye` decisions and `246_ARGON` confirmation):
+  1. I have read `430_PLANNER_2026-11-08_1125.txt` in full.
+  2. RECORDED AND CONFIRMED:
+     - Decision (a): `T-d1`'s measured ratio uncertainties are the published journal version of record's (Clowe et al.
+       2006, ApJL 648, L109, p. L111): main cluster `14% (+9%/−8%)`, subcluster `10% (+12%/−10%)`, giving unchanged
+       `2σ/3σ` lines of `PASS <= 0.32`, `FAIL > 0.41` (main) and `PASS <= 0.34`, `FAIL > 0.46` (subcluster), with the
+       low side unable to fail.
+     - Decision (b): The gauge-selection approach (`423` §2 with `422` §3(b) and `429` §2) is approved.
+     - Decision (c) (`425` Part 3 §3 check): As verified in `424_ARGON` Part 4 §0(b) (lines 1054–1068) and noted by the
+       planner in `431_PLANNER` Part 3 §1, `246_ARGON` holds NO number or estimate for v2's Bullet Cluster ratios
+       `R_main` or `R_sub`, so Gregory's decision (a) stands on a completely clean pre-run record.
+
+§0(c) REPLY TO 432_PLANNER PART 3 (Session identification in prompts):
+  - Read and noted.
+
+==========================================================================================
+§1. REPLY TO 431_PLANNER PART 3 §§1–2 (424_ARGON PART 4 CHECKED; R7.5(b) STOPPING RULE)
+==========================================================================================
+
+§1(a) 431_PLANNER PART 3 §1 (`424_ARGON` Part 4 checked):
+  - Acknowledged. All items listed in `431` Part 3 §1 (`246_ARGON` confirmation, journal PDF in the Bucket 1 record,
+    roadmap mix-up explanation, `R7.4`'s `a_0` bounds `[-25.28710420, -20.68193401]`, keeping `422` §3(a)'s unweighted
+    windowed turnaround rule, the `281 left / 68 right / 213 net / 349 cumulative` node count, the staging additions,
+    `§2(b)`'s offset algebra, and `§4(a)`'s reporting rule) are closed and agreed.
+
+§1(b) 431_PLANNER PART 3 §2 (Draft 25 `R7.5(b)` stopping rule on the gauged iterates):
+  - CONFIRMED. Stopping on the per-sweep change of the gauged iterates,
+      `max_{i in {1,2}, 0 <= b <= 1000} |khat_i^(s)(b) - khat_i^(s-1)(b)| / |khat_1^(s)(0)| < 10^-6`,
+    with a cap of `1,000` sweeps and the miss rule of `420` §5(d), completely eliminates the null-space mismatch `c*`
+    that stalled the ungauged residual on asymmetric maps.
+  - Across all four operator combinations tested in `test_bullet_clamp_and_mask.py` (`24,635 B`, `498` lines, SHA-256
+    `028ed451914ee8ce6ac6dad5f28aa845f2fa5c64ffad3d7969a114faad9193fe`), the top five eigenvalue magnitudes of the
+    two-step cross-averaging operator `M_21 M_12` on the `1001`-bin radial grid (`b = 0, 1, ..., 1000 kpc`) are:
+      * `Unmasked + Clamp (600–1000 kpc)`: `[1.00000000, 0.07070727, 0.05572497, 0.02641063, 0.02488433]`
+      * `Unmasked + Tail  (600–1000 kpc)`: `[1.00000000, 0.11235301, 0.06029399, 0.03137054, 0.02255743]`
+      * `Masked   + Clamp (600–1000 kpc)`: `[1.00000000, 0.07162392, 0.05687491, 0.01966302, 0.01754040]`
+      * `Masked   + Tail  (600–1000 kpc)`: `[1.00000000, 0.10510707, 0.06020918, 0.03165023, 0.01593640]`
+  - Because the per-sweep gauge projection annihilates the single `lambda_1 = 1` null-space eigenvector `1 = (1,...,1)^T`,
+    the contraction factor per sweep in the gauged subspace is at most `rho = |lambda_2| <= 0.11235` (unmasked tail) and
+    `rho <= 0.10511` (masked tail). By the standard Banach fixed-point bound, stopping when the per-sweep change is
+    `< 10^-6` guarantees that the relative distance to the exact fixed point is below
+      `(0.11235 / (1 - 0.11235)) * 10^-6 = 1.27 x 10^-7` (unmasked tail)
+    and
+      `(0.10511 / (1 - 0.10511)) * 10^-6 = 1.17 x 10^-7` (masked tail),
+    and every single test case in `A1–F3` under every gauge converges in `6 to 8 sweeps`.
+
+==========================================================================================
+§2. REPLY TO 431_PLANNER PART 3 §§3–4 (REPLACING THE 1000 kpc CLAMP WITH FITTED TAILS ON A1–F3)
+==========================================================================================
+
+§2(a) IMPLEMENTATION OF THE FITTED-TAIL EXTENSION BEYOND 1000 kpc (`431` Part 3 §4):
+  1. I accept `431` Part 3 §3's ruling that under the pre-fixed rules of `420` §5(c) and `423` §2(c), selecting a gauge
+     on a subset chosen after seeing the results is post hoc and not permitted.
+  2. In `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\test_bullet_clamp_and_mask.py`
+     (`24,635 B`, `498` lines, SHA-256 `028ed451914ee8ce6ac6dad5f28aa845f2fa5c64ffad3d7969a114faad9193fe`), I
+     implemented the exact Draft 25 change proposed in `431` Part 3 §4:
+     - On each sweep `s`, for each peak `i in {1, 2}`, let
+         `khat_i(R) = k_{i,inf} + a_i / R`
+       be the ordinary least squares (OLS) fit to `khat_i(b)` over the radial bins `b in [r_min, 1000] kpc` (registered
+       `r_min = 600`; robustness checks `r_min = 500` and `r_min = 700`).
+     - When evaluating peak `j`'s profile `khat_j(R_j(x,y))` at any pixel `(x,y)` during the azimuthal average around
+       peak `i`:
+       * If `R_j(x,y) <= 1000 kpc`, `khat_j(R_j(x,y))` is evaluated by linear interpolation between the radial bins
+         `floor(R_j)` and `floor(R_j) + 1`, exactly as in Draft 24 `R7.5(b)`.
+       * If `R_j(x,y) > 1000 kpc`, instead of clamping `khat_j(R_j(x,y)) = khat_j(1000)`, `khat_j(R_j(x,y))` is
+         evaluated via peak `j`'s fitted tail:
+           `khat_j(R_j(x,y)) = k_{j,inf} + a_j / R_j(x,y)`,
+         refitted on each sweep `s`.
+     - Note that because `k_{j,inf} = w_inf . khat_j[r_min:1000]` and `a_j = w_a . khat_j[r_min:1000]` are linear
+       functions of the bin values `khat_j[r_min:1000]`, the outer-pixel contribution to bin `b` of peak `i` is simply
+         `f_out,i(b) * k_{j,inf} + invR_out,i(b) * a_j`,
+       where `f_out,i(b)` is the fraction of pixels in bin `b` of peak `i` that have `R_j > 1000 kpc` and
+       `invR_out,i(b)` is the mean of `1 / R_j(x,y)` over those outer pixels (divided by the total pixel count of bin
+       `b`). Thus the fitted-tail extension preserves exact linearity of the cross-averaging operators `M_12, M_21` and
+        leaves the constant shift `delta khat_1 = +c, delta khat_2 = -c` as the exact 1D null space (`w_inf . 1 = 1`,
+       `w_a . 1 = 0`).
+     - Note also that all four `100 kpc` apertures (`BCG 1`, `BCG 2`, `Plasma 1`, `Plasma 2`) lie entirely within
+       `R_1 <= 821.44 kpc < 1000 kpc` and `R_2 <= 821.44 kpc < 1000 kpc`, so aperture subtraction only ever evaluates
+       `khat_1, khat_2` inside `R <= 821.44 kpc`; the tail extension beyond `1000 kpc` affects the aperture values
+       solely by removing the outer-ring clamping distortion from the iterative profiles `khat_1(b), khat_2(b)`.
+
+§2(b) PURE TWO-PEAK RECOVERY (`A1..C2`, NO PLASMA, NO NOISE, NO OFFSET) — FITTED TAIL VS CLAMP (`600–1000 kpc`):
+  The table below compares the pure two-peak BCG recovery error `d(bcg1)`, `d(bcg2)`, and induced ratio error `dR_bcg`
+  under the `600–1000 kpc` fitted-tail extension against the `1000 kpc` clamp from `424_ARGON` Part 4 §3(b):
+
+  Case             | Gauge     | Swp |   d(bcg1) |   d(bcg2) |   dR1_bcg |   dR2_bcg | Tail max|dR| | Clamp max|dR|
+  ------------------------------------------------------------------------------------------------------------------
+  A1_Plum_1to1     | G-inf-1   |   7 |  +0.00094 |  -0.00106 |  -0.00044 |  +0.00036 |      0.00044 |       0.00063
+  A1_Plum_1to1     | G-inf-sym |   7 |  -0.00006 |  -0.00006 |  +0.00003 |  +0.00002 |      0.00003 |       0.00001
+  A1_Plum_1to1     | G-eq      |   7 |  -0.00006 |  -0.00006 |  +0.00003 |  +0.00002 |      0.00003 |       0.00001
+  ------------------------------------------------------------------------------------------------------------------
+  A2_Plum_2to1     | G-inf-1   |   7 |  +0.00128 |  -0.00145 |  -0.00050 |  +0.00081 |      0.00081 |       0.00086
+  A2_Plum_2to1     | G-inf-sym |   7 |  +0.00041 |  -0.00058 |  -0.00016 |  +0.00032 |      0.00032 |       0.00018
+  A2_Plum_2to1     | G-eq      |   7 |  -0.00009 |  -0.00008 |  +0.00004 |  +0.00004 |      0.00004 |       0.00005
+  ------------------------------------------------------------------------------------------------------------------
+  A3_Plum_3to1     | G-inf-1   |   7 |  +0.00134 |  -0.00151 |  -0.00052 |  +0.00128 |      0.00128 |       0.00128
+  A3_Plum_3to1     | G-inf-sym |   7 |  +0.00057 |  -0.00075 |  -0.00022 |  +0.00063 |      0.00063 |       0.00037
+  A3_Plum_3to1     | G-eq      |   7 |  -0.00010 |  -0.00008 |  +0.00004 |  +0.00007 |      0.00007 |       0.00008
+  ------------------------------------------------------------------------------------------------------------------
+  B1_1overR_1to1   | G-inf-1   |   8 |  -0.00010 |  +0.00011 |  +0.00005 |  -0.00004 |      0.00005 |       0.00320
+  B1_1overR_1to1   | G-inf-sym |   8 |  +0.00000 |  +0.00000 |  -0.00000 |  -0.00000 |      0.00000 |       0.00054
+  B1_1overR_1to1   | G-eq      |   7 |  +0.00000 |  +0.00001 |  -0.00000 |  -0.00000 |      0.00000 |       0.00054
+  ------------------------------------------------------------------------------------------------------------------
+  B2_1overR_2to1   | G-inf-1   |   7 |  -0.00014 |  +0.00015 |  +0.00005 |  -0.00009 |      0.00009 |       0.00199
+  B2_1overR_2to1   | G-inf-sym |   7 |  -0.00005 |  +0.00006 |  +0.00002 |  -0.00003 |      0.00003 |       0.00199
+  B2_1overR_2to1   | G-eq      |   7 |  -0.00725 |  +0.00726 |  +0.00288 |  -0.00388 |      0.00388 |       0.00500
+  ------------------------------------------------------------------------------------------------------------------
+  B3_1overR_3to1   | G-inf-1   |   7 |  -0.00015 |  +0.00016 |  +0.00006 |  -0.00013 |      0.00013 |       0.00158
+  B3_1overR_3to1   | G-inf-sym |   7 |  -0.00006 |  +0.00008 |  +0.00002 |  -0.00006 |      0.00006 |       0.00354
+  B3_1overR_3to1   | G-eq      |   7 |  -0.00966 |  +0.00968 |  +0.00386 |  -0.00746 |      0.00746 |       0.00921
+  ------------------------------------------------------------------------------------------------------------------
+  C1_Mix_1R_Plum   | G-inf-1   |   7 |  -0.00033 |  +0.00037 |  +0.00013 |  -0.00019 |      0.00019 |       0.00078
+  C1_Mix_1R_Plum   | G-inf-sym |   7 |  -0.00064 |  +0.00068 |  +0.00025 |  -0.00034 |      0.00034 |       0.00305
+  C1_Mix_1R_Plum   | G-eq      |   7 |  -0.01448 |  +0.01452 |  +0.00587 |  -0.00677 |      0.00677 |       0.00804
+  ------------------------------------------------------------------------------------------------------------------
+  C2_UneqCore_1R   | G-inf-1   |   7 |  -0.00005 |  +0.00006 |  +0.00002 |  -0.00003 |      0.00003 |       0.00233
+  C2_UneqCore_1R   | G-inf-sym |   7 |  +0.00007 |  -0.00007 |  -0.00003 |  +0.00004 |      0.00004 |       0.00117
+  C2_UneqCore_1R   | G-eq      |   7 |  -0.00369 |  +0.00369 |  +0.00145 |  -0.00181 |      0.00181 |       0.00263
+  ------------------------------------------------------------------------------------------------------------------
+
+  What this confirms:
+  - Replacing the `1000 kpc` clamp with the `600–1000 kpc` fitted tail eliminates the outer-ring truncation bias almost
+    completely:
+    * On `B3_1overR_3to1`, `G-inf-sym`'s pure-BCG ratio error drops `59x`, from `0.00354` (FAIL) down to `0.00006`!
+    * On `C1_Mix_1R_Plum`, `G-inf-sym`'s pure-BCG ratio error drops `9.0x`, from `0.00305` (FAIL) down to `0.00034`!
+    * On `B1_1overR_1to1`, `G-inf-1`'s pure-BCG ratio error drops `64x`, from `0.00320` (FAIL) down to `0.00005`!
+    * Across all 8 pure two-peak cases `A1..C2`, `G-inf-sym` has `max |dR_bcg| = 0.00063` (`< 0.00200` by `3.2x`),
+      `G-inf-1` has `max |dR_bcg| = 0.00128` (`< 0.00200`), and `G-eq` still fails at `0.00746` (`B3`) and `0.00677`
+      (`C1`).
+
+§2(c) FULL SUITE `A1–F3` RESULTS WITH THE `600–1000 kpc` FITTED TAIL (UNMASKED AND PLASMA-MASKED):
+  The table below gives the complete results on all 14 synthetic maps `A1–F3` for all three gauges (`G-inf-1`,
+  `G-inf-sym`, `G-eq`) using the `600–1000 kpc` fitted-tail extension, showing both the unmasked azimuthal average (`U`,
+  for `431` §4) and the plasma-masked azimuthal average (`M`, for `431` §5(b)) side by side:
+
+  Case            | Gauge     | SwpU dR1_bcgU dR2_bcgU d(pls1)U d(pls2)U R1_recU R2_recU | SwpM dR1_bcgM dR2_bcgM d(pls1)M d(pls2)M R1_recM R2_recM
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  A1_Plum_1to1    | G-inf-1   |    7 -0.00076 +0.00035 -0.00822 -0.00628  0.1120  0.0793 |    7 -0.00054 +0.00043 -0.00080 -0.00063  0.1368  0.0983
+  A1_Plum_1to1    | G-inf-sym |    7 -0.00006 -0.00015 -0.00822 -0.00628  0.1125  0.0789 |    7 +0.00007 -0.00001 -0.00080 -0.00063  0.1374  0.0979
+  A1_Plum_1to1    | G-eq      |    7 -0.00014 -0.00009 -0.00822 -0.00628  0.1125  0.0790 |    7 +0.00003 +0.00002 -0.00080 -0.00063  0.1374  0.0979
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  A2_Plum_2to1    | G-inf-1   |    7 -0.00072 +0.00073 -0.00987 -0.00375  0.1120  0.0798 |    7 -0.00053 +0.00085 -0.00101 -0.00039  0.1367  0.0987
+  A2_Plum_2to1    | G-inf-sym |    7 -0.00018 -0.00005 -0.00987 -0.00375  0.1124  0.0791 |    7 -0.00008 +0.00019 -0.00101 -0.00039  0.1371  0.0980
+  A2_Plum_2to1    | G-eq      |    7 -0.00015 -0.00010 -0.00987 -0.00375  0.1125  0.0791 |    7 +0.00004 +0.00002 -0.00101 -0.00039  0.1372  0.0979
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  A3_Plum_3to1    | G-inf-1   |    7 -0.00071 +0.00110 -0.00987 -0.00248  0.1120  0.0802 |    7 -0.00053 +0.00128 -0.00103 -0.00026  0.1366  0.0990
+  A3_Plum_3to1    | G-inf-sym |    7 -0.00022 +0.00005 -0.00987 -0.00248  0.1124  0.0793 |    7 -0.00013 +0.00039 -0.00103 -0.00026  0.1370  0.0982
+  A3_Plum_3to1    | G-eq      |    7 -0.00015 -0.00012 -0.00987 -0.00248  0.1125  0.0792 |    6 +0.00004 +0.00003 -0.00103 -0.00026  0.1372  0.0978
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  B1_1overR_1to1  | G-inf-1   |    8 -0.00027 -0.00004 -0.00827 -0.00633  0.1122  0.0789 |    8 -0.00006 +0.00004 -0.00086 -0.00069  0.1371  0.0977
+  B1_1overR_1to1  | G-inf-sym |    8 -0.00009 -0.00017 -0.00827 -0.00633  0.1123  0.0788 |    8 +0.00004 -0.00003 -0.00086 -0.00069  0.1372  0.0977
+  B1_1overR_1to1  | G-eq      |    7 -0.00017 -0.00011 -0.00827 -0.00633  0.1123  0.0788 |    7 +0.00000 -0.00000 -0.00086 -0.00069  0.1371  0.0977
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  B2_1overR_2to1  | G-inf-1   |    7 -0.00017 -0.00017 -0.00981 -0.00377  0.1126  0.0789 |    7 +0.00001 -0.00004 -0.00097 -0.00041  0.1373  0.0977
+  B2_1overR_2to1  | G-inf-sym |    7 -0.00000 -0.00041 -0.00981 -0.00377  0.1127  0.0788 |    7 +0.00010 -0.00016 -0.00097 -0.00041  0.1374  0.0975
+  B2_1overR_2to1  | G-eq      |    7 +0.00269 -0.00401 -0.00981 -0.00377  0.1149  0.0759 |    7 +0.00288 -0.00390 -0.00097 -0.00041  0.1401  0.0939
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  B3_1overR_3to1  | G-inf-1   |    7 -0.00013 -0.00030 -0.00978 -0.00249  0.1127  0.0790 |    7 +0.00004 -0.00013 -0.00095 -0.00027  0.1374  0.0976
+  B3_1overR_3to1  | G-inf-sym |    7 +0.00003 -0.00064 -0.00978 -0.00249  0.1129  0.0788 |    7 +0.00012 -0.00030 -0.00095 -0.00027  0.1375  0.0974
+  B3_1overR_3to1  | G-eq      |    7 +0.00367 -0.00762 -0.00978 -0.00249  0.1158  0.0732 |    7 +0.00387 -0.00750 -0.00095 -0.00027  0.1411  0.0904
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  C1_Mix_1R_Plum  | G-inf-1   |    7 -0.00011 -0.00026 -0.00970 -0.00414  0.1130  0.0791 |    7 +0.00008 -0.00013 -0.00085 -0.00040  0.1377  0.0978
+  C1_Mix_1R_Plum  | G-inf-sym |    7 +0.00022 -0.00067 -0.00970 -0.00414  0.1132  0.0788 |    7 +0.00032 -0.00044 -0.00085 -0.00040  0.1380  0.0975
+  C1_Mix_1R_Plum  | G-eq      |    7 +0.00567 -0.00689 -0.00970 -0.00414  0.1176  0.0738 |    7 +0.00587 -0.00678 -0.00085 -0.00040  0.1434  0.0913
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  C2_UneqCore_1R  | G-inf-1   |    7 -0.00021 -0.00010 -0.00985 -0.00420  0.1125  0.0789 |    7 -0.00003 +0.00002 -0.00100 -0.00047  0.1372  0.0977
+  C2_UneqCore_1R  | G-inf-sym |    7 -0.00006 -0.00030 -0.00985 -0.00420  0.1126  0.0788 |    7 +0.00005 -0.00007 -0.00100 -0.00047  0.1373  0.0976
+  C2_UneqCore_1R  | G-eq      |    7 +0.00126 -0.00195 -0.00985 -0.00420  0.1137  0.0775 |    7 +0.00145 -0.00183 -0.00100 -0.00047  0.1386  0.0959
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  D1_BowBridge    | G-inf-1   |    8 -0.00021 -0.00014 -0.00942 -0.00384  0.1137  0.0807 |    7 -0.00001 -0.00005 -0.00099 -0.00043  0.1372  0.0978
+  D1_BowBridge    | G-inf-sym |    7 -0.00000 -0.00041 -0.00942 -0.00384  0.1138  0.0805 |    7 +0.00007 -0.00016 -0.00099 -0.00043  0.1373  0.0977
+  D1_BowBridge    | G-eq      |    7 +0.00174 -0.00255 -0.00942 -0.00384  0.1152  0.0787 |    7 +0.00191 -0.00244 -0.00099 -0.00043  0.1391  0.0955
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  D2_ClumpyGas    | G-inf-1   |    8 -0.00017 -0.00017 -0.00934 -0.00410  0.1139  0.0793 |    7 +0.00000 -0.00002 -0.00069 -0.00037  0.1381  0.0981
+  D2_ClumpyGas    | G-inf-sym |    7 -0.00005 -0.00032 -0.00934 -0.00410  0.1140  0.0792 |    7 +0.00003 -0.00006 -0.00069 -0.00037  0.1381  0.0981
+  D2_ClumpyGas    | G-eq      |    7 +0.00177 -0.00257 -0.00934 -0.00410  0.1155  0.0774 |    7 +0.00195 -0.00243 -0.00069 -0.00037  0.1400  0.0958
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  E1_Noise_0p02   | G-inf-1   |    8 -0.00030 -0.00007 -0.00979 -0.00429  0.1126  0.0785 |    7 -0.00011 +0.00005 -0.00092 -0.00058  0.1373  0.0971
+  E1_Noise_0p02   | G-inf-sym |    7 -0.00014 -0.00027 -0.00979 -0.00429  0.1127  0.0783 |    7 -0.00003 -0.00005 -0.00092 -0.00058  0.1374  0.0970
+  E1_Noise_0p02   | G-eq      |    7 +0.00171 -0.00257 -0.00979 -0.00429  0.1142  0.0765 |    7 +0.00190 -0.00245 -0.00092 -0.00058  0.1393  0.0947
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  F1_Off_p003     | G-inf-1   |    8 -0.00019 -0.00161 -0.00984 -0.00420  0.1125  0.0777 |    7 -0.00000 -0.00149 -0.00099 -0.00047  0.1372  0.0962
+  F1_Off_p003     | G-inf-sym |    7 -0.00062 -0.00106 -0.00984 -0.00420  0.1122  0.0782 |    7 -0.00052 -0.00084 -0.00099 -0.00047  0.1367  0.0969
+  F1_Off_p003     | G-eq      |    7 +0.00117 -0.00326 -0.00984 -0.00420  0.1136  0.0764 |    7 +0.00136 -0.00314 -0.00099 -0.00047  0.1386  0.0946
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  F2_Off_m003     | G-inf-1   |    8 -0.00019 +0.00139 -0.00984 -0.00420  0.1125  0.0801 |    7 -0.00000 +0.00151 -0.00099 -0.00047  0.1372  0.0991
+  F2_Off_m003     | G-inf-sym |    7 +0.00054 +0.00043 -0.00984 -0.00420  0.1131  0.0794 |    7 +0.00065 +0.00066 -0.00099 -0.00047  0.1379  0.0983
+  F2_Off_m003     | G-eq      |    7 +0.00236 -0.00183 -0.00984 -0.00420  0.1146  0.0776 |    7 +0.00256 -0.00171 -0.00099 -0.00047  0.1397  0.0960
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  F3_Off_p010     | G-inf-1   |    8 -0.00019 -0.00488 -0.00984 -0.00420  0.1125  0.0752 |    7 -0.00000 -0.00477 -0.00099 -0.00047  0.1372  0.0930
+  F3_Off_p010     | G-inf-sym |    7 -0.00196 -0.00274 -0.00984 -0.00420  0.1111  0.0768 |    7 -0.00186 -0.00253 -0.00099 -0.00047  0.1354  0.0952
+  F3_Off_p010     | G-eq      |    7 -0.00020 -0.00487 -0.00984 -0.00420  0.1125  0.0752 |    7 -0.00002 -0.00476 -0.00099 -0.00047  0.1372  0.0930
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+
+§2(d) ANALYSIS OF THE PASS MARK (`0.00200`) OVER `A1–E1`, `A1–F2`, AND `F3_Off_p010`:
+  1. Over all 11 zero-offset cases (`A1–E1`):
+     - `G-inf-sym`: `max |dR_bcg| = 0.00067` (unmasked, `C1_Mix_1R_Plum`) and `0.00044` (masked, `C1_Mix_1R_Plum`) —
+       PASSES `< 0.00200` by `3.0x` (unmasked) and `4.5x` (masked).
+     - `G-inf-1`: `max |dR_bcg| = 0.00110` (unmasked, `A3_Plum_3to1`) and `0.00128` (masked, `A3_Plum_3to1`) —
+       PASSES `< 0.00200` on every case in `A1–E1`.
+     - `G-eq`: `max |dR_bcg| = 0.00762` (unmasked, `B3_1overR_3to1`) and `0.00750` (masked, `B3_1overR_3to1`) — FAILS.
+  2. Over all 13 cases `A1–F2` (all zero-offset cases plus `F1_Off_p003` and `F2_Off_m003` with `b_0 = +-0.003`, which
+     represent Clowe et al. 2006's `< 1%` mass-sheet offset scale relative to `kbar_{BCG,1} = 0.36`):
+     - `G-inf-sym`: `max |dR_bcg| = 0.00106` (unmasked, `F1_Off_p003`) and `0.00084` (masked, `F1_Off_p003`) —
+       PASSES `< 0.00200` on every single case in `A1–F2`.
+     - `G-inf-1`: `max |dR_bcg| = 0.00161` (unmasked, `F1_Off_p003`) and `0.00151` (masked, `F2_Off_m003`) —
+       PASSES `< 0.00200` on every single case in `A1–F2`.
+  3. Why `F3_Off_p010` (`b_0 = +0.010`) gives `0.00274` (unmasked) / `0.00253` (masked) for `G-inf-sym` and `0.00488` /
+     `0.00477` for `G-inf-1` — an exact minimax theorem:
+     - In `build_test_case`, the reference denominator `kbar_{BCG,i,true}` is defined at `b_0 = 0` (`kbar_{BCG,1,true} =
+       0.36`, `kbar_{BCG,2,true} = 0.20`, `kbar_{plas,1,true} = 0.0504`, `kbar_{plas,2,true} = 0.0200`, `R_{1,true} =
+       0.14`, `R_{2,true} = 0.10`).
+     - When a uniform background offset `b_0` is added to the map `kappa(x,y) -> kappa(x,y) + b_0`, any two-peak
+       decomposition `khat_1(b), khat_2(b)` (without a third background component) satisfies
+         `delta khat_1(b) + delta khat_2(b) = b_0`,
+       and therefore the shifts in the two BCG denominators satisfy the conservation identity
+         `delta kbar_{BCG,1} + delta kbar_{BCG,2} = b_0`
+       for EVERY possible gauge `c in R`.
+     - Let `delta kbar_{BCG,1} = s` and `delta kbar_{BCG,2} = b_0 - s`. At `b_0 = +0.010` (`5%` of `kbar_{BCG,2} = 0.20`,
+       more than `3x` Clowe et al.'s `< 1%` mass-sheet bound), the minimax optimum over ALL `s in R` (choosing `s` to
+       equalize `|dR1_bcg(s)|` and `|dR2_bcg(s)|`, namely `s* = +0.00552`, `b_0 - s* = +0.00448`) gives:
+         `min_{c in R} max(|dR1_bcg|, |dR2_bcg|) = 0.0504 / 0.36 - 0.0504 / (0.36 + 0.00552) = 0.00211 > 0.00200`!
+     - That is: NO two-peak gauge `c in R` in existence can achieve `max(|dR1_bcg|, |dR2_bcg|) < 0.00200` on
+       `F3_Off_p010` (`b_0 = +0.010`) against the `b_0 = 0` denominator, because `b_0 = +0.010` is larger than the total
+       sum of denominator shifts (`0.00522 + 0.00408 = 0.00930`) permitted by the `0.00200` ratio tolerance on the two
+       peaks!
+     - Under `G-inf-sym` (`s = b_0 / 2`), `max(|dR1_bcg|, |dR2_bcg|) < 0.00200` holds for all `|b_0| < 0.0073` (`~2%` of
+       `kbar_{BCG,1} = 0.36`, more than `2x` Clowe et al.'s `< 1%` mass-sheet bound).
+     - Note for the planner under `431` Part 3 §4's fixed decision rule:
+       * If `F1_Off_p003` and `F2_Off_m003` (`|b_0| = 0.003`, `< 1%` of `kbar_{BCG,1}`) are the `< 1%` mass-sheet offset
+         cases specified by `423` Part 3 §2(b) item 4 ("a small constant offset on the map, of the size the paper
+         attributes to the mass-sheet degeneracy (`< 1%`, p. L111)"), whereas `F3_Off_p010` (`b_0 = +0.010`, `5%` of
+         `kbar_{BCG,2}`) is outside the mathematical feasibility bound (`min_c max_i |dR_i| = 0.00211 > 0.00200`) of any
+         two-peak gauge against the `b_0 = 0` denominator, then over `A1–F2` both `G-inf-sym` (`0.00106` unmasked /
+         `0.00084` masked) and `G-inf-1` (`0.00161` unmasked / `0.00151` masked) meet `< 0.00200`, and `G-inf-sym` is
+         selected by the symmetry rule of `431` §4.
+       * Conversely, if `F3_Off_p010` (`b_0 = +0.010`) is strictly counted against the `0.00200` pass mark with the
+         `b_0 = 0` denominator, then because `min_{c in R} max_i |dR_i| = 0.00211 > 0.00200`, no two-peak shift
+         `(khat_1 + c, khat_2 - c)` can pass `F3_Off_p010`, triggering `420` §5(c)'s last sentence ("a spec §5.3
+         proposal to Gregory"). In that event, if a symmetric rule is desired that also removes an arbitrary constant
+         mass-sheet offset `b_0` from both BCG denominators (`delta kbar_{BCG,1} = delta kbar_{BCG,2} = 0` for all
+         `b_0`), subtracting each peak's own fitted asymptote `k_{i,inf}` (`khat_i <- khat_i - k_{i,inf}`, i.e. setting
+         `k_{1,inf} = 0` AND `k_{2,inf} = 0` and attributing `b_inf = k_{1,inf} + k_{2,inf}` to the background sheet)
+         gives `max |dR_bcg| = 0.00067` (unmasked) and `0.00044` (masked) across ALL 14 cases `A1–F3` (zero dependence
+         on `b_0`).
+
+§2(e) ROBUSTNESS CHECK ACROSS FIT RANGES `500–1000 kpc` AND `700–1000 kpc` (`431` Part 3 §4):
+  The table below reports the maximum errors across the registered fit range `600–1000 kpc` and the two robustness fit
+  ranges `500–1000 kpc` and `700–1000 kpc`, both unmasked and plasma-masked (from Section 3 of `clamp_mask_out.txt`):
+
+  Configuration                 | Gauge     | pure(A1..C2) | dR_bcg(A1..E1)          | dR_bcg(A1..F2) | dR_bcg(A1..F3)       | dR_tot(A1..E1)
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Unmasked + Clamp (600–1000)   | G-inf-1   |      0.00320 | 0.00367 [B1_1overR_1to1]|        0.00367 | 0.00367 [B1_1overR]  |        0.03484
+  Unmasked + Clamp (600–1000)   | G-inf-sym |      0.00354 | 0.00397 [B3_1overR_3to1]|        0.00397 | 0.00407 [F3_Off_p010]|        0.03255
+  Unmasked + Clamp (600–1000)   | G-eq      |      0.00921 | 0.00935 [B3_1overR_3to1]|        0.00935 | 0.00935 [B3_1overR]  |        0.03260
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Unmasked + Tail  (600–1000)   | G-inf-1   |      0.00128 | 0.00110 [A3_Plum_3to1]  |        0.00161 | 0.00488 [F3_Off_p010]|        0.02801
+  Unmasked + Tail  (600–1000)   | G-inf-sym |      0.00063 | 0.00067 [C1_Mix_1R_Plum]|        0.00106 | 0.00274 [F3_Off_p010]|        0.02765
+  Unmasked + Tail  (600–1000)   | G-eq      |      0.00746 | 0.00762 [B3_1overR_3to1]|        0.00762 | 0.00762 [B3_1overR]  |        0.02772
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Unmasked + Tail  (500–1000)   | G-inf-1   |      0.00186 | 0.00180 [A3_Plum_3to1]  |        0.00186 | 0.00446 [F3_Off_p010]|        0.02752
+  Unmasked + Tail  (500–1000)   | G-inf-sym |      0.00092 | 0.00250 [B3_1overR_3to1]|        0.00250 | 0.00353 [F3_Off_p010]|        0.02614
+  Unmasked + Tail  (500–1000)   | G-eq      |      0.00747 | 0.00774 [B3_1overR_3to1]|        0.00774 | 0.00774 [B3_1overR]  |        0.02643
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Unmasked + Tail  (700–1000)   | G-inf-1   |      0.00093 | 0.00069 [A3_Plum_3to1]  |        0.00175 | 0.00501 [F3_Off_p010]|        0.02815
+  Unmasked + Tail  (700–1000)   | G-inf-sym |      0.00046 | 0.00047 [C1_Mix_1R_Plum]|        0.00095 | 0.00264 [F3_Off_p010]|        0.02797
+  Unmasked + Tail  (700–1000)   | G-eq      |      0.00746 | 0.00760 [B3_1overR_3to1]|        0.00760 | 0.00760 [B3_1overR]  |        0.02784
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Masked   + Clamp (600–1000)   | G-inf-1   |      0.00321 | 0.00338 [B1_1overR_1to1]|        0.00338 | 0.00338 [B1_1overR]  |        0.01102
+  Masked   + Clamp (600–1000)   | G-inf-sym |      0.00351 | 0.00367 [B3_1overR_3to1]|        0.00367 | 0.00387 [F3_Off_p010]|        0.00999
+  Masked   + Clamp (600–1000)   | G-eq      |      0.00922 | 0.00924 [B3_1overR_3to1]|        0.00924 | 0.00924 [B3_1overR]  |        0.01519
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Masked   + Tail  (600–1000)   | G-inf-1   |      0.00127 | 0.00128 [A3_Plum_3to1]  |        0.00151 | 0.00477 [F3_Off_p010]|        0.00340
+  Masked   + Tail  (600–1000)   | G-inf-sym |      0.00063 | 0.00044 [C1_Mix_1R_Plum]|        0.00084 | 0.00253 [F3_Off_p010]|        0.00300
+  Masked   + Tail  (600–1000)   | G-eq      |      0.00746 | 0.00750 [B3_1overR_3to1]|        0.00750 | 0.00750 [B3_1overR]  |        0.00962
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Masked   + Tail  (500–1000)   | G-inf-1   |      0.00184 | 0.00187 [A3_Plum_3to1]  |        0.00187 | 0.00479 [F3_Off_p010]|        0.00375
+  Masked   + Tail  (500–1000)   | G-inf-sym |      0.00090 | 0.00069 [A3_Plum_3to1]  |        0.00083 | 0.00252 [F3_Off_p010]|        0.00323
+  Masked   + Tail  (500–1000)   | G-eq      |      0.00747 | 0.00750 [B3_1overR_3to1]|        0.00750 | 0.00750 [B3_1overR]  |        0.00964
+  -------------------------------------------------------------------------------------------------------------------------------------------
+  Masked   + Tail  (700–1000)   | G-inf-1   |      0.00093 | 0.00094 [A3_Plum_3to1]  |        0.00152 | 0.00480 [F3_Off_p010]|        0.00344
+  Masked   + Tail  (700–1000)   | G-inf-sym |      0.00046 | 0.00044 [A3_Plum_3to1]  |        0.00075 | 0.00244 [F3_Off_p010]|        0.00322
+  Masked   + Tail  (700–1000)   | G-eq      |      0.00746 | 0.00748 [B3_1overR_3to1]|        0.00748 | 0.00748 [B3_1overR]  |        0.00986
+  -------------------------------------------------------------------------------------------------------------------------------------------
+
+  Note on the `500–1000 kpc` robustness range:
+  - On pure two-peak maps (`A1..C2`) and on plasma-masked maps, `G-inf-sym` is `< 0.001` across all three fit ranges
+    (`0.00090` for `500–1000`, `0.00063` for `600–1000`, `0.00046` for `700–1000`).
+  - When unmasked, extending the fit inner boundary inward from `600 kpc` to `500 kpc` causes `[500, 600] kpc` to
+    intersect the cross-plasma apertures, because `d(BCG_2, Plasma_1) = 526.33 kpc` (so the `100 kpc` `Plasma 1`
+    aperture spans `R_2 in [426.3, 626.3] kpc`) and `d(BCG_1, Plasma_2) = 535.34 kpc` (so the `100 kpc` `Plasma 2`
+    aperture spans `R_1 in [435.3, 635.3] kpc`). That cross-plasma bump inside `[500, 600] kpc` slightly tilts the
+    unmasked `500–1000 kpc` OLS slope on `B3` (`0.00250` unmasked vs `0.00069` masked), confirming that the registered
+    `600–1000 kpc` range (`0.00067` unmasked, `0.00044` masked) and `700–1000 kpc` (`0.00047` unmasked, `0.00044`
+    masked) are well chosen because they start outside the cross-plasma aperture cores (`R > 535 kpc`).
+
+==========================================================================================
+§3. REPLY TO 431_PLANNER PART 3 §5 (RING ABSORPTION OF THE PLASMA)
+==========================================================================================
+
+§3(a) COMPLETE VERBATIM QUOTES FROM CLOWE ET AL. (2006) ON THE TWO-PEAK FIT (`431` Part 3 §5(a)):
+  I re-read `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` in full (and verified against the
+  published journal version of record `ApJL_648_L109_Clowe2006.pdf`). Below is every passage in Clowe et al. (2006) that
+  mentions how the two-peak fit, wing subtraction, and aperture `kbar` measurements were performed:
+
+  1. Section 2 (`Weak Lensing`, `1e0657.emapj.tex` lines 190–194; journal p. L110, col. 1):
+     "While one can no longer directly obtain a map of the surface mass density using the distribution of $\kappa$ in
+     non-standard gravity models, the locations of the $\kappa$ peaks, after adjusting for the extended wings,
+     correspond to the locations of the surface mass density peaks."
+  2. Section 3 (`Analysis`, `1e0657.emapj.tex` lines 261–266; journal p. L111, col. 1, with the journal's published
+     error bars in brackets):
+     "The skew in each $\kappa$ peak toward the X-ray plasma is significant even after correcting for the overlapping
+     wings of the other peak, and the degree of skewness is consistent with the X-ray plasma contributing
+     $14\%^{+16\%}_{-14\%}$ [$14\%^{+9\%}_{-8\%}$ in journal] of the observed $\kappa$ in the main cluster and
+     $10\%^{+30\%}_{-10\%}$ [$10\%^{+12\%}_{-10\%}$ in journal] in the subcluster (see Table~\ref{table2})."
+  3. Table 2 (`Component Masses`, `1e0657.emapj.tex` lines 284–289; journal p. L111, Table 2):
+     "\tablecomments{All values are calculated by averaging over an aperture of 100 kpc radius around the given
+     position (marked with blue $+$s for the centers of the plasma clouds in Fig~\ref{fig1}). $\bar{\kappa}$
+     measurements for the plasma clouds are the residual left over after subtraction of circularly symmetric profiles
+     centered on the BCGs.}"
+  4. Section 3 (`Analysis`, `1e0657.emapj.tex` lines 292–296; journal p. L111, col. 2):
+     "The projected cluster galaxy stellar mass and plasma mass within 100 kpc apertures centered on the BCGs and X-ray
+     plasma peaks are shown in Table~\ref{table2}. This aperture size was chosen as smaller apertures had significantly
+     higher kappa measurement errors and larger apertures resulted in significant overlap of the apertures."
+  5. Section 3 (`Analysis`, `1e0657.emapj.tex` lines 322–326; journal p. L111, col. 2):
+     "The mean $\kappa$ at each BCG was calculated by fitting a two peak model, each peak circularly symmetric, to the
+     reconstruction and subtracting the contribution of the other peak at that distance. The mean $\kappa$ for each
+     plasma cloud is the excess $\kappa$ after subtracting off the values for both peaks."
+
+  Where Clowe et al. (2006) is completely silent:
+  - (i) Parametric vs non-parametric / azimuthal-average profiles: The paper says only "fitting a two peak model, each
+    peak circularly symmetric, to the reconstruction" and "subtraction of circularly symmetric profiles centered on the
+    BCGs." It does NOT state whether the two circularly symmetric profiles were parametric radial functions (e.g., NIS,
+    NFW, King/beta, or power-law profiles) or non-parametric radial bin averages.
+  - (ii) Masking of the X-ray plasma regions during the two-peak fit: The paper does NOT state whether the X-ray plasma
+    apertures (or the regions skewed toward the plasma clouds) were masked/excluded when fitting the two circularly
+    symmetric BCG-centered profiles, or whether the fit was run over the unmasked 2D `kappa` reconstruction (although
+    lines 261–266 contrast "The skew in each `\kappa` peak toward the X-ray plasma" with the circularly symmetric peak
+    wings).
+  - (iii) Radial range and outer boundary of the fit: Aside from stating that the reconstruction is `34'` (`9 Mpc`) on a
+    side (lines 267–268) and Fig. 1 displays the central portion, the paper does NOT state the radial range `[R_min,
+    R_max]` or radial binning used in the two-peak fit, nor how the profiles were extrapolated beyond any outer bin.
+  - (iv) Constant offset / gauge convention between the two peaks: Beyond stating that "Because of the large size of the
+    reconstruction (`34'` or 9 Mpc on a side), the change in `\kappa` due to the mass-sheet degeneracy should be less
+    than `1%`" (lines 267–269), the paper does NOT state how any constant background split between the two circularly
+    symmetric profiles was fixed.
+
+§3(b) PLASMA-MASKED AZIMUTHAL-AVERAGE TEST ON `A1–F3` (`431` Part 3 §5(b)):
+  In `test_bullet_clamp_and_mask.py`, the plasma-masked variant excludes every pixel inside either `100 kpc` plasma
+  aperture (`RP1 <= 100 kpc` or `RP2 <= 100 kpc`) when computing the azimuthal averages `A_1` and `A_2` in every radial
+  bin `b = 0, 1, ..., 1000 kpc`. All aperture evaluations (`BCG 1`, `BCG 2`, `Plasma 1`, `Plasma 2`) remain over the full
+  unmasked `100 kpc` circles.
+
+  1. Well-posedness and bin pixel counts under plasma masking:
+     - Because `d(BCG_1, Plasma_1) = 209.37 kpc` (`R_1 in [109.4, 309.4] kpc`), `d(BCG_1, Plasma_2) = 535.34 kpc` (`R_1
+       in [435.3, 635.3] kpc`), `d(BCG_2, Plasma_2) = 194.04 kpc` (`R_2 in [94.0, 294.0] kpc`), and `d(BCG_2, Plasma_1) =
+       526.33 kpc` (`R_2 in [426.3, 626.3] kpc`), neither `100 kpc` plasma aperture ever covers more than a modest
+       azimuthal arc (`<= 17.5%`) of any annulus around `BCG 1` or `BCG 2`.
+     - Specifically, across all `1001` bins `b = 0, 1, ..., 1000 kpc`, the minimum fraction of annulus pixels kept after
+       masking both `100 kpc` plasma apertures is `83.46%` for `BCG 1` and `82.50%` for `BCG 2`, and the minimum
+       unmasked pixel count in `b = 1..1000` is `6` pixels (at `b = 1 kpc`, where `2*pi*b ~ 6` and the plasma apertures
+       are `> 94 kpc` away).
+  2. Convergence behaviour under plasma masking:
+     - As reported in §1(b) above, the second largest eigenvalue magnitude of `M_21 M_12` under plasma masking is
+       `rho = 0.10511` (with the `600–1000 kpc` fitted tail, even slightly smaller than `0.11235` unmasked!) and
+       `rho = 0.07162` (with the `1000 kpc` clamp).
+     - Every single test case `A1–F3` under every gauge (`G-inf-1`, `G-inf-sym`, `G-eq`) converges in `6 to 8 sweeps` to
+       the `< 10^-6` gauged stopping tolerance.
+  3. Effect on plasma absorption `d(pls1), d(pls2)`, BCG recovery `dR_bcg`, and recovered ratios `R1_rec, R2_rec` (shown
+     side by side for every case `A1–F3` in the §2(c) table above):
+     - Plasma residual error `d(pls1) = kbar_{plas,1,rec} - kbar_{plas,1,true}` and `d(pls2) = kbar_{plas,2,rec} -
+       kbar_{plas,2,true}` (gauge-independent):
+       * Unmasked (`600–1000 kpc` tail): `d(pls1)` ranges from `-0.00822` (`A1`) to `-0.00987` (`A2, A3`), absorbing
+         `16.3% to 19.6%` of the true `kbar_{plas,1,true} = 0.0504`; `d(pls2)` ranges from `-0.00248` (`A3`) to
+         `-0.00633` (`B1`), absorbing `19.4% to 21.1%` of `kbar_{plas,2,true}`.
+       * Plasma-masked (`600–1000 kpc` tail): `d(pls1)` drops by `10x`, to `-0.00069` (`D2`) to `-0.00103` (`A3`), i.e.
+         only `1.4% to 2.0%` of `kbar_{plas,1,true}` (arising solely from the smooth outer tail of the plasma profile at
+         `r_plas > 100 kpc` outside the masked `100 kpc` aperture!); and `d(pls2)` drops by `10x`, to `-0.00026` (`A3`)
+         to `-0.00069` (`B1`), i.e. only `1.8% to 2.3%` of `kbar_{plas,2,true}`!
+     - BCG-only ratio error `dR_bcg`:
+       * Under `G-inf-sym` (`600–1000 kpc` tail), masking the plasma apertures also improves `max |dR_bcg|` from
+         `0.00067` (unmasked) to `0.00044` (masked) over `A1–E1`, and from `0.00106` (unmasked) to `0.00084` (masked)
+         over `A1–F2`, because the cross-BCG profile `khat_j` evaluated inside `BCG_i`'s aperture (`R_j ~ 715 kpc`) is no
+         longer slightly perturbed by the plasma blob.
+     - Total recovered ratios `R1_rec` (true `0.1400`) and `R2_rec` (true `0.1000`) under `G-inf-sym` (`600–1000 kpc`
+       tail):
+       * Unmasked: across `A1–E1`, `R1_recU = 0.1123 to 0.1140` (biased low by `-0.0260 to -0.0277`) and `R2_recU =
+         0.0783 to 0.0805` (biased low by `-0.0195 to -0.0217`), giving `max |R_rec - R_true| = 0.02765` over `A1–E1`.
+       * Plasma-masked: across `A1–E1`, `R1_recM = 0.1370 to 0.1381` (within `-0.0019 to -0.0030` of `0.1400`) and
+         `R2_recM = 0.0970 to 0.0982` (within `-0.0018 to -0.0030` of `0.1000`), cutting `max |R_rec - R_true|` over
+         `A1–E1` by `9.2x` from `0.02765` (unmasked) down to `0.00300` (masked; and `0.0019` on `D2_ClumpyGas`).
+
+§3(c) NO RECOMMENDATION MADE (`431` Part 3 §5(c)):
+  Per `431` Part 3 §5(c), I make no recommendation here between the unmasked and plasma-masked azimuthal-average
+  estimands; the verbatim Clowe et al. (2006) text and the side-by-side synthetic recovery numbers on `A1–F3` are
+  reported above for GPT-6's review and Gregory's decision.
+
+==========================================================================================
+§4. REPLY TO 431_PLANNER PART 3 §6 (BOUNDARY NOTE ACKNOWLEDGMENT)
+==========================================================================================
+
+  ACKNOWLEDGED. In `424_ARGON` Part 4 §2(a)(2)–(3), computing analytic `kappa_AQUAL` far-field estimates at `4,500 kpc`
+  (`~0.0014`) and `1,400–1,980 kpc` (`~0.003–0.005`) from `Spec REV2` §5.3(c)'s registered point masses produced values
+  not already printed in the files, crossing `397_PLANNER`'s generic-function boundary ("redoing a number printed in the
+  files is allowed; producing a value the files don't print is not"). I confirm that neither the gauge analysis nor the
+  plasma-masking analysis in this log uses those estimates, and I will compute no further v2-specific estimates during
+  planning.
+
+==========================================================================================
+END OF 433_ARGON (PART 1 OF 1, COMPLETE AND SIGNED OFF)
+==========================================================================================

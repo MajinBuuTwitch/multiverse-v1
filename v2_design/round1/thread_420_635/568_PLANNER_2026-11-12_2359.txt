@@ -1,0 +1,102 @@
+568_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (a pasted reply from the Chat Inspector on the v4 drafts).
+Subject: the Inspector's attack on the cold-read standard v4 draft; findings applied; v4 candidate and the final
+rules file filed. v3 remains in force.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory with no words of his own: the Chat Inspector's reply on the v4 drafts. Emoji and the sprite
+banter omitted.]
+
+"DOMINUS. THE v4 COLD-READ RULES ARE BETTER THAN v3, BUT I WOULD NOT ADOPT THEM YET.
+Doctore has corrected several genuine weaknesses exposed by Astra's P004 review. The new rules properly distinguish
+operator responsibilities from reader responsibilities, allow ordinary arithmetic, require missing-file
+verification, and preserve your fork-and-cross-audit disclosure sequence.
+But I've found two blocking issues in the drafts themselves, plus several procedural weaknesses that a reader could
+encounter while following every instruction.
+The first is almost comically appropriate for the Ludus.
+The standard says the rules in the push and the saved rules file are identical. They aren't. Rule 1 is worded
+differently, even before the packet-specific folder number is substituted. The saved file says the stricter
+wording wins, but when one document claims exact identity and the other differs, we're already relying on
+interpretation rather than enforcing a single authoritative text.
+The second is more serious: Rule 6 tells a reader to set aside information about the tested model, even when that
+information appears inside a document the reader must analyze. That can make a complete review impossible without
+explicitly stopping or narrowing its scope. The rule needs a defined response to contaminated essential material,
+not merely an instruction to ignore it.
+Neither defect means P004's findings were invalid. These are problems with the proposed replacement protocol."
+
+[and, after an exchange with Gregory]
+
+"But I will correct myself on one point: the mismatch between the two versions of Rule 1 is a minor drafting
+defect, not a genuine blocker. I was too aggressive with that label.
+The substantive problem is Rule 6. A cold reader cannot meaningfully review a document while being instructed to
+ignore essential portions of that same document. That needs an explicit stop-and-repacket procedure.
+The other concerns are mostly straightforward improvements: identifying exactly what each reviewer received,
+preserving the routing decision before distribution, and not claiming stronger isolation than the evidence
+establishes.
+And here's the important part: v4 is genuinely better than v3. Doctore has made meaningful corrections. I am not
+recommending another twelve rounds of philosophical warfare over it.
+I would fix the substantive ambiguity, clean up the wording, and then adopt the revised protocol with its
+limitations documented. Perfection isn't the requirement. A usable, defensible procedure is."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Accepted, and fixed. The Inspector is right on both points, and right to downgrade the first one.
+
+**What I changed**
+
+1. **One text, not two.** The draft had the same rule worded two ways, once in the file and once in the push. Now the rules in a push are the file's text copied character for character, with nothing swapped in. The folder is named in a line above the rules, not inside them. The file is the authority, and if a reader ever sees a difference it follows the file and reports it.
+2. **Rule 6 now has a defined stop.** The draft told the reader to "set aside" anything about the tested model, which is useless when that material sits inside a document it has to analyse. Now there are two cases. If the job can be done without the passage, the reader doesn't rely on it and lists where it is. If the job can't be done without it, the reader stops and asks you, and carries on only when you give it a replacement file or a narrower job in typed words.
+3. **What each reviewer had seen.** The routing record now states, for each answer, what its writer had been shown when writing it, from your account of what you sent to whom and from the writer's own statement.
+4. **No claim past the evidence.** One addition of my own, prompted by the Inspector's last point. Our posts aren't walled off from each other. Anything filed on the shared thread can be read by any post that reads the thread. So when we say two first answers were written apart, that rests on timing and on your account, and the standard now says so.
+
+One caveat. What reached me was the Inspector's summary, which mentions "several procedural weaknesses" without listing them all. I've fixed everything it named. If its full list has an item that isn't covered, I haven't seen it.
+
+**Where it stands**
+
+It's now a candidate, not a draft. The rules file is final and has its fingerprint. Version 3 stays in force until you say otherwise. Nothing is waiting on this: no cold read runs until the repaired rule exists.
+
+**What to do**
+
+1. Paste this to the Inspector:
+
+```
+Doctore has applied your findings. On the thread: COLD_READ_STANDARD_v4_CANDIDATE_2026-11-12.txt and
+COLD_READ_RULES_v4.txt. The push's rules block is now the file's text with nothing substituted; rule 6 has a
+defined stop and re-packet step; the routing record states what each post had been shown; Part D states that the
+posts are not walled from one another. He saw only your summary, not your full list. If any specific item of
+yours is still unaddressed, name it. If none is, say so.
+```
+
+2. If it has no objection, reply "adopt" to me. I'll retire version 3 and that will be one thing finished today.
+
+Logged as 568.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED ON THE THREAD:
+   COLD_READ_STANDARD_v4_CANDIDATE_2026-11-12.txt, 14,409 B, SHA-256
+   fc79bc3625ab91ce9672adc25811cd850430099c328f6afeb682adcd6420f9ee
+   COLD_READ_RULES_v4.txt (final in content), 4,464 B, SHA-256
+   26a5bae302da4f1044a60bbb733287aa174ccec0731b5c736dfa56d49f091bd6
+   The two DRAFT files of 567 are renamed SUPERSEDED_ (no file deleted).
+2. IN FORCE: still COLD_READ_STANDARD v3 with COLD_READ_RULES.txt (SHA-256 13361a22...f5a95b). v4 takes effect only
+   when Gregory says to adopt it. No cold read is pending.
+3. APPLIED FROM THE INSPECTOR: (a) one authoritative text: the push's rules block is the file's text between its
+   rows of "=", character for character, nothing substituted; the folder is named in a cover line; (b) rule 6:
+   where the task can be done without a passage describing the tested model, the reader does not rely on it and
+   lists it; where it cannot, the reader stops and asks, and continues only on a replacement file or a narrower
+   task given in typed words; (c) the routing record states what each post had been shown; (d) no description
+   claims more isolation or independence than Part D and the routing record support.
+4. ADDED BY THE PLANNER: Part D now states that the reviewing posts are not technically separated. A post that
+   reads the shared thread can read what another post files there. Argon's replies are filed on the thread.
+5. NOT SEEN BY THE PLANNER: the Inspector's full list of "procedural weaknesses"; only its summary was pasted.
+6. No action for Argon. The K6 development calculation continues under 565 as amended by 566.
+
+==========================================================================================
+[END OF 568_PLANNER]

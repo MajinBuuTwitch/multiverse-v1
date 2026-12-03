@@ -1,0 +1,48 @@
+501_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory's question on where a Fable agent would add most value in the process.
+Subject: proposed placement of a Claude Fable agent (third blind reviewer, holdout designer, independent rebuild,
+sealed derivation questions); where not to use it.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"qick quesiton for later. a new version of fable has been launched that scores about 20% higher on scientific
+research. we've been using opus 5.5 high. my quesiton is where, at any given point in our process, might it be most
+valuable to query a fable agent"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+The best use is wherever we need a strong, independent second mind on hard physics or maths. The worst use is anywhere independence from me is the whole point. Fable is a Claude model, same family as me, so its blind spots may overlap with mine more than GPT-6's do. Ranked by value:
+
+1. **A third sealed reviewer on the halo-fit specification** (highest value). Every review round so far, each reviewer has caught something the other missed: I missed M1 to M3; GPT missed that two of Argon's calibration tests were too noisy to pass reliably. A Fable reviewer writing its own sealed review before GPT rules adds a third set of eyes exactly where the errors have been. It also gives the methodology paper a cleaner experiment: three blind reviewers, one tally of who caught what.
+2. **The fresh agent that designs the sealed holdout maps** (H5 and H6). That job needs an agent with no access to Argon's code, and strong enough physics to invent fake clusters that are realistic but different from Argon's. Fable fits both requirements well.
+3. **The independent rebuild pipeline at the end.** The rule that two separate pipelines must agree before a verdict counts is only as strong as the second pipeline. A stronger model building it blind raises the bar where it matters most.
+4. **One-off hard questions.** Examples: whether a gas measurement from galaxy shapes alone can recover the Table 2 quantity, and how to line up a map's unknown offset with fitted halos. These are short, sealed questions with a clear right answer, and the answers can be checked.
+
+**Where I wouldn't use it:**
+- **Replacing GPT-6 as auditor.** Its value is coming from a different company and model family.
+- **Replacing Argon mid-design.** You'd lose the thread of 474 and 491.
+- **Swapping the planner mid-arc.** That breaks continuity right when the method is changing. If you want to try Fable as planner, the clean point is after the Stage 1 freeze.
+
+**On cost:** Fable is in the tier above Opus, so I'd expect it to cost more per run, though I haven't checked current pricing. Using it at these few decision points gets most of the benefit for a fraction of using it everywhere. In the blind tally, record it as "Claude Fable", not as an independent family.
+
+Logged as 501.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. METHODOLOGY AND SOFTWARE NOTE (no change to the current protocol). Gregory reports a new Claude Fable release with
+   higher scientific-research performance (his statement; not verified by the planner). Planner's proposed placement,
+   for a later decision: (a) a third sealed blind reviewer of the halo-fit specification, recorded before GPT-6 rules,
+   extending the blind tally; (b) the fresh agent that designs the sealed holdout families H5–H6 (K16), with no access
+   to Argon's implementation; (c) the independent rebuild pipeline (R9.2); (d) sealed one-off derivation questions
+   (shear-only plasma estimator; hybrid gauge alignment; core-mask evidence). Not proposed: replacing GPT-6 as auditor
+   (model-family independence), replacing Argon mid-design, or changing the planner before the Stage 1 freeze.
+   Fable is the same model family as the planner; in any independence tally it is recorded as a Claude model, not an
+   independent family.
+
+==========================================================================================
+[END OF 501_PLANNER]

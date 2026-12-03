@@ -1,0 +1,73 @@
+559_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (two messages).
+Subject: the P004 thread is rooted in its own folder; the planner's guess in 558 at the cause of the failed check
+is withdrawn; a working-directory check is added to the fingerprint message.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Message 1: "i didn't put astra in the root folder. i actually put it INSIDE P004 so that's the only one that it
+has access to"
+
+Message 2: "although technically it would have access to everything if it ignored us"
+
+(Message 1 is one line as sent; wrapped here.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+That changes my guess, and your setup is better than the one I wrote down.
+
+**Correction to my last reply**
+
+I assumed the thread was rooted in `D:\Astra_ColdRead`, because that's what the standard says. With the root inside P004, "it ran from the project root" explains nothing, since the root is P004. So the cause is open again. What's still true is that a bare-name check failed on files that were there, and its own audit didn't notice. I don't know why.
+
+There's a cheap way to find out. Typing `cd` on its own makes Windows print the folder a command is really running in. I've put that together with the fingerprint check in one message, and told it not to work around a failure, so if the bare name fails again we see it.
+
+**Your setup should be the standard**
+
+Rooting each read in its own folder is tighter than what I specified. Writes are confined to P004 alone and not to the whole Astra_ColdRead folder, and it starts work there. I'll write it into the next version of the standard, with the fixes to rules 5 and 6, once P004 has finished.
+
+**And yes to your second message**
+
+The root decides where it can write and where it starts. It doesn't stop it reading anything else on the PC if it chose to ignore us. That's the "reading outside its folder: instruction only" line in Part D, and it's the reason the reader of the fenced paper and the blind rebuild get a real wall before they run.
+
+**What to do**
+
+1. In the P004 thread, paste this. It replaces the fingerprint message from before. If you already sent that one, send this anyway; the repeat does no harm.
+
+```
+Go ahead, it's from me. Two checks. Run each in cmd.exe exactly as written, with no path added:
+cd
+certutil -hashfile COLD_READ_RULES.txt SHA256
+For each, report the exact command and the exact output. For the second, add MATCH or MISMATCH against this
+expected value: 13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b
+If either one fails, report the failure as it is and do not retry it another way. If your result file is not saved
+yet, put this report in its closing list. If it is already saved, do not change the file: answer here instead.
+```
+
+2. When it's done, drop P004_ASTRA_COLD_READ.txt here, with its answer to step 1 if it gave that in the thread.
+
+Logged as 559.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FACT FROM GREGORY: the Codex thread for read P004 is rooted in D:\Astra_ColdRead\P004, not in
+   D:\Astra_ColdRead. COLD_READ_STANDARD v3 step A2 says a thread in the project "cold read"; the practice is
+   tighter than the standard. To be written into the next version, with the corrections to rules 5 and 6 (558
+   Part 3 item 4), after P004 finishes.
+2. CORRECTION TO 558: Part 2's "likeliest cause" and Part 3 item 2's REASONED reading (that the existence check ran
+   from the project root) rested on the planner's assumption about the root and are withdrawn. The cause of the
+   false MISSING report is not established by anyone. The measurement stands: the reader's audit reported four
+   present files as missing.
+3. CHECK ADDED: the message for the P004 thread now asks for "cd" and for the certutil fingerprint of
+   COLD_READ_RULES.txt, each run with no path added, failures reported as they are and not retried another way.
+4. Gregory's second message is the point of COLD_READ_STANDARD v3 Part D: reads outside the folder are not
+   technically restricted for a cold read.
+5. No ruling. No action for Argon. P004 is running.
+
+==========================================================================================
+[END OF 559_PLANNER]

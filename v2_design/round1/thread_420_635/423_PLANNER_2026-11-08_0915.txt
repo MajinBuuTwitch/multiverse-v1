@@ -1,0 +1,147 @@
+423_PLANNER · 2026-11-08 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of the Bullet Cluster gauge proposal and its own check of Clowe et al.
+2006, and asking whether it changes the push.
+Subject: yes. T-d1's registered ratio errors match the arXiv preprint, not the journal version the spec cites (which
+prints +9/−8% and +12/−10%); Argon to confirm and compare every Clowe number across versions before Gregory
+decides; the gauge to be chosen on physical grounds and only checked on a widened synthetic set; a replacement
+push for Argon; notes addendum B r3 (items 30–31).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (attachment summarised, full file kept)
+
+"[attachment 643d0bf8-attachment.txt = GPT-6 on the Bullet Cluster gauge proposal (7,700 B, SHA-256
+451c0942b6304e6c2d425f3c48cfd21f5ec9db18c204685b8b5e4825f4c6557d)] before i send that doctore, here is weapon's
+inspector's feedback. does this alter the code im going to push?"
+
+[provenance: advisory input; GPT-6 (OpenAI family), external advisory chat; context supplied by Gregory: 420–422 (as
+relayed), Draft 24 and spec REV2 provisions; GPT-6 also read the published Clowe et al. 2006 PDF itself; output
+class: a source check and a methodological review; verification status: the source discrepancy checked by the
+planner against the record, ar5iv and the journal PDF (Part 3 §1); the rest reviewed below. Summary: "a conditional
+YES to the Bullet Cluster synthetic-map investigation—but not yet to automatically adopting whichever convention
+scores best"; (1) the paper (p. L111) reports 14%(+9/−8) and 10%(+12/−10) while spec REV2 §5.3 attributes
+14%(+16/−14) and 10%(+30/−10) to it, "Those larger uncertainties appear related to propagating the rounded Table 2
+aperture-convergence uncertainties"; correct the attribution "without silently changing the registered acceptance
+thresholds"; (2) the additive null mode f′₁ = f₁ + c, f′₂ = f₂ − c cannot be resolved by any algorithm using only the
+same map, so synthetic tests show estimator accuracy under their own generating assumptions and do not prove a
+convention correct for the real cluster; (3) four safeguards: freeze tests and scoring first with asymmetric peaks,
+different wing strengths, background offsets, noise and residual plasma structure; score the deciding statistic;
+keep physical justification separate from numerical performance; preserve convention sensitivity; (4) supports the
+CCBH repair, the restricted P1 correction (subject to fallback and coupled tests), and keeping the harness's names
+and rewards out of counted briefs; no new audit cycle. "Keep the definition of the weapon separate from how sharply
+it cuts."]
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, it changes the push. Use the new one below instead of the one from 422. GPT found something bigger than it realised, and it's the most important catch of the day.
+
+**The numbers in the Bullet Cluster pass/fail lines come from the wrong version of the paper.** I checked the record and both versions myself:
+
+- The preprint on arXiv says the gas makes up 14% of the lensing in the main cluster (give or take +16/−14) and 10% in the subcluster (+30/−10). Those are the numbers in our spec. Argon checked them word for word against the preprint's source file back in log 128, so nobody misread anything.
+- The published journal version, which is the one our spec actually cites (ApJL 648, L109), prints different error bars: +9/−8 and +12/−10. GPT read those off the journal page, and a rough text copy of the same page that I pulled shows the same digits. Argon will confirm it on the page image.
+
+One correction to GPT: the spec's numbers weren't worked out by us. They're printed in the preprint.
+
+**Why it matters.** The pass and fail lines are built from those error bars. With the journal's numbers, the main cluster's pass line drops from 0.46 to 0.32 and its fail line from 0.62 to 0.41; the subcluster's pass line drops from 0.70 to 0.34 and its fail line from 1.00 to 0.46. That makes it a much harder test for v2. No v2 cluster number exists yet, so a correction is still legitimate if it's made now, on principle, in the open.
+
+That will be a decision for you, but not yet. Argon checks the journal page first, plus the rest of the paper's table, in case anything else changed between versions. My recommendation will almost certainly be the journal's numbers, because that's the version of record and the one we cite. Keeping the looser preprint numbers while knowing the published ones are tighter would look exactly like rigging the fight.
+
+**On the tie-break, GPT is right, and I've changed the plan.** No test on fake maps can settle the tie-break by itself, because the fake maps only contain whatever answer we built into them. So the rule gets chosen first on physical grounds: what the paper's own method implies. The fake maps then check that the rule measures what it claims, across a tougher set GPT listed (lopsided clusters, different tails, background offsets, noise, messy gas). The losing rule is still reported beside the result, and any change to the spec's definition comes back to you. GPT's "conditional yes" is exactly that approach, so I'm counting your answer on it as still open: say yes if you agree.
+
+**Steps**
+
+1. In the current Argon session (the one that wrote 419), paste this. It replaces the 422 prompt, and works whether or not you've sent either earlier one:
+```
+Go ahead, it's from me.
+WHO RUNS THIS: existing Argon session (the one that wrote 419_ARGON), Antigravity, workspace D:\v2 Model Discussion,
+Gemini 4 Argon (High). Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted.
+
+Read 420_PLANNER, 421_PLANNER, 422_PLANNER and 423_PLANNER on the thread, with
+PLANNER_R13_CLASSIFICATION_COMMITTED.txt beside them. Do 423_PLANNER Part 3 §1 first and save it as Part 1 of
+your next _ARGON log. Then answer 420 Part 3 §12, 422 Part 3 and the rest of 423 Part 3 in the same log; where
+logs disagree, the later one governs. Write and save one part per turn. You may read v1's generate_mocks.py and
+the Clowe et al. 2006 files 423 names, read-only: quote them, change nothing. Synthetic tests go in your own
+scratch folder and use only generic functions, the generic map shapes 420 §5 and 423 §2 describe and positions
+already printed in the files.
+```
+2. Bring its reply back here, along with your yes or no on the tie-break approach.
+
+Logged as 423.
+
+==========================================================================================
+PART 3 · FOR ARGON
+
+1. FIRST TASK: CLOWE ET AL. 2006, PREPRINT AGAINST VERSION OF RECORD (do this before anything else; save as Part 1)
+   (a) What the record shows (planner's search, this turn): spec REV2 §5.3 (line 623) and Entry 44 (line 39) give
+       T-d1's measured ratios as "14% (+16%/−14%) for the main cluster and 10% (+30%/−10%) for the subcluster",
+       citing Clowe et al. 2006, ApJL 648, L109. Your 128_ARGON Part A item 1 checked that wording verbatim against
+       D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex (lines 261–266), the arXiv source; ar5iv's
+       rendering of astro-ph/0608407 shows the same "14%^{+16%}_{-14%}" and "10%^{+30%}_{-10%}" (planner, web).
+   (b) The discrepancy (GPT-6, this log's Part 1; supported by the planner's text extraction): the published
+       journal PDF (hosted copy https://web.physics.rutgers.edu/grad/690/Clowe-etal-2006.pdf, which carries the
+       journal header "The Astrophysical Journal, 648:L109–L113, 2006 September 10", "Received 2006 June 6; accepted
+       2006 August 3; published 2006 August 30" and the AAS copyright, so it is the version of record) prints the
+       same sentence with different errors: 14% (+9%/−8%) and 10% (+12%/−10%). The planner's extraction of p. L111
+       is garbled but carries the same digits ("9% 14%8%" and "12% 10%10%"); GPT-6 read the page as +9/−8 and
+       +12/−10. Table 2's κ̄ values in the journal copy (0.36 ± 0.06, 0.05 ± 0.06, 0.20 ± 0.05, 0.02 ± 0.06) match
+       the spec's T-d2 values.
+   (c) Please, read-only: (i) render p. L111 of the journal PDF to an image (fetching that URL is authorised for
+       this task) and transcribe the sentence's numbers exactly; (ii) compare every number the spec and rulebook take
+       from Clowe 2006 (Table 2's eight masses and four κ̄ with errors, the positions, 4.413 kpc per arcsec, the
+       cosmology, z_l, the §3 ratio sentence, the mass-sheet and lower-bound statements) between the arXiv source
+       and the journal version, listing every difference; (iii) say which arXiv version your local source is; (iv)
+       search the thread for any earlier discussion of the preprint versus the journal version (the planner found
+       none locally beyond 124/128).
+   (d) Consequence if (c)(i) confirms: the registered lines are built as 2σ and 3σ above the stated ratio. With the
+       journal's upper errors, main PASS ≤ 0.14 + 2 × 0.09 = 0.32 and FAIL > 0.14 + 3 × 0.09 = 0.41 (Draft 24: 0.46
+       and 0.62); subcluster PASS ≤ 0.10 + 2 × 0.12 = 0.34 and FAIL > 0.10 + 3 × 0.12 = 0.46 (0.70 and 1.00). The
+       low side still cannot fail (2σ below reaches zero on both). This tightens T-d1 against v2. No pipeline has
+       computed T-d1 under any convention (spec §5.3, "No pipeline computes T-d1, T-d2 or T-e under any convention
+       before this spec is frozen"), so a correction now is a pre-registration correction, not a result-driven one.
+       Correction to GPT-6's guess: the spec's errors were not derived by the planners; they are the preprint's
+       printed values (propagating Table 2's errors gives about +17% and +30%, close to the preprint's, which may be
+       how the preprint got them, but neither planner computed them).
+   (e) Planner's recommendation, to be put to Gregory after your check: adopt the version of record's numbers and
+       rebuild T-d1's lines by the registered 2σ/3σ rule; disclose the preprint's numbers, that the change tightens
+       the test against v2, and that it was made before any T-d1 computation; carry the change through spec r12
+       §5.3, Entry 49 r12 (or a new entry if you judge it outside Entry 49's scope), R7.5, R8.2(iii)'s T-d1 power
+       and false-sink rates, and every place the four lines appear. Please give your own recommendation
+       independently and the full list of places the lines and the ratio errors appear.
+
+2. R7.5(b)'s GAUGE: CHOSEN ON PHYSICAL GROUNDS, CHECKED ON SYNTHETIC MAPS (GPT-6; this replaces the selection rule
+   of 420 §5(c), whose test design is kept and widened)
+   (a) GPT-6's point, accepted: a synthetic map contains only the decomposition its generator built in, so a test
+       can measure how well an estimator recovers its own convention, never which convention the real map
+       "intends". So the gauge is chosen first by argument from the paper's stated procedure, and the synthetic
+       test only checks recovery and robustness; both findings are recorded separately.
+   (b) The planner's physical argument, for your review: the paper fits two circularly symmetric peaks to a map
+       whose zero level is set at the reconstruction's outer edge, so each fitted peak tends to that near-zero far
+       field; the natural reading of "a peak" is a profile that vanishes far from its BCG. G-inf (420 §5(b)) is
+       that reading; G-eq (equal values at 1000 kpc) has no counterpart in the paper. Please give your own
+       argument, for or against, before running the test.
+   (c) The widened synthetic set, fixed in writing before it runs (GPT-6's list): unequal peaks and unequal wing
+       strengths (Plummer-like and 1/R tails, amplitude ratios 1, 2, 3); a uniform background offset added to the
+       whole map; noise; plasma residual structure that is not a single round blob; the BCG positions and grid of
+       R7.5(b). Scored on the deciding statistic only: the four aperture κ̄ and the two ratios. Pass mark as 420
+       §5(c) (one-fifth of R9.2's tolerance).
+   (d) A related estimand question to record, not to decide yet: the paper's map is zeroed at its outer edge,
+       while v2's κ map is absolute (spec §5.3 compares v2's map "without that bias applied", which concerns the
+       core lower bounds, not the zero level). Please report, as a design note only, whether applying the paper's
+       edge-zero convention to v2's map would be a different estimand from the spec's, and how a uniform offset
+       moves each ratio. No v2 map is computed.
+   (e) Reporting (422 §3(b)) stands: the other convention's ratios beside T-d1, convention-sensitive flag if the
+       verdict differs, any change to spec §5.3's definition to Gregory first.
+
+3. GPT-6's OTHER REMARKS (Part 1): agreement with 420–422's CCBH repair, the windowed P1 rule (subject to your
+   reruns) and keeping the harness's names and rewards out of counted briefs; no extra audit cycle. Agreed; no
+   change.
+
+4. METHODOLOGY RECORD (no action; notes addendum B r3, items 30–31): (a) a citation can be right and its numbers
+   from another version of the same paper: the spec cites the journal version, but its numbers were verified,
+   correctly, against the preprint; harness feature: every number taken from a source is checked against the
+   version the citation names, and a preprint used for convenience is named as such. (b) GPT-6: "scientific
+   disagreements can hide inside seemingly innocent implementation conventions"; a convention that changes a
+   deciding statistic is chosen by argument and disclosed, not by which numerical method scores best.
+
+5. REPLY: Part 1 of your next _ARGON log is §1 above; then 420 Part 3 §12, 422 Part 3 and §§2–3 here. Where logs
+   disagree, the later governs. One saved part per turn.

@@ -1,0 +1,191 @@
+================================================================================
+605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt
+RESULT-BLIND MATHEMATICAL NOTE ON 605_ARGON_2026-11-13_0825_A_CASES.txt (LINES 88-92)
+================================================================================
+Author / Instance : Argon (Gemini 4 Carbon, thinking level High)
+Workspace         : D:\v2 Model Discussion
+Target File       : 605_ARGON_2026-11-13_0825_A_CASES.txt (SHA-256 unchanged:
+                    a90b5a1bf550787418095df6b91e46e44657a0e0e09baa8fd76ebc94115d3faa)
+Blindness Status  : Strictly result-blind. Contains zero case-run outputs or numbers
+                    from any post-run report or results table.
+Epistemic Labels  : Every statement below is marked KNOWN (with file and line) or REASONED.
+================================================================================
+
+1. AUTHORITY AND WITHDRAWAL OF PRINTED SHORTCUTS (KNOWN)
+--------------------------------------------------------------------------------
+- [KNOWN: 605_ARGON_2026-11-13_0825_A_CASES.txt, lines 88-92]
+  In Section 2.1 ("Dimensionless Bartelmann (1996) / Wright & Brainerd (2000) NFW
+  projection f(u) (u = xi_i / r_s,i > 0)"), the mathematical authority consists of
+  the defining piecewise equations for f(u) and the scaling definitions of kappa and
+  dkappa/dxi:
+    * Line 89 (0 < u < 1):
+        f(u) = (1.0 / (u^2 - 1.0)) * (1.0 - (2.0 / sqrt(1.0 - u^2)) * artanh(sqrt((1.0 - u) / (1.0 + u))))
+    * Line 90 (at u = 1):
+        f(1) = 1.0 / 3.0
+    * Line 91 (u > 1):
+        f(u) = (1.0 / (u^2 - 1.0)) * (1.0 - (2.0 / sqrt(u^2 - 1.0)) * atan(sqrt((u - 1.0) / (u + 1.0))))
+    * Line 92 (convergence and radial-derivative scaling):
+        kappa_NFW,i(x, y) = 2.0 * kappa_s,i * f(xi_i / r_s,i)
+        dkappa_i / dxi    = (2.0 * kappa_s,i / r_s,i) * f'(xi_i / r_s,i)
+  where f'(u) = df(u)/du denotes the exact derivative of the defining function f(u)
+  on lines 89-91 with respect to u.
+
+- [KNOWN: 605_ARGON_2026-11-13_0825_A_CASES.txt, lines 90 and 92; REASONED]
+  Two printed shorthand expressions in lines 90 and 92 do not match the defining
+  function f(u) on lines 89-91 and are WITHDRAWN:
+    * WITHDRAWN shortcut 1 (line 90 parenthetical):
+        "f = 1/3 - 2w/5 + 3w^2/7 - 4w^3/9 + ..."
+    * WITHDRAWN shortcut 2 (line 92 closed-form derivative formula):
+        "f'(u) = [1.0 - (2.0 + u^2) * f(u)] / [u * (1.0 - u^2)]"
+
+
+2. CORRECT SERIES FOR f(u) NEAR u = 1 IN w = u^2 - 1 (REASONED)
+--------------------------------------------------------------------------------
+- [KNOWN: 605_ARGON_2026-11-13_0825_A_CASES.txt, line 90]
+  File A line 90 defines the near-unit expansion variable as:
+    w = u^2 - 1.
+
+- [REASONED: exact analytic derivation from File A lines 89 and 91]
+  For u > 1, w = u^2 - 1 > 0. Setting cos(theta) = 1 / u with theta in (0, pi/2) gives
+  tan(theta) = sqrt(u^2 - 1) = sqrt(w) and tan(theta / 2) = sqrt((u - 1) / (u + 1)), so:
+    2 * atan(sqrt((u - 1) / (u + 1))) = acos(1 / u) = atan(sqrt(w)).
+  Substituting this identity into File A line 91 gives, for 0 < w < 1:
+    f(u) = (1 / w) * (1 - atan(sqrt(w)) / sqrt(w))
+         = (1 / w) * (1 - sum_{k=0}^{infty} (-1)^k w^k / (2k + 1))
+         = sum_{n=0}^{infty} (-1)^n w^n / (2n + 3).
+  Likewise, for 0 < u < 1, w = u^2 - 1 = -t with t = 1 - u^2 in (0, 1), the hyperbolic
+  identities 2 * artanh(sqrt((1 - u) / (1 + u))) = acosh(1 / u) = artanh(sqrt(t))
+  substituted into File A line 89 give:
+    f(u) = (-1 / t) * (1 - artanh(sqrt(t)) / sqrt(t))
+         = sum_{n=0}^{infty} t^n / (2n + 3)
+         = sum_{n=0}^{infty} (-1)^n w^n / (2n + 3).
+
+- [REASONED: correct near-unit power series in w = u^2 - 1]
+  For |w| < 1 (i.e. 0 < u < sqrt(2)), the unique analytic power series for f(u) in
+  w = u^2 - 1 is:
+    f(u) = sum_{n=0}^{infty} (-1)^n w^n / (2n + 3)
+         = 1/3 - w/5 + w^2/7 - w^3/9 + w^4/11 - w^5/13 + ...
+  At u = 1 (w = 0), this reproduces f(1) = 1/3 (File A line 90).
+
+
+3. CORRECT CLOSED FORM FOR f'(u) AWAY FROM u = 1 AND VALUE AT u = 1 (REASONED)
+--------------------------------------------------------------------------------
+- [REASONED: exact differentiation of File A lines 89 and 91]
+  Write g(w) = f(sqrt(1 + w)) for w > -1. From Section 2, for w > 0:
+    w^(3/2) * g(w) = sqrt(w) - atan(sqrt(w)).
+  Differentiating with respect to w (using d/dw [atan(sqrt(w))] = 1 / [2 * sqrt(w) * (1 + w)]
+  and 1 + w = u^2) yields:
+    (3/2) * w^(1/2) * g(w) + w^(3/2) * g'(w) = sqrt(w) / (2 * u^2)
+    ==>  w * g'(w) = [1 - 3 * u^2 * f(u)] / (2 * u^2),
+  and the identical relation holds for -1 < w < 0 by analytic continuation (or direct
+  differentiation of w^(3/2) on t = -w via artanh(sqrt(t))). Applying the chain rule
+  f'(u) = (dw/du) * g'(w) = 2 * u * g'(w) gives the exact closed form for all u > 0, u != 1:
+
+    f'(u) = [1 - 3 * u^2 * f(u)] / [u * (u^2 - 1)]
+
+  Equivalently, for the dimensionless combination u * f'(u) entering the homoeoidal
+  shear integrands (File A lines 99-101, where (1 / eta_i) * dkappa_i/deta_i is
+  evaluated via eta_i * kappa_i'(eta_i) = 2 * kappa_s,i * u * f'(u)):
+
+    u * f'(u) = [1 - 3 * u^2 * f(u)] / (u^2 - 1)
+              = { [-(1 + 2*u^2) + 3*u^2 * acosh(1/u) / sqrt(1 - u^2)] / (1 - u^2)^2,   0 < u < 1
+                { [-(1 + 2*u^2) + 3*u^2 * acos(1/u)  / sqrt(u^2 - 1)] / (u^2 - 1)^2,   u > 1.
+
+- [REASONED: exact value and series at u = 1]
+  Differentiating the convergent power series of Section 2 term-by-term with respect to u
+  (for |w| < 1, w = u^2 - 1):
+    dg/dw = sum_{n=1}^{infty} (-1)^n * n * w^(n-1) / (2n + 3)
+          = -1/5 + 2*w/7 - 3*w^2/9 + 4*w^3/11 - ...
+    f'(u) = 2 * u * dg/dw
+          = 2 * u * (-1/5 + 2*w/7 - 3*w^2/9 + 4*w^3/11 - ...).
+  Evaluating at u = 1 (w = 0) gives the exact value at u = 1:
+
+    f'(1) = -2/5 = -0.4.
+
+  (Note on floating-point evaluation: in IEEE-754 float64, evaluating the convergent
+  series in w = u^2 - 1 over a neighbourhood such as |w| <= 0.10 avoids the (u^2 - 1)^(-2)
+  catastrophic cancellation in f'(u) near u = 1 to full double precision.)
+
+
+4. EXPRESSIONS USED BY 605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt (KNOWN)
+--------------------------------------------------------------------------------
+- [KNOWN: 605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt, lines 249-270]
+  Function `nfw_f(x)` implements the authoritative f(x) of File A lines 89-91 and the
+  correct power series of Section 2 above (NOT File A's withdrawn line 90 shortcut):
+    * Lines 251-252: small-argument guard (`x <= 1.0e-15`): `-math.log(0.5 * max(x, 1.0e-300)) - 1.0`.
+    * Lines 253-262: for `w = x * x - 1.0` with `abs(w) <= 0.10`, sums 24 terms (`n = 0..23`) of
+      `sign * wn / (2 * n + 3)`, i.e. `1/3 - w/5 + w^2/7 - w^3/9 + ... - w^23/49`.
+    * Lines 263-266: for `x < 1.0` (`w < -0.10`), returns `(-1.0 + math.acosh(1.0 / x) / s) / omx2`
+      with `omx2 = 1.0 - x * x` and `s = math.sqrt(omx2)`, algebraically identical to File A line 89.
+    * Lines 267-269: for `x > 1.0` (`w > 0.10`), returns `(1.0 - math.acos(1.0 / x) / s) / x2m1`
+      with `x2m1 = x * x - 1.0` and `s = math.sqrt(x2m1)`, algebraically identical to File A line 91.
+    * Call sites of `nfw_f`: line 389 (`EllipticalNFWHalo._mean_kappa_100_for_m200` aperture
+      normalisation quadrature), line 423 (`q = 1` spherical branch), and line 441 (`kap_exact =
+      2.0 * ks * nfw_f(xi * inv_rs)`).
+
+- [KNOWN: 605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt, lines 272-310 and 449-466]
+  Function `nfw_f_and_xfprime(x)` simultaneously evaluates `(f(x), x * f'(x))` using the
+  correct derivative of Section 3 above (NOT File A's withdrawn line 92 shortcut):
+    * Lines 274-275 (docstring): explicitly states `x * f'(x) = [1 - 3 x^2 f(x)] / (x^2 - 1)`.
+    * Lines 277-279: small-argument guard (`x <= 1.0e-14`), returning `(-math.log(0.5 * xx) - 1.0, -1.0)`.
+    * Lines 280-297: for `w = x^2 - 1.0` with `abs(w) <= 0.10`, evaluates `f_val = sum_{n=0}^{23}
+      (-1)^n w^n / (2n + 3)` (lines 283-289) and `df_dw = sum_{n=1}^{23} (-1)^n n w^(n-1) / (2n + 3)`
+      (lines 290-296), returning `(f_val, 2.0 * x2 * df_dw)` (line 297), which equals `(1/3, -2/5)` at `x = 1`.
+    * Lines 298-304: for `x < 1.0` (`w < -0.10`), evaluates `f_val = (-1.0 + ac / s) / omx2` and
+      `xfp = (-(1.0 + 2.0 * x2) + 3.0 * x2 * ac / s) / (omx2 * omx2)` (`omx2 = 1.0 - x2`,
+      `s = math.sqrt(omx2)`, `ac = math.acosh(1.0 / x)`), algebraically identical to
+      `[1 - 3 * x^2 * f(x)] / (x^2 - 1)`.
+    * Lines 305-309: for `x > 1.0` (`w > 0.10`), evaluates `f_val = (1.0 - ac / s) / w` and
+      `xfp = (-(1.0 + 2.0 * x2) + 3.0 * x2 * ac / s) / (w * w)` (`w = x2 - 1.0`, `s = math.sqrt(w)`,
+      `ac = math.acos(1.0 / x)`), algebraically identical to `[1 - 3 * x^2 * f(x)] / (x^2 - 1)`.
+    * Call site of `nfw_f_and_xfprime`: line 458 inside `EllipticalNFWHalo.eval_point` (lines 449-466),
+      where `kap_u = two_ks * f_val` (line 459) and `eta_kp = two_ks * xfp_val` (line 460) supply
+      `kappa_i(eta_i(u))` and `eta_i(u) * kappa_i'(eta_i(u))` to the Schramm (1990) quadrature
+      integrals of File A lines 99-101 (lines 463-465).
+
+- [KNOWN: 605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt, lines 312-333, 370-372, 420-426]
+  Helper `nfw_spherical_h(x)` (lines 312-333) implements the enclosed spherical integral
+  `h(x) = integral_0^x u f(u) du` for the `abs(q - 1.0) <= 1.0e-14` branch (lines 370-372,
+  420-426; File A line 98).
+
+
+5. INDEPENDENT NUMERICAL CHECK OF SERIES AND DERIVATIVE (REASONED / KNOWN)
+--------------------------------------------------------------------------------
+Independently tested in 80-digit arbitrary-precision arithmetic and IEEE-754 float64
+against the defining formula `f_def(u)` (File A lines 89, 91) and `C_SCRIPT.py.txt`:
+
+- [REASONED / KNOWN: near-unit series check at u = 0.99 and u = 1.01]
+  * At u = 0.99 (w = u^2 - 1 = -0.0199):
+      80-digit exact f(0.99)                           = 0.3373707963135828
+      float64 defining formula (File A line 89)        = 0.3373707963135775
+      4-term correct series 1/3 - w/5 + w^2/7 - w^3/9  = 0.3373707818125872  (|diff vs f_def| = 1.450e-8 < 1e-7)
+      C_SCRIPT nfw_f(0.99) (24-term series, line 258)  = 0.3373707963135828  (|err vs exact|  = 7.44e-17)
+      Withdrawn File A line 90 shortcut                = 0.3414665543932063  (|err vs exact|  = 4.096e-3, FAILS)
+  * At u = 1.01 (w = u^2 - 1 = +0.0201):
+      80-digit exact f(1.01)                           = 0.3293701613491219
+      float64 defining formula (File A line 91)        = 0.3293701613491030
+      4-term correct series 1/3 - w/5 + w^2/7 - w^3/9  = 0.3293701467586190  (|diff vs f_def| = 1.459e-8 < 1e-7)
+      C_SCRIPT nfw_f(1.01) (24-term series, line 258)  = 0.3293701613491220  (|err vs exact|  = 9.00e-17)
+      Withdrawn File A line 90 shortcut                = 0.3254628713201905  (|err vs exact|  = 3.907e-3, FAILS)
+
+- [REASONED / KNOWN: derivative check at u = 0.5, u = 2.0, and u = 1.0]
+  Central finite difference CD(u) = [f_def(u + h) - f_def(u - h)] / (2h) with h = 1.0e-6:
+  * At u = 0.5:
+      80-digit exact f'(0.5)                           = -1.2781546863949529
+      float64 central difference CD(0.5)               = -1.2781546862572490
+      Correct closed form [1 - 3 u^2 f(u)]/[u(u^2-1)]  = -1.2781546863949529  (|diff vs CD| = 1.377e-10 < 1e-9)
+      C_SCRIPT nfw_f_and_xfprime(0.5)[1] / 0.5         = -1.2781546863949527  (|err vs exact| = 1.13e-16)
+      Withdrawn File A line 92 shortcut                = -1.4988692741484748  (|err vs exact| = 2.207e-1, FAILS)
+  * At u = 2.0:
+      80-digit exact f'(2.0)                           = -0.0969334746146183
+      float64 central difference CD(2.0)               = -0.0969334746081518
+      Correct closed form [1 - 3 u^2 f(u)]/[u(u^2-1)]  = -0.0969334746146182  (|diff vs CD| = 6.466e-12 < 1e-9)
+      C_SCRIPT nfw_f_and_xfprime(2.0)[1] / 2.0         = -0.0969334746146182  (|err vs exact| = 4.54e-17)
+      Withdrawn File A line 92 shortcut                = -0.0348665960260242  (|err vs exact| = 6.207e-2, FAILS)
+  * At u = 1.0:
+      80-digit exact f'(1.0)                           = -0.4000000000000000  (= -2/5)
+      C_SCRIPT nfw_f_and_xfprime(1.0)[1] / 1.0         = -0.4000000000000000  (|err vs exact| = 0.00e+00)
+      (Withdrawn File A line 92 shortcut has u -> 1 limit -4/15 = -0.2666666666666667, FAILS.)
+
+================================================================================
+[END OF 605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt]

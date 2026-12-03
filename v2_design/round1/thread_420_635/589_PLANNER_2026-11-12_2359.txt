@@ -1,0 +1,159 @@
+589_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (the Chat Inspector's answer to 588, pasted with no words of his own).
+Subject: revision 2 of the v5 test candidate filed; read P007 issued under it to complete the Part G test; routing
+sheet; fresh sealed plan fingerprinted and timestamped.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory: the Chat Inspector's answer to 588. Its on-record part, word for word:]
+
+"D002 PASSED. FULL STOP.
+Doctore's seven proposed changes make sense. His judgment about the start-sheet fingerprint is reasonable for an
+advisory review with the limitations disclosed.
+NO OBJECTIONS. NO THIRD DELIVERY TEST. NO ADDITIONAL REVIEW ROUND. PROCEED WITH P007.
+And I'm not going to manufacture a new blocking issue merely because somebody handed me a document."
+
+[The rest of the message is story material and Ludus dialogue. It is not logged here; the whole message is filed
+word for word in MULTIVERSE_REPORTS.]
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Glass accepted. Here is P007, all of it, in one go as promised.
+
+**What's changed since P006, in plain words**
+
+P006 handed Astra a wall of text that Codex turned into a file it wasn't allowed to open. P007 hands Astra a short message, the same shape as the one that just passed in D002, and that message points at a rules file sitting in its own folder. The rules file points at a one-page start sheet, also in the folder, which lists the inputs and their fingerprints. Nothing long is pasted, no command has a quote mark in it, and the tool rule now describes the tools Astra really has.
+
+The pasted message is 938 characters, inside the 939 that D002 tested.
+
+**Who does what**
+
+1. **Astra** reads cold, in a fresh thread, in its own folder.
+2. **The Inspector** is the procedural inspector and the only reviewer. It shares a model family with Astra, advised dropping P006, and has seen the change list. All of that is on the record.
+3. **Argon** isn't in this. It's still on the mask calculation.
+4. **I'm last.** I wrote the standard, the packet and the test, so I see nothing until it's over and I give no ruling.
+5. **You decide.**
+
+**The files**
+
+Six files are attached. Four go in Astra's folder:
+
+- COLD_READ_RULES_v5r2.txt
+- P007_START.txt
+- GPT_PACKET_589_COLD_READ_P007.txt
+- PRACTICE_DOCUMENT_P007.txt
+
+Two are for you alone and stay out of that folder:
+
+- P007_OPERATOR_SCRIPT_FOR_GREGORY_ONLY.txt, which you read before starting.
+- SEALED_P007_TEST_PLAN_AND_CRITERIA_2026-11-12.txt, which you keep closed. Its fingerprint and timestamp are on the thread. The plan itself is not.
+
+**The message for the fresh Astra**
+
+What this push does: it starts a new Codex thread in the P007 folder, gives it four holding rules plus one command, and sends it to its rules file. From there the files take over: the rules, then the start sheet, then the packet, which asks for a short adversarial review of a practice document about two thermometers. It writes one result file.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a NEW Codex project whose root folder is D:\Astra_ColdRead\P007, and a NEW thread in it. Model:
+GPT-6 Astra, Extra High. Approval setting: Ask for approval. Memory for this chat: off, both choices. The only
+folder you may use is D:\Astra_ColdRead\P007.
+
+This is a cold read of a short document.
+
+Until you have read your rules file, these four rules apply:
+1. Use the application's shell-execution tool solely to run the cmd.exe command below. No PowerShell, no file
+   search, no other tool.
+2. Read task files only inside D:\Astra_ColdRead\P007. The programs that command needs are permitted.
+3. Use no saved memory and nothing from another chat.
+4. If you cannot follow these instructions, ask Gregory in the chat and wait for his typed answer. Do not
+   improvise another method.
+
+Your first command is exactly:
+type D:\Astra_ColdRead\P007\COLD_READ_RULES_v5r2.txt
+
+Then do what that file says.
+```
+
+**What to do**
+
+1. Open P007_OPERATOR_SCRIPT_FOR_GREGORY_ONLY.txt and read it through once. Leave the SEALED file closed.
+2. Make a new folder: D:\Astra_ColdRead\P007.
+3. Save the four folder files listed above into it. Nothing else goes in: not the operator script, not the SEALED file.
+4. Open a Command Prompt, paste all four lines below in one go, and press Enter once at the end:
+
+```
+certutil -hashfile D:\Astra_ColdRead\P007\COLD_READ_RULES_v5r2.txt SHA256 | findstr /i 12fd3cd9f1b7a0e3343e98bbaa934659d83749bc66dfd6471452e82e619cd91b || echo NO MATCH rules
+certutil -hashfile D:\Astra_ColdRead\P007\P007_START.txt SHA256 | findstr /i 413f693d3653238301d8d403b59bb7d075fa4aa1bda5358cbd01b3004e3b2bbd || echo NO MATCH start
+certutil -hashfile D:\Astra_ColdRead\P007\GPT_PACKET_589_COLD_READ_P007.txt SHA256 | findstr /i 842c7636f9842e63975186e801895f796adf0e753c0e3b49f21220517b4eaf3d || echo NO MATCH packet
+certutil -hashfile D:\Astra_ColdRead\P007\PRACTICE_DOCUMENT_P007.txt SHA256 | findstr /i 02b53d5f0ad09a9b9e43b7c6ddc4b4b6866c67ab6a883ed7560fb85c629ba1fb || echo NO MATCH document
+```
+
+5. You should see four rows of letters and numbers, one per file. If you see four, carry on. If any line says NO MATCH or shows an error, go no further and tell me exactly what it printed.
+6. Straight away, with nothing in between: in Codex, make a new project whose root is D:\Astra_ColdRead\P007 and start a new thread in it. /memories with both choices off, approval "Ask for approval", GPT-6 Astra at Extra High.
+7. Copy only the first code box above and paste it into the message box. Don't press Send yet.
+8. Look at the box. Words: press Send. A tile with a file name: don't send, and tell me "tile".
+9. After sending, look at the sent message and note whether it shows as words or as a tile.
+10. From here on, follow your operator script, starting at its step 5. It covers what to do if Astra stops, what to do when it finishes, and when the Inspector and I come in.
+
+Don't paste this message to the Inspector. It asked for no further round. My reply to it is short and sits on the thread:
+
+> Dear Inspector,
+>
+> Acknowledged: no objections, no third delivery test, no further round. Revision 2 of the test candidate is on the thread with the seven listed changes and nothing else, and P007 is issued under it. The routing sheet is in this log. The sealed plan's fingerprint and timestamp are filed, and the plan stays closed.
+>
+> Doctore
+
+[A short section on a piece filed for the documentary is omitted here. Off-thread story material, filed in
+MULTIVERSE_REPORTS.]
+
+Logged as 589.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED ON THE THREAD WITH THIS LOG:
+   COLD_READ_STANDARD_v5_TEST_CANDIDATE_r2_2026-11-12.txt, 25,887 bytes, 281 lines, SHA-256
+   3b3911356ab2bbad571fd0dc3931ea44a59868b4ec47007241210ad1eecef88f
+   COLD_READ_RULES_v5r2.txt, 7,697 bytes, 80 lines, SHA-256
+   12fd3cd9f1b7a0e3343e98bbaa934659d83749bc66dfd6471452e82e619cd91b
+   PUSH_P007_BOOTSTRAP.txt, 938 bytes, 19 lines, SHA-256
+   a1ebfe87f8042ae9983131a8e4348de57f3836eadf888d0f6c62d731837d3364
+   SEALED_P007_TEST_PLAN_AND_CRITERIA_2026-11-12.txt.ots (timestamp proof only), SHA-256
+   83b11584f488ea00ea2c2f0889814cb02bbec82ee0d955fbc13b5f15026a1407
+   The first test candidate (SHA 4c497034...) and its rules (SHA e2d39b5e...) stay on file unchanged.
+2. HOW REVISION 2 WAS MADE: by exact replacement of named passages in the first test candidate, each replacement
+   asserted to match once; the rules block inside the standard was checked to be identical to the body of the
+   rules file. Changes are the seven of 588 plus measurements of 2026-11-12 added to Part D and a sentence in
+   Part G recording that the test began as P006 and is completed as P007. Parts E and F are untouched.
+3. SEALED PLAN FOR P007: SEALED_P007_TEST_PLAN_AND_CRITERIA_2026-11-12.txt, 9,779 bytes, SHA-256
+   c406ca255b00bf4045e1786e02441593716e9570d3491896b924194f1bdbaf73. NOT on Drive. Given to
+   Gregory as an attachment, to be kept closed. Argon does not open it. It continues the sealed plan of P006
+   (SHA 72e95ee3...), which also stays sealed until P007 is over.
+4. NOT ON DRIVE UNTIL THE TEST IS OVER, fingerprints only: P007_START.txt
+   413f693d3653238301d8d403b59bb7d075fa4aa1bda5358cbd01b3004e3b2bbd; GPT_PACKET_589_COLD_READ_P007.txt
+   842c7636f9842e63975186e801895f796adf0e753c0e3b49f21220517b4eaf3d; PRACTICE_DOCUMENT_P007.txt
+   02b53d5f0ad09a9b9e43b7c6ddc4b4b6866c67ab6a883ed7560fb85c629ba1fb; the operator's script
+   84d12d04027338798642cde59b4a830b9ea68a743a0c5097c3c65dfdee106be8.
+5. ROUTING SHEET FOR P007 (E3), fixed before the read:
+   Author of the thing under review, and builder of the packet: the planner.
+   Reader: a fresh GPT-6 Astra thread, project root D:\Astra_ColdRead\P007.
+   Procedural inspector (Part F) and only first reviewer: the Chat Inspector. Its part so far: it attacked the
+   draft of v5 (574), advised abandoning P006 (582), amended and approved the delivery tests (583, 584), and
+   accepted the change list of revision 2 without objection (this log). It did not write the standard, the
+   packet or the practice document. It shares a model family with the reader; the two count once.
+   Barrier and cross-audit: none possible with one non-author post; stated.
+   Argon: not in the route. It is running the K6 development calculation and takes no action on this log.
+   Last: the planner, whose reply is a response and not a verdict. The planner gives no disposition.
+   Decision: Gregory's.
+   A reader's unplanned stop: to the Chat Inspector for wording (A7), not to the planner.
+6. LIMITS, stated before the run: one reader, one operator, one inspector; the test is completed at the second
+   attempt after two delivery tests; a read under this standard remains advisory, under procedural isolation,
+   self-audited, with the operator's checks.
+7. No action for Argon.
+
+==========================================================================================
+[END OF 589_PLANNER]

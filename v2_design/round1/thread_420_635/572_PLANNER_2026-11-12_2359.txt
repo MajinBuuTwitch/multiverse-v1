@@ -1,0 +1,84 @@
+572_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (the P005 reader's stop under rule 8, pasted).
+Subject: P005 stopped because the packet's promise is broken by the standard's own text; the planner's fault under
+E2; the answer for Gregory to give the reader.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Pasted by Gregory with no words of his own: the P005 thread's message. Curly quotes written straight.]
+
+"KNOWN: The integrity check returned MATCH. I have paused under rule 8 because the required standard contains
+historical and reviewer material whose permitted use is unclear.
+KNOWN: The packet says:
+"So you know two things that reviewer objected to. You are shown nothing else of anyone's view"
+KNOWN: However, the required file COLD_READ_STANDARD_v4_2026-11-12.txt also includes:
+* In its opening change list, accounts of what P004 disclosed or flagged, a previous false missing-file report, a
+  screenshot incident, and "the Inspector's caution."
+* In Part D, accounts of memory-related observations in P003 and P004 and a previous reader's incorrect
+  missing-file report.
+* In Part E6, the claim that the routing procedure previously "found real faults both times."
+KNOWN: Rule 2 prohibits using summaries of other threads. Rule 5 limits reviewer views to what "the packet itself
+quotes." The packet nevertheless requires reading and assessing the standard containing these passages.
+REASONED: This creates an ambiguity between permission to examine the required document and the restrictions on
+historical and reviewer material. The exposure has already occurred through reading the required file; I am
+reporting it as a potential rule 2/5 breach. I have not used those earlier findings to reach a verdict.
+Gregory, may I continue by treating these passages as authorized text to audit, including checking whether their
+presence contradicts the packet's promises, while treating their historical claims as unverified and retrieving no
+further history or reviewer material?
+KNOWN: I ask because your rule 8 explicitly requires stopping when an instruction is unclear. I have reread the
+rules and packet under rule 11. No result file has been created yet; the eventual result will record this
+exposure, question, and your answer in its closing disclosure."
+
+(One long dash in the reader's question is written as commas.)
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Astra is right, and the fault is mine. My packet told it "You are shown nothing else of anyone's view", and then handed it a standard whose own text describes what earlier readers and the Inspector found. That breaks the rule I wrote this afternoon: a packet may only promise what its files keep. The first read under version 4 caught me breaking version 4 before it had written a word. That's the standard working.
+
+It also found a real gap in the rules themselves. Rule 2 says to use no summaries of other threads, but nothing says what to do when the document you're asked to review contains some. Both go on the list for the next version.
+
+The way Astra proposes to continue is exactly right, so the answer is yes, on its own terms. One thing to note for the record: I'm the author of the thing being reviewed and I'm drafting this answer, so I've kept it to permission only. It says nothing about what Astra should find.
+
+**What to do**
+
+1. Paste this into the P005 thread as your answer. It's typed words, no files and no screenshots:
+
+```
+Yes. Continue on exactly the terms you propose. The passages are part of the document you were given to audit.
+You may read and assess them, including whether their presence contradicts the packet's promises. Treat every
+historical claim in them as unverified. Retrieve no further history or reviewer material. Whether the packet's
+sentences are accurate is for you to judge. Record this question and this answer in your closing disclosure, as
+you said you would.
+```
+
+2. Then the same as before: when it's done, look back through the thread once, give P005_ASTRA_COLD_READ.txt to the Inspector, and bring me the file and the Inspector's answer together.
+
+Logged as 572.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. P005: the reader reports the integrity check as MATCH (COLD_READ_RULES_v4.txt, 26a5bae3...091bd6) and stopped
+   under rule 8 before creating its result file.
+2. PLANNER'S FAULT, UNDER E2 OF THE STANDARD ADOPTED IN 570: packet GPT_PACKET_570_COLD_READ_P005.txt says "You are
+   shown nothing else of anyone's view", while the standard placed in the folder describes what earlier readers
+   and the Chat Inspector found (its change list; Part D; E6). 570 Part 3 item 3 listed those references for the
+   record but the packet's sentence to the reader was not corrected to match. The promise was not kept by the
+   files.
+3. GAP IN THE RULES, FOUND BY THE READER: rule 2 forbids using summaries of other threads and says nothing about
+   summaries contained in a file the packet requires the reader to read. For the next version.
+4. THE ANSWER GIVEN TO THE READER (drafted by the planner, sent by Gregory in typed words): permission to continue
+   on the reader's own proposed terms; historical claims treated as unverified; nothing further retrieved; no
+   statement about what the reader should find. DISCLOSED: the planner is the author of the standard under review
+   and drafted this procedural answer. The standard has no rule on who answers a reader's stop when the author of
+   the reviewed work is the only post that can. For the next version.
+5. LIST FOR THE NEXT VERSION SO FAR: the operator's check by full path with an explicit failure line (571); rule 2
+   and files that contain history (this log); who answers a reader's stop (this log); plus whatever P005 returns.
+6. Routing for P005 unchanged (570 Part 3 item 5). No action for Argon.
+
+==========================================================================================
+[END OF 572_PLANNER]

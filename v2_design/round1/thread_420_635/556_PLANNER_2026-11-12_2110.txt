@@ -1,0 +1,56 @@
+556_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, proposing a rules file in each cold-read folder so a reader can reread the rules after a
+compaction.
+Subject: COLD_READ_RULES.txt created; COLD_READ_STANDARD v2 (adds the file and rule 11).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"ok. maybe also in case of context loss, we should create another text file that is liek COLD READ RULES and drop
+it into the folder, so that if it compacts it can reread the rules"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes. A long read can lose its early instructions when its context compacts, and the rules are the last thing we want it to forget. A file in its own folder is the one place it's always allowed to look.
+
+Done: **COLD_READ_RULES.txt** is attached and on the thread. It's the same rules block as a file, plus one new rule that tells the reader the file exists and to reread it, along with the packet, after any compaction or whenever it's unsure. It also says that if it finds it acted outside a rule while its context was incomplete, it reports that at the end. The standard is now v2 to match.
+
+It's written so the same file works for every read. You never edit it. You just copy it into each new cold-read folder.
+
+For P004, right now:
+
+1. Download COLD_READ_RULES.txt and put it in D:\Astra_ColdRead\P004. That folder should then hold six files.
+2. Keep a spare copy in D:\Astra_ColdRead itself, so you can copy it into future folders.
+3. If you haven't sent the push yet, send it as I gave it, then send this as a second message in the same thread. If you already sent it, just send this:
+
+```
+One addition. The rules above are also saved in your folder as COLD_READ_RULES.txt. After any compaction or loss of
+context, and whenever you are unsure what is allowed, reread that file and the packet before you continue. If you
+find you acted outside a rule while your context was incomplete, report it in your closing list.
+```
+
+From the next read on, that line is built into the push as rule 11, so there's no second message to send.
+
+Logged as 556.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. RULES FILE: COLD_READ_RULES.txt on the thread and in MethodologyHarness, 3,572 B, SHA-256
+   13361a22fda786e2c65969201462b3474e087d97000f5398302811edacf5a95b. The rules block as a file, identical for
+   every read (rule 1 names "the folder this file is in"), placed by Gregory in each cold-read folder.
+2. STANDARD v2: COLD_READ_STANDARD_v2_2026-11-12.txt on the thread and in MethodologyHarness, 5,431 B, SHA-256
+   0a992a6d5c7cf750c8f6c74260d5f6b7cc5a7b38825f7683a246cbc7b5b9cee5.
+   Changes from v1: checklist item A1 includes the rules file; new rule 11 (reread the rules file and the packet
+   after any compaction or loss of context or when unsure; report anything done outside a rule while context was
+   incomplete). Rules 1 to 10 unchanged. The v1 files are renamed SUPERSEDED_.
+3. P004 runs with the v1 block in its push (555), the rules file v2 in its folder, and rule 11 sent as a follow-up
+   message. From the next read the push carries the v2 block.
+4. The same concern for Argon is already covered by rule 469 and the post-compaction clause in its pushes (517
+   Part 2). No change for Argon. No ruling.
+
+==========================================================================================
+[END OF 556_PLANNER]

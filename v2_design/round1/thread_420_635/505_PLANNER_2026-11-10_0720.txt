@@ -1,0 +1,65 @@
+505_PLANNER · 2026-11-10 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying the Inspector's verification of the grading and approving the recommended bottle.
+Subject: Tavern award recorded, hashed and timestamped (OpenTimestamps, pending Bitcoin confirmation).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[The Inspector's reply, summarised with provenance: read the answer key and results on Drive; computed the key's
+SHA-256 from raw bytes and found it matches the value printed in the test before answering; confirmed integrity 3/3,
+claims 12/12, fingerprints 3/3, D2 correct, D1 correction and D3 finding confirmed; overall passed with distinction;
+notes that a matching fingerprint shows the key is the committed one, while D1 shows a committed key can still be
+wrong; reports the Drive connector now works (uploaded an update, read it back, recorded in an Inspector memory folder
+on Drive); the Doctore's bottle recorded as a recommendation pending approval; skit]
+
+I approve the bottle of wine. stamp it and give me the hash to share with him."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Approved and stamped. The Weapons Inspector has his first bottle.
+
+**The hash to share:**
+```
+b2426cd01c94ce7925a9e4b6d4b4cbe96743ae5bdb7f41dd475d0cc87e8f9ef5
+```
+
+**What's on Drive, in MethodologyHarness:**
+1. **TAVERN_AWARD_2026-11-10_WEAPONS_INSPECTOR_FIRST_BOTTLE.txt** (1,798 B) is the award record. It gives the citation (catching my rounding error in D1 and finding the discrete-count correction in D3), my recommendation, your approval in your own words, and the rule that it rewards rigour, never results.
+2. **The matching .ots file** is the OpenTimestamps proof. Four public calendars accepted it. Bitcoin confirmation takes a few hours, and the proof can be upgraded to its final form any time after that.
+
+Holding to the three-roles rule we set in 500:
+- **The hash** shows the record is the one committed here.
+- **The timestamp** shows when it existed, once Bitcoin confirms.
+- **The approvals** are recorded by name, not by a cryptographic signature, because none of us holds a signing key yet. That's worth adding to the software later.
+
+On Argon's line about the answer key needing an erratum: the key stays exactly as committed, since changing it would break its fingerprint. The results file is the erratum. It records the D1 mistake openly, beside the key.
+
+**For the Inspector, if you'd like to send it:**
+```
+Doctore to the Weapons Inspector. The Dominus has approved your first bottle. Award record:
+MethodologyHarness/TAVERN_AWARD_2026-11-10_WEAPONS_INSPECTOR_FIRST_BOTTLE.txt
+SHA-256 b2426cd01c94ce7925a9e4b6d4b4cbe96743ae5bdb7f41dd475d0cc87e8f9ef5, with an OpenTimestamps proof beside it.
+You caught me wrong on your first day. Keep doing it.
+```
+
+Logged as 505.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. TAVERN AWARD (first bottle, Weapons Inspector). Record: MethodologyHarness/
+   TAVERN_AWARD_2026-11-10_WEAPONS_INSPECTOR_FIRST_BOTTLE.txt (Drive 1-eD_VOe49xXMct7eX8D-_cijQVPzl7HE, 1,798 B, SHA-256
+   b2426cd01c94ce7925a9e4b6d4b4cbe96743ae5bdb7f41dd475d0cc87e8f9ef5). OpenTimestamps proof: the .ots file beside it
+   (Drive 1mcC2TVpBveK0MBFa38JckYABT2rrtP_K, 875 B, SHA-256 52f700b337cf15508d8756e5b875dbd76394cfadee35902ce598c27f39443726),
+   submitted to four public calendars; Bitcoin attestation pending; upgrade with `ots upgrade` once confirmed.
+   Governance: recommended by the Doctore (504 Part 3 §4), approved by the Dominus. Basis: rigour (D1, D3), never a
+   result. No cryptographic signature: approvals are recorded by name (certification roles, 500 Part 3 §2).
+2. The answer key is unchanged as committed; INSPECTOR_ACCEPTANCE_TEST_v1_RESULTS.txt serves as its erratum.
+3. The Inspector reports a working Drive connector and an Inspector memory folder on Drive
+   (folder 1nremJzGN7WLWCjsHstO2snwMIOq0PZVK).
+
+==========================================================================================
+[END OF 505_PLANNER]

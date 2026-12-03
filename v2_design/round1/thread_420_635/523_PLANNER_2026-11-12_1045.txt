@@ -1,0 +1,61 @@
+523_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, directing that Astra be used as often as possible, especially for cold reads.
+Subject: Astra cold reads at every step; cold-read rules; first packet P001 built; workspace setup.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"look i have a metric ton of fucking usage on astra right now. theres no reason not to be exploting it as often as
+possible, especially on cold reads"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+You're right, and I was rationing Astra as if it cost what I cost. It doesn't. So the plan changes: Astra gets a cold read at every step, not just at milestones.
+
+**What I'd send for cold reads this round:**
+1. **Now, while Argon writes:** the specification request itself (517) with the candidate list and gate rules. A cold reader says what's ambiguous, missing or ill-posed, especially the two hard plasma methods. Anything it finds sharpens my review of 518 before 518 even lands.
+2. **518 when it arrives:** in parallel with my sealed review. I record mine before I read Astra's, so neither anchors the other.
+3. **A rebuild preview:** a fresh Astra session gets 518 alone and lists every decision it would have to guess to implement it. That's the cheapest possible test of whether the blind rebuild can work from the document.
+4. **My sealed review:** Astra checks its arithmetic and reasoning, cold.
+
+**Two rules keep this from burying us:**
+- **Each cold read is a fresh session with its own folder.** A session that has seen an earlier packet isn't cold any more.
+- **Findings come back in a fixed short table,** and the Chat Inspector, which is also free, consolidates them before they reach me. That keeps the reconciling off the Claude allowance. However many Astra reads we run, they count as one family's view, not several independent votes.
+
+The first packet is built and on the thread: GPT_PACKET_523_COLD_READ_P001.txt, also attached here. It holds the request, the rules it cites, seven fixed questions and the output format. It tells the reader to open nothing outside its folder. That's protocol isolation, as we agreed. The locked-door setting can be added when we run the rebuild trial.
+
+**Setting up Astra's workplace** (once; later packets just get a new subfolder):
+1. Open File Explorer and go to the D: drive.
+2. Create a new folder named Astra_ColdRead.
+3. Inside it, create a folder named P001.
+4. Save the attached packet into D:\Astra_ColdRead\P001. It should be the only file there.
+5. Don't put this folder inside any existing project folder, and don't put it on the I: drive.
+
+The push for the cold read is ready when you ask for it.
+
+Logged as 523.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. ASTRA COLD READS (Gregory, 2026-11-12; extends 509 Part 3 §2 and 507 Part 3 §4): cold reads by fresh Astra (Codex)
+   sessions are used at every step, not only at milestones. Planned this round: (a) the specification request
+   (517 Part 3 §2) with 493 Part 3 §2-§4 and the rules they cite; (b) 518_ARGON, in parallel with the planner's sealed
+   review, the planner recording its review before reading Astra's; (c) a rebuild preview: 518 alone, listing every
+   decision an implementer would have to guess; (d) the planner's sealed review, checked cold.
+2. COLD-READ RULES: each read is a fresh session with its own folder (D:\Astra_ColdRead\Pnnn) holding only its packet;
+   questions are fixed in the packet before the read; findings return as a table (ID, location, severity, KNOWN or
+   REASONED with basis, remedy) plus the list of everything read; the Chat Inspector consolidates before the planner
+   rules. All Astra reads count as one family (GPT), never as several independent votes. Isolation is by protocol
+   (511 Part 3 §1); the read-deny profile is added with the rebuild trial (513 Part 3 §3). The Codex Inspector's own
+   session keeps the milestone deep pass.
+3. PACKET P001: GPT_PACKET_523_COLD_READ_P001.txt on the thread, 16,573 B, SHA-256
+   de0104252b2d5b259592645d04fc15cf52baebe0d760ae899192d31f4da77a07. Contents: 493 Part 3 §2-§4; 498 Part 3 §2; 492 A4; 455 Part 3 §1; 507 Part 3 §1; 517 Part 3 §2; seven
+   questions; output format. No push given yet.
+4. Argon's work on 518 is unaffected. Cold-read findings on the request reach Argon only through a planner log.
+
+==========================================================================================
+[END OF 523_PLANNER]

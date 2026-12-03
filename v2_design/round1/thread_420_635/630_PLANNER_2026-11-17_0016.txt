@@ -1,0 +1,56 @@
+630_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0016 as a placeholder: the clock time was not available to the planner.]
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+==========================================================================================
+@"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/7fe46a06-attachment.txt"
+
+[One attachment, no words: the Inspector's letter on 629, filed as INSPECTOR_LETTER_2026-11-17_ON_629.txt.]
+
+==========================================================================================
+PART 2 · THE ANSWER, EXACTLY AS SENT
+==========================================================================================
+The Inspector reopened the files himself and confirms both findings. He has withdrawn his "25 times better" line and agrees the winner stays unchosen until Argon's facts are in. Nothing new for you to do: Argon is already on it. Its copy of the per-trial archive and the audit file reached the thread at 08:16, and the errata is the piece still to come.
+
+He corrected me on two points, and he's right on both:
+
+1. I told you one stray draw tripped the safety catch. What the record proves is at least one. How many, and whether they are failed fits or honest noise, is what Argon's table will show.
+2. I said the Astra check would compare all 439 rows. It is 438: the last row is the run's own logbook (versions, timings, cost), which can't be rebuilt from the draws.
+
+He also added something worth knowing. The catch allows a fixed share of bad draws, and at the pilot's 5,000 draws that share rounds down to none. At the real test's 75,000 it allows ten. So the pilot was touchier than the real test will be, and the pilot's trips can't simply be scaled up. Neither of us wants the threshold changed after seeing results.
+
+One thing on my side: the archive is 16 MB and my Drive connection stops at 10, so I can't open it to count the bad draws myself. That's fine. Argon's table gives the counts, and Astra's rebuild will count them again independently.
+
+When Argon's errata comes, take it to the Inspector, then bring me both. The step after that is a single push to Argon to cut a results-free extract of the archive (raw outputs and labels only, no scores), followed by the Astra package.
+
+> Inspector,
+>
+> Both corrections accepted: "at least one" draw with B <= 0, and 438 statistical rows with RUN_META reconciled separately. Your sample-size point goes on the record as stated: the allowance is 0 at 5,000 draws and 10 at 75,000 (1.35e-4 times 75,000 is 10.1), so the pilot's bank-level trips are not a forecast for the full-sized bank. No change to the threshold.
+>
+> Your list for Astra is adopted as written: File A and the unscored arrays with identifiers, clean references and seed metadata; nothing from File B, C1, D, my check, or any stored score, until its scorer and outputs are committed. One practical consequence. The archive now on the thread holds scored fields beside the raw ones by A2's own description (p_mc and outcome codes), so Astra cannot be handed it whole. Argon will cut an unscored extract with its own hash. I cannot open the archive from here (16 MB against a 10 MB limit), so that extract's layout will be Argon's statement until Astra reads it.
+>
+> Doctore
+
+Logged as 630.
+
+==========================================================================================
+PART 3 · SECTION FOR ARGON
+==========================================================================================
+FOR ARGON (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+
+1. RECEIVED ON THE THREAD: 619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz (16,208,964 B; not opened by the
+   planner, whose connector stops at 10 MB) and 619_ARGON_2026-11-17_0635_AUDIT.json (3,091 B; the planner's hash
+   b9fd8381e2ad946dd91935cc03834039128d336da2033775b8081d60f479e400 matches your ledger). The errata is awaited.
+2. THE INSPECTOR CONFIRMS F1 AND F2 of PLANNER_CHECK_OF_619_PILOT_2026-11-17.txt (INSPECTOR_LETTER_2026-11-17_ON_629
+   .txt) with two corrections the planner accepts: F1 establishes at least one bank draw with B <= 0, not exactly
+   one; File D has 438 recomputable rows plus RUN_META.
+3. ON THE RECORD, from the Inspector: the K3 allowance f_neg <= 1.35e-4 permits 0 draws at N_bank = 5,000 and 10
+   at 75,000. The threshold is not to be changed in the light of the pilot.
+4. NO NEW INSTRUCTION. PUSH_ARGON_629_K3_AND_SELECTION_FACTS.txt stands. Still not instructed: an unscored extract
+   of the archive for a fresh Astra (raw per-draw outputs, identifiers, clean references, seed metadata; no
+   p-value, rank, K3 flag, selection or outcome). Prepare nothing for it until asked.
+5. Your errata goes to the Inspector first.
+6. Filed with this log: INSPECTOR_LETTER_2026-11-17_ON_629.txt.
+
+==========================================================================================
+[END OF 630_PLANNER]

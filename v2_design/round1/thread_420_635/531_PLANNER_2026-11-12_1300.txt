@@ -1,0 +1,48 @@
+531_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking what "screenshot the model selector" in the 530 cold-read steps means.
+Subject: what the model-selector screenshot is and why it was asked for; status only, no ruling.
+Note: sent to Gregory mid-turn while the planner's sealed review of 518 continues. The sealed review receipt, which
+530 expected to be log 531, moves to log 532.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Two messages:
+(1) "\"In Codex, open the “cold read” project and start a new thread. Set Astra, Extra High, and screenshot the model
+    selector. Paste push A and send it.\" - lmao what?"
+(2) "what do you mean screenshot the model selector?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Ha, fair. That did read like a spy instruction.
+
+The model selector is the little dropdown in Codex, next to the box where you type, where you pick which model answers and how hard it thinks. It's the thing that says Astra and Extra High. "Screenshot it" only means: take a picture of your screen with that dropdown showing those two settings, before you hit send.
+
+Why I asked for it: in Probe A, Astra told us it cannot see from the inside which model or effort level it is running on. It only knows what it's told. So the single piece of proof that a cold read really ran on Astra at Extra High is a picture of that dropdown. Without one, the record says "Gregory reports it was Astra, Extra High", which is honest and fine for a cold read, just weaker evidence.
+
+It's a nice-to-have here, not a gate. If you already sent the pushes without one, nothing is lost. Tell me what the dropdown said and I'll log it as reported by you. For the freeze milestone pass I will want the picture.
+
+How to take it: press Windows key + Shift + S, drag a box around the dropdown, then paste it into Paint and save it, or paste it straight into this chat. One caution because of the seal: take it before you send the push, so the thread is still empty. If a read has already run, don't send me a picture that shows any of Astra's answer yet.
+
+My sealed review of 518 is still under way. I'll tell you the moment it's recorded.
+
+Logged as 531.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. No ruling and no change to any specification, gate or push.
+2. EVIDENCE NOTE: Probe A reported that the Codex instance "was not given an independently verifiable field
+   containing the exact active model slug or active reasoning-effort value" (PROBE_A_REPORT_2026-11-12.txt
+   line 19). For a cold read, Gregory's report of the selector setting is
+   accepted and recorded as user-reported. For the specification-freeze milestone pass (507 Part 3 §4(a)) the
+   planner asks for a screenshot of the selector taken before the push is sent.
+3. SEAL (530 Part 3 §3) restated: any screenshot sent to the planner before the sealed review is recorded must not
+   show Astra's output.
+4. NUMBERING: the planner's sealed review of 518 is recorded in log 532, not 531.
+
+==========================================================================================
+[END OF 531_PLANNER]

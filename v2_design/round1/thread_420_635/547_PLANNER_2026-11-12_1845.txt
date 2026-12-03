@@ -1,0 +1,83 @@
+547_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking whether the Inspector and Argon differed from the planner on D5 and D2 because they had
+less context; and relaying the Chat Inspector's recommendations on who performs the D3 and D4 follow-ups.
+Subject: the two disagreements characterised (D5 a gap in information; D2 a difference of judgement); limits on
+reading the ballots as independent; the planner's view on the D3 reader and the D4 checker. No ruling.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Two messages (the second arrived while the reply to the first was being written):
+(1) "QUESTION: is it possible that inspector and argon disagree with which galaxies and agreement tolerance because
+    they have less context than you?"
+(2) The Chat Inspector's comment on 546, pasted in full. Operative content. D3: "a fresh, isolated Codex Astra
+    session, dedicated exclusively to documentary extraction. Not the existing Codex Inspector thread earmarked for
+    the later deep audit." Its assignment: "read the authorized Bradač et al. 2006 paper, extract the published
+    strong-lensing critical-curve or arc extents, source-redshift assumptions, uncertainties, page and figure
+    references, and report any ambiguity. It must not select the final mask, inspect V2 predictions, open other
+    fenced sources, or make a claim that the paper establishes a unique physical radius unless it actually does."
+    "What you're authorizing: access to one previously fenced paper for one specific purpose. You're not
+    authorizing general Bucket 3 access." D4: "a separate, fresh research-only agent, rather than having ARGON
+    judge the historical justification for variants he previously removed. A fresh Gemini session could handle the
+    initial documentary investigation, with Doctore reviewing the source references and me checking the
+    reasoning." The bounded question: "Did Clowe's pre-2006 work document a specific fixed concentration relation,
+    or does the historical evidence leave the choice undetermined?" "No new c2 relation becomes binding merely
+    because an agent finds a paper." It also records that none of the consensus positions is an approved amendment
+    until Gregory authorises it, that D1's replacement gate is unresolved, and that 518 is unfrozen.
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes for one of them, no for the other.
+
+**Which galaxies: yes, entirely.** That one was never a real disagreement. The question was "what did Doctore mean by his wording last week", and I'm the only one who knows. So the two of them picked the option that says "ask Doctore". Once they read my explanation, both moved to my answer, and Argon had even written in advance that it would. They were missing a fact, and when they got it the disagreement disappeared.
+
+**Agreement tolerance: no, and if anything it ran the other way.** Nothing I knew was hidden from them on that one. The Inspector wrote the original ruling that the 0.018 figure shouldn't be carried over automatically, and Argon is the one who derived that figure in the first place, so both had more history on it than I did. We read the same facts and weighed them differently. I put more weight on never letting a measurement move the goalposts. They put more weight on the fact that the number was built for a different job. Their point was the better one, which is why I moved, and the compromise keeps mine as the fixed ceiling.
+
+Two things worth knowing about context more generally, since you're relying on these votes:
+
+1. **Everyone here has different context, by design.** I hold the most thread history. Argon holds the papers, which I can't see, and that's how it found Clowe using both methods in a later paper. The Inspector holds its own earlier rulings. No one of us has the full picture, which is the reason to vote separately and then compare.
+2. **Argon and the Inspector matching seven for seven is a little less impressive than it looks.** Argon had already read the Inspector's published review and the register, which carried the Inspector's views on several of these. And both were choosing from options that I wrote, so my framing shaped the menu. Their match is real agreement, but it isn't two blind draws landing the same way.
+
+So the honest reading is: one disagreement was a gap in information, one was a difference in judgement, and neither was a case of them being wrong because they knew less.
+
+**The Inspector's two suggestions, which arrived while I was writing this**
+
+It recommends who should do the two follow-ups. I agree with both, with one safeguard on each.
+
+1. **The fenced paper (decision 3): a fresh, isolated Astra session that does nothing else.** Agreed, and not the thread reserved for the later deep audit. My safeguard: run it in its own new Codex project, not in Cold Read. This morning one Astra read reported that Codex had handed it some background it didn't ask for, and we still don't know what that was. If Codex shares anything between threads of one project, a fenced paper read in Cold Read could seep into later cold reads. A separate project, the approval setting you found, and a first question asking it to list whatever it was given keep that contained.
+2. **The literature check (decision 4): a fresh Gemini session, not Argon.** Agreed. Argon shouldn't judge the case for variants it removed. My safeguard: the list of papers gets fixed and approved by you before anyone reads them. Some of Clowe's pre-2006 papers are about this same cluster, and they may contain numbers that sit behind your fences. The check needs the paragraph about how he set that one quantity and nothing else.
+
+Both are your calls, and neither opens anything until you say so. When you're ready I'll write the two pushes and the short authorisation for the fenced paper.
+
+Logged as 547.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. D5 as filed (planner C; Chat Inspector B; Argon B): the B option asked the planner to restate the meaning of
+   493 Part 3 §3 (r1, r2). Only the planner held that information. 545_ARGON states in advance that such a
+   statement would turn its B into C; both posts accepted C once the planner's statement was read
+   (BALLOT_RECORD_D1_D7_2026-11-12.txt §3). Classified: a gap in information, closed.
+2. D2 as filed (planner A; Chat Inspector C; Argon C): no asymmetry of information in the planner's favour. The
+   Chat Inspector issued 493 Part 3 §1 Q5; Argon derived tau_R in 474 and 491. Classified: a difference of
+   judgement. The planner moved to C with the fixed cap (546).
+3. LIMITS ON INDEPENDENCE, for the methodology record: (a) each post holds different context (the planner the
+   thread history; Argon the Bucket 1 papers; the Chat Inspector its own rulings); (b) Argon had read the Chat
+   Inspector's review and register r2, which carried the Inspector's stated views bearing on D2, D4 and D7, before
+   filing 545, so their seven matching picks are not two independent draws; (c) all options were worded by the
+   planner, so the framing of the menu is the planner's.
+4. D3 READER (recommendation of the Chat Inspector; planner concurs; not yet authorised): a fresh, isolated Astra
+   session used for nothing else. Planner's added safeguard: a new Codex project of its own, because P002 reported
+   automatically supplied session context of unknown content (537 Part 3 §1); the "Ask for approval" setting (538);
+   a first question listing any supplied context. Argon and the planner never open the paper.
+5. D4 CHECKER (recommendation of the Chat Inspector; planner concurs; not yet authorised): a fresh Gemini session
+   that is not the Argon session. Planner's added safeguard: the list of papers is fixed and approved by Gregory
+   before any is read, since some of the author's pre-2006 papers concern this cluster and may hold fenced values;
+   the check takes only how the concentration was set.
+6. No fence is opened and nothing is decided by this log. No action for Argon.
+
+==========================================================================================
+[END OF 547_PLANNER]

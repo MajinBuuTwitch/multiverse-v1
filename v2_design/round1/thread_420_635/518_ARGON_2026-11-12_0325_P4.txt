@@ -1,0 +1,508 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+518_ARGON · 2026-11-12_0325 (Part 4 of 4 — Sections S8–S11: Gates, Late Reply, Rebuildability & Open Points)
+Replies to: 517_PLANNER_2026-11-12_0930.txt (Part 3 §2 S8–S11), under 493_PLANNER_2026-11-09_1550.txt (Part 3 §4),
+498_PLANNER_2026-11-09_1630.txt (Part 3 §2), 507_PLANNER_2026-11-11_0640.txt (Part 3 §1–§4), and 510_PLANNER_2026-11-11_0715.txt (Part 3 §6)
+Subject: Standalone Stage 1 halo-fit specification for Test T-d1 — Part 4: Stage 3/4 gates, open K6 core-mask boundary,
+no-reply selection, proposed late-reply rule, complete cross-family rebuildability inventory, and plain disagreements.
+==========================================================================================
+
+CONTINUITY AND POST-COMPACTION COMPLIANCE RECORD (Part 4 of 4)
+- Preceding saved and hashed parts of `518_ARGON`:
+  * **Part 1 of 4 (`518_ARGON_2026-11-12_0325_P1.txt`):** `61,167` B, `597` lines,
+    SHA-256 `9c62eb5a4371b166e8cb0f6892530e2544e5b08d843b80210ab27b332c17f334` (Sections `S1`–`S2`).
+  * **Part 2 of 4 (`518_ARGON_2026-11-12_0325_P2.txt`):** `48,698` B, `444` lines,
+    SHA-256 `0b894b8814fc176df4e76184fa9b64e208d144ee20499373a7c71c213c266ae6` (Sections `S3`–`S5`).
+  * **Part 3 of 4 (`518_ARGON_2026-11-12_0325_P3.txt`):** `36,021` B, `344` lines,
+    SHA-256 `abda67104254bae13237af0910e9e4248d6619cd01d6417869e5f88beb2a15f6` (Sections `S6`–`S7`).
+- Post-compaction verification (`517_PLANNER_2026-11-12_0930.txt` lines 44–45): after context compaction following the
+  save of `_P3.txt`, every source file and every saved part `_P1`–`_P3` referenced below was freshly reread into active
+  context before any quote or number was written. Zero runs executed (other than `C:\Python314\python.exe` file-hash
+  bookkeeping per `517_PLANNER` lines 60–61); zero `v2` numbers; zero fenced data; nothing deleted; nothing overwritten;
+  zero `SEALED_` files opened; zero pixel or data values read in `clowe_release_2006`; `D:\Argon_Code\Ropewalk` and
+  `D:\CodeData\_TRASH` untouched.
+
+==========================================================================================
+SECTION S8 · GATES, OPERATOR ALIGNMENT, OPEN `K6` CORE MASK, AND NO-REPLY SELECTION
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+S8.1 · Self-Contained Stage 4 `v2` Forward Lensing Chain (For Outside Rebuildability)
+------------------------------------------------------------------------------------------
+So that Stage 4 (`K7(a)` and `K7(b)`) requires zero reference to earlier design logs, the complete physical forward chain
+from Multiverse `v2` parameters to synthetic noiseless background-galaxy reduced shears is stated below
+(`MULTIVERSE_V2_SPEC_REV2.txt` §5.3 lines 588–621; `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` `R3.5` lines 1203–1223 and
+`R7.5(a)–(c)` lines 1676–1699):
+1. **Zero-Dial Input Parameters and Option B Baryonic + Cloud Mass Model:**
+   - Input gravity parameters (`R7.5(a)`, line 1677): `(R_core, a_0)` fixed at the free-route SPARC posterior median (with
+     predicted-route values per supernova compilation and the equal-weight SPARC posterior `FAIL` share reported as
+     non-decisive diagnostics, lines 1677–1679).
+   - Sky-plane coordinates (`SPEC_REV2` lines 619–620): all cluster mass components lie in the plane of the sky ($Z = 0$) at
+     the four published C06 Table 2 J2000 centres converted to physical parent-grid coordinates $(x, y)$ (`S1.5`).
+   - **Option B 8-aperture baryonic inventory (`SPEC_REV2` lines 598–615):** Each of C06 Table 2's eight $100.0\,\text{kpc}$
+     projected aperture masses (in $10^{12}\,M_\odot$: `Main BCG` $M_X = 5.5, M_* = 0.54$; `Main plasma` $M_X = 6.6, M_* = 0.23$;
+     `Subcluster BCG` $M_X = 2.7, M_* = 0.58$; `Subcluster plasma` $M_X = 5.8, M_* = 0.12$) is modelled as a 3D Plummer
+     sphere $\rho_p(r) = \frac{3 M_{\text{tot}}}{4\pi a_p^3}(1 + r^2/a_p^2)^{-5/2}$ centred on its aperture, with core radius
+     $a_* = 20.0\,\text{kpc}$ for stellar components and $a_{\text{gas}} = 50.0\,\text{kpc}$ for X-ray gas components, scaled
+     by $M_{\text{tot}} = (1 + a_p^2 / 100.0^2)\,M_{\text{ap}}$ ($1.04\,M_{*,\text{ap}}$ and $1.25\,M_{X,\text{ap}}$) so its
+     projected mass inside $100.0\,\text{kpc}$ equals Table 2 exactly ($M_{b,\text{main}} = 15.9258 \times 10^{12}\,M_\odot$,
+     $M_{b,\text{sub}} = 11.3530 \times 10^{12}\,M_\odot$, evaluated at full `float64` precision).
+   - **Plummer dark-cloud components (`SPEC_REV2` lines 606–608):** Each subcluster $i \in \{\text{main}, \text{sub}\}$ carries
+     a 3D Plummer sphere of total mass $M_{\text{cloud},i} = 5.36\,M_{b,i}$ and core radius $R_{\text{core}}$, centred on its
+     BCG (`Main BCG` and `Subcluster BCG`).
+2. **3D Nonlinear AQUAL Solve and Accuracy Gates (`R3.5`, lines 1203–1223):**
+   - Solve the 3D AQUAL field equation $\nabla\cdot\bigl[\mu(|\nabla\Phi|/a_0)\nabla\Phi\bigr] = 4\pi G(\rho_b + \rho_{\text{cloud}})$
+     over a 3D box centred on the BCG midpoint $(x_{\text{mid}}, y_{\text{mid}}, 0) = (5526.65, 5062.29, 0)\,\text{kpc}$ of
+     half-width $L_{\text{box}} \ge 5,000.0\,\text{kpc}$ (enclosing the entire $590 \times 586$ WFI galaxy field
+     $[0.5, 590.5] \times [0.5, 586.5]$ with margin), subject to `R3.5(c)`'s exact outer boundary condition around the total
+     mass $M_{\text{tot}}$ centre of mass ($r_M \equiv \sqrt{G M_{\text{tot}} / a_0}$):
+     $$\Phi_{\text{pm}}(r) = -\frac{G M_{\text{tot}}}{2r} + \sqrt{G M_{\text{tot}} a_0}\!\left[\operatorname{arsinh}\!\left(\frac{2r}{r_M}\right) - \sqrt{1 + \frac{r_M^2}{4r^2}}\right].$$
+   - Solver accuracy requirements (`R3.5(a)–(d)`): exact Plummer sphere radial field within $0.5\%$ over $0.1\text{–}10\,r_M$;
+     halving cell size near measured regions changes both `T-d1` ratios by $< 0.5\%$; doubling $L_{\text{box}}$ changes both
+     ratios by $< 0.5\%$; QUMOND permitted only if verified to differ from full AQUAL by $< 0.5\%$ on every deciding quantity.
+3. **Convergent Line-of-Sight Lensing Potential $\tilde{\psi}_{\text{ref}}(x, y)$ and Per-Galaxy Reduced Shear:**
+   - Under `v2`'s stated relativistic light-bending rule $\Phi_{\text{metric}} = \Psi_{\text{metric}} = \Phi_{\text{AQUAL}}$
+     (`Assumption L1`, `SPEC_REV2` lines 523–524, 584) and effective lensing convergence including the nonlinear AQUAL phantom
+     density (`Assumption L2`, `RULEBOOK` line 1681), subtract the $Z$-only far-sightline reference potential
+     $\Phi_{\text{ref}}(Z) \equiv \Phi_{\text{pm}}\!\bigl(\sqrt{R_{\text{far}}^2 + Z^2}\bigr)$ at fixed sky radius
+     $R_{\text{far}} \equiv 10,000.0\,\text{kpc}$ (`\Phi - \Phi_{\text{ref}} = \mathcal{O}(Z^{-2})` as $|Z|\to\infty$, while
+     $\partial_x\Phi_{\text{ref}} = \partial_y\Phi_{\text{ref}} = 0$ identically). Integrate along $Z$ (numerically on
+     $|Z| \le L_{\text{box}}$ plus exact analytic asymptotic tail $\Phi_{\text{pm}}(\sqrt{R_{\text{cm}}^2 + Z^2}) - \Phi_{\text{ref}}(Z)$
+     on $|Z| > L_{\text{box}}$) using $G = 4.300917270 \times 10^{-6}\,\text{kpc}\,M_\odot^{-1}\,(\text{km}\,\text{s}^{-1})^2$
+     and $\Sigma_{\text{crit,ref}}^{-1} = 3.50967213 \times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}$ (`S1.3`):
+     $$\tilde{\psi}_{\text{v2,ref}}(x, y) \equiv \frac{\Sigma_{\text{crit,ref}}^{-1}}{2\pi G}\int_{-\infty}^{+\infty}\Bigl[\Phi_{\text{v2}}(x, y, Z) - \Phi_{\text{ref}}(Z)\Bigr]\,dZ \qquad [\text{kpc}^2],$$
+     $$\kappa_{\text{v2,ref}} = \frac{1}{2}\!\left(\partial_x^2 + \partial_y^2\right)\tilde{\psi}_{\text{v2,ref}}, \qquad
+       \gamma_{1,\text{v2,ref}} = \frac{1}{2}\!\left(\partial_x^2 - \partial_y^2\right)\tilde{\psi}_{\text{v2,ref}}, \qquad
+       \gamma_{2,\text{v2,ref}} = \partial_x\partial_y\tilde{\psi}_{\text{v2,ref}}.$$
+   - Interpolate $(\kappa_{\text{v2,ref}}, \gamma_{1,\text{v2,ref}}, \gamma_{2,\text{v2,ref}})$ from the fine sky-plane grid to
+     each active catalogue galaxy $(x_m, y_m)$ ($b_m > 0.10$) outside the strong-lensing mask $\mathcal{M}_{\text{mask}}$
+     (`S8.3`), check outside-mask subcritical parity $\det\mathcal{A}_{\text{v2},m} \equiv (1 - b_m\kappa_{\text{v2,ref},m})^2 - |b_m\vec{\gamma}_{\text{v2,ref},m}|^2 > 0$,
+     and form the noiseless reduced shear $\vec{g}_{\text{v2},m}^{\text{clean}} = b_m\vec{\gamma}_{\text{v2,ref},m} / (1 - b_m\kappa_{\text{v2,ref},m})$.
+
+------------------------------------------------------------------------------------------
+S8.2 · Operator Alignment Across `K7(a)` and `K7(b)`, Concordance Gate, and Labelled Diagnostics
+------------------------------------------------------------------------------------------
+Per `493_PLANNER_2026-11-09_1550.txt` Part 3 §4(e) (`line 188`), `478_PLANNER_2026-11-09_0700.txt` Part 3 §1(a) (`lines 52–56`),
+and `517_PLANNER_2026-11-12_0930.txt` lines 118–119:
+1. **Identical Selected Operator $O_\star$ for Both `K7(a)` and `K7(b)`:**
+   Let $O_\star \in \mathcal{Q}_{\text{hist}}$ be the primary qualified operator selected at the close of Stage 3 (`S5(iii)` /
+   `S8.4`, before `v2` is computed). Both `K7(a)` and `K7(b)` use **the exact same operator $O_\star$** (`493_PLANNER` line 188).
+   - **Classification `K7(a)` — Journal-Anchored Historical Comparison (`478_PLANNER` lines 52–56; `423_PLANNER` lines 95–98):**
+     Defined strictly as *a journal-anchored historical comparison, using a qualified approximation to the published observable*
+     (exact reproduction of C06's historical two-peak procedure is not established). Apply $O_\star$ to `v2`'s noiseless
+     forward-modelled observable ($\mathcal{C}_{\text{v2}}^{\text{clean}}$ if $O_\star \in \mathcal{Q}_{A1}$; $\kappa_{\text{v2}}^{\text{clean}}$
+     smoothed/normalised per `A2` if $O_\star \in \mathcal{Q}_{A2}$) to obtain $(R_{O_\star,1}^{\text{v2,clean}}, R_{O_\star,2}^{\text{v2,clean}})$,
+     and score against the *ApJL* journal version-of-record $2\sigma / 3\sigma$ upper thresholds (`S_jour`, `423_PLANNER` lines 96–98):
+     * **`PASS`** iff $R_{O_\star,1}^{\text{v2,clean}} \le \mathbf{0.32}$ **and** $R_{O_\star,2}^{\text{v2,clean}} \le \mathbf{0.34}$;
+     * **`FAIL`** iff $R_{O_\star,1}^{\text{v2,clean}} > \mathbf{0.41}$ **or** $R_{O_\star,2}^{\text{v2,clean}} > \mathbf{0.46}$;
+     * **`TENSION`** otherwise (the low side cannot fail).
+   - **Classification `K7(b)` — Calibrated Monte Carlo Contrast Comparison (`S7.1`–`S7.2`):**
+     Using the **identical** operator $O_\star$ and the Stage-2-qualified noise extraction vector (`N-LOO` or `N-Full`), run
+     $N = 75,000$ paired residual-rotation draws around `v2`'s noiseless shear catalogue (`PCG64` seeds `2026900001..2026975000`
+     in 15 batches of $5,000$), evaluate the marginal ($p_{\text{MC},O_\star,1}, p_{\text{MC},O_\star,2}$) and family-wise
+     joint ($p_{\text{MC},O_\star,\text{joint}}$) tail probabilities against $(R_{O_\star,1,\text{obs}}, R_{O_\star,2,\text{obs}})$
+     under `S7.2`'s unified linear-contrast ordering, and classify at $p_{2\sigma} = 0.0227501319$ and $p_{3\sigma} = 0.0013498980$
+     (`PASS` if $p > p_{2\sigma}$; `FAIL` if $p \le p_{3\sigma}$; `TENSION` if $p_{3\sigma} < p \le p_{2\sigma}$; stamped
+     `BORDERLINE / REPORTED-ONLY` if $p$ falls inside `S7.1`'s $95\%$ binomial MC band around $p_{2\sigma}$ or $p_{3\sigma}$,
+     or if marginal and joint disagree).
+   - **Conservative Two-Classification Concordance Gate (`478_PLANNER` lines 54–55):**
+     `K7(a)` and `K7(b)` are not independent experiments; requiring $\mathcal{V}_{K7(a)} = \mathcal{V}_{K7(b)} \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$
+     is a conservative consistency check. If $\mathcal{V}_{K7(a)} \ne \mathcal{V}_{K7(b)}$, the $\bar{\kappa}$-ratio component
+     of `T-d1` is stamped **`REPORTED-ONLY`**.
+2. **Non-Selected Families, Error Scales, and Bootstrap Dispersion as Labelled Non-Decisive Diagnostics:**
+   - Every non-selected family (`A2` map-based operators when $O_\star \in \mathcal{Q}_{A1}$, or `A1` shear-fit operators when
+     $O_\star \in \mathcal{Q}_{A2}$; plus `R7.5(b)`'s unsmoothed 2D `v2` alternating-profile ratios, raw unsubtracted aperture
+     ratios, Option A baryons, and the no-cloud $M_{\text{cloud}} = 0$ AQUAL solve) is computed and reported strictly as a
+     **labelled non-decisive diagnostic** (`493_PLANNER` line 188; `RULEBOOK` lines 1690–1696).
+   - All four distinct error scales are reported side by side with separate labels and never merged:
+     * `S_jour`: $+0.09/-0.08$ (`main`) and $+0.12/-0.10$ (`subcluster`), journal p. L111 (`423_PLANNER` line 84);
+     * `S_prep`: $+0.16/-0.14$ (`main`) and $+0.30/-0.10$ (`subcluster`), arXiv preprint `1e0657.emapj.tex` lines 264–265;
+     * `S_prop`: $0.1683$ (`main`) and $0.3010$ (`subcluster`), first-order uncorrelated propagation of Table 2's $\pm\sigma_{\bar{\kappa}}$;
+     * `S_cal`: the $N = 75,000$ simulated residual-rotation contrast distribution of `K7(b)`.
+   - Stage 3's multinomial galaxy-bootstrap resamples of `1e0657.release1.shear.dat` (`1e0657.emapj.tex` lines 249–252) are
+     reported as a descriptive observational dispersion diagnostic (`\sigma_{O,\text{boot},i}`) and never replace `S_cal` in Stage 4.
+
+------------------------------------------------------------------------------------------
+S8.3 · Open Status of the `K6` Strong-Lensing Core Mask (`493` §4(f); `494` §3; `517` Lines 119–120)
+------------------------------------------------------------------------------------------
+1. **Explicit Open Status — Never Equated to `A1`'s $100.0\,\text{kpc}$ Fitting Cut:**
+   Per `493_PLANNER_2026-11-09_1550.txt` lines 148–150 & 189, `494_PLANNER_2026-11-09_1610.txt` lines 70–76, and
+   `517_PLANNER_2026-11-12_0930.txt` lines 119–120, **the `K6` strong-lensing core mask $\mathcal{M}_{\text{mask}} = \{m : R_{1,m} < R_{\text{mask},1}\text{ or }R_{2,m} < R_{\text{mask},2}\}$
+   remains OPEN in this specification and is NOT resolved by `A1`'s $100.0\,\text{kpc}$ inner fitting cut**.
+   - *Why their justifications are distinct:* `A1`'s $100.0\,\text{kpc}$ cut (`CLOWE_CORRESPONDENCE.txt` line 93) defines the
+     radial domain $[100.0\,\text{kpc}, R_{\max}]$ over which C06 fitted smooth NFW haloes. By contrast, `K6`'s mask must
+     excise the physical strong-lensing region around each BCG where $\det\mathcal{A} = (1 - \kappa)^2 - |\vec{\gamma}|^2 \le 0$
+     (critical curves and parity-inverted multiple-image arcs where weak-lensing KSB shapes break down and $g \mapsto 1/g^*$
+     branch inversions occur). Sizing $R_{\text{mask},i}$ from Table 2's $\bar{\kappa}_{\text{BCG}}(<100\,\text{kpc})$ gave
+     $\le 36\text{–}50\,\text{kpc}$ before margin, whereas Entry 3 revealed those Table 2 numbers are inward NFW model
+     extrapolations rather than core measurements, an analytical Singular Isothermal Sphere (`SIS`) estimate yields
+     $\theta_E \approx 104.6\,\text{kpc}$ (`494_PLANNER` lines 73–75), and the empirical strong-lensing paper (`Bradač et al.
+     2006`) is currently fenced in Bucket 3 (`MULTIVERSE_V2_SPEC_REV2.txt` line 590).
+2. **Exact Dependency Map of `A1` on `(R_mask,1, R_mask,2)` and Pre-Stage-2 Governance Gate:**
+   - **In `A1` halo fits (`f1, f2`) and shear-only plasma (`p2`):** Both already enforce $R_{1,m} \ge 100.0\,\text{kpc}$ and
+     $R_{2,m} \ge 100.0\,\text{kpc}$. If the justified strong-lensing mask satisfies $R_{\text{mask},1} \le 100.0\,\text{kpc}$
+     and $R_{\text{mask},2} \le 100.0\,\text{kpc}$, then `f1`, `f2`, and `p2` have **zero** algebraic dependence on `K6`. If,
+     however, a justified `K6` mask exceeds $100.0\,\text{kpc}$ (e.g. near the `SIS` $104.6\,\text{kpc}$ scale on `Main BCG`),
+     $\mathcal{M}_{\text{mask}}$ must also excise galaxies in $[100.0\,\text{kpc}, R_{\text{mask},i})$ from `f1`, `f2`, and `p2`.
+   - **In `p1` hybrid plasma reconstruction (`S3(a).1`):** Because `Subcluster plasma`'s $100\,\text{kpc}$ aperture reaches
+     $94.07\,\text{kpc}$ from `Subcluster BCG` (`Main plasma` reaches $109.39\,\text{kpc}$ from `Main BCG`) and `S0` smooths
+     with $\sigma = 35\text{–}45\,\text{kpc}$, `p1` **directly depends** on $(R_{\text{mask},1}, R_{\text{mask},2})$ even when
+     $R_{\text{mask},i} < 100.0\,\text{kpc}$ (`Assumption A-p1.3`).
+   - **Mandatory Pre-Stage-2 Hold:** Stage 2 code execution **cannot start** until Gregory, advised by the Planner and GPT-6,
+     closes `K6` in writing (concrete options stated in `S11.2`). In Stage 4, whatever $(R_{\text{mask},1}, R_{\text{mask},2})$
+     is frozen before Stage 2 is checked against `v2`'s actual Jacobian determinant: if **any** active galaxy outside
+     $\mathcal{M}_{\text{mask}}$ has $\det\mathcal{A}_{\text{v2},m} \le 0$ (parity flip outside the mask), `T-d1`'s ratio test
+     is stamped **`REPORTED-ONLY`** (never silently masked post-hoc after seeing `v2`).
+
+------------------------------------------------------------------------------------------
+S8.4 · No-Reply Selection Rule, Unanimity & Robustness Gates, and `T4b` Verdict Combination
+------------------------------------------------------------------------------------------
+1. **Selection With No Author Reply (`507_PLANNER` Part 3 §1 lines 44–47; `493_PLANNER` Part 3 §4(c) lines 183–184;
+   `517_PLANNER` lines 120–122):**
+   - No follow-up reply to Entry 4 arrived by 2026-11-11 (`507_PLANNER` line 44).
+   - In Stage 2, every active `A1` variant (`A1-V1`..`A1-V6`) is tested on synthetic catalogues (`S5(ii)`), and `A2` stands on
+     its synthetic map-recovery qualification (`S4.2`).
+   - In Stage 3, **every `S5(ii)`-qualified variant runs once on its relevant historical data product** (`1e0657.release1.shear.dat`
+     for `A1`; `1e0657.release1.kappa.fits` for `A2`), **never on `v2`**. Variants passing `S5(i)` (historical statistical
+     compatibility with C06 Table 2) form $\mathcal{Q}_{\text{hist}} = \mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$.
+   - **Cross-method agreement gate (`S5(iii)`):** If $\mathcal{Q}_{\text{hist}} = \emptyset$, OR if pairwise disagreement on
+     **either** $R_1^{\text{obs}}$ or $R_2^{\text{obs}}$ exceeds $\tau_{\text{intra}} = (0.018, 0.024)$ within the same
+     historical data product ($\mathcal{Q}_{A1}$ or $\mathcal{Q}_{A2}$) or $\tau_{\text{cross}} = (0.030, 0.040)$ across
+     $\mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$, **`T-d1` is stamped `REPORTED-ONLY` at the close of Stage 3** (Stage 4 still
+     computes and reports all diagnostics transparently, with zero decisive power).
+   - Otherwise, the first surviving variant in the pre-fixed tie-break order `A1-V1 -> A1-V3 -> A1-V2 -> A1-V4 -> A1-V6 -> A1-V5 -> A2-C1`
+     is designated $O_\star$ for Stage 4.
+2. **Stage 4 Unanimity Gate, Internal Operator Robustness, Baryon-Scale Flag, and Cross-Pipeline Check:**
+   - **Unanimity across $\mathcal{Q}_{\text{hist}}$ and internal operator brackets:** In Stage 4, if any two surviving members
+     of $\mathcal{Q}_{\text{hist}}$ (or any internal `p1` alignment-annulus bracket $[2000,3500] / [3000,4200]\,\text{kpc}$ or
+     `K14` cap $g_{\max} \in \{0.80, 0.95\}$) produce different 3-way verdict classes $\mathcal{V}_{\text{ratio}} \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$,
+     the $\bar{\kappa}$-ratio part of `T-d1` is stamped **`REPORTED-ONLY`**.
+   - **Baryon Plummer-radius convention-sensitivity flag (`MULTIVERSE_V2_SPEC_REV2.txt` lines 615–618; `RULEBOOK` `R7.5(c)`
+     lines 1697–1699):** Halved `(10, 25 kpc)` and doubled `(40, 100 kpc)` stellar and gas Plummer core radii run alongside
+     the deciding `(20, 50 kpc)` model; if either yields a different `T-d1` verdict class, the result is reported as
+     **`convention-sensitive`** with all three side by side while the `(20, 50 kpc)` deciding verdict is unchanged.
+   - **Mandatory disclosures (`D1`–`D4`):** Every `T-d1` report prints verbatim: (`D1`) `Assumption L1` ($\Phi = \Psi$ stated
+     rule; `v2` has no relativistic action of its own) and `Assumption L2` ($\Sigma_{\text{eff}} = (4\pi G)^{-1}\int\nabla^2\Phi\,dZ$
+     includes AQUAL phantom density); (`D2`) conditioning on C06's released galaxy positions, weights, photo-$z$ $\Sigma_{\text{crit}}^{-1}$,
+     and selection cuts; (`D3`) finite-domain boundary/alignment convention nature of outer mass-sheet fixing; and (`D4`)
+     finite synthetic suites are empirical evidence of generalisation, not mathematical proof.
+   - **Primary-vs-rebuild cross-pipeline agreement (`RULEBOOK` `R9.2` lines 2094–2099 & `R9.3` lines 2100–2113):** Primary and
+     blind-rebuild pipelines freeze independently before comparison (`R9.1`); ratios must agree within $\max(2\%\text{ relative},\, 0.01\text{ absolute})$,
+     and an unexcused verdict split in which one pipeline returns `FAIL` counts as `FAIL` (`R9.3(b)`).
+3. **Combination With the `T4b` Merger-Table Clause (`SPEC_REV2` lines 629–647; `RULEBOOK` `R7.5(d)` lines 1700–1714):**
+   - If the $\bar{\kappa}$-ratio test is decisive with outcome $\mathcal{V}_{\text{ratio}} \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$,
+     `T-d1`'s combined verdict is `FAIL` if $\mathcal{V}_{\text{ratio}} = \text{FAIL}$ or either `T4b` table (`lenient` or
+     `strict`) returns `FAIL`; else `TENSION` if $\mathcal{V}_{\text{ratio}} = \text{TENSION}$ or the `strict` `T4b` headline
+     returns `TENSION`; else `PASS` (an `INCONCLUSIVE` `T4b` strict headline leaves `T-d1` to $\mathcal{V}_{\text{ratio}}$).
+   - If the $\bar{\kappa}$-ratio test is stamped `REPORTED-ONLY` (via Stage 2 synthetic disqualification, Stage 3 `S5(i)`/`S5(iii)`
+     failure, or Stage 4 concordance/unanimity/parity failure), `T-d1`'s discriminating ratio test has **no decisive verdict**
+     (`REPORTED-ONLY`, `507_PLANNER` line 47; only a `T4b` `FAIL` could still trigger `R7.5(d)`'s `FAIL` sink clause).
+
+==========================================================================================
+SECTION S9 · PROPOSED RULE FOR A LATE AUTHOR REPLY (`STATUS: PROPOSED`)
+==========================================================================================
+
+> **GOVERNANCE STATUS BANNER (`517_PLANNER` lines 64, 123, 131; `519_PLANNER` Part 3 §2 lines 35–36):**
+> **PROPOSED (NOT YET BINDING).** No log after `498_PLANNER` has adopted this rule; `507_PLANNER` Part 3 §2, `517_PLANNER`
+> Part 3 §2 `S9`, and `519_PLANNER` Part 3 §2 all carry it as **`proposed`**. It becomes binding **only after** GPT-6 reviews
+> it alongside `518_ARGON` and Gregory approves it.
+
+1. **Verbatim Text of the Proposed Tightening (`498_PLANNER_2026-11-09_1630.txt` Part 3 §2, lines 37–41):**
+   ```
+   37: 2. PROPOSED TIGHTENING of 493 Part 3 §4(b), for GPT-6 review with the specification round: an author statement selects
+   38:    the primary candidate only if it is read before Stage 3 opens the observational shear columns or map pixels. An
+   39:    author statement read after that point is archived verbatim and treated under 492 A4 / 455 (b)–(e) only (implemented
+   40:    as stated on the historical data product, defect test against the registered operator, never a new verdict). Reason:
+   41:    a selection made after the observational values are seen could be influenced by them.
+   ```
+
+2. **Self-Contained Operational Restatement of Both Timing Regimes (With Zero Dependency on `498`, `493`, `492`, or `455`):**
+   - **Archive rule (all timings):** Any written communication from a C06 author is archived verbatim with receipt/read
+     timestamps and screenshot SHA-256 in `CLOWE_CORRESPONDENCE.txt` (`455_PLANNER` line 97). It **never** adds a new candidate
+     variant to the closed list of `S4` (`493_PLANNER` lines 157–160).
+   - **Regime A — Author Reply Read *Before* Stage 3 Opens Columns `3, 4` of `shear.dat` or Pixels of `kappa.fits`
+     (`493_PLANNER` Part 3 §4(b) lines 181–182 + `498_PLANNER` lines 37–38):**
+     1. *If the reply clearly identifies a listed variant (or subset of variants) in `S4`:* that variant (or subset) becomes
+        the primary candidate rather than the full unguided union $\mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$, **provided** it
+        independently passes both `S5(ii)` (Stage 2 synthetic numerical qualification) and `S5(i)` (Stage 3 historical Table 2
+        compatibility; if a subset remains, `S5(iii)` applies across that subset). Any conflict between the author's statement
+        and the published C06 text is recorded verbatim in the report, not resolved by preference (`493_PLANNER` lines 181–182).
+     2. *If the reply describes a procedure outside `A1`–`A2`:* it does **not** enter the candidate list (`493_PLANNER` line
+        160); instead it is handled under the post-freeze defect-check protocol of Regime B below (`492_PLANNER` lines 169–172).
+   - **Regime B — Author Reply Read *At or After* Stage 3 Opens Columns `3, 4` of `shear.dat` or Pixels of `kappa.fits`
+     (`498_PLANNER` lines 38–41; `492_PLANNER` A4 lines 169–172; `455_PLANNER` Part 3 §1(b)–(e) lines 88–93):**
+     1. Once observational shear values or map pixels have been opened, an author reply **cannot select** among listed
+        candidates (because post-unblinding selection could be influenced by already-observed outputs, `498_PLANNER` lines 40–41).
+     2. Instead, the author's stated procedure is archived verbatim, implemented strictly as stated, and run **only** on C06's
+        relevant historical data product (`shear.dat` or `kappa.fits` — **never on `v2`**).
+     3. **Material-defect test (fixed in advance):** A material defect occurs if (i) the author's stated procedure on the
+        historical data product and the Stage-3-selected operator $O_\star$ differ by more than $\tau_{R,i}$ (`0.018` main,
+        `0.024` subcluster) on either compared ratio, OR (ii) the author states that the released data product used by $O_\star$
+        is not the data product behind Table 2 (`455_PLANNER` lines 89–91; `492_PLANNER` lines 170–171).
+     4. **Consequence:** On a material defect, `T-d1` loses its decisive status (`REPORTED-ONLY`) whatever `v2`'s result; the
+        original registered output is preserved and published; **no replacement operator ever yields a new verdict**
+        (`455_PLANNER` lines 91–93; `492_PLANNER` lines 171–172). If no material defect occurs, the late guidance is reported
+        as supplementary confirmation and nothing reopens (`455_PLANNER` line 93).
+
+==========================================================================================
+SECTION S10 · CROSS-FAMILY REBUILDABILITY INVENTORY AND FOUR-STAGE EXECUTION PROTOCOL
+==========================================================================================
+
+Per `510_PLANNER_2026-11-11_0715.txt` Part 3 §6 (`lines 63–64`) and `517_PLANNER_2026-11-12_0930.txt` lines 70–72 & 124–126,
+an isolated implementer from another AI model family can build and run the complete `A1` specification from `518_ARGON`
+(`P1`–`P4`) and the cited papers below alone, with **zero access to `474_ARGON`, `491_ARGON`, or this discussion thread**.
+
+------------------------------------------------------------------------------------------
+S10.1 · Complete List of Cited Papers with Exact Sections, Pages, and Equations Used
+------------------------------------------------------------------------------------------
+*(Every equation needed for code implementation is already written out in closed form in `518_ARGON`; the citations below
+provide complete primary-literature provenance.)*
+1. **Clowe, D., Bradač, M., Gonzalez, A. H., Markevitch, M., Randall, S. W., Jones, C., & Zaritsky, D. (2006), *ApJL*, 648,
+   L109–L113 (`C06`)** + public data release `1e0657.release1.README` (`11/15/2006`):
+   - §1 p. L109 (`1e0657.emapj.tex` lines 131–134): cosmology $\Omega_m = 0.3, \Omega_\Lambda = 0.7, H_0 = 70\,\text{km}\,\text{s}^{-1}\,\text{Mpc}^{-1}$,
+     $z_l = 0.296$, plate scale $4.413\,\text{kpc}/''$, plane-of-sky merger geometry.
+   - §2 Table 1 p. L110 (`lines 142–163`) & text (`lines 212–236`): five optical imaging datasets (`WFI`, `Magellan IMACS`,
+     `VLT FORS`, `ACS subcluster`, `ACS main`), galaxy densities ($15, 35, 54, 87\,\text{arcmin}^{-2}$), multi-catalogue
+     averaging, and Kaiser (1995) $\nabla\ln(1-\kappa)$ PDE (`lines 199–201`, printed in opposite reduced-shear sign $\tilde{g} = -g$; `S2(b).1`).
+   - §3 p. L111 (`423_PLANNER` line 84, version of record): component ratios $0.14^{+0.09}_{-0.08}$ (`main`) and
+     $0.10^{+0.12}_{-0.10}$ (`subcluster`); two-peak subtraction sentences (`lines 322–326`).
+   - §3 Table 2 p. L111 (`lines 275–289`): J2000 coordinates, $M_X$, $M_*$, and $\bar{\kappa}$ in $100\,\text{kpc}$ apertures.
+   - `1e0657.release1.README` lines 10–36: `7e11 M_solar` per pixel surface-density conversion, `35/45 kpc` smoothing,
+     $z = 1$ reference plane, $r = 4\,\text{Mpc}$ mass-sheet note, and 13-column layout of `1e0657.release1.shear.dat`.
+2. **Navarro, J. F., Frenk, C. S., & White, S. D. M. (1996), *ApJ*, 462, 563–575:**
+   - §2 Eq. 3 (p. 566): spherical NFW density profile $\rho(r) = \rho_s / [(r/r_s)(1+r/r_s)^2]$ and $\Delta = 200$ critical
+     overdensity definitions (`S2(a).1`).
+3. **Bartelmann, M. (1996), *A&A*, 313, 697–702** (§2 Eqs. 4–8, p. 698) & **Wright, C. O., & Brainerd, T. G. (2000), *ApJ*,
+   534, 34–40** (§2 Eqs. 11–17, pp. 35–36):
+   - Exact analytic 2D projected NFW surface-density function $f(x)$, enclosed-mass function $h(x)$, convergence
+     $\kappa_{\text{NFW}}(x)$, and tangential shear $\gamma_{t,\text{NFW}}(x)$ (`S2(a).2`).
+4. **Okabe, N., & Umetsu, K. (2008), *PASJ*, 60, 345–384:**
+   - §3.1 Eq. 12 (p. 350): tangential/cross reduced-shear projection $g_+, g_\times$ (`S2(b).1`).
+   - §3.1 Eqs. 13–15 (p. 350) & Appendix 1 Eqs. A13–A15 (p. 377): discrete logarithmic-bin aperture densitometry $\zeta_c$ (`S3(b).2`).
+   - Appendix 1 Eqs. A7–A12 (p. 377): NFW lensing equations (`S2(a).1`–`S2(a).2`, with the $x=1$ continuity typo fixed in `S2(a).2`).
+5. **Fahlman, G., Kaiser, N., Squires, G., & Woods, D. (1994), *ApJ*, 437, 56–69** (§3, p. 59) & **Clowe, D., Luppino, G. A.,
+   Kaiser, N., & Gioia, I. M. (2000), *ApJ*, 539, 540–560** (§3.2 Eq. 6, p. 545):
+   - Control-annulus aperture mass densitometry $\zeta_c(R_{\text{ap}}; R_{\text{inn}}, R_{\text{out}})$ (`S3(b).2`).
+6. **Kaiser, N. (1995), *ApJL*, 439, L1–L4** (§2 Eq. 6, p. L2) & **Seitz, C., & Schneider, P. (1995), *A&A*, 297, 287–300** (§3):
+   - Nonlinear finite-field reduced-shear log-gradient PDE (`S2(b).1`, `S3(a).1`) and $g \mapsto 1/g^*$ strong-lensing branch (`S2(b).2`).
+7. **Seitz, C., & Schneider, P. (1997), *A&A*, 318, 687–699** (§3.1 Eq. 3.2, p. 689; §4) & **Bartelmann, M., & Schneider, P.
+   (2001), *Phys. Rep.*, 340, 291–472** (§3.1–§4.5):
+   - Complex reduced-shear noise composition $g^{\text{obs}} = (g^{\text{clean}} + \eta)/(1 + (g^{\text{clean}})^*\eta)$
+     (`S6.1.3`, `S7.1.3`) and source-redshift distribution scaling (`S7.3.3`).
+8. **Greisen, E. W., & Calabretta, M. R. (2002), *A&A*, 395, 1061–1075** (§2) & **Calabretta, M. R., & Greisen, E. W. (2002),
+   *A&A*, 395, 1077–1122** (§5.1, Eqs. 54–55):
+   - FITS 1-indexed gnomonic (`RA---TAN`, `DEC--TAN`) WCS spherical-to-tangent-plane transformation (`S1.5.1`).
+9. **Fontana, A., et al. (1999), *A&A*, 343, L19–L22** & **Clowe, D., Gonzalez, A., & Markevitch, M. (2004), *ApJ*, 604, 596–603**:
+   - Provenance of `shear.dat` HDF-S magnitude-bin photo-$z$ calibration (`Cols 6, 8`) and `VLT FORS` flag (`Col 11`).
+
+------------------------------------------------------------------------------------------
+S10.2 · Master Table of Constants, Coordinates, Thresholds, and Calibration Sizes
+------------------------------------------------------------------------------------------
+| Quantity / Symbol | Exact Value | Units | Section & Documentary Source |
+| :--- | :--- | :--- | :--- |
+| $(\Omega_{m,0},\, \Omega_{\Lambda,0},\, H_0)$ | $(0.3,\, 0.7,\, 70.0)$ | $-,\, -,\, \text{km}\,\text{s}^{-1}\,\text{Mpc}^{-1}$ | `S2(a).1`; C06 p. L109, `README` lines 12–13 |
+| Lens redshift $z_l$ & plate scale | $0.296$; $4.413$ | $-$; $\text{kpc}/\text{arcsec}$ | `S1.3`, `S2(a).1`; C06 p. L109 (`line 134`) |
+| $G$; $c_{\text{light}}$ | $4.300917270\times 10^{-6}$; $299792.458$ | $\text{kpc}\,M_\odot^{-1}(\text{km/s})^2$; $\text{km/s}$ | `S2(a).1`, `S6.1.2`; CODATA/IAU exact |
+| $E^2(z_l)$; $\rho_{\text{crit}}(z_l)$ | $1.3530347008$; $183.937733$ | $-$; $M_\odot\,\text{kpc}^{-3}$ | `S2(a).1`; derived from $(0.3, 0.7, 70, z_l)$ |
+| WCS $(\alpha_0, \delta_0)$ | $(104.87485^\circ,\, -56.098728^\circ)$ | deg (J2000 / FK5) | `S1.3`; `kappa.fits` Cards 10–11 |
+| WCS $(\texttt{CDELT1}, \texttt{CDELT2})$ | $(-9.866108\times 10^{-4},\, +9.866108\times 10^{-4})$ | deg / pix | `S1.3`; `kappa.fits` Cards 12–13 |
+| Subimage $(\texttt{CRPIX1}, \texttt{CRPIX2})$ | $(-87.5,\, -101.5)$ on $110\times 110$ | 1-indexed pix | `S1.3`; `kappa.fits` Cards 4–5, 14–15 |
+| Parent grid $(N_x, N_y)$ & crop offset | $(590, 586)$; $I = i_{\text{sub}}+288, J = j_{\text{sub}}+270$ | 1-indexed pix | `S1.3`; `kappa.fits` Cards 7 & 22 |
+| Coarse pixel size $h \equiv \Delta x_\kappa$ | $15.67408846$ ($3.55179888''$) | $\text{kpc/pix}$ | `S1.3`; $|\texttt{CDELT}|\cdot 3600\cdot 4.413$ |
+| $\Sigma_{\text{crit,ref}}$; $\Sigma_{\text{crit,ref}}^{-1}$ ($z=1$) | $2.84926896\times 10^9$; $3.50967213\times 10^{-10}$ | $M_\odot\,\text{kpc}^{-2}$; $\text{kpc}^2\,M_\odot^{-1}$ | `S1.3`; `README` lines 11–13 (`7e11 / h^2`) |
+| `Main BCG` J2000 & parent $(I_1, J_1)$ | `06:58:35.3, -55:56:56.3`; $(329.765, 320.076)$ | J2000; pix | `S1.5.2`; C06 Table 2 row 1 |
+| `Main plasma` J2000 & parent $(I_{p1}, J_{p1})$ | `06:58:30.2, -55:56:35.9`; $(341.846, 325.778)$ | J2000; pix | `S1.5.2`; C06 Table 2 row 2 |
+| `Subcluster BCG` J2000 & parent $(I_2, J_2)$ | `06:58:16.0, -55:56:35.1`; $(375.430, 325.868)$ | J2000; pix | `S1.5.2`; C06 Table 2 row 3 |
+| `Subcluster plasma` J2000 & $(I_{p2}, J_{p2})$ | `06:58:21.2, -55:56:30.0`; $(363.138, 327.356)$ | J2000; pix | `S1.5.2`; C06 Table 2 row 4 |
+| C06 Table 2 $\bar{\kappa}$ ($100\,\text{kpc}$ radii) | $0.36\pm 0.06,\; 0.05\pm 0.06,\; 0.20\pm 0.05,\; 0.02\pm 0.06$ | dimensionless | `S1.5.2`; C06 Table 2 (`R_ap = 100.0 kpc`) |
+| Journal lines (`K7(a)` `PASS` / `FAIL`) | Main: $\le 0.32$ / $> 0.41$; Sub: $\le 0.34$ / $> 0.46$ | dimensionless | `S1.5.2`, `S8.2`; C06 p. L111 (`S_jour`) |
+| Parameter box $\mathcal{B}$ (`c1`) | $[12.5, 16.0] \times [1.0, 20.0]$ per halo | $\log_{10}(M_{200}/M_\odot), - $ | `S2(a).3` |
+| `A1` radial bounds $(R_{\min}; R_{\max,1}, R_{\max,2})$ | $100.0$ (both BCGs); $4086.78,\; 3371.03$ | kpc | `S2(d)`; Entry 3 + West edge $I = 590.5$ |
+| Efficiency floor $b_{\min}$ | $b_m \equiv \Sigma_{\text{crit},m}^{-1}/\Sigma_{\text{crit,ref}}^{-1} > 0.10$ | dimensionless | `S2(e)`, `S7.3` |
+| `f2` radial bins & merge floor | $12$ log bins/BCG; merge if $< 5$ galaxies | bins; galaxies | `S2(b).4` |
+| `p1` `S0` smoothing $(\sigma_1, \sigma_2, \sigma_{\text{out}}, R_{\text{ACS}}, \Delta_{\text{tr}})$ | $(45.0,\, 35.0,\, 70.0,\, 450.0,\, 100.0)$ | kpc | `S3(a).1`; `README` lines 14–16 |
+| `p1` `R4-gal` iterations, cap $g_{\max}$, $\mathcal{G}_{\text{align}}$ | $N_{\text{iter}} = 6$; $g_{\max} = 0.85$; $[2500.0, 4000.0]$ | $-$; $-$; kpc | `S3(a).1`–`S3(a).2` |
+| `p2` $\zeta_c$ radii $(R_{\text{ap}}; R_{\text{inn}}, R_{\text{out}})$ & bins | $(100.0;\, 1500.0,\, 3300.0)$; $16 + 8$ log bins | kpc; bins | `S3(b).2` |
+| Qualification budgets $(\tau_{R,1}, \tau_{R,2})$ | $(0.018,\, 0.024)$ ($\frac{1}{5}\Delta_{\text{PF},i}$) | dimensionless | `S5(ii)` |
+| Component budgets $\tau_{\text{rel,BCG}}$; $\tau_{\kappa,\text{plas}}$ | $(2.20\%, 2.61\%)$; $(0.0065, 0.0048)$ | $-$; dimensionless | `S5(ii)`, `S3(b).3` |
+| Cross-method tolerances $\tau_{\text{intra}}$; $\tau_{\text{cross}}$ | $(0.018, 0.024)$; $(0.030, 0.040)$ | dimensionless | `S5(iii)` |
+| `WeakSub_Cal` windows ($25\text{k}/25\text{k}$) | $2\sigma$: `483..653` ($a=568$); $3\sigma$: `13..53` ($a=33$) | integer counts | `S7.1.1` (`504_PLANNER` exact Beta-Binomial) |
+| Calibration sizes $(N_{\text{ens}}, N_{\text{weak}}, N_{\text{oracle}}, N_{\text{alt}}, N)$ | $(4000,\, 50000,\, 75000,\, 10000,\, 75000)$ | MC draws | `S5(ii)`, `S7.1` (`494_PLANNER` worst-case) |
+| Far sightline $R_{\text{far}}$ for $\Phi_{\text{ref}}(Z)$ | $10,000.0$ | kpc | `S8.1.3` |
+
+------------------------------------------------------------------------------------------
+S10.3 · Master Summary of Conventions, Seed-Stride Erratum, and Mandatory Unit Tests (`UT0`–`UT3`)
+------------------------------------------------------------------------------------------
+1. **Locked Coordinate, Sign, Transform, and RNG Conventions:**
+   - **Sky & grid orientation:** 1-indexed FITS pixels $(I, J) \in \{1..590\}\times\{1..586\}$, $(x, y) = h(I, J)$ with $+x$
+     pointing **West** (`CDELT1 < 0`) and $+y$ pointing **North** (`CDELT2 > 0`), right-handed in $(x, y)$ (`S1.5.1`).
+   - **Shear sign convention:** Canonical $g_+ = -(g_1\cos 2\varphi + g_2\sin 2\varphi)$ with $\varphi = \operatorname{atan2}(\Delta y, \Delta x)$,
+     paired with the `-` prefactor and $(1 - g_1, -g_2; -g_2, 1 + g_1)$ matrix in $\nabla\ln(1-\kappa)$ (`S2(b).1`, `S3(a).1`),
+     plus Stage 3's deterministic 4-state quadrant parity check $(\eta_1^*, \eta_2^*) \in \{-1, +1\}^2$ on `shear.dat`.
+   - **Discrete Cosine Transform:** `scipy.fft.dctn(..., type=2, norm='ortho')` and `idctn` on $(N_y, N_x) = (586, 590)$ with
+     zero-sum finite-volume staggered face fluxes and $\hat{\ell}_{0,0} = 0$ (`S3(a).1`).
+   - **Jensen-free mass-sheet gauge constant:** Always divide by the arithmetic mean of $\exp(\ell)$ over $\mathcal{G}_{\text{align}}$
+     (`S3(a).2`), never $\exp(\operatorname{mean}[\ell])$.
+   - **Self-Audit Correction to `S6.3` Row 10 Seed Formula (`_P3.txt` line 150):** In `_P3.txt` Table `S6.3` row 10, the
+     formula `2026500000 + 1000*(r-1) + j` had stride `1000` whereas `S7.1` (`_P3.txt` line 237) uses $j = 1 \dots N_{\text{rot}}$
+     with $N_{\text{rot}} = 2,500$ across multiple false-null models `m_idx`. Without modifying `_P3.txt`, implementers use
+     the non-overlapping 64-bit `PCG64` seed formula **`20265000000 + 30000000*m_idx + 3000*(r - 1) + j`** ($r = 1\dots 10,000$,
+     $j = 1\dots 2,500$, $m\_\text{idx} \in \{0, 1, 2\}$).
+
+2. **Four Mandatory Pre-Stage-2 Physics and Numerical Unit Tests (`UT0`–`UT3`):**
+   Before running any synthetic qualification gate in Stage 2, every implementation must pass:
+   - **`UT0` (Analytic Circular NFW Continuity & Differential Identity):** Across $10^4$ log-spaced points $x \in [10^{-4}, 10^3]$
+     plus $x = 1 \pm 10^{-2}$ and $x = 1 \pm 10^{-7}$, verify jump discontinuity of $f(x)$ and $h(x)$ at $|x - 1| = 10^{-2}$ is
+     $\le \mathbf{10^{-15}}$, and central-difference $\frac{d}{dx}[x^2\bar{\kappa}_{\text{ref}}(<x)] - 2x\kappa_{\text{ref}}(x)$
+     has relative error $\le \mathbf{10^{-11}}$.
+   - **`UT1` (Spherical 3D Lensing Chain $\Phi \to \tilde{\psi}_{\text{ref}} \to (\kappa, \gamma_1, \gamma_2) \to \vec{g}$):**
+     On an analytic 3D Plummer sphere $\rho(r) = \frac{3M}{4\pi a^3}(1 + r^2/a^2)^{-5/2}$ ($\Sigma(R) = \frac{M}{\pi a^2}(1 + R^2/a^2)^{-2}$,
+     $\Gamma_t(R) = \frac{M R^2}{\pi(R^2 + a^2)^2}$) and on a deep-MOND spherical potential $\Phi(r) = \sqrt{GMa_0}\ln(r/r_M)$
+     regularised by $\Phi_{\text{ref}}(Z)$ (`S8.1.3`, exact $\Sigma_{\text{eff}}(R) = \Gamma_t(R) = \frac{\sqrt{GMa_0}}{4G\,R}$),
+     verify numerical line-of-sight integration + 2D derivatives reproduce exact $(\kappa, \gamma_1, \gamma_2, g_1, g_2)$ to
+     relative error $\le \mathbf{10^{-4}}$ across $R \in [20, 2000]\,\text{kpc}$.
+   - **`UT2` (Non-Spherical Elliptical Potential Lensing Chain):** On $\tilde{\psi}(x, y) = A_\psi(r_c^2 + x'^2 + y'^2/q^2)^{1-\alpha/2}$
+     ($q = 0.80$, rotated by $35^\circ$, $\alpha = 1.1$), verify numerical $(\kappa, \gamma_1, \gamma_2, \vec{g})$ matches exact
+     symbolic second derivatives to relative error $\le \mathbf{10^{-5}}$.
+   - **`UT3` (`DCT-II` Neumann Poisson Solver & Gauge-Alignment Exactness):** Feed exact noiseless reduced shear $\vec{g}_{\text{exact}} = \vec{\gamma}_{\text{exact}}/(1 - \kappa_{\text{exact}})$
+     of a smooth two-halo + two-plasma field on the $590 \times 586$ grid into `S3(a)` Steps `R4`–`R5`; verify discrete
+     divergence compatibility $|\frac{1}{590\cdot 586}\sum_{I,J} f_{IJ}| \le \mathbf{10^{-15}}$, exact gauge alignment
+     $|\operatorname{mean}_{\mathcal{G}_{\text{align}}}[\kappa_{\text{rec,aligned}}] - \bar{\kappa}_{\text{NFW},\mathcal{G}}| \le \mathbf{10^{-14}}$,
+     and central $110 \times 110$ cutout RMS error $\le \mathbf{0.0020}$.
+
+------------------------------------------------------------------------------------------
+S10.4 · Self-Contained Four-Stage Execution State Machine (Zero Reference to `474` or `491`)
+------------------------------------------------------------------------------------------
+1. **STAGE 1 — Specification Freeze, Milestone Reviews, Closure of `K6`, and Sealed Holdout Generation (Zero Data Read):**
+   - Freeze `518_ARGON` (`P1`–`P4`); complete Planner sealed review, Chat Inspector (GPT-6) review, Codex Inspector deep pass
+     with Astra from a read-restricted workspace (`513_PLANNER` §3), Claude Fable 5.2 sealed specialist review of `S3`, and
+     Gregory's sign-off on `518_ARGON`, `498` Part 3 §2 (`S9`), and the open `K6` core-mask rule (`S8.3`/`S11.2`).
+   - A fresh AI agent with zero access to the implementation writes `SEALED_draw_fresh_holdout.py` (`H5, H6, ...`, $\ge 22$
+     maps on the `(M, 586, 590)` parent grid: $\ge 1$ `Null` + $\ge 5$ matched `(BCG, Gas)` pairs per family, reviewed by
+     GPT-6 for plausibility); Gregory generates `SEALED_R75B_SYNTHETIC_HOLDOUT_H1_H4.json` (`44` maps) and
+     `SEALED_R75B_SYNTHETIC_HOLDOUT_FRESH.npz` ($\ge 22$ maps) in an independent process and logs their SHA-256 hashes.
+2. **STAGE 2 — Pre-Data Unit Tests, Synthetic Qualification, Weight/Noise Selection, and Sealed Holdout Gate (Non-Shear
+   Columns `1, 2, 5–13` of `shear.dat` Permitted in `Mode L`; Columns `3, 4` and All FITS Pixels Fenced):**
+   - **Step 2.1:** Pass `UT0`–`UT3`. In `Mode L` (if `shear.dat` non-shear columns are accessible; an isolated rebuilder runs
+     `Mode D` first), inspect Columns `1, 2, 5, 6` only to record the WFI populated edge $R_{\text{edge},i}^{\text{cat}}$
+     (`S2(d)`), count $b_m \le 0.10$ and $\mathcal{M}_{\text{mask}}$ exclusions, and evaluate `W-invvar` vs. `W-preweighted` (`S7.3`).
+   - **Step 2.2:** Run all active `A1` variants (`A1-V1`..`A1-V6`) across `SD0`–`SD9`, `GT-p1`, `GT-p2` (removing `p2` if it
+     fails `S3(b).3`), `Q1-NFW`, `Q1-OffModel`, `Q2`, `Q2'`, `Q_noisy` ($4,000$ draws/pair), `WeakSub_Cal` ($50,000$ draws),
+     and `K5(i)`–`K5(ii)` (`N-LOO` vs. `N-Full`). At most **one (`1`) logged bug-fix/revision** is permitted before touching
+     the sealed holdout; if zero variants pass, `A1` is disqualified before holdout.
+   - **Step 2.3 (One-Command Sealed Holdout Evaluation by Gregory):** Commit SHA-256 hashes of all frozen Stage 2 code;
+     Gregory runs the one-command evaluator on the sealed holdout files in a separate process returning **only** the summary
+     gate metrics (`PASS/FAIL` per variant). Zero revisions are permitted after holdout. Codex Inspector runs the Stage 2
+     milestone deep pass (`507_PLANNER` §4(b)) before Stage 3 opens historical data.
+3. **STAGE 3 — Irreversible One-Shot Historical Data Gate (Opening Columns `3, 4` of `shear.dat` and Pixels of `kappa.fits`;
+   Zero `v2` Maps Computed or Read):**
+   - Execute the 4-state shear-axis parity check (`S2(b).1`) on `1e0657.release1.shear.dat`.
+   - Run every `S5(ii)`-qualified `A1` variant once on `1e0657.release1.shear.dat` (plus $B_{\text{hist}} = 500$ bootstrap
+     resamples for `S5(i)`'s $\mathbf{R}_{\text{boot}}^{(4)}$ and reported dispersion) and every `S5(ii)`-qualified `A2`
+     variant once on `1e0657.release1.kappa.fits`.
+   - Apply `S5(i)` (Table 2 statistical compatibility) to form $\mathcal{Q}_{\text{hist}} = \mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$,
+     and apply `S5(iii)` (cross-method agreement: $\tau_{\text{intra}} = (0.018, 0.024)$, $\tau_{\text{cross}} = (0.030, 0.040)$).
+     Extract the Stage-2-selected observed noise vector $\epsilon_{\text{res},m}$. If $\mathcal{Q}_{\text{hist}} = \emptyset$
+     or `S5(iii)` fails, stamp `T-d1` **`REPORTED-ONLY`** before Stage 4; otherwise lock $O_\star$.
+4. **STAGE 4 — Post-Lock `v2` Evaluation, Cross-Pipeline Comparison, and Final Verdict Milestone:**
+   - Only after the full Multiverse `v2` rulebook lock, run `S8.1`'s 3D AQUAL solve + lensing projection, check `R3.5`
+     accuracy and outside-mask parity $\det\mathcal{A}_{\text{v2},m} > 0$, evaluate `K7(a)` and `K7(b)` ($N = 75,000$ draws)
+     under $O_\star$, run all $\mathcal{Q}_{\text{hist}}$ unanimity, internal-operator, and `(10,25)/(40,100) kpc` baryon-radius
+     checks (`S8.4`), combine with `T4b`, freeze primary and rebuild outputs independently (`R9.1`–`R9.3`), and submit the
+     complete packet to Chat Inspector, Codex Inspector (Astra), and Claude Fable 5.2 sealed verdict review (`507_PLANNER` §4(c)).
+
+==========================================================================================
+SECTION S11 · OPEN POINTS, SELF-AUDIT NOTES, AND DISAGREEMENTS SAID PLAINLY
+==========================================================================================
+
+Per `517_PLANNER_2026-11-12_0930.txt` line 127 (`"S11 OPEN POINTS AND DISAGREEMENTS, said plainly, including anything in this
+request you think is wrong"`), we state seven points plainly and without hedging:
+
+1. **Where We Think `517_PLANNER` Line 108 Is Imprecise (`"same historical data product"` vs. No-Reply `A1` + `A2`):**
+   - `517_PLANNER` line 108 defines Criterion `S5(iii)` as `"cross-method agreement on the same historical data product"`,
+     while lines 103–104 retain `A2` (`1e0657.release1.kappa.fits`) alongside `A1` (`1e0657.release1.shear.dat`) and lines
+     120–122 state that with no author reply `"every qualified variant runs on the historical data product; disagreement
+     beyond the cross-method tolerance on either ratio makes T-d1 reported-only"`.
+   - **Plain disagreement:** Without an author reply (`507_PLANNER` §1), `A1` and `A2` do **not** run on the *same* historical
+     data product—`A1` runs on `shear.dat` and `A2` runs on `kappa.fits` (`493_PLANNER` line 183 explicitly wrote
+     `"(catalogue for A1, map for A2)"`). Applying the tight intra-catalogue numerical tolerance $\tau_{\text{intra}} = (0.018, 0.024)$
+     across `shear.dat` vs. `kappa.fits` would conflate pure estimator variation on identical input numbers with unrecorded
+     historical `IMCAT` flags in `kappa.fits` (whose Card 7 command line is truncated at column 80); conversely, restricting
+     `S5(iii)` strictly to `"the same historical data product"` would allow `A1` and `A2` to disagree arbitrarily without
+     triggering `REPORTED-ONLY`, defeating the entire purpose of keeping both the paper's `"to the reconstruction"` (`A2`) and
+     Entry 3's `"fit to the shear measurements directly"` (`A1`) on the candidate list! In `S5(iii)` we resolved both sides
+     cleanly by setting $\tau_{\text{intra}} = (0.018, 0.024)$ within each data product ($\mathcal{Q}_{A1}$ and $\mathcal{Q}_{A2}$)
+     and $\tau_{\text{cross}} = (0.030, 0.040)$ ($\frac{1}{3}\Delta_{\text{PF},i}$) across $\mathcal{Q}_{A1} \cup \mathcal{Q}_{A2}$.
+     The Planner and GPT-6 should explicitly confirm this two-tier rule (or collapse both to $(0.018, 0.024)$ if stricter
+     cross-product agreement is desired) before Stage 2.
+
+2. **Open Execution Blocker Before Stage 2: Closing the `K6` Strong-Lensing Core Mask (`S8.3`; `494_PLANNER` §3):**
+   - We agree completely with `493_PLANNER` §1 Q6 and `517_PLANNER` lines 119–120 that `A1`'s $100.0\,\text{kpc}$ fitting cut
+     does **not** justify `K6`. However, leaving `K6` open means **`p1` (`S3(a).1`) cannot yet be run in Stage 2** until
+     concrete mask radii $(R_{\text{mask},1}, R_{\text{mask},2})$ are chosen, and if the true strong-lensing critical zone on
+     `Main BCG` reaches the `SIS` estimate $\theta_E \approx 104.6\,\text{kpc}$ (`494_PLANNER` line 74), even `A1`'s
+     $100.0\,\text{kpc}$ inner halo cut could graze critical shears.
+   - **Plain recommendation for Gregory's pre-Stage-2 decision:** Either (**Option K6-A**, cleanest physically) Gregory logs a
+     narrow pre-lock Design-Log entry permitting read-only extraction of the published `1E0657-558` strong-lensing critical
+     curve radii from Bradač et al. (2006) (currently Bucket 3, `SPEC_REV2` line 590) before any `v2` solve exists; or
+     (**Option K6-B**, zero Bucket 3 opening) fix $(R_{\text{mask},1}, R_{\text{mask},2}) = (75.0,\, 50.0)\,\text{kpc}$ in `p1`
+     from the upper envelope of plausible NFW + BCG critical radii at $z_s \le 2.5$, run a mandatory Stage 4 sensitivity
+     bracket at $(110.0,\, 75.0)\,\text{kpc}$ covering the $104.6\,\text{kpc}$ `SIS` scale across `f1, f2, p1, p2`, and keep
+     `S8.3`'s hard $\det\mathcal{A}_{\text{v2},m} > 0$ invalidation gate outside $\mathcal{M}_{\text{mask}}$.
+
+3. **Why `c2` (Fixed Concentration Relation Published by 2006) Cannot Be Specified (`S2(c)`):**
+   - Said plainly: no pre-2006 $c(M, z)$ relation is cited in C06, no pre-2006 $c(M, z)$ formula or numerical constants exist
+     in our verified Bucket 1 local paper archive (`okabe_umetsu2008_pdftext.txt` fits $c_{\text{vir}}$ free), 1997–2004
+     relaxed-halo $\Lambda\text{CDM}$ relations disagree by $\sim 2\times$ in $c_{200}$ at $10^{15}\,M_\odot$, and imposing a
+     virialised $\Lambda\text{CDM}$ halo-assembly prior on a $4700\,\text{km}\,\text{s}^{-1}$ shock merger inside a test of
+     modified gravity (`v2`) is scientifically unsound. Removing `c2` under `493_PLANNER` Part 3 §2 (`517_PLANNER` lines 84–85)
+     is the right call. If reviewers instead insist on testing `c2`, one named pre-2006 paper text/PDF must first be placed in
+     Bucket 1 so its constants can be copied from file rather than recalled from model memory.
+
+4. **Plain Expectation That Shear-Only Plasma `p2` (`S3(b)`) Will Fail `GT-p2` in Stage 2:**
+   - Pure weak-lensing shear aperture densitometry $\hat{\zeta}_c(100;\, 1500, 3300)$ fundamentally measures
+     $\bar{\kappa}_{\text{res}}(<100) - \bar{\kappa}_{\text{res}}(1500 < R < 3300)$, **not** absolute $\bar{\kappa}_{\text{plas}}(<100)$
+     (`Assumption A-p2.1`), loses a $55^\circ$–$62^\circ$ azimuthal sector in $R_{\text{plas}} \in [94, 309]\,\text{kpc}$ to
+     the mandatory $100\,\text{kpc}$ BCG core excision (`A-p2.3`), and carries unsmoothed ACS shot-noise RMS
+     $\sigma(\hat{\zeta}_c) \approx 0.075\text{–}0.095 > 0.06$ (`A-p2.5`). We state upfront before any code runs that we
+     expect `p2` to fail `GT-p2` (especially on `SD5_ShockBridge_DiffuseICM` and `SD9_ExtendedWing_Sheet`) and be removed per
+     `493_PLANNER` lines 175–176. That reflects the fundamental physics of the mass-sheet degeneracy, explaining why C06
+     measured plasma $\bar{\kappa}$ as a residual on the 2D reconstruction (`1e0657.emapj.tex` lines 325–326).
+
+5. **Resolution Asymmetry in Hybrid `p1` (`A-p1.4`) Between `K7(b)` and `K7(a)`:**
+   - In `p1`, $\bar{\kappa}_{\text{BCG},i}$ is an **unsmoothed** analytic NFW aperture mean (`S2(g)`), whereas
+     $\bar{\kappa}_{\text{plas},i}^{(p1)}$ comes from an **`S0`-smoothed** ($\sigma = 35\text{–}45\,\text{kpc}$) 2D map
+     (`S3(a)`), which attenuates a $a_{\text{gas}} = 50\,\text{kpc}$ Plummer plasma peak by $\sim 12\%$–$18\%$ relative to
+     unsmoothed projected mass. In `K7(b)` (`C_obs` vs. `C_v2` through identical `p1`), this operator attenuation is
+     symmetric; in `K7(a)` (`v2` vs. fixed journal lines `0.32/0.41`, `0.34/0.46`), unbiasedness rests on the historical
+     assumption that C06 Table 2's plasma $\bar{\kappa}$ experienced the same `35–45 kpc` map smoothing. We flag this squarely
+     for Fable 5.2's specialist review (`S3(c)`).
+
+6. **Inward NFW Extrapolation (`Reading B_NFW`) vs. Physical Core Mass (`Reading A`) on Non-NFW Potentials (`v2`):**
+   - Fitting $r^{-1}$-cusp NFW profiles at $R \ge 100\,\text{kpc}$ and evaluating $\bar{\kappa}_{\text{BCG},i}(<100\,\text{kpc})$
+     by analytic inward extrapolation defines a valid common operator observable (`Reading B_NFW`), **not** model-independent
+     enclosed core mass (`Reading A`). On cored/AQUAL profiles (`SD4`, `v2`), fitting an $r^{-1}$ NFW profile outside
+     $100\,\text{kpc}$ extrapolates higher central $\bar{\kappa}_{\text{BCG}}(<100\,\text{kpc})$ than a flat core, lowering
+     $R^{\text{v2}}$ relative to `R7.5(b)`'s direct unsmoothed `Reading A` ratio (which is why reporting both side by side per
+     `S8.2` is essential for scientific transparency).
+
+7. **Self-Audit Flag on `K5(ii)` Nested Compute Cost and $3\sigma$ Discrete Rank Granularity (`S7.1` in `_P3.txt`):**
+   - In `_P3.txt` (`S7.1.3`, lines 233–247), sizing `K5(ii)` to `494_PLANNER`'s worst-case $N_{\text{alt}} = 10,000$ paired
+     outer draws with $N_{\text{rot}} = 2,500$ inner rotation draws per $r$ implies $10,000 \times 2,500 = \mathbf{25,000,000}$
+     inner `A1 + p1` evaluations per false null $M$ (`50,000,000` across `SD7` and `SD8`). Even with `S7.1.4`'s BLAS
+     pre-screening (`6–12 ms/draw` on 16 CPU threads), `50,000,000` full nonlinear fits + 6-iteration `DCT-II` solves would
+     require **$\sim 83\text{–}167$ CPU wall-clock hours (`3.5–7` days)** on a single workstation, **and** at $3\sigma$
+     ($p_{3\sigma} = 0.0013499$) an inner size of $N_{\text{rot}} = 2,500$ admits `k <= 2` (`3/2,501 = 0.001200`) vs. Arm 1's
+     $25,000$ (`33/25,001 = 0.001320`), introducing a $-9\%$ discrete size mismatch between the two arms!
+   - **Plain recommendation for GPT-6 / Planner review before Stage 2:** Keep $N_{\text{alt}} = 10,000$ paired observed draws
+     (preserving `494`'s worst-case paired $\text{SE}_{\max} = 0.010$ with zero discordance assumption!), and either (a) match
+     both arms at identical calibration size $N_{\text{rot}} = N_{\text{fresh}} = 25,000$ (`33/25,001` exact size parity!)
+     evaluated across $K_{\text{cal}} = 200$ independent extracted residual catalogues (`5,000,000` draws = `8–15 hours`, with
+     between-catalogue variance propagated into $\widehat{\text{SE}}_{\text{total}} = \sqrt{\widehat{\text{SE}}_{\text{paired},10000}^2 + \widehat{\text{SE}}_{\text{cal},200}^2}$),
+     or (b) use the unbiased Boos & Zhang (2000, *JASA*, 95, 486) multi-$B$ extrapolation ($B \in \{249, 499, 999\}$ with
+     exact matched rank thresholds in both arms, `< 4 hours`). Also note `S10.3`'s non-overlapping seed-stride correction to
+     `_P3.txt` Table `S6.3` row 10 (`nothing overwritten`).
+
+==========================================================================================
+END OF PART 4 OF 4 (`518_ARGON_2026-11-12_0325_P4.txt`) — COMPLETE 4-PART SPECIFICATION `518_ARGON`
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+==========================================================================================

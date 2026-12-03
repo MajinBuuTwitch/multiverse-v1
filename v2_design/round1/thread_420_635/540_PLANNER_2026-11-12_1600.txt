@@ -1,0 +1,84 @@
+540_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking whether to give the four 518 files to the Weapons Inspector.
+Subject: yes; the Chat Inspector's review request for 518 (four files only; Astra's results and the sealed files
+held back until its review is filed).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"ok so anyway you want me to drop the 4 518 files to weaposn inspector?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes. The four 518 files, and for now only those four. Hold Astra's two result files and my sealed files back until its review is filed. It has already seen my summary of five of Astra's findings, but Astra's files hold sixteen, and the less it has in front of it, the more its review is worth.
+
+1. Open the Weapons Inspector's conversation in ChatGPT (the same project conversation you've been using).
+2. Attach the four files: 518_ARGON_2026-11-12_0325_P1.txt, P2, P3 and P4. You have copies in D:\Astra_ColdRead\P002.
+3. Paste the message below in the same post and send it.
+4. When it answers, bring me its review. If it gives you a file, bring the file. If it answers in the chat, copy the whole answer into a text file and bring that.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the Weapons Inspector (Chat Inspector post, GPT-6 Astra), in this existing ChatGPT project
+conversation. No folders. Inputs: the four attached files only (518_ARGON_2026-11-12_0325_P1 to P4).
+
+Dear Inspector,
+
+Attached is the complete 518 specification, four parts. Manifest: P1 61,167 B, SHA-256 9c62eb5a...17f334;
+P2 48,698 B, 0b894b88...266ae6; P3 36,021 B, abda6710...2a15f6; P4 55,340 B, 52e91b51...730b7f1e. If you can
+compute the fingerprints of what you received, please state them first.
+
+This is your review of 518. Its status, as agreed in 537: an independent adversarial review with disclosed
+context. Please open with one short paragraph listing what you had already seen (Argon's completion report, my
+536 and 537 summaries). Do not open Astra's P001 or P002 result files, or any file whose name starts with
+SEALED_, until this review is filed.
+
+What I ask:
+1. Read all four parts. Review them against the governing record you know: your own rulings in 493 Part 3 §1
+   (Q1 to Q6), 493 §2 to §4, 507 §1 to §4 and the request in 517 Part 3 §2 (S1 to S11).
+2. Give findings in a table: ID | file and line numbers | severity (BLOCKS FREEZE, SHOULD FIX, NOTE) | KNOWN
+   (read or computed) or REASONED | one-line remedy. Check arithmetic by running it where you can.
+3. Then answer, each in a short paragraph:
+   a. Your four matters from your letter: the correction hierarchy (P3 S6.3, P4 S10.3), the status of the
+      S5(iii) tolerance values, the two K6 options, and what K5(ii) controls and whether either proposed
+      shortcut preserves the test.
+   b. Whether removing every c2 variant is justified under 493 Part 3 §2 on the reasons 518 gives.
+   c. The two open technical questions from your own ruling in 493 §1 Q2: is the hybrid estimator's gauge
+      alignment sound as specified, and can the shear-only estimator measure the absolute mean kappa in the
+      plasma aperture?
+   d. The proposed late-reply rule (498 Part 3 §2, restated in 518 S9): your recommendation on approval.
+4. Mark every proposal as a proposal. Rule on nothing that needs the Dominus. No choice may be justified by
+   which way it moves the tested model's verdict.
+5. End with a list of everything you read and every tool you used.
+
+If you can produce the review as a downloadable text file, name it GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt.
+
+Doctore
+```
+
+**What this push does:** it hands the Inspector the full specification and asks for its own review in the same findings-table format Astra used, plus short answers to its four matters and three further questions. It changes no file and runs no data. It ends with the review coming back to you.
+
+After that review is filed, the Inspector gets Astra's two files to consolidate, and then my sealed files.
+
+Logged as 540.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. CHAT INSPECTOR'S REVIEW OF 518 REQUESTED (push in Part 2). Inputs: 518 P1 to P4 only. Status as in 537 Part 3
+   §2: an independent adversarial review with disclosed context. Output: findings table (ID, file and lines,
+   severity, KNOWN or REASONED, remedy), answers to its four matters and to three further questions (c2 removal;
+   its own two technical questions from 493 Part 3 §1 Q2; the proposed late-reply rule 498 Part 3 §2), and a list
+   of everything read and every tool used.
+2. ORDER OF DISCLOSURE: the Chat Inspector receives P001_ASTRA_COLD_READ.txt and P002_ASTRA_COLD_READ.txt for
+   consolidation only after its own review is filed, and opens the planner's SEALED_ files only after that
+   (532 Part 3 §3). The request deliberately asks nothing that would point at a finding held in the sealed files.
+3. This is the GPT-6 review of 518 foreseen in 517 Part 3 §3, and it carries the review of 498 Part 3 §2 that
+   507 Part 3 §2 attached to the specification round. That rule stays proposed until Gregory approves.
+4. NO RULING. No action for Argon.
+
+==========================================================================================
+[END OF 540_PLANNER]

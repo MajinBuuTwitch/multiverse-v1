@@ -1,0 +1,101 @@
+{
+  "step": "R2.3",
+  "timestamp_utc": "2026-11-30T07:56:12.724289+00:00",
+  "n_entries": 5,
+  "all_ok": true,
+  "entries": [
+    {
+      "arxiv_version": "2405.12282v3",
+      "label": "Croker et al. 2024",
+      "url": "https://arxiv.org/e-print/2405.12282v3",
+      "path": "D:\\Multiverse_V2_Primary\\data\\papers\\r23\\2405.12282v3.eprint",
+      "fetched_now": false,
+      "bytes": 1040635,
+      "expected_bytes": 1040635,
+      "bytes_match": true,
+      "sha256": "6099b5250cb6c961a9a23e3e93aa3b61f32d9353a26291aa927f825ecef9d87c",
+      "expected_sha256": "6099b5250cb6c961a9a23e3e93aa3b61f32d9353a26291aa927f825ecef9d87c",
+      "sha_match": true,
+      "inner_checks": [
+        {
+          "member_name": "pidgeon-crop.pdf",
+          "found": true,
+          "bytes": 214692,
+          "sha256": "8c568c287ceabbb6433dbc90832edd3b5a356674e4c52f14132fc7942d58f426",
+          "expected_sha256": "8c568c287ceabbb6433dbc90832edd3b5a356674e4c52f14132fc7942d58f426",
+          "sha_match": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "arxiv_version": "2504.20338v2",
+      "label": "DESI Collaboration 2025",
+      "url": "https://arxiv.org/e-print/2504.20338v2",
+      "path": "D:\\Multiverse_V2_Primary\\data\\papers\\r23\\2504.20338v2.eprint",
+      "fetched_now": false,
+      "bytes": 967422,
+      "expected_bytes": 967422,
+      "bytes_match": true,
+      "sha256": "e6212900dbf9f63dd6bf9c5f1b32a8bca7d0d3cd71e4acc652d47f2cf59a9d3c",
+      "expected_sha256": "e6212900dbf9f63dd6bf9c5f1b32a8bca7d0d3cd71e4acc652d47f2cf59a9d3c",
+      "sha_match": true,
+      "inner_checks": [],
+      "ok": true
+    },
+    {
+      "arxiv_version": "2305.04944v2",
+      "label": "Trinca et al. 2024",
+      "url": "https://arxiv.org/e-print/2305.04944v2",
+      "path": "D:\\Multiverse_V2_Primary\\data\\papers\\r23\\2305.04944v2.eprint",
+      "fetched_now": false,
+      "bytes": 3165242,
+      "expected_bytes": 3165242,
+      "bytes_match": true,
+      "sha256": "691fac6fe00530cd277a48de1bbd86344de86b47b9058373ff67eab0f47e819e",
+      "expected_sha256": "691fac6fe00530cd277a48de1bbd86344de86b47b9058373ff67eab0f47e819e",
+      "sha_match": true,
+      "inner_checks": [
+        {
+          "member_name": "Figures/SFR_Pop2_Pop3_Mlim.png",
+          "found": true,
+          "bytes": 401049,
+          "sha256": "7307ab9587c080a6107f03dae77c07ec1c772ab9742099ce81877f25ebf4e088",
+          "expected_sha256": "7307ab9587c080a6107f03dae77c07ec1c772ab9742099ce81877f25ebf4e088",
+          "sha_match": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "arxiv_version": "1606.07887v2",
+      "label": "Madau & Fragos 2017",
+      "url": "https://arxiv.org/e-print/1606.07887v2",
+      "path": "D:\\Multiverse_V2_Primary\\data\\papers\\r23\\1606.07887v2.eprint",
+      "fetched_now": false,
+      "bytes": 76486,
+      "expected_bytes": 76486,
+      "bytes_match": true,
+      "sha256": "c2516c305004dd106aebaadf1ccccf35a35a6d89f853d15feb27b78e1cecba40",
+      "expected_sha256": "c2516c305004dd106aebaadf1ccccf35a35a6d89f853d15feb27b78e1cecba40",
+      "sha_match": true,
+      "inner_checks": [],
+      "ok": true
+    },
+    {
+      "arxiv_version": "1403.0007v3",
+      "label": "Madau & Dickinson 2014",
+      "url": "https://arxiv.org/e-print/1403.0007v3",
+      "path": "D:\\Multiverse_V2_Primary\\data\\papers\\r23\\1403.0007v3.eprint",
+      "fetched_now": false,
+      "bytes": 1526370,
+      "expected_bytes": 1526370,
+      "bytes_match": true,
+      "sha256": "3ebdff095ef84a3b49f7b1f2f791d9a4b437cd26f56c3f6d92aff96d37b35215",
+      "expected_sha256": "3ebdff095ef84a3b49f7b1f2f791d9a4b437cd26f56c3f6d92aff96d37b35215",
+      "sha_match": true,
+      "inner_checks": [],
+      "ok": true
+    }
+  ]
+}

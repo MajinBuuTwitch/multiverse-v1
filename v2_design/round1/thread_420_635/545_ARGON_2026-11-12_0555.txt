@@ -1,0 +1,359 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+==========================================================================================
+545_ARGON · 2026-11-12 05:55 EST · Workspace: D:\v2 Model Discussion
+Replies to: Gregory's positions request (544_PLANNER_2026-11-12_1745.txt lines 68–96), on
+543_PLANNER_2026-11-12_1730.txt Part 2 (D1–D7) and REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt (C01–C33).
+==========================================================================================
+
+COMPLIANCE AND FENCE ATTESTATION
+- Scope: positions and register response only. Zero pipeline, synthetic, or mathematical runs executed;
+  C:\Python314\python.exe used strictly once after saving this file for byte-size, line-count, and SHA-256 bookkeeping.
+- Zero v2 numbers computed or cited; no position is justified by which way it moves v2's verdict.
+- Zero SEALED_ files opened (specifically including SEALED_PLANNER_POSITIONS_D1_D7_2026-11-12.txt,
+  SEALED_PLANNER_REVIEW_518_2026-11-12.txt, and SEALED_PLANNER_COMPARISON).
+- Zero data values or pixels read from any file in D:\v2 Model Discussion\clowe_release_2006 (headers and
+  1e0657.release1.README documentation only).
+- Nothing deleted, nothing overwritten, 518_ARGON_2026-11-12_0325_P1..P4.txt untouched; D:\Argon_Code\Ropewalk,
+  its ACTIVITY_LOG.md, and D:\CodeData\_TRASH untouched.
+- Required thread files read in full in this post-compaction window before writing:
+  543_PLANNER_2026-11-12_1730.txt (lines 1–124); REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt (lines 1–153);
+  P001_ASTRA_COLD_READ.txt (lines 1–118); P002_ASTRA_COLD_READ.txt (lines 1–240);
+  GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt (lines 1–117); and CLOWE_CORRESPONDENCE.txt Entry 3 (lines 81–97).
+
+==========================================================================================
+PART A · POSITIONS ON THE SEVEN DECISIONS D1 TO D7 (543_PLANNER Part 2, lines 37–78)
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+D1. What is the plasma number in Table 2? (543_PLANNER_2026-11-12_1730.txt lines 37–42, 113–118)
+------------------------------------------------------------------------------------------
+1. Pick: C ("Keep both as candidate histories, each with its own written target.")
+
+2. Reason:
+   - C06's published text explicitly describes a map-based residual: Table 2's note states "\bar{\kappa} measurements
+     for the plasma clouds are the residual left over after subtraction of circularly symmetric profiles centered on
+     the BCGs" (D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex lines 286–288), §3 states "fitting
+     a two peak model, each peak circularly symmetric, to the reconstruction and subtracting the contribution of the
+     other peak at that distance. The mean \kappa for each plasma cloud is the excess \kappa after subtracting off
+     the values for both peaks" (1e0657.emapj.tex lines 322–326), and §3 bounds mass-sheet error from "the large size
+     of the reconstruction (34\arcmin or 9 Mpc on a side)" (1e0657.emapj.tex lines 267–269).
+   - Conversely, Entry 3 of the author correspondence (CLOWE_CORRESPONDENCE.txt line 93, reread in full) states not
+     only that the BCG NFW models "were fit to the shear measurements directly, not using the 2-D kappa
+     reconstructions", but also: "The 2-D reconstructions were used to produce the (green) kappa contours in figure 1
+     and the 2-D reconstructions of bootstrapped shear catalogs were used to measure the uncertainty in the centroid
+     locations (the white contours in figure 1) but all mass measurements would have been made directly from the shear
+     maps using radial averaging techniques as the 2-D reconstruction never get the mass in the centers of the
+     clusters correct - they assume you can interpolate across the cores to measure the shears instead of allowing
+     the shears to continue to increase inside the closest background galaxy to the center."
+   - Weighing both sources: 543_PLANNER Part 3 §5 (lines 113–118) is right that Entry 3's categorical phrase ("all
+     mass measurements would have been made directly from the shear maps using radial averaging techniques") pushes
+     directly against Option A and matches the iterative \zeta_c aperture-densitometry tool Clowe used elsewhere in
+     Bucket 1 (D:\Blind_Rebuild\data\papers\clowe2012_a520\src\A520.tex lines 491–503, 523;
+     D:\Blind_Rebuild\data\papers\ragozzine2012_a1758\src\A1758_em_apj.tex lines 236–242). Yet Entry 3 is explicitly
+     prefaced "To my best recollection:" twenty years on, gives a core-cusp interpolation rationale specific to the
+     BCG centres rather than uncusped plasma clouds (cf. A520.tex line 523: "for which we would expect the lack of
+     smoothing to have little effect on the mass measurement", alongside smoothed-map Table 1 masses at A520.tex
+     lines 457, 469–487), omits any plasma subtraction or outer-annulus rule, and left Gregory's direct follow-up
+     question unanswered ("Was that measured on a two-dimensional reconstruction, or derived directly from the shear?",
+     CLOWE_CORRESPONDENCE.txt lines 122–123; 507_PLANNER_2026-11-11_0640.txt line 50).
+   - Because the smoothed-map and unsmoothed-shear targets "differ by 10 to 19 percent" (543_PLANNER line 38; 0.0259
+     at R1 = 0.14 vs. \tau_{intra,1} = 0.018, REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt lines 57–58),
+     picking A sets aside Entry 3 by preference and forces p2 to miss a smoothed target, while picking B sets aside
+     1e0657.emapj.tex by preference and forces p1 and A2 to miss an unsmoothed target. Option C obeys 493_PLANNER
+     Part 3 §4(b) ("a conflict with the published text is recorded, not resolved by preference",
+     493_PLANNER_2026-11-09_1550.txt lines 181–182), testing each candidate history against its own written target
+     under equal non-tautological qualification gates (C15, C17).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: if both the map-residual history (p1/A2) and the direct-shear history (p2) survive equal-bar synthetic
+     qualification in Stage 2 and Table 2 compatibility in Stage 3, their built-in 10–19% smoothing separation makes
+     it likely they will disagree on the 2006 data beyond tolerance and render T-d1 REPORTED-ONLY under 493_PLANNER
+     line 184 ("Disagreement beyond the cross-method tolerance on either ratio makes T-d1 reported-only"). That cost
+     is epistemically honest when two primary records disagree by more than the decision tolerance.
+   - Evidence that would change Argon's mind: a pre-cutoff reply from Professor Clowe answering Entry 4 Question 2
+     (CLOWE_CORRESPONDENCE.txt lines 122–123) before observational values are opened, or archival recovery of C06's
+     2006 reduction scripts.
+
+4. Relation to Argon's 518 choice:
+   - 518_ARGON took an inconsistent hybrid stance: P2 lines 15–17 wrongly stated Entry 3 recalled the fit "without
+     specifying how the plasma residual was extracted", P4 lines 468–478 treated Table 2 as map-based, and P2 lines
+     385–388 qualified p1 against smoothed plasma and p2 against unsmoothed plasma while still requiring them to
+     agree within \tau_{intra,1} = 0.018 (C14). Argon would NOT keep 518's wording in P2 lines 15–17 or its unflagged
+     estimand split; Option C makes the two candidate historical targets explicit and subjects both to equal bars.
+
+------------------------------------------------------------------------------------------
+D2. How closely must the candidate methods agree? (543_PLANNER_2026-11-12_1730.txt lines 43–48)
+------------------------------------------------------------------------------------------
+1. Pick: C ("Measure first", strictly governed by the Chat Inspector's pre-Stage-2 safeguard in 543_PLANNER lines
+   21–24, 85–86 and REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt lines 125–128).
+
+2. Reason:
+   - Two faithful estimators applied to the same noisy 2006 dataset (e.g., per-galaxy f1 vs. binned f2 on shear.dat,
+     or A1 on shear.dat vs. A2 on kappa.fits) weight individual galaxy shape noise differently and therefore exhibit
+     non-zero single-realisation pairwise scatter even at zero systematic bias (C24, REGISTER r2 lines 89–91).
+   - Fixed Option A (0.018 and 0.024 everywhere) reuses the noiseless map-bias fraction \Delta_{PF}/5, which GPT-6
+     already noted "is not automatically the right tolerance for a new NFW procedure" (493_PLANNER_2026-11-09_1550.txt
+     lines 146–147), risking noise-driven false REPORTED-ONLY outcomes; Option B's 0.030 and 0.040 (\Delta_{PF}/3,
+     518_ARGON_P2 lines 429–431) has no statistical derivation (GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt line 33
+     G518-10; P002_ASTRA_COLD_READ.txt lines 116, 126).
+   - Option C derives the threshold before Stage 3 from Stage 2's empirical distribution of pairwise differences among
+     qualified faithful variants, locked beforehand under the Chat Inspector's safeguard ("the calibration procedure,
+     selection criterion, and any reserved validation sample should be specified beforehand", 543_PLANNER lines 22–23)
+     together with a pre-fixed hard decision-scale cap so noisy estimators cannot inflate the tolerance.
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: requires freezing a completely deterministic, zero-discretion calibration formula, selection criterion,
+     hard cap, and disjoint calibration/validation synthetic split in the revised Stage 1 specification before Stage 2
+     runs (543_PLANNER lines 47, 85–86), plus the Stage 2 compute of C24's noisy pairwise ensembles.
+   - Evidence that would change Argon's mind: if the Stage 1 reviewers conclude that no pre-registered Stage 2 mapping
+     rule is sufficiently simple and tune-proof, Argon would choose Option A (0.018 and 0.024 everywhere) over B,
+     accepting stricter noise attrition rather than an underived looser tier.
+
+4. Relation to Argon's 518 choice:
+   - THIS CONCERNS ARGON'S OWN 518 CHOICE (518_ARGON_2026-11-12_0325_P2.txt lines 417–431; P4.txt lines 420–436,
+     which proposed Option B: 0.018/0.024 intra-product and 0.030/0.040 cross-product). Argon would NOT still make
+     that choice: the reviewers are right that 1/3 was an uncalibrated policy fraction with no error analysis (C24).
+
+------------------------------------------------------------------------------------------
+D3. The hole around each cluster core (K6). (543_PLANNER_2026-11-12_1730.txt lines 49–54)
+------------------------------------------------------------------------------------------
+1. Pick: A ("Open the fenced Bradač 2006 paper for one purpose: read the published sizes of the strong-lensing zone"),
+   paired in Stage 2 and Stage 4 with a stated source-redshift safety margin and C02's positive-eigenvalue weak-branch
+   gate 1 - b_m*\kappa - |b_m*\gamma| > \epsilon_{margin} > 0 (REGISTER r2 lines 28–30; P002_ASTRA_COLD_READ.txt
+   lines 148–152). (Governance note: D3 concerns a standing fence and rests solely with Gregory, 543_PLANNER lines
+   35, 102.)
+
+2. Reason:
+   - Without strong-lensing observations, the two Bucket 1 core-size proxies disagree by a factor of two: inward
+     extrapolation of Table 2's NFW fit gives "\le 36–50 kpc before margin" while the Singular Isothermal Sphere
+     estimate gives "104.6 kpc" (494_PLANNER_2026-11-09_1610.txt lines 74–75).
+   - Option B (518's 75 and 50 kpc) has no derivation and fails even on 518's own heavy SD0 main halo, whose
+     tangential critical radius reaches "79.1 kpc at z = 2.5" (REGISTER r2 lines 129–130; P002_ASTRA_COLD_READ.txt
+     line 150). Option C (a deliberately large cut above 100 kpc) overrides the historical "100 kpc out to the nearest
+     edge of the data" fitting inner radius (CLOWE_CORRESPONDENCE.txt line 93; cf. A1758_em_apj.tex line 226) and
+     encroaches directly on the Subcluster plasma 100 kpc aperture, whose BCG-facing edge sits at 94.08 kpc from
+     Subcluster BCG (194.080498 - 100 kpc, P002_ASTRA_COLD_READ.txt line 71; 94.07 kpc in 518_ARGON_P2 line 226).
+   - Narrowly reading the published critical-curve / multiply-imaged-arc radii from Bradač et al. (2006) via a person
+     outside the pipeline grounds K6 in empirical 1E0657-558 geometry before Stage 2, while validating the resulting
+     mask + margin in Stage 2 and enforcing C02's eigenvalue gate handles model-specific cores (P002 lines 148–152).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: requires Gregory's narrow written carve-out to read strong-lensing zone sizes from a Bucket 3 paper
+     (MULTIVERSE_V2_SPEC_REV2.txt line 590, cited at 494_PLANNER line 72) through an outside reader, and still
+     requires synthetic validation plus C02's eigenvalue check because an empirical mask need not enclose every
+     synthetic or tested model's critical curve (P002 line 148).
+   - Evidence that would change Argon's mind: if Gregory declines any Bucket 3 carve-out (or if the narrow read finds
+     no usable critical-zone radius), Argon would instead compute the mask before Stage 2 from an analytical upper
+     envelope over Table-2-level NFW + BCG stellar profiles up to the cosmological b_max ceiling (C12, C16) with
+     Stage 2 sensitivity brackets—never 518's underived 75/50 kpc.
+
+4. Relation to Argon's 518 choice:
+   - 518_ARGON_2026-11-12_0325_P4.txt lines 444–450 left K6 open for Gregory and offered K6-A (Option A) alongside
+     fallback K6-B (Option B: 75/50 kpc, Stage 4 110/75 kpc bracket, and det A > 0). Argon still supports K6-A (A)
+     and would NOT keep K6-B (B), whose 75/50 kpc radii were underived, missed SD0's 79.1 kpc critical curve, deferred
+     bracket validation to Stage 4, and used an invalid determinant-only gate (C02).
+
+------------------------------------------------------------------------------------------
+D4. The dropped family of methods (c2). (543_PLANNER_2026-11-12_1730.txt lines 55–60)
+------------------------------------------------------------------------------------------
+1. Pick: C ("A short check first: list the pre-2006 formulas and see whether one was the author's standard. Then A
+   or B.")
+
+2. Reason:
+   - All three reviews rightly hold that 518_ARGON's arguments did not establish that c2 "cannot be defined or
+     qualified" under 493_PLANNER_2026-11-09_1550.txt lines 158–159: absence of a pre-2006 c(M, z) paper in the local
+     folder is a staging limitation, "quasi-simulated annealing type restarts" (CLOWE_CORRESPONDENCE.txt line 93) does
+     not prove four free parameters, and physical dislike of a \Lambda CDM prior does not disqualify a historical
+     measurement candidate (P002_ASTRA_COLD_READ.txt line 108; GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt lines 34,
+     81; REGISTER r2 lines 132–134).
+   - Inside Bucket 1 (MULTIVERSE_V2_RULEBOOK_DRAFT24.txt line 1042), Clowe's later papers give partial evidence:
+     Ragozzine, Clowe et al. (2012) fit (r_{200}, c) simultaneously as free parameters ("1200_{-100}^{+90} kpc (c=13)
+     and 2000\pm100 kpc (c=2.8)", A1758_em_apj.tex line 293; lines 226–234, 376–461) citing zero c(M, z) relations,
+     and Clowe et al. (2012) used "a fixed concentration c = 3.5" ("Varying the concentration between 2 and 5",
+     A520.tex line 526) rather than a c(M, z) formula. However, Clowe's pre-2006 weak-lensing papers (e.g., Clowe et
+     al. 2000; Clowe, Gonzalez & Markevitch 2004 on 1E0657-558; Clowe et al. 2006 A&A) have not yet been checked.
+   - Option C (matching G518-11, GPT_REVIEW_518 line 81) performs that bounded, recorded pre-freeze check of Clowe's
+     pre-2006 papers against pre-2006 c(M, z) relations (NFW 1997; Bullock et al. 2001; Eke et al. 2001; Dolag et al.
+     2004): if one named relation was Clowe's standard, stage that paper into Bucket 1 and specify c2 (A); if none was
+     used so any choice among inequivalent pre-2006 formulas is arbitrary, confirm removal on documented
+     non-arbitrariness grounds (B).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: adds one short bounded documentary check before the revised specification freezes; if it leads to A, adding
+     c2 increases candidate multiplicity and cross-method disagreement risk in S5(iii) (543_PLANNER line 57), whereas
+     if it leads to B, we drop c2 if an unrecorded relation was actually used in 2006 (543_PLANNER line 58).
+   - Evidence that would change Argon's mind: a pre-cutoff reply from Professor Clowe stating whether concentration was
+     free or fixed by a named formula (which settles A vs. B immediately), or a decision by Gregory not to stage any
+     additional external pre-2006 papers (in which case Argon selects B solely on non-arbitrariness grounds).
+
+4. Relation to Argon's 518 choice:
+   - THIS CONCERNS ARGON'S OWN 518 CHOICE (518_ARGON_2026-11-12_0325_P1.txt lines 423–448; P2.txt line 289; P4.txt
+     lines 452–459, which removed all eight c2 slots outright). Argon would NOT still remove c2 on 518's stated
+     grounds: local file absence, annealing restarts, and physical objections to \Lambda CDM priors were insufficient
+     without first checking Clowe's pre-2006 papers (Option C).
+
+------------------------------------------------------------------------------------------
+D5. Which galaxies go into the fit (planner's wording, r1/r2). (543_PLANNER_2026-11-12_1730.txt lines 61–66)
+------------------------------------------------------------------------------------------
+1. Pick: B ("I restate what was meant and Argon respecifies.")
+
+2. Reason:
+   - 493_PLANNER_2026-11-09_1550.txt line 168 registered "(r1) union of the two BCG-centred ranges [100 kpc, nearest
+     data edge]; (r2) per-halo ranges, rule stated". In 518_ARGON_P1 lines 478–500, Argon properly added two-core
+     inner excision (R_{1,m} >= 100 kpc and R_{2,m} >= 100 kpc, preventing Halo 1's annulus from admitting Halo 2's
+     strong-lensing core, independently flagged by P001_ASTRA_COLD_READ.txt lines 5, 30 F4), but also invented the
+     intersection A_1 \cap A_2 for (f1, r2) (excluding a 1,430 kpc Eastern crescent) and declared (f2, r1) redundant.
+   - As GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt line 35 (G518-12) and P002_ASTRA_COLD_READ.txt line 112 point
+     out, Entry 3's "the two models were fit simultaneously" (CLOWE_CORRESPONDENCE.txt line 93) does NOT force
+     A_1 \cap A_2, nor is A_1 \cap A_2 historically attested (in A1758_em_apj.tex line 226, Clowe's group used one
+     shared outer radius "3350 kpc, which is the distance from the clusters in A1758N to the nearest edge of our
+     image").
+   - Because the Planner authored 493 line 168 ("The planner wrote that wording and owes a statement of what was
+     meant; Gregory confirms", REGISTER r2 lines 136–137) and 493 lines 158–159 allows removing only variants "that
+     cannot be defined or qualified", Option B cleanly resolves the ambiguity at its source without self-certifying
+     Argon's guess (A) or prematurely dropping a registered axis (C).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: requires a brief written restatement from the Planner before Argon writes the consolidated revision, and
+     retains two radial-selection rules in the candidate grid compared with Option C.
+   - Evidence that would change Argon's mind: if the Planner states on the record that r1 and r2 in 493 line 168 were
+     only meant to pair per-galaxy union with f1 and per-BCG unclipped 360-degree annuli with f2 (with two-core inner
+     excision in both), then B reduces directly to Option C (one range rule per fit type).
+
+4. Relation to Argon's 518 choice:
+   - THIS CONCERNS ARGON'S OWN 518 CHOICE (518_ARGON_2026-11-12_0325_P1.txt lines 487–500; P2.txt lines 281–288).
+     Argon WOULD still keep the mandatory two-core inner cut (R_{1,m}, R_{2,m} >= R_cut, P1 lines 478–482; P001 F4),
+     would NOT keep 518's invented (f1, r2) = A_1 \cap A_2 intersection without Planner authority (rejecting A), and
+     re-evaluates any (f2, r1) redundancy once the Planner restates r1/r2 (B).
+
+------------------------------------------------------------------------------------------
+D6. May Argon read part of the 2006 catalogue before Stage 3? (543_PLANNER_2026-11-12_1730.txt lines 67–72)
+------------------------------------------------------------------------------------------
+1. Pick: B ("Keep the fence. Stage 2 uses made-up catalogues built from the documentation.")
+   (Governance note: D6 concerns a standing fence and rests solely with Gregory, 543_PLANNER lines 35, 102.)
+
+2. Reason:
+   - The standing fence across every Argon instruction is "Read no data value or pixel of any file in
+     D:\v2 Model Discussion\clowe_release_2006; headers and documentation only" until Stage 3 (544_PLANNER lines
+     72–73; REGISTER r2 lines 139–140).
+   - Even non-shear columns of 1e0657.release1.shear.dat (positions, weights, \Sigma_{crit}^{-1}, image masks;
+     1e0657.release1.README lines 26–35) disclose real galaxy counts and weight concentrations inside the 100 kpc BCG
+     and plasma apertures while one Stage 2 bug-fix revision remains open (518_ARGON_P4 line 390; leakage risk noted
+     in P001_ASTRA_COLD_READ.txt lines 70–75). Moreover, C28 proved that regressing \ln w_m on \ln b_m cannot identify
+     the weight convention anyway (REGISTER r2 lines 103–104), and deterministic populated-edge tightening can run at
+     Stage 3 entry before any v2 map exists.
+   - Option B preserves zero-leakage blinding, requires no auxiliary summary-script audit (unlike C, which still
+     exposes data summaries pre-Stage-3), and maintains exact Stage 2 input parity between Argon and an isolated
+     blind rebuild workspace (513_PLANNER_2026-11-11_0745.txt lines 60–65).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: Mode D synthetic catalogues built from C06 Table 1 and 1e0657.release1.README lines 1–45 ("practice runs
+     are less like the real thing", 543_PLANNER line 70) approximate rather than replicate empirical clustering, star
+     masks, and magnitude-binned \Sigma_{crit}^{-1}, requiring explicit sensitivity variations in Stage 2 (C22).
+   - Evidence that would change Argon's mind: if Stage 2 Mode D sensitivity tests prove that operator qualification
+     hinges on a global macro-geometry constant (such as the outer populated WFI bounding box, never shear values or
+     core/plasma aperture counts), Argon would support a one-time Option C global bounding-box summary run by Gregory,
+     still never row-level Option A.
+
+4. Relation to Argon's 518 choice:
+   - THIS CONCERNS ARGON'S OWN 518 CHOICE: 518_ARGON introduced Mode L in Stage 2 without a fence exception and named
+     two inconsistent column subsets ("Columns 1, 2, 5–13" at P1 line 55, P3 line 17, P4 line 384 vs. "Columns 1, 2,
+     5, 6" at P4 line 386; REGISTER r2 lines 138–139). Argon would NOT still make that choice and withdraws Mode L in
+     favour of Option B.
+
+------------------------------------------------------------------------------------------
+D7. If the professor answers late. (543_PLANNER_2026-11-12_1730.txt lines 73–78)
+------------------------------------------------------------------------------------------
+1. Pick: A ("Approve with the Inspector's two clarifications (an answer too vague to implement is filed as untestable;
+   'opened' includes seeing the values through a summary).")
+
+2. Reason:
+   - 498_PLANNER_2026-11-09_1630.txt Part 3 §2 (lines 37–41) rightly bars post-unblinding operator selection ("an
+     author statement selects the primary candidate only if it is read before Stage 3 opens the observational shear
+     columns or map pixels", routing any later reply to archive + historical defect check, "never a new verdict").
+   - Both clarifications in GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt line 89 (and REGISTER r2 lines 141–143) close
+     real operational loopholes in Option B ("Approve as written"): (i) archiving an incomplete post-cutoff reply as
+     "not reproducibly testable" prevents post-data tuning under the guise of implementing a vague note, and (ii)
+     setting the cutoff at "first actual disclosure of decisive observational values to the deciding workflow,
+     including through summaries, not only a literal file-open event" prevents summary-mediated unblinding.
+   - Option C ("Leave it proposed") leaves an outcome-governing governance branch unapproved, which blocks Stage 1
+     freeze (P001_ASTRA_COLD_READ.txt lines 8, 75 F7; P002_ASTRA_COLD_READ.txt line 30 F14).
+
+3. Cost and what evidence would change Argon's mind:
+   - Cost: a genuine, detailed reply from Professor Clowe read after the first disclosure of decisive observational
+     values (or summaries thereof) cannot select the primary operator for T-d1, and a partial late reply lacking
+     executable parameters yields neither confirmation nor a defect test.
+   - Evidence that would change Argon's mind: only proof of a direct textual conflict with an already-locked rule of
+     MULTIVERSE_V2_RULEBOOK_DRAFT24.txt (455 (b)–(e) / 492 A4); none exists in the record.
+
+4. Relation to Argon's 518 choice:
+   - In 518_ARGON (S9), Argon restated 498_PLANNER Part 3 §2 labelled "proposed" solely as instructed by
+     517_PLANNER_2026-11-12_0930.txt lines 64 and 123. Now that GPT-6 has reviewed it (GPT_REVIEW_518 line 89), Argon
+     supports approving it with both clarifications (Option A).
+
+==========================================================================================
+PART B · REGISTER ITEMS CONTESTED AMONG C01 TO C33
+(REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt lines 25–119)
+==========================================================================================
+
+Per 544_PLANNER_2026-11-12_1745.txt lines 91–92 ("For C01 to C33, list only the items you contest, by ID, each with
+your reason and the evidence. Anything you do not list is taken as accepted. If a reviewer's number is wrong, show
+the arithmetic"):
+
+- ACCEPTED IN FULL (UNLISTED): C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C13, C14, C15, C16, C17, C18,
+  C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, and C33 (32 of 33 items). Every mathematical,
+  statistical, geometric, and rebuildability defect in these 32 items—and the substantive defect in C12—is valid.
+
+- PARTIAL NUMERICAL CONTEST ONLY (SUBSTANTIVE DEFECT ACCEPTED; REVIEWER CEILING NUMBER CORRECTED):
+
+  C12 (REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt line 52):
+  "C12 | efficiency range reaches 1.45; the ceiling in this cosmology is 1.4211 | P3 124, 316 | PL B5 | S | yes | FIX"
+
+  1. What Argon accepts and what Argon contests:
+     - ACCEPTED: 518_ARGON_2026-11-12_0325_P3.txt lines 124 and 316 ("b_m \in [0.20, 1.45]" and "b_m \in (0.10, 1.45]")
+       sets an upper bound 1.45 that exceeds the physical cosmological ceiling in flat (\Omega_{m,0} = 0.3,
+       \Omega_{\Lambda,0} = 0.7, H_0 = 70 km s^{-1} Mpc^{-1}, z_l = 0.296) and must be lowered in the revision.
+     - CONTESTED NUMBER: the printed ceiling "1.4211" is slightly off as the cosmological ceiling (z_s -> \infty)
+       under 518's definition of b_m, so under C32 it must not be transcribed into the revised specification without
+       correction. In this cosmology, the true z_s -> \infty ceiling is 1.4297 relative to 518's release reference
+       \Sigma_{crit,ref}^{-1} (or 1.4257 relative to the exact FLRW z_s = 1 value \Sigma_{crit,cosmo}^{-1}(1)); the
+       number 1.4211 comes from truncating the source redshift at z_s = 1000 AND dividing by \Sigma_{crit,cosmo}^{-1}(1)
+       rather than \Sigma_{crit,ref}^{-1}.
+
+  2. Exact hand arithmetic from 518's stipulated constants (518_ARGON_P3 lines 63–76, 298; P4 lines 302–304, 311;
+     cross-checked against P002_ASTRA_COLD_READ.txt line 69 and GPT_REVIEW_518_CHAT_INSPECTOR_2026-11-12.txt line 63):
+     - Constants: \Omega_{m,0} = 0.3, \Omega_{\Lambda,0} = 0.7, H_0 = 70.0 km s^{-1} Mpc^{-1}, z_l = 0.296,
+       c_{light} = 299,792.458 km s^{-1}, G = 4.300917270e-6 kpc M_sun^{-1} (km s^{-1})^2, so
+       c_{light} / H_0 = 299,792.458 / 70.0 = 4,282.7494 Mpc.
+     - Lens and z_s = 1 comoving distances (from P002_ASTRA_COLD_READ.txt line 69: D_l(0.296) = 910.251427 Mpc,
+       D_s(1) = 1,651.914403 Mpc, D_{ls}(1) = 1,062.071478 Mpc):
+         \chi(0.296) = (1 + 0.296) * 910.251427 = 1,179.68585 Mpc,
+         \chi(1)     = (1 + 1.000) * 1,651.914403 = 3,303.82881 Mpc,
+         D_{ls}(1) / D_s(1) = 1,062.071478 / 1,651.914403 = 0.642933731.
+     - Exact integral from z = 1 to \infty via u = (1 + z)^{-1} = t^2 (t \in (0, 1/\sqrt{2}], t_max = 0.7071067812,
+       t_max^6 = 1/8, y \equiv (7/3) t_max^6 = 7/24 = 0.2916666667):
+         \int_1^{\infty} dz / \sqrt{0.3(1+z)^3 + 0.7}
+           = (2 / \sqrt{0.3}) \int_0^{1/\sqrt{2}} dt / \sqrt{1 + (7/3) t^6}
+           = 3.651483717 * 0.7071067812 * [1 - y/14 + 3 y^2/104 - 5 y^3/304 + 35 y^4/3200 - ...]
+           = 3.651483717 * 0.69386342 = 2.5336307,
+       giving particle-horizon comoving distance:
+         \chi(\infty) = 3,303.82881 + 4,282.7494 * 2.5336307 = 3,303.82881 + 10,850.905 = 14,154.734 Mpc,
+       and asymptotic distance ratio:
+         \lim_{z_s -> \infty} [D_{ls}(z_s) / D_s(z_s)] = 1 - 1,179.68585 / 14,154.734 = 1 - 0.08334215 = 0.91665785.
+     - With (4 \pi G / c_{light}^2) * (1000 D_l) = 6.01353087e-16 * 910,251.427 = 5.47382520e-10 kpc^2 M_sun^{-1}:
+         \lim_{z_s -> \infty} \Sigma_{crit}^{-1,true}(z_s) = 5.47382520e-10 * 0.91665785 = 5.0176245e-10 kpc^2 M_sun^{-1}.
+     - Ceiling under 518's defined b_m \equiv \Sigma_{crit,m}^{-1} / \Sigma_{crit,ref}^{-1} (P3 lines 76, 298; P4 line
+       311: \Sigma_{crit,ref}^{-1} = 3.50967213e-10 kpc^2 M_sun^{-1}):
+         b_{max}^{ref}(z_s -> \infty) = 5.0176245e-10 / 3.50967213e-10 = 1.429656  (1.4297).
+     - Ceiling relative to exact FLRW z_s = 1 (\Sigma_{crit,cosmo}^{-1}(1) = 3.51930674e-10 kpc^2 M_sun^{-1},
+       GPT_REVIEW_518 line 63):
+         b_{max}^{cosmo}(z_s -> \infty) = 0.91665785 / 0.642933731 = 1.425742  (1.4257).
+     - Origin of the reviewer's 1.4211: truncating at z_s = 1000 omits the comoving tail
+       (c_{light}/H_0) * (2/\sqrt{0.3}) * (1001)^{-1/2} = 15,638.42 / 31.638584 = 494.282 Mpc, giving
+       \chi(1000) = 13,660.452 Mpc and D_{ls}(1000)/D_s(1000) = 1 - 1,179.68585 / 13,660.452 = 0.91364225; dividing
+       that z_s = 1000 value by 0.642933731 (\Sigma_{crit,cosmo}^{-1}(1)) yields 0.91364225 / 0.642933731 = 1.421052
+       \approx 1.4211 (whereas at z_s = 1000 against \Sigma_{crit,ref}^{-1} it is 1.4250, and for physical galaxies at
+       z_s <= 10 it is <= 1.365).
+
+==========================================================================================
+[END OF 545_ARGON]

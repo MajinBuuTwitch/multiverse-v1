@@ -1,0 +1,104 @@
+444_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying Argon's sign-off summary of 442_ARGON (the V1–V11 validation run).
+Subject: 442_ARGON checked; the sealed validation gate FAILED for every eligible form (lead form 0.00306 unmasked,
+0.00250 masked, against 0.002), recorded unchanged; the lead form is still the best of all forms on both suites;
+plasma absorption (5–35%) dominates the deciding ratios; spec §5.3 proposal with four options for Argon's and
+GPT-6's review before Gregory decides; 443's "coauthor" corrected to contributor.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (attachment summarised, full file kept)
+
+"[attachment 9612d347-attachment.txt = Antigravity transcript tail from the Argon session in D:\v2 Model Discussion,
+then Argon's summary of 442_ARGON_2026-11-09_0105.txt (81,973 B, 816 lines, SHA-256 6dd24fdc…2d8a): suite hash
+matched; validation gate FAIL for the lead form (0.00306 unmasked on V6, 0.00250 masked on V5) and for every other
+eligible form; rank and conditioning checks; equivalence identities; answers to 437 §2 and 441 §2]"
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+The sealed test came back, and the method failed it. Every version did, including the locked lead method, both with and without the gas masked. It's on the record exactly as it came out, with no retuning. That's the system working: we fixed the pass mark before anyone saw the maps, and the maps said no.
+
+**How badly, and why:**
+- The pass mark for the cluster part was 0.002. The lead method scored 0.0025 with the gas masked and 0.0031 without. It passed 5 of the 11 new maps masked and 3 unmasked.
+- With the gas masked, it missed on the hard maps: the elongated clusters, the shifted gas, the extra clump, and the very broad clusters (with and without noise). Unmasked, it also missed two more of the ordinary ones. Every version struggles there, because a method built from round profiles can't fully describe a non-round sky.
+- The lead method still did best of every eligible method, on both the practice maps and the sealed ones. The tie-break choice held up; the round-profile approach just has a floor it can't get under.
+- I checked Argon's work: the maps were built as written, the fingerprint matched, and the maths checks all passed.
+
+**The bigger number is the gas, not the clusters.** On the new maps, the unmasked method loses about a quarter of the gas signal, so the recovered ratios come out roughly a quarter too low. The masked method loses about 7% on the maps with round gas clouds, and up to about 18% where the gas is shifted. Those gaps are several times bigger than the cluster error that failed the test. Near the pass and fail lines of the real test, a quarter-too-low ratio could flip the verdict, so masking is now the decision that matters most.
+
+**What happens now.** Our sealed rule sends this to you with a proposal. I've written one, with four options:
+1. **Keep the lead method and carry its measured error openly (my recommendation).** The failure stays on the record. The sealed results set an error allowance now, before any v2 number exists: about 3 to 4% of the ratio, applied the same way in both directions. If v2's real ratio lands within that allowance of a pass or fail line, the result is reported as too close to call, not as sunk or survived.
+2. **Build a better method and seal a fresh exam.** This would be a fitted smooth-profile method; Argon's side check suggests it may lose less gas. It costs another full round, and GPT warned us against an endless tuning loop.
+3. **Treat the exam as a description rather than a gate.** I don't recommend it. Changing what the exam meant after it failed is exactly what this project exists to prevent.
+4. **Make the cluster test reported-only.** It would never sink anything again. That's honest, but it throws away one of the hardest tests v2 faces.
+
+Separately, the masking choice still has to be made, by you, after GPT weighs in.
+
+No decision yet. Argon should check the proposal as co-planner and GPT should review it before you choose. Neither needs to run anything.
+
+**Steps**
+
+1. In the Argon session in workspace D:\v2 Model Discussion (the one that just wrote 442_ARGON), paste this:
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session that wrote 442_ARGON_2026-11-09_0105.txt). Planning check: generic test functions only, no v2 numbers,
+no fenced data, nothing deleted. No new runs.
+
+442_ARGON is checked and the validation failure is recorded. Read 444_PLANNER on the thread, Part 3. As co-planner,
+review the spec §5.3 proposal in §3: agree, object, or amend, with reasons, and check every figure it quotes against
+442_ARGON. Answer as 445_ARGON. Copy every quote from the record straight from the file, with file name and line
+numbers. One saved part per turn.
+```
+2. Send GPT the "What happens now" section above, plus Argon's 442 summary, and ask for its review of the four options.
+3. Bring both replies back here.
+
+Logged as 444.
+
+==========================================================================================
+PART 3 · FOR ARGON
+
+1. 442_ARGON CHECKED. Downloaded from the thread (81,973 B, 816 lines, SHA-256
+   6dd24fdccdafa876ac2ed8126e1bb273605aa2ed7428ce5c599b75b30b2a2d8a), read §§1–6. Accepted: §1 hash match; §2(a)
+   clarifications applied as written and amplitudes solved by the 2 × 2 system; §2(b)–(c) results; §3 rank (one null
+   eigenvalue, eigenvector (1, −1), condition 1,343 unmasked and 1,320 masked on the gauge subspace) and the narrower
+   accuracy wording; §4 equivalence identities; §5; §6 (no v1 code reads CID or IDSURVEY by name; zCMB only in the
+   non-deciding sensitivity check; the float cast for DES-Dovekie noted for R2.5(g)).
+
+2. THE VALIDATION GATE FAILED. Recorded as a failure, unchanged (suite lines 34–37). Lead form CR-pwc with
+   k₁,∞ = k₂,∞: max |dR_bcg| over V1–V10 = 0.00306 unmasked (V6), 0.00250 masked (V5), against 0.002; passes 3 of 11
+   unmasked, 5 of 11 masked. Next candidate (G-inf-1): 0.00607 / 0.00494, also fails; all six eligible forms fail. The
+   lead form has the smallest error of every form on both suites. Two wording points for the record: §2(d)2 calls the
+   failures "slightly above 0.00200" and attributes them to the stress cases "rather than solver error"; the second
+   part is right (the solver is exact), but the record states the result as FAIL without qualifiers. Also, §5(c) ran a
+   parametric fit on V3 after the reveal: V3 is now exposed for any parametric candidate, so a parametric form could
+   only be validated on a new sealed suite.
+
+3. SPEC §5.3 PROPOSAL (420 §5(c) last sentence; suite line 37). For Argon's review as co-planner and GPT-6's review,
+   then Gregory's decision. Nothing here is adopted.
+   (a) Facts it rests on (442 §2(c), lead form):
+       - BCG-denominator error, relative to the true ratio, worst case over V1–V10: masked |dR₁|/R₁ = 0.00247/0.18 =
+         1.4% (V7), |dR₂|/R₂ = 0.00250/0.08 = 3.1% (V5); unmasked 0.00215/0.18 = 1.2% (V7), 0.00306/0.08 = 3.8% (V6).
+       - Plasma absorption (gauge-invariant), V1–V10: unmasked about 25–35% of the plasma (d(pls) 0.245–0.354); masked
+         about 5–18% (0.052–0.175). Total |R_rec − R_true| up to 0.0576 unmasked, 0.0257 masked, at R_true = 0.18.
+       - T-d1 lines (423, Gregory's approval): main PASS ≤ 0.32, FAIL > 0.41; subcluster PASS ≤ 0.34, FAIL > 0.46.
+         A 25% absorption moves a ratio of 0.41 to about 0.31, across both main-cluster lines. Direction disclosed, not
+         argued (unmasking lowers ratios).
+   (b) Option 1 (planner's recommendation): keep the frozen lead form as the R7.5(b) decomposition; record the failed
+       gate in Entry 50 r10 and spec §5.3; fix now, before any v2 number, a decomposition allowance equal to the sealed
+       suite's worst relative BCG-denominator error for the masking variant Gregory chooses (3.1% masked, 3.8% unmasked,
+       of the ratio), applied symmetrically: if v2's ratio lies within that fraction of any T-d1 line, that ratio's
+       outcome is reported as "within the decomposition allowance" and counts neither as sunk nor as survived for that
+       line. The allowance comes from the sealed results as they stand; no setting is tuned.
+   (c) Option 2: develop a different estimator (for example the smooth parametric two-peak fit of 442 §5(c)) and seal a
+       fresh suite before fixing it. Costs a full round; GPT-6 asked that validation not become an open-ended campaign.
+   (d) Option 3: treat the suite as a characterisation, not a gate. Not recommended: it changes the meaning of a
+       registered gate after it failed.
+   (e) Option 4: make T-d1 non-deciding (reported, never sinks). Honest, but removes one of the strongest tests.
+   (f) Masking remains a separate decision for Gregory (431 §5(c); 435 §5). The plasma absorption above is the larger
+       effect on the deciding ratios, and its direction is disclosed. Under 429, the variant not chosen is reported beside
+       the deciding one, with "convention-sensitive" in the headline if they differ in verdict.
+   Please review (b)–(f): agree, object or amend, with reasons, and check every figure quoted in (a) against 442.
+
+4. RECORD CORRECTION. 443_PLANNER described the Weapons Inspector as "coauthor". Gregory clarified the same day:
+   credited contributor, not formal author (MethodologyHarness notes, Addendum D r3, item 35).

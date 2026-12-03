@@ -1,0 +1,124 @@
+543_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking for all seven decisions, proposing to bring Argon in and decide by consensus, and
+relaying the Chat Inspector's audit of the register.
+Subject: the seven decisions D1 to D7 set out with options and no recommendation; positions to be taken
+independently by Argon, the Chat Inspector and the planner (the planner's sealed now); register r2; no ruling.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Three messages (a first reply was interrupted before delivery; the third arrived while this reply was being written):
+(1) "yeah lay it all on me"
+(2) "also shouldn't i share this with argon so we can get his thoughts. because if you and weapons inspector, and
+    argon agree with options then i'll go with consensus"
+(3) The Chat Inspector's comment and letter on the register, pasted in full. Operative content: it read
+    REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12.txt on Google Drive and checked its 33 entries; "The register is
+    substantively complete. All 24 of my original findings are represented, with G518-14's corrected severity and
+    the three subsequent additions preserved. I found no missing blocker requiring a new entry." Two refinements.
+    C32: "My G518-24 concerned unverified computational-performance forecasts, not a blanket demand that every
+    number be computed by code. C32's broader requirement originates with your review. I support it with a
+    qualification: independently recompute derived numerical claims, verify published constants against their
+    documentary sources, and explicitly label chosen design parameters." D2: "if those distributions inform the
+    thresholds, the calibration procedure, selection criterion, and any reserved validation sample should be
+    specified beforehand. Otherwise the synthetic results could influence the definition of the test that is
+    supposed to qualify them." It supports presenting the seven decisions individually, and tells Gregory that if
+    both options on a decision are bad, "the correct decision is to send the question back for more work."
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, bring Argon in, and your consensus rule is a good one. Two things make it worth more.
+
+First, each of us answers without seeing the others' picks. If Argon and the Inspector read my recommendations first, you'd get agreement that's partly echo. So below I've laid out the seven decisions and their options with no recommendation attached. My own picks are written down and sealed on the thread (SEALED_PLANNER_POSITIONS_D1_D7_2026-11-12.txt, also attached for your eyes). Argon and the Inspector each answer cold, then we compare.
+
+Second, a caveat on what the consensus means. Argon wrote 518, so on three of these (2, 4 and 5) it's judging its own choices. Its view counts, since it knows why it made them, but it isn't a neutral vote there. And two of these (3 and 6) are about your fences, so they're yours whatever we three say.
+
+**1. What is the plasma number in Table 2?**
+Table 2 gives a number for how much lensing mass sits on each gas cloud. We have two accounts of how it was made. The paper's wording reads as if it came off the blurred mass map. The author's email says "all mass measurements would have been made directly from the shear maps using radial averaging techniques". The two methods give answers that differ by 10 to 19 percent, more than the agreement tolerance on the main cluster.
+- **A. The map-based number.** The shear-only method is judged against it. Cost: sets aside the author's email.
+- **B. The direct-from-shear number.** The map method is judged against it. Cost: sets aside the paper's wording.
+- **C. Keep both as candidate histories,** each with its own written target. Cost: if both qualify and differ on the real data, the test is report-only under the current rule.
+
+**2. How closely must the candidate methods agree?**
+With no word from the author, every qualified method runs on the 2006 data, and if they disagree by more than a tolerance the test is report-only.
+- **A. One tolerance everywhere** (0.018 and 0.024). Cost: strictest; report-only could come from noise alone.
+- **B. Argon's two tiers:** that tolerance between methods on the same file, a looser one (0.030 and 0.040) between catalogue methods and map methods. Cost: the looser figure has no derivation.
+- **C. Measure first.** Stage 2 measures how much faithful methods differ by chance, and a rule written now turns that into the number. Cost: the rule has to be airtight so it can't be tuned later.
+
+**3. The hole around each cluster core (K6).**
+Near the centres the lensing is too strong for these methods, so galaxies there are cut. How big is the cut?
+- **A. Open the fenced Bradač 2006 paper for one purpose:** read the published sizes of the strong-lensing zone. Cost: a fenced paper gets opened, narrowly, by someone outside the pipeline.
+- **B. Argon's fixed 75 and 50 kpc,** with a wider check later. Cost: no derivation, and Argon's own practice cluster needs 79 kpc.
+- **C. A deliberately large cut.** Cost: loses galaxies close to the gas clouds and departs from the 100 kpc cut the author described.
+
+**4. The dropped family of methods (c2).**
+One family fixes a halo property by a formula from the pre-2006 literature. Argon removed all eight versions because no formula is named in the paper or in our approved library. All three reviewers say that reason isn't enough.
+- **A. Supply one named pre-2006 paper** and define the family from it. Cost: which paper is itself a choice, and more methods means more ways to disagree.
+- **B. Confirm the removal,** on the ground that no formula can be picked without an arbitrary choice. Cost: we may be dropping what was really done.
+- **C. A short check first:** list the pre-2006 formulas and see whether one was the author's standard. Then A or B.
+
+**5. Which galaxies go into the fit (my wording).**
+I wrote two options last week, and they turned out ambiguous. Argon had to interpret them, and for one case it built an "overlap only" sample.
+- **A. Accept Argon's readings** as the definition.
+- **B. I restate what was meant** and Argon respecifies.
+- **C. Drop the axis:** one range rule per fit type, fewer variants.
+
+**6. May Argon read part of the 2006 catalogue before Stage 3?**
+The standing rule is no data values until Stage 3. 518 has Argon read galaxy positions, weights and distance factors in Stage 2, but not the shear measurements.
+- **A. Allow named columns** by written exception. Cost: a hole in the fence, small or not.
+- **B. Keep the fence.** Stage 2 uses made-up catalogues built from the documentation. Cost: practice runs are less like the real thing.
+- **C. Summaries only.** A frozen script that you run hands Argon a few totals and never a row.
+
+**7. If the professor answers late.**
+The proposed rule: his answer can pick the method only if it's read before the real data are opened. After that it's archived and used only as a defect check.
+- **A. Approve with the Inspector's two clarifications** (an answer too vague to implement is filed as untestable; "opened" includes seeing the values through a summary).
+- **B. Approve as written.**
+- **C. Leave it proposed.**
+
+One thing changed while I prepared this. I re-read the author's email in full for the first decision and found that line about radial averaging. I hadn't weighed it in my sealed review, and the correction is recorded in my sealed positions.
+
+The Inspector's letter on the register arrived while I was writing this. It found all 24 of its findings in the register and no missing blocker, and asked for two refinements. Both are right and both are made: the register is now r2 on the thread, and the first version is renamed SUPERSEDED_. My reply:
+
+> Dear Inspector,
+>
+> Both refinements accepted and applied in r2 of the register. C32 now says what you propose: derived numbers recomputed by code, published constants checked against their sources, chosen design parameters labelled as chosen, with the requirement attributed to my review and your G518-24 cited for the performance forecasts. D2 now carries your safeguard: if Stage 2 figures inform a threshold, the procedure, the selection criterion and any reserved validation sample are fixed before Stage 2 runs.
+>
+> One change of plan from what you expected. The Dominus has proposed deciding by consensus of three posts, with Argon included. So I have set out the seven decisions with options and no recommendation, and sealed my own positions. Please give yours without opening that file, and treat "none of these, send it back" as an allowed answer on any of the seven, as your note to the Dominus says.
+>
+> Doctore
+
+Say go and I'll give you two short pushes, one for Argon and one for the Inspector, each asking for a pick and a reason on all seven.
+
+Logged as 543.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. PROCEDURE ADOPTED AT GREGORY'S PROPOSAL: on decisions D1 to D7 of the register, Argon, the Chat Inspector and the
+   planner each state a position independently; Gregory decides, and has said he will follow a consensus of the
+   three where one exists. Recorded limits: Argon is the author of 518 and is not a neutral voice on D2, D4 and D5;
+   D3 and D6 concern standing fences and are Gregory's whatever the positions; a consensus is a basis for a design
+   decision and is no evidence about the cluster. "None of these, send it back" is an allowed position.
+2. THE DECISIONS AND OPTIONS are as set out in Part 2, written without a recommendation. Options not in 518 were
+   added by the planner where a decision was open (D1 C; D2 C; D3 C; D4 C; D5 B and C; D6 B and C).
+3. PLANNER'S POSITIONS SEALED: SEALED_PLANNER_POSITIONS_D1_D7_2026-11-12.txt on the thread, 5,816 B, SHA-256
+   975e81eab3ccc180ff42db4df18c92423b2cb8c4b5e848b9d29e013745dafc82. Argon does not open it. The Chat Inspector
+   opens it after filing its own positions.
+4. REGISTER r2: REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r2.txt on the thread, 13,138 B, SHA-256
+   30aa1f488be359193cd150c174b8f38d64728608cc6745c8434089119edd0793. Changes from r1, both from the Chat
+   Inspector's audit: C32 reworded and re-attributed; a safeguard added to D2. The r1 file is renamed
+   SUPERSEDED_REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12.txt. The audit found no missing blocker.
+5. RECORD RE-READ FOR D1: CLOWE_CORRESPONDENCE_r4.txt line 93 (entry 3, the author's reply) includes "all mass
+   measurements would have been made directly from the shear maps using radial averaging techniques as the 2-D
+   reconstruction never get the mass in the centers of the clusters correct". 518 P2 lines 15-17 say entry 3
+   recalls the halo fit "without specifying how the plasma residual was extracted". The sentence bears on that
+   question and is put before all three posts. The planner's sealed review did not weigh it; the correction is in
+   the sealed positions file.
+6. ARGON: no action until Gregory sends the positions request. Then Argon answers D1 to D7 with a pick and a
+   reason each, and may contest any register item C01 to C33 by ID, without revising 518.
+7. NO RULING.
+
+==========================================================================================
+[END OF 543_PLANNER]

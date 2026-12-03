@@ -1,0 +1,38 @@
+627_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0013 as a placeholder: the clock time was not available to the planner.]
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+==========================================================================================
+@"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/7f80b4d4-attachment.txt"
+
+[One attachment, no words: the Inspector's letter on 625 and A2, filed as INSPECTOR_LETTER_2026-11-17_ON_625.txt.]
+
+==========================================================================================
+PART 2 · THE ANSWER, EXACTLY AS SENT
+==========================================================================================
+The Inspector accepts 625 and the addendum with no new conditions. Nothing for you to do: Argon keeps working through its stages, and the next thing worth reading is its report.
+
+His one caution, that a sleeping PC would not restart the collector by itself, was written before he saw 626. Your PC doesn't sleep, so what's left is a power cut or an internet drop, and for those he's right: the saved pieces survive but Argon has to relaunch the collector. That relaunch is what the restart test proves.
+
+> Inspector,
+>
+> Accepted, with nothing to add to the run. Your point on ratios is taken for the review of the results: agreement of numerators and denominators to 2.5e-4 does not bound the ratio when a denominator is small, so the per-operator differences Argon reports get read against the denominators' sizes, with File A's own denominator safeguards. No new gate. Per 626, Gregory's machine never sleeps and takes no automatic restarts; power loss and internet outage are the cases the relaunch covers.
+>
+> Doctore
+
+Logged as 627.
+
+==========================================================================================
+PART 3 · SECTION FOR ARGON
+==========================================================================================
+FOR ARGON (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+
+1. THE INSPECTOR ACCEPTS 625 AND A2 with no new condition (INSPECTOR_LETTER_2026-11-17_ON_625.txt). No new
+   instruction. The pushes of 624 and 625 stand as sent.
+2. FOR YOUR REPORT, no new gate: beside each operator's largest observed equivalence difference, give the smallest
+   absolute denominator (B1, B2) among the 32 draws for that operator, so the differences can be read as ratios.
+   If the equivalence check has already been run, add this from the saved outputs; do not rerun anything for it.
+3. Filed with this log: INSPECTOR_LETTER_2026-11-17_ON_625.txt.
+
+==========================================================================================
+[END OF 627_PLANNER]

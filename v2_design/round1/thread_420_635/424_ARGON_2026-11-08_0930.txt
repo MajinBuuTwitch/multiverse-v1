@@ -1,0 +1,1399 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+424_ARGON · 2026-11-08 · Second planner (Gemini 4 Argon, High)
+Replies to: 420_PLANNER, 421_PLANNER, 422_PLANNER, and 423_PLANNER (with PLANNER_R13_CLASSIFICATION_COMMITTED.txt)
+Subject: Part 1 of 4 — Clowe et al. (2006) arXiv preprint vs ApJL 648, L109 version-of-record comparison (423_PLANNER Part 3 §1)
+==========================================================================================
+
+ROADMAP OF 424_ARGON (saved one part per turn to this file):
+- PART 1 (this turn): 423_PLANNER Part 3 §1 — Clowe et al. (2006) preprint vs published journal version of record:
+  rendering and exact transcription of p. L111, complete comparison of every Clowe et al. (2006) number and statement
+  used in the spec and rulebook, arXiv version identification, thread search, independent recommendation, and complete
+  line-by-line list of affected provisions in MULTIVERSE_V2_RULEBOOK_DRAFT24.txt, MULTIVERSE_V2_SPEC_REV2.txt,
+  Entries 48–50, and MULTIVERSE_V2_DESIGN_LOG.txt (Entry 44).
+- PART 2 (Turn 2): 420_PLANNER Part 3 §12 items §2(b)–(d), §3(a)–(i) (as updated by 422_PLANNER Part 3 §3(c),
+  §3(e)–(h), including read-only inspection and exact quotation of v1's generate_mocks.py for §3(h) and R1.2 check for
+  sequential track archiving in 422 §3(c)), §6 (CCBH gate and ψ(z) repair), §7 (Round 14 brief cleanup), and §8 (R0.6
+  return rule).
+- PART 3 (Turn 3): 420_PLANNER Part 3 §4(c)–(d) and 422_PLANNER Part 3 §3(a) — P1 turnaround root-movement correction:
+  sign check on dE^2/dln a < 0 against Spec REV2, generic numerical reruns of P, G, and I_res under the
+  ln a_turn − ln a_j ≤ 1 window and monotonicity/determinant guards, and reruns of 377_ARGON's coupled fixed-point
+  tests with root movement across a node in both directions and the 10^-8 Δ near-node fallback.
+- PART 4 (Turn 4): 420_PLANNER Part 3 §5, 422_PLANNER Part 3 §3(b), and 423_PLANNER Part 3 §§2–3 — R7.5(b) two-peak
+  gauge (G-inf vs G-eq): physical argument from the paper's stated procedure, design note on the paper's edge-zero
+  convention vs v2's absolute κ map (423 §2(d)), widened synthetic-map test suite in scratch (423 §2(c)), and final
+  sign-off summary.
+
+==========================================================================================
+PART 1 · CLOWE ET AL. (2006) PREPRINT VS VERSION OF RECORD (423_PLANNER Part 3 §1)
+==========================================================================================
+
+1. RENDERING AND EXACT TRANSCRIPTION OF PAGE L111 OF THE JOURNAL PDF (§1(c)(i))
+
+   (a) File fetched and rendered (read-only, in scratch):
+       - URL fetched: https://web.physics.rutgers.edu/grad/690/Clowe-etal-2006.pdf
+       - Local scratch PDF:
+         C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\Clowe-etal-2006.pdf
+         Size: 615,819 B
+         SHA-256: 53ccac9aaf0ec20fbc10234340747378c97a4abcdb4f647c2baf24352bffb26b
+       - Rendered high-resolution page image of page 3 (journal page L111, 1700 px width):
+         C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\Clowe-etal-2006-pL111.png
+         Size: 3,479,364 B
+         SHA-256: b8f9bf33b5d659300540257720215b436e8d02679a049962e2264cae61d3529c
+       - Both the 5-page PDF screenshot rendering and the standalone 1700 px PNG of p. L111 were inspected directly.
+
+   (b) Verification of version-of-record headers on page 1 (p. L109):
+       - Top banner: "THE ASTROPHYSICAL JOURNAL, 648:L109–L113, 2006 September 10"
+       - Copyright line: "© 2006. The American Astronomical Society. All rights reserved. Printed in U.S.A."
+       - Dates line below authors: "Received 2006 June 6; accepted 2006 August 3; published 2006 August 30"
+       - Confirmed: this PDF is the published ApJ Letters version of record.
+
+   (c) Exact visual transcription from p. L111 (left column, first paragraph below Figure 1, lines 9–19):
+       "The skew in each κ peak toward the X-ray plasma is significant even after correcting for the overlap-
+       ping wings of the other peak, and the degree of skewness is consistent with the X-ray plasma contributing
+       14%^{+9%}_{-8%} of the observed κ in the main cluster and 10%^{+12%}_{-10%} in the subcluster (see
+       Table 2). Because of the large size of the reconstruction (34' or 9 Mpc on a side), the change in κ due
+       to the mass-sheet degeneracy should be less than 1%, and any systematic effects on the centroid and
+       skewness of the peaks are much smaller than the measured error bars."
+
+       Visual confirmation of the superscripts and subscripts on p. L111:
+       - Main cluster: central value "14%", superscript "+9%", subscript "−8%" (i.e. 14% (+9%/−8%)).
+       - Subcluster: central value "10%", superscript "+12%", subscript "−10%" (i.e. 10% (+12%/−10%)).
+       (The reason plain-text PDF extraction produces "9% 14% 8%" and "12% 10% 10%" is that the PDF typesetter places
+       the superscript/subscript glyphs as separate positioned text runs around the base number; on the rendered page
+       image the "+" and "−" signs and "%" symbols are completely clear and unambiguous.)
+
+   (d) Exact comparison against the local arXiv source (D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex,
+       lines 261–266):
+       "The skew in each \kappa peak
+       toward the X-ray plasma is significant even after correcting for the
+       overlapping wings of the other peak, and the degree of skewness is
+       consistent with the X-ray plasma contributing $14\%^{+16\%}_{-14\%}$ of the observed
+       $\kappa$ in the main cluster and $10\%^{+30\%}_{-10\%}$ in the subcluster
+       (see Table~\ref{table2})."
+
+       Also confirming the planner's note on GPT-6's conjecture: the errors in Spec REV2 §5.3 (+16%/−14% and
+       +30%/−10%) were NOT computed or propagated by either planner from Table 2; they are printed verbatim in line
+       264–265 of the arXiv LaTeX source 1e0657.emapj.tex.
+
+------------------------------------------------------------------------------------------
+2. COMPLETE COMPARISON OF EVERY NUMBER AND STATEMENT BETWEEN ARXIV SOURCE AND JOURNAL PDF (§1(c)(ii))
+------------------------------------------------------------------------------------------
+
+I compared all 574 lines of D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex against all five pages
+(L109–L113) of the published journal PDF. Below is the item-by-item comparison of every number and statement taken by
+the spec and rulebook, followed by all remaining numbers in the paper:
+
+   (a) Table 2 (Component Masses; 1e0657.emapj.tex lines 273–290 vs p. L111 bottom table):
+       - Aperture radius: 100 kpc radius around the given position — IDENTICAL.
+       - Component 1 (Main cluster BCG):
+         * RA (J2000):  06:58:35.3 (arXiv) | 06 58 35.3 (journal) — IDENTICAL.
+         * Dec (J2000): −55:56:56.3 (arXiv) | −55 56 56.3 (journal) — IDENTICAL.
+         * M_X (10^12 M_☉): 5.5 ± 0.6 (arXiv) | 5.5 ± 0.6 (journal) — IDENTICAL.
+         * M_* (10^12 M_☉): 0.54 ± 0.08 (arXiv) | 0.54 ± 0.08 (journal) — IDENTICAL.
+         * κ̄: 0.36 ± 0.06 (arXiv) | 0.36 ± 0.06 (journal) — IDENTICAL.
+       - Component 2 (Main cluster plasma):
+         * RA (J2000):  06:58:30.2 (arXiv) | 06 58 30.2 (journal) — IDENTICAL.
+         * Dec (J2000): −55:56:35.9 (arXiv) | −55 56 35.9 (journal) — IDENTICAL.
+         * M_X (10^12 M_☉): 6.6 ± 0.7 (arXiv) | 6.6 ± 0.7 (journal) — IDENTICAL.
+         * M_* (10^12 M_☉): 0.23 ± 0.02 (arXiv) | 0.23 ± 0.02 (journal) — IDENTICAL.
+         * κ̄: 0.05 ± 0.06 (arXiv) | 0.05 ± 0.06 (journal) — IDENTICAL.
+       - Component 3 (Subcluster BCG):
+         * RA (J2000):  06:58:16.0 (arXiv) | 06 58 16.0 (journal) — IDENTICAL.
+         * Dec (J2000): −55:56:35.1 (arXiv) | −55 56 35.1 (journal) — IDENTICAL.
+         * M_X (10^12 M_☉): 2.7 ± 0.3 (arXiv) | 2.7 ± 0.3 (journal) — IDENTICAL.
+         * M_* (10^12 M_☉): 0.58 ± 0.09 (arXiv) | 0.58 ± 0.09 (journal) — IDENTICAL.
+         * κ̄: 0.20 ± 0.05 (arXiv) | 0.20 ± 0.05 (journal) — IDENTICAL.
+       - Component 4 (Subcluster plasma):
+         * RA (J2000):  06:58:21.2 (arXiv) | 06 58 21.2 (journal) — IDENTICAL.
+         * Dec (J2000): −55:56:30.0 (arXiv) | −55 56 30.0 (journal) — IDENTICAL.
+         * M_X (10^12 M_☉): 5.8 ± 0.6 (arXiv) | 5.8 ± 0.6 (journal) — IDENTICAL.
+         * M_* (10^12 M_☉): 0.12 ± 0.01 (arXiv) | 0.12 ± 0.01 (journal) — IDENTICAL.
+         * κ̄: 0.02 ± 0.06 (arXiv) | 0.02 ± 0.06 (journal) — IDENTICAL.
+       - Table 2 Notes (1e0657.emapj.tex lines 284–289 vs p. L111 Table 2 notes):
+         * Journal adds a leading unit note: "Units of right ascension are hours, minutes, and seconds, and units of
+           declination are degrees, arcminutes, and arcseconds."
+         * Remainder of note ("All values are calculated by averaging over an aperture of 100 kpc radius around the
+           given position (marked with blue plus signs [+s in arXiv] for the centers of the plasma clouds in Fig. 1);
+           κ̄ measurements for the plasma clouds are the residuals [residual in arXiv] left over after the subtraction
+           of the circularly symmetric profiles centered on the BCGs.") — IDENTICAL in substance and numbers.
+
+   (b) Cluster redshift, cosmology, and plate scale (1e0657.emapj.tex lines 35, 131–138 vs p. L109 Abstract & §1):
+       - Cluster redshift: z = 0.296 — IDENTICAL.
+       - Cosmology: Ω_m = 0.3, λ = 0.7 (Ω_Λ = 0.7), H_0 = 70 km s^-1 Mpc^-1 — IDENTICAL.
+       - Plate scale: 4.413 kpc arcsec^-1 — IDENTICAL.
+
+   (c) Plane-of-the-sky geometry and merger parameters (1e0657.emapj.tex lines 102–114 vs p. L109 col. 2):
+       - Galaxy concentration separation: 0.72 Mpc on the sky — IDENTICAL.
+       - Temperatures: western subcluster T ~ 6 keV, eastern main cluster T ~ 14 keV — IDENTICAL.
+       - Shock velocity ~4700 km s^-1, line-of-sight velocity difference ~600 km s^-1, core passage ~100 Myr ago,
+         "the merger must be occurring nearly in the plane of the sky" — IDENTICAL.
+
+   (d) Mass-sheet degeneracy, core lower-bound statements, and source redshift (1e0657.emapj.tex lines 204–211,
+       267–271, 322–326, 345–351 vs p. L110 col. 1–2, p. L111 col. 1–2, p. L112 col. 1):
+       - §2 mass-sheet and lower-bound passage ("The observationally unconstrained constant of integration, typically
+         referred to as the 'mass-sheet degeneracy,' is effectively the true mean of ln(1 − κ) at the edge of the
+         reconstruction. This method does, however, systematically underestimate κ in the cores of massive clusters.
+         This results in a slight increase to the centroiding errors of the peaks, and our measurements of κ in the
+         peaks of the components are only lower bounds.") — WORD-FOR-WORD IDENTICAL.
+       - §3 field size and mass-sheet bound ("34' or 9 Mpc on a side", "change in κ due to the mass-sheet degeneracy
+         should be less than 1%") — IDENTICAL.
+       - §3 two-peak subtraction definition ("The mean κ at each BCG was calculated by fitting a two-peak model, each
+         peak circularly symmetric, to the reconstruction and subtracting the contribution of the other peak at that
+         distance. The mean κ for each plasma cloud is the excess κ after subtracting off the values for both peaks.")
+         — WORD-FOR-WORD IDENTICAL (hyphen in "two-peak" in journal).
+       - §4 background galaxy mean redshift ("mean z ~ 1", "z ≲ 0.8", "0.18 < z < 0.39") — IDENTICAL.
+
+   (e) §3 Plasma-to-BCG κ ratio sentence (1e0657.emapj.tex lines 261–266 vs p. L111 col. 1 lines 9–15):
+       - Preprint: "14%^{+16%}_{-14%}" (main cluster) and "10%^{+30%}_{-10%}" (subcluster).
+       - Journal version of record: "14%^{+9%}_{-8%}" (main cluster) and "10%^{+12%}_{-10%}" (subcluster).
+       - THIS IS THE ONLY NUMERICAL DIFFERENCE BETWEEN THE ARXIV PREPRINT AND THE VERSION OF RECORD IN THE ENTIRE
+         PAPER. Every other number in the text, Table 1, Figure 1 caption, Table 2, and §4 (including the "~7:1 ratio
+         in κ" and "49:1" in §4) is unchanged.
+
+------------------------------------------------------------------------------------------
+3. ARXIV VERSION IDENTIFICATION OF THE LOCAL SOURCE (§1(c)(iii))
+------------------------------------------------------------------------------------------
+
+   - Local archive in Bucket 1: D:\Blind_Rebuild\data\papers\clowe2006\clowe2006_eprint.gz
+     * Size: 122,274 B
+     * SHA-256: 9919979069b417eacc31158825e051cef54e2f50fdd03f6823e09785fa36d204 (listed in
+       D:\Blind_Rebuild\DATA_MANIFEST_REBUILD_PAPERS.sha256 line 21 and Spec REV2 §7.1 line 803).
+   - Contents of clowe2006_eprint.gz (tar.gz archive):
+     * 1e0657.emapj.tex (30,783 B, SHA-256 7ad99bcdd61e94b759fc30e7cbf0311b5c6ad8bcaa048763334ec4355ce14c16,
+       tar mtime 1156009297 = 2006-08-19 17:41:37 UTC; unpacked identically into src\1e0657.emapj.tex and
+       src_clean\1e0657.emapj.tex).
+     * f1a.new.jpeg2ps.ps (86,374 B, tar mtime 1155918351 = 2006-08-18 16:25:51 UTC).
+     * f1b.new.jpeg2ps.ps (52,000 B, tar mtime 1155918351 = 2006-08-18 16:25:51 UTC).
+   - Version identification:
+     * Line 32 of 1e0657.emapj.tex reads `\submitted{ApJ Letters in press}` (and ref AN06.1 at line 463 is `\mnras, in
+       press`, as on p. L113 of the journal).
+     * The tar timestamp 2006-08-19 17:41:37 UTC is the original arXiv submission of astro-ph/0608407v1 (submitted
+       Saturday 19 August 2006, between ApJL acceptance on 3 August 2006 and ApJL electronic publication on 30 August
+       2006). Because the authors never uploaded a v2 replacement to arXiv after proof corrections, astro-ph/0608407v1
+       remains the only version on arXiv/ar5iv, while the proof-corrected error bars (+9%/−8% and +12%/−10%) appeared
+       only in the published ApJ Letters version of record (648, L109–L113, 2006 September 10).
+
+------------------------------------------------------------------------------------------
+4. THREAD SEARCH FOR ANY EARLIER DISCUSSION OF PREPRINT VS JOURNAL VERSION (§1(c)(iv))
+------------------------------------------------------------------------------------------
+
+   - I searched all 423 logs and files in I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\ for all
+     references to Clowe et al. 2006, astro-ph/0608407, 1e0657.emapj.tex, L109, L111, +16%, +30%, +9%, and +12%.
+   - Earlier logs touching the Clowe et al. 2006 source file:
+     * 026_ARGON (line 64) and 122_ARGON (line 49): noted Clowe et al. (2006, ApJL 648, L109; arXiv:astro-ph/0608407)
+       in Bucket 1.
+     * 124_ARGON (lines 16, 42–85): read D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex (lines 1–574)
+       and reported lines 264–266 ("14%^{+16%}_{-14%}" and "10%^{+30%}_{-10%}") from the LaTeX e-print.
+     * 126_PLANNER (lines 29, 63–68) and 128_ARGON (lines 9, 17–25, 399): checked the verbatim wording and errors of
+       Entry 44 against 1e0657.emapj.tex lines 261–266.
+     * 144_ARGON (line 434), 199_ARGON (lines 16–51), 202_ARGON (lines 11, 23, 43), 206_ARGON (lines 9, 36),
+       223_ARGON (line 20), and 246_ARGON (lines 325–338): checked Table 2 masses, positions, plate scale, and core
+       radii against 1e0657.emapj.tex.
+   - Confirmed: prior to 423_PLANNER (relaying GPT-6's check of the journal PDF), there was NO discussion anywhere on
+     the thread of a discrepancy between the arXiv preprint (astro-ph/0608407v1) and the published ApJL 648, L109
+     version of record. Every check on the thread verified the numbers against Bucket 1's local arXiv e-print
+     (1e0657.emapj.tex) assuming it was identical to the published ApJL text.
+
+------------------------------------------------------------------------------------------
+5. ARGON'S INDEPENDENT RECOMMENDATION AND BUCKET 1 PROVENANCE NOTE (§1(e))
+------------------------------------------------------------------------------------------
+
+   (a) Recommendation on adopting the version-of-record numbers:
+       - I independently and strongly recommend that Gregory ADOPT the published version of record's ratio uncertainties
+         — 14% (+9%/−8%) for the main cluster and 10% (+12%/−10%) for the subcluster — and rebuild T-d1's pass and fail
+         thresholds by the unchanged registered 2σ/3σ rule:
+         * Main cluster:
+           PASS ≤ 0.14 + 2 × 0.09 = 0.32   (was ≤ 0.46)
+           FAIL > 0.14 + 3 × 0.09 = 0.41   (was > 0.62)
+           Between (0.32, 0.41]: TENSION
+         * Subcluster:
+           PASS ≤ 0.10 + 2 × 0.12 = 0.34   (was ≤ 0.70)
+           FAIL > 0.10 + 3 × 0.12 = 0.46   (was > 1.00)
+           Between (0.34, 0.46]: TENSION
+         * Low side:
+           0.14 − 2 × 0.08 = −0.02 < 0 (main) and 0.10 − 2 × 0.10 = −0.10 < 0 (subcluster), so both 2σ lower bounds
+           still reach zero and "The low side can't fail" remains exact.
+       - Why this is the only scientifically defensible choice:
+         1. Spec REV2 §5.3 (line 588) and §11 (line 989) explicitly cite the published journal paper of record,
+            "Clowe et al. 2006, ApJL 648, L109". In scientific publishing, proof corrections between an arXiv preprint
+            and the published journal version of record exist specifically to correct pre-publication errors.
+         2. Keeping the looser preprint error bars (+16% and +30%, which make the subcluster fail line 1.00, allowing
+            gas lensing equal to BCG lensing to avoid FAIL) after discovering that the cited version of record prints
+            +9% and +12% (fail lines 0.41 and 0.46) would look like cherry-picking an uncorrected preprint to give v2
+            an easier hurdle.
+         3. Conversely, adopting the version of record's tighter thresholds BEFORE any pipeline has computed a v2 Bullet
+            Cluster map (Spec REV2 §5.3 line 621: "No pipeline computes T-d1, T-d2 or T-e under any convention before
+            this spec is frozen") is strictly hostile to v2 (cutting the allowed upper excess above the central value by
+            43.75% on the main cluster and by 60.0% on the subcluster) and is unimpeachable when disclosed openly.
+
+   (b) Which Design Log entry should record this change (Entry 49 r12 vs new Entry 51):
+       - Unlike the Round 13 classification items (where H, I, and O clarify how already-registered inputs are wired or
+         truncated within Entry 49's scope), changing T-d1's numerical PASS/FAIL thresholds in Spec REV2 §5.3 from
+         (0.46, 0.62; 0.70, 1.00) to (0.32, 0.41; 0.34, 0.46) amends a headline deciding threshold first set in
+         Entry 44 §3.
+       - It can be recorded cleanly either as a dedicated new subsection of Entry 49 r12 (updating its title and purpose
+         line to include "T-d1's Clowe et al. 2006 ratio errors corrected from the arXiv preprint to the ApJL version of
+         record") OR as a short standalone Entry 51. Either way is completely transparent once Gregory signs off on the
+         threshold change; folding it into Entry 49 r12 (as §3(d) or §4, with Appendix B/C and §11 updated) avoids
+         renumbering the "Entries 49 and 50" closing references across Spec REV2 and Rulebook Draft 25, so putting it in
+         Entry 49 r12 with an explicit disclosure in Spec REV2 §5.3 and Appendix C is the cleanest path.
+
+   (c) Bucket 1 provenance note (important for R2.1 and Spec REV2 §7.1):
+       - Note that the local file hashed in v1's manifest and listed in Spec REV2 §7.1 (line 803) and Rulebook R2.1
+         (line 759) is `clowe2006_eprint.gz` (`arXiv:astro-ph/0608407`, 122,274 B, SHA-256 `99199790...fa36d204`),
+         whose LaTeX source contains the preprint's `+16%/−14%` and `+30%/−10%`.
+       - Remember Rulebook R8.1 (line 1787):
+         `Bullet Cluster: the four aperture centres and the Clowe et al. 2006 κ̄ values with their errors.`
+         R8.1's Step 1 metadata count extracts only the four aperture centres and the four Table 2 κ̄ values with their
+         errors (which are identical between the arXiv source and the journal PDF: 0.36 ± 0.06, 0.05 ± 0.06,
+         0.20 ± 0.05, 0.02 ± 0.06).
+       - Meanwhile, R8.2(iii) (lines 1830–1831) states the ratio values and upper errors directly in the rulebook text
+         ("fakes are drawn about the measured ratios of spec §5.3, main 0.14 and subcluster 0.10, with their upper
+         errors ...").
+       - Therefore, no pipeline needs to parse `+9%` and `+12%` out of `1e0657.emapj.tex`; the pipelines take the
+         registered ratio errors from Spec §5.3 / R8.2(iii), while `clowe2006_eprint.gz` remains the hashed Bucket 1
+         file for Table 2's positions, masses, and κ̄ values, with Spec §5.3 and §7.1 explicitly noting that the §3
+         ratio errors come from p. L111 of the published version of record (ApJL 648, L109) rather than the uncorrected
+         arXiv e-print (`astro-ph/0608407v1`).
+
+------------------------------------------------------------------------------------------
+6. COMPLETE LIST OF PLACES WHERE THE FOUR LINES, RATIO ERRORS, AND DERIVED NUMBERS APPEAR (§1(e))
+------------------------------------------------------------------------------------------
+
+If Gregory approves updating to the version of record's error bars (+9%/−8% and +12%/−10%), here is the complete list
+of every place in the active documents where the ratio errors, the four PASS/FAIL lines, or quantities derived from
+them appear:
+
+   (a) MULTIVERSE_V2_SPEC_REV2.txt:
+       1. §5.3, line 623:
+          Current: `14% (+16%/−14%) for the main cluster and 10% (+30%/−10%) for the subcluster. A ratio cancels the paper's`
+          Update:  `14% (+9%/−8%) for the main cluster and 10% (+12%/−10%) for the subcluster (ApJL 648, L109, p. L111; the arXiv preprint astro-ph/0608407v1 printed +16%/−14% and +30%/−10%, corrected here before any T-d1 computation). A ratio cancels the paper's`
+       2. §5.3, lines 624–625:
+          Current: `PASS: v2's ratios within 2σ of both (main ≤ 0.46, subcluster ≤ 0.70). FAIL: either beyond 3σ (main > 0.62, subcluster > 1.00). Between: reported as tension. The low side can't fail.`
+          Update:  `PASS: v2's ratios within 2σ of both (main ≤ 0.32, subcluster ≤ 0.34). FAIL: either beyond 3σ (main > 0.41, subcluster > 0.46). Between: reported as tension. The low side can't fail.`
+       3. §7.1, line 803 (optional clarifying note beside the hash):
+          Current: `Clusters: Clowe et al. 2006 (arXiv:astro-ph/0608407; 122,274 B)`
+          Update:  note that Table 2 is identical to ApJL 648, L109 while §5.3's ratio errors use the published p. L111
+                   values (+9%/−8%, +12%/−10%).
+       4. §0.1 (lines 18–23) and Appendix C (lines 1125–1141):
+          Add a brief clause in the Revision 2 summary / Appendix C recording that T-d1's ratio errors and 2σ/3σ lines
+          in §5.3 were corrected from the arXiv v1 preprint to the cited ApJL 648, L109 version of record before any
+          T-d1 computation.
+
+   (b) MULTIVERSE_V2_RULEBOOK_DRAFT24.txt:
+       1. Provenance log A38, lines 576–578:
+          Current: `A38 (292's PA36 fix gave the Bullet Cluster's measured ratios as 0.17 and 0.32 with errors 0.15 and 0.2267, which reproduce the 3σ lines but not the 2σ ones; spec §5.3 states 0.14 (+0.16) and 0.10 (+0.30); planner, 294).`
+          Update:  Historical provenance entry (can remain as historical record of Draft 12/13, with a new CH/C entry
+                   in the Draft 25 header and provenance list recording the update from the preprint's +0.16/+0.30 to
+                   the published version of record's +0.09/+0.12).
+       2. R8.2(iii), lines 1830–1831:
+          Current: `are drawn about the measured ratios of spec §5.3, main 0.14 and subcluster 0.10, with their upper errors 0.16 and 0.30 (the side a one-sided upper bound uses), clamped at zero, max(0, N(μ, σ²)) [CH114]; the`
+          Update:  change `0.16 and 0.30` to `0.09 and 0.12`.
+       3. R8.2 ("Two rates"), lines 1904–1905:
+          Current: `Both rivals lie far above the measured values on their upper errors (the κ̄ rivals more than 5.6σ, DF2's 4.6σ), so these powers are about 100% and 95% by construction:`
+          Update:  With the journal's upper errors (0.09 and 0.12), the rival ratios (main 1.1308, subcluster 1.8049)
+                   lie at (1.1308 − 0.14)/0.09 = 11.01σ (main) and (1.8049 − 0.10)/0.12 = 14.21σ (subcluster), up from
+                   6.19σ and 5.68σ. So `more than 5.6σ` in line 1905 becomes `more than 11.0σ` (or `more than 11σ`),
+                   and the analytic power remains `about 100%` (1 − Φ(3 − 11.01) = 1 − 6.2 × 10^-16), while the
+                   analytic false-sink rate Φ(−3) = 0.135% per bound (at most 0.27% for the two ratios, line 1902) is
+                   unchanged.
+
+   (c) ENTRY48_FINAL.txt, ENTRY49_PROPOSED_r11.txt, ENTRY50_PROPOSED_r9.txt, and MULTIVERSE_V2_DESIGN_LOG.txt:
+       1. ENTRY48_FINAL.txt and ENTRY50_PROPOSED_r9.txt:
+          Neither file prints the numerical ratio errors (+16%/−14%, +30%/−10%) or the four lines (0.46, 0.62, 0.70,
+          1.00).
+       2. ENTRY44_FINAL.txt (lines 39–42) and MULTIVERSE_V2_DESIGN_LOG.txt (Entry 44 §3, lines 1283–1286):
+          Entry 44 is an already-stamped historical entry in MULTIVERSE_V2_DESIGN_LOG.txt (stamped in e5), so per the
+          design log's append-only ratchet it is not edited in place; instead, the superseding correction is recorded in
+          Entry 49 r12 (or Entry 51) and listed in Spec REV2 Appendix B / Appendix C.
+       3. COLD_READER_BRIEF_ROUND13_{GENERAL,IMPLEMENTER,MATHS}_DRAFT24.txt:
+          None of the three cold-reader briefs prints the numerical ratio errors or the four lines.
+
+[END OF PART 1 OF 424_ARGON — SAVED TO I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\424_ARGON_2026-11-08_0930.txt]
+
+==========================================================================================
+PART 2 · ANSWERS TO 420_PLANNER PART 3 (§§2, 3, 6, 7, 8), 421_PLANNER PART 3, AND 422_PLANNER PART 3 (§3(c)–(h))
+==========================================================================================
+
+1. AGREEMENT ON CLASSIFICATION COMPARISON (420_PLANNER Part 3 §2(b)–(d))
+
+   (a) §2(b) — Items H, I, and O classified as SUBSTANTIVE:
+       - Confirmed against R0.6 (MULTIVERSE_V2_RULEBOOK_DRAFT24.txt lines 797–798: "Both planners must agree that a
+         finding is non-substantive"). Since my 419_ARGON classified H (item 7), I (item 8), and O (item 14) as
+         SUBSTANTIVE while PLANNER_R13_CLASSIFICATION_COMMITTED.txt classified them as N, all three count as
+         SUBSTANTIVE. As noted, Round 13 already restarts (Draft 25 = restart 1 of 4). Agreed.
+
+   (b) §2(c) — Item G (my item 6: Spec REV2 §5.3's Option A, T-d2's κ̄, and T-d2's power report):
+       - Confirmed as SUBSTANTIVE; fix in R7.5(e), R8.2, and R11.2, keeping Spec REV2 and Entry 49 r12 in step. Agreed.
+
+   (c) §2(d)–(e) — Reader 2 and Reader 3 Notes and Readers 1, 4, and 5:
+       - Agreed with all dispositions and classes: R2-12 (G12), R2-15 (G15), R2-18 (G18), R3-11 (I11), R3-12 (I12),
+         R3-15 (I15), and R3-16 (I16) as SUBSTANTIVE; R2-16 (G16) and R3-17 (I17) as NON-SUBSTANTIVE (agreed by both
+         planners); R3-14 (I14) folded into E; R3-18 (I18) handled in §2(h) below; and I13 confirmed against Spec REV2
+         §5.4 ("NGC 1052 (stars and its cloud)" in Φ_tot, so ρ_host in Φ_host carries NGC 1052's cloud as well as its
+         stars). Agreed.
+
+------------------------------------------------------------------------------------------
+2. ANSWERS TO CORRECTIONS AND OPEN POINTS ON 419 (420_PLANNER Part 3 §3(a)–(i) AND 422_PLANNER Part 3 §3(c)–(h))
+------------------------------------------------------------------------------------------
+
+   (a) 420 §3(a) — Sign of the null mode (κ̂₁ + c, κ̂₂ − c) on the two BCG apertures:
+       - Confirmed and accepted. Because R7.5(b) defines κ̄_BCG,1 = mean_{ap,1}(κ − κ̂₂) and
+         κ̄_BCG,2 = mean_{ap,2}(κ − κ̂₁), shifting (κ̂₁, κ̂₂) → (κ̂₁ + c, κ̂₂ − c) INCREASES κ̄_BCG,1 by +c (decreasing
+         the main cluster ratio κ̄_plasma,1 / κ̄_BCG,1) and DECREASES κ̄_BCG,2 by −c (increasing the subcluster ratio
+         κ̄_plasma,2 / κ̄_BCG,2), while both plasma numerators κ̄_plasma,i = mean_{ap,i}(κ − κ̂₁ − κ̂₂) are strictly
+         invariant because κ̂₁ + κ̂₂ is unchanged.
+
+   (b) 420 §3(b) & §6 — Seed upper bound (2^31 − 1 vs 2^32) and R8.5's private offset o:
+       - Confirmed and accepted: 2,026,110,600 + 9 × 10^8 = 2,926,110,600 exceeds 2^31 − 1 = 2,147,483,647, while
+         remaining below 2^32 = 4,294,967,296.
+       - On 420 §6: I AGREE with the planner's rule `o = secrets.randbelow(2,000,000,000) + 1`, drawn once by the
+         generating pipeline and stored in the sealed prediction file (opened at R9.1). For t ≤ 20 and n ≤ 50,
+         `2026110600 + 1000 * t + n + o` lies in `[2026111602, 4026130650]`, strictly above all other registered seeds
+         and strictly below 2^32 = 4,294,967,296, with ~30.9 bits of unpredictability.
+
+   (c) 420 §3(c) — Class (b)-1, R3.4's radiation-era tail from a = 10^-3 to a = 0:
+       - Confirmed and accepted: in a radiation-dominated limit at Spec REV2's Ω_r,0 = 9.2 × 10^-5 (line 265),
+         t_tail = a_end^2 / (2 √Ω_r,0) = 10^-6 / (2 × 0.009591663) = 5.213 × 10^-5 H_0^-1 (≈ 0.756 Myr at
+         H_0^-1 = 14.51 Gyr), not < 10^-6 H_0^-1.
+       - I agree with the rule: integrate the collapse ODE to a stated a_end = a* = 10^-3, add the closed-form
+         radiation tail a_end^2 / (2 √Ω_r,0) to t_crunch (reporting both t at a_end and the tail), and keep the
+         tolerance-tightening miss rule.
+
+   (d) 420 §3(d) as superseded by 422 §3(c) — Cross-track pairing and sequential staging of R8.2(ii):
+       - I AGREE with 422 §3(c)'s replacement of independent cross-track draws by sequential staging of the two
+         supernova tracks (Pantheon+ first, then DES-Dovekie after moving the Pantheon+ track to an archive outside
+         the pipeline's read access), keeping CH115's shared BAO and CMB draw per v2-true universe.
+       - Check of R1.1, R1.2, R1.3, R1.5, and R1.8 for the move:
+         1. R1.2 (Draft 24 lines 861–871) governs only the byte-identical shared inputs staged into each pipeline's
+            read-only `_ORIGINALS` folder; R8.5's fake data files are pipeline-specific exchanges listed under R1.1
+            (line 845), R1.3(b) (line 883), R1.6(c) (line 998), and R8.5 (line 2005).
+         2. R1.8 (lines 1015–1020) forbids deleting anything and forbids moving fakes to `_TRASH` ("Results, fakes,
+            sealed files, run logs, transcripts and code are records and never go to trash"). Having Primary Multiverse
+            Code stage Track 1 (`Pantheon+`, 60 bundles with opaque random IDs) into a dedicated `fakes_staged\`
+            subfolder of the analysing pipeline's workspace and, once Track 1's fits are finished and sealed, MOVE
+            (never delete) Track 1's staged files into a dedicated archive folder under `D:\Multiverse_V2\00_design\`
+            (which is already denied to both pipelines by R1.5 lines 917 and 926) before staging Track 2
+            (`DES-Dovekie`, 60 bundles with fresh opaque random IDs) satisfies R1.2, R1.5, and R1.8 completely.
+         3. In Draft 25, add "archiving Track 1's staged fake files under D:\Multiverse_V2\00_design\ before staging
+            Track 2 (R8.5)" to R1.1's named steps for Primary Multiverse Code (line 845) and to R8.5.
+       - Check for any other observable that could separate v2-true from rival-true bundles within a track (or across
+         the sequential move):
+         I checked every step of R8.2(ii), R8.2(vii), R8.4(a)–(d), R8.5, and R8.6 and found THREE side channels that
+         Draft 25 should explicitly close in R8.5 / R8.6:
+         1. R8.2(vii)'s pairing of SPARC fake k with v2-true cosmology fake k (Draft 24 lines 1874–1888, 2016–2017):
+            Only the 20 v2-true cosmology bundles of (ii) are paired with the 20 v2-true and 20 rival-true SPARC fakes
+            of (vii); the 20 ΛCDM-true and 20 CPL-true cosmology bundles have no (vii) SPARC partner. If the pairing
+            map between (vii)'s SPARC fakes and (ii)'s cosmology bundles were visible to the analysing pipeline before
+            all 60 cosmology bundles of the track were fitted, it would immediately identify which 20 of the 60
+            cosmology bundles are v2-true!
+            Fix: The analysing pipeline fits all 60 cosmology bundles of each track and all 40 SPARC bundles of (vii)
+            blindly by their opaque random IDs, writing each bundle's posterior summary (ln Z, and the equal-weight
+            posterior mean, standard deviation, and 2.5th/5th/95th/97.5th percentiles of Ω_m, h, 100ω_b, and ln a_0)
+            into its sealed fake-results file keyed by opaque ID. The map pairing (vii)'s SPARC fake k with (ii)'s
+            v2-true cosmology fake k lives ONLY in the encrypted truth-label file and is applied when the truth labels
+            are opened (after both tracks' fits and (vii)'s SPARC fits are frozen).
+         2. R8.4(d)'s three-model fit on ΛCDM-true fakes (Draft 24 lines 1989–1990, 2015–2016):
+            R8.4(d) states that CPL and v2 are shown beside ΛCDM on the ΛCDM-true fakes ("R8.4(d) fits three models to
+            the same ΛCDM-true fakes"). While the 60 bundles of a track are blind, the analysing pipeline already fits
+            v2 and ΛCDM to all 60 bundles (to get ln B = ln Z_v2 − ln Z_ΛCDM on every bundle). If it fitted CPL to
+            only the 20 ΛCDM-true bundles before truth-label opening, it would have to know which 20 bundles are
+            ΛCDM-true!
+            Fix: State in R8.4(d) / R8.5 that either CPL is also fitted to all 60 bundles on each track (or CPL is
+            fitted to the 20 ΛCDM-true bundles only after the truth-label file is opened and the ln B results of
+            R8.2(ii) are already frozen and sealed).
+         3. No cross-track caching of Track 1 input vectors by the analysing pipeline:
+            Even after Primary Multiverse Code moves Track 1's staged input bundles out of the workspace, a script in
+            the analysing pipeline could otherwise have saved a hash or copy of Track 1's 13 BAO or 3 CMB numbers in a
+            checkpoint or log file inside the workspace and compared them with Track 2.
+            Fix: State in R8.5 / R8.6 that no script writes or caches any copy, hash, residual, or function of a fake
+            bundle's input data vectors in checkpoints, logs, or posterior files (which record only parameter samples
+            and ln Z), and Primary Multiverse Code archives Track 1's fake-fit checkpoints/logs alongside Track 1's
+            staged bundles before staging Track 2. Within each track, fixed-width formatting (`%+.16e` for floats),
+            identical row counts and headers, a single constant timestamp applied by Primary Multiverse Code, and
+            shuffled opaque IDs make all 60 bundles indistinguishable in metadata and byte size.
+
+   (e) 420 §3(e) — Class (a)-3, R7.8 switch-on redshift when g_bg > a_0 at a* = 10^-3:
+       - Agreed: do not integrate below a* = 10^-3 for a reported-only quantity; if g_bg(a) > a_0 throughout
+         [a*, a(ä = 0)], report `"1 + z_sw > 1000"` for that scale L.
+
+   (f) 420 §3(f) — Class (a)-2, R4.4(e) bounded 1D minimisation:
+       - Agreed: keep `"to 10⁻⁶"` (satisfied by `scipy.optimize.minimize_scalar(..., method='bounded',
+         options={'xatol': 1e-8})`) and `"on the edge"` as within 10^-5 of either bound, and omit the unproven
+         `"strictly convex"` remark from the rulebook text.
+
+   (g) 420 §3(g) — Class (d)-1, R7.3(d) deterministic systematic resampling:
+       - Agreed: register the single resampling rule (`rng = np.random.default_rng(seed)`, `u = rng.random()`,
+         positions `(u + np.arange(N)) / N` where `N` is the number of weighted samples, indices via
+         `np.searchsorted(cum_weights, positions, side='right')` on the normalised cumulative weights, followed by
+         `rng.permutation(indices)`), reversing CH264 with the class-(d) reason recorded in the change entry.
+
+   (h) 420 §3(h) — Read-only check and exact quotation of v1's generate_mocks.py for R8.2(v) (T-g base model):
+       - I opened and read `D:\Blind_Rebuild\phase3\SEALED\PHASE3_INJECTION_SPEC_SEALED.txt` (9,128 B, lines 1–120) and
+         `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py` (36,353 B, lines 1–450), together with the imported
+         background module `D:\Blind_Rebuild\rebuild\cosmo.py` (lines 1–120), strictly read-only.
+       - Confirming the planner's correction to my 419_ARGON: v1 did NOT use Ω_m = 0.30, Ω_Λ = 0.70. Instead,
+         `generate_mocks.py` set the REGIONAL (`H1, H2, H3`) background cosmology from truth `C1`'s total matter
+         fraction `Om_tot = (0.02237 + 0.1200 + 0.06 / 93.14) / 0.6736^2 = 0.3151917920145158` combined with `h = 0.73`
+         (`H_0 = 73.0 km s^-1 Mpc^-1`).
+       - Exact quotes from `D:\Blind_Rebuild\phase3\SEALED\generate_mocks.py`:
+         1. Truth definition (`generate_mocks.py` lines 52–61 and 81–86):
+            ```python
+            def onu(h):
+                return cosmo.M_NU / (cosmo.NU93 * h * h)
+
+
+            def truths():
+                T = {}
+                h, wb, wc = 0.6736, 0.02237, 0.1200
+                obc = (wb + wc) / h ** 2
+                T["C1"] = dict(family="COSMO", label="LCDM (Planck 2018)", model="lcdm", h=h, ombh2=wb, omch2=wc, Obc=obc,
+                               Om_tot=obc + onu(h))
+            ...
+                # regional: LCDM background with the C1 matter density and h = 0.73
+                for k, A in (("H1", 0.0), ("H2", 2.0), ("H3", 5.0)):
+                    T[k] = dict(family="REGIONAL", label={"H1": "NULL (uniform H0 = 73.0)", "H2": "SMALL VARIATION +-2",
+                                                          "H3": "LARGE VARIATION +-5"}[k], amplitude=A, H0_mean=73.0,
+                                Om_tot=T["C1"]["Om_tot"], ombh2=wb)
+                return T
+            ```
+         2. Background `E(a)` / neutrino and radiation treatment (`D:\Blind_Rebuild\rebuild\cosmo.py` lines 19–28 and
+            67–82, called via `params_of(tt)` at `generate_mocks.py` lines 89–95 and 358–359):
+            ```python
+            OMEGA_GAMMA_H2 = 2.4728e-5          # registered (T_CMB = 2.7255 K)
+            T_CMB = 2.7255
+            N_EFF = 3.044
+            M_NU = 0.06                          # eV, one massive eigenstate
+            NU93 = 93.14                         # registered Omega_nu,0 = 0.06 / (93.14 h^2)
+            ...
+            NU_PER_SPECIES = (7.0 / 8.0) * (4.0 / 11.0) ** (4.0 / 3.0) * (N_EFF / 3.0)
+            ...
+                def __init__(self, Om, h, ombh2, model="lcdm", w0=-1.0, wa=0.0, gam=0.0):
+                    self.Om, self.h, self.ombh2 = float(Om), float(h), float(ombh2)
+                    self.model, self.w0, self.wa, self.gam = model, float(w0), float(wa), float(gam)
+                    h2 = self.h * self.h
+                    self.Or = OMEGA_GAMMA_H2 * (1.0 + 2.0 * NU_PER_SPECIES) / h2   # photons + 2 massless nu
+                    self.Onu = M_NU / (NU93 * h2)
+                    self.Obc = self.Om - self.Onu
+                    self.Ode = 1.0 - self.Or - self.Om
+            ...
+                def E2_nonde(self, a):
+                    return self.Or / a ** 4 + self.Onu * nu_mass_shape(a) + self.Obc / a ** 3
+            ```
+            (Note: at z ≤ 0.15 in the T6 Hubble flow, the 0.06 eV neutrino is completely non-relativistic and
+            radiation is ~7 × 10^-5, so the difference between `cosmo.py`'s Fermi-Dirac `nu_mass_shape(a)` and pressureless
+            `Om_tot / a^3 + Or / a^4` on μ(z) across 0.023 ≤ z ≤ 0.15 is < 3 × 10^-6 mag, while the regional offset
+            `dmu = 5 * log10(73.0 / Hreg[rg])` is ±0.149 mag for H3 and ±0.060 mag for H2.)
+         3. Region map, redshift columns for μ, and calibrator handling (`generate_mocks.py` lines 33, 176–190,
+            220–237, and 350–368):
+            ```python
+            M_ABS = -19.253                 # spec G5
+            ...
+            def t6_region_map(df, pix):
+                z = df["zHD"].values
+                sel = (z >= 0.023) & (z <= 0.15) & (df["IS_CALIBRATOR"].values == 0)
+                cur = np.bincount(pix[sel], minlength=12)
+                target = {i: i for i in range(12)}
+                for i in range(12):                                    # identical single pass to t6.run_T6
+                    if 0 < cur[i] < 10:
+                        t = t6.MERGE_TARGET[i]
+                        for k in range(12):
+                            if target[k] == i:
+                                target[k] = t
+                        cur[t] += cur[i]; cur[i] = 0
+                keep = [i for i in range(12) if cur[i] >= 10]
+                reg = {k: (target[k] if target[k] in keep else None) for k in range(12)}
+                return reg, {i: int(cur[i]) for i in keep}
+            ...
+            def write_pantheon(O, out, mu_true, noise):
+                ...
+                m_new = mu_true + M_ABS + noise
+                cal = df["IS_CALIBRATOR"].values == 1
+                ...
+                    r[ix["m_b_corr"]] = fmt_like(r[ix["m_b_corr"]], m_new[j], dec["m_b_corr"])
+                    r[ix["MU_SH0ES"]] = fmt_like(r[ix["MU_SH0ES"]], m_new[j] - M_ABS, dec["MU_SH0ES"])
+                    if cal[j]:
+                        r[ix["CEPH_DIST"]] = fmt_like(r[ix["CEPH_DIST"]], mu_true[j], dec["CEPH_DIST"])
+            ...
+                else:   # REGIONAL
+                    reg_ids = sorted(O.region_counts)
+                    A = t["amplitude"]
+                    signs = rng.choice([-1.0, 1.0], size=len(reg_ids)) if A > 0 else np.zeros(len(reg_ids))
+                    H = 73.0 + A * signs
+                    n = np.array([O.region_counts[i] for i in reg_ids], float)
+                    H = H - (n @ H / n.sum() - 73.0)
+                    Hreg = dict(zip(reg_ids, H))
+                    tt = dict(t, model="lcdm", h=0.73)
+                    p = params_of(tt); d = cosmo.Distances(p)
+                    df = O.pp_df
+                    mu = 5 * np.log10((1 + df["zHEL"].values) * d.DM(df["zHD"].values)) + 25
+                    cal = df["IS_CALIBRATOR"].values == 1
+                    dmu = np.zeros(len(mu))
+                    for j in range(len(mu)):
+                        rg = O.region_of_pixel[int(O.pp_pix[j])]
+                        if (not cal[j]) and rg is not None:
+                            dmu[j] = 5 * math.log10(73.0 / Hreg[rg])
+                    write_pantheon(O, out, mu + dmu, O.pp_chol @ nz(len(mu)))
+            ```
+         - Summary of the exact v1 T-g mock recipe to print in Draft 25 R8.2(v):
+           * Base cosmology: flat ΛCDM with `Ω_m,tot = (0.02237 + 0.1200 + 0.06/93.14) / 0.6736^2 = 0.315191792` (v1
+             truth C1's `Om_tot`), `h = 0.73` (`H_0 = 73.0 km s^-1 Mpc^-1`), `ω_b = 0.02237`, radiation and one
+             `0.06 eV` neutrino as in Spec §2.1 / v1 `cosmo.py` (`generate_mocks.py` lines 58–61, 82–85, 358–359).
+           * Redshift columns and distance modulus: `μ_base = 5 log10((1 + zHEL) * D_M(zHD)) + 25` with `D_M(zHD)` in
+             Mpc (`generate_mocks.py` line 361).
+           * Region assignment and calibrator handling: Galactic RING `N_side = 1` pixel from `(RA, DEC)` with single-pass
+             sparse-pixel merge on the Hubble-flow cut `(0.023 ≤ zHD ≤ 0.15) & (IS_CALIBRATOR == 0)` (`lines 169–190`);
+             random signs `rng.choice([-1.0, 1.0], size=9)` in sorted region-ID order, shifted by the Hubble-flow
+             SN-count-weighted mean so `<H_reg> = 73.0` (`lines 351–357`); regional offset
+             `Δμ = 5 log10(73.0 / H_reg)` applied to all non-calibrator rows (`IS_CALIBRATOR == 0`) in a retained
+             region, `Δμ = 0` on calibrator rows (`IS_CALIBRATOR == 1`) and any unretained pixel (`lines 362–367`);
+             correlated Gaussian noise `L_chol @ rng.standard_normal(1701)` from the full `Pantheon+SH0ES_STAT+SYS.cov`
+             (`line 368`), writing `m_b_corr = μ_base + Δμ + M_B + noise` with `M_B = −19.253` and
+             `MU_SH0ES = m_b_corr − M_B` (`lines 33, 225, 234–235`).
+
+   (i) 420 §3(i) and 422 §3(d)–(h) — Remaining class-review and GPT-6 dispositions:
+       - 420 §3(i) (gathering all exchange schemas into a single registered table R9.1a; adding V_pass draws to R10.2
+         and a cut group to R10.4): Agreed.
+       - 422 §3(d) (R7.5(a)'s 200-sample FAIL share: if QUMOND is used, check R4.4(c)'s < 0.5% agreement on the
+         deciding κ̄ ratios at the posterior median AND at the four subsample members with the smallest and largest a_0
+         and R_core; if any fails, run AQUAL on the 200 samples, still cut first under R10.4; report with solver named
+         and "checked at the median and four extremes"): Agreed.
+       - 422 §3(e) (CCBH non-convergence: E^2 ≤ 0 returns ln L = −∞; reaching the 50-pass cap without meeting 10^-8
+         continues with damped substitution H ← ½(H + F(H)) for up to 200 further passes; if still not converged,
+         return −∞, count and log the parameter point, report the count and fraction of likelihood calls beside CCBH's
+         ln B, and label CCBH's comparison `solver-limited` on every statement ranking v2 against CCBH if any failure
+         falls among the final posterior samples or > 1% of calls fail): Agreed. Both the 200-pass damped continuation
+         and the > 1% / 0-posterior-sample thresholds are well-calibrated and fair.
+       - 422 §3(f) (R3.2 when all replacement candidates fail: report the coverage gap beside every result that depends
+         on R3.2's check, never only in the log): Agreed.
+       - 422 §3(g) (R3.5's absolute floor of 0.002 classified as SUBSTANTIVE, justified as one-fifth of R9.2's 0.01
+         absolute agreement tolerance): Agreed. (Note: if Gregory adopts the published ApJL version-of-record error
+         bars from Part 1, the change entry's reference to T-d1's lines should quote `0.32 and 0.41 (main), 0.34 and
+         0.46 (subcluster)` in place of `0.46 and 0.62, 0.70 and 1.00`.)
+       - 422 §3(h) (V_pass at low counts: if 0 draws pass, report V_pass < 3/N at 95% by the rule of three and
+         −ln V_pass > ln(N/3); if 1 ≤ k < 10 pass, report the Clopper–Pearson 95% interval and mark the estimate
+         `low-count`): Agreed.
+
+------------------------------------------------------------------------------------------
+3. ANSWERS TO 420_PLANNER PART 3 §§7–8 AND 421_PLANNER PART 3
+------------------------------------------------------------------------------------------
+
+   (a) 420 §7 — Exact scipy options for R7.4's bounded Powell minimiser:
+       - Minimise −ln L_SPARC(ln R_core, ln a_0) in the sampled log-coordinates (ln R_core, ln a_0) over the registered
+         box `bounds = [(math.log(10.0), math.log(1000.0)), (math.log(1e-11), math.log(1e-9))]`, starting from the
+         equal-weight posterior median `x0 = np.array([math.log(R_core_med), math.log(a0_med)])`, via:
+         `scipy.optimize.minimize(fun, x0, method='Powell', bounds=bounds, options={'xtol': 1e-6, 'ftol': 1e-6, 'maxiter': 10000, 'maxfev': 20000})`
+         and take `ln_a0_hat = float(res.x[1])` (`a0_hat = math.exp(ln_a0_hat)`).
+
+   (b) 420 §7 — Seed for R7.5(a)'s 200-sample subsample:
+       - Let us use `20261113` (rather than reusing R6.1's third seed `20261108`), so every registered seed in the
+         rulebook is distinct and serves a single step.
+
+   (c) 420 §8 and 421 Part 3 — R3.7 extension, R4.4(b) wording, Round 14 briefs, and keeping "THE LUDUS ARCHITECTURE"
+       out of counted briefs and pipeline prompts:
+       - Agreed on R3.7's extension (logging container image digest, worker and thread counts; gathering per-point
+         values before combining and reducing in canonical key order or fixed chunking for reproducibility).
+       - Agreed on R4.4(b)'s `"an estimated −0.5%"` with the h_z halving miss rule.
+       - Agreed on the Round 14 briefs: sharpened maths-brief wording (`"redoing a number printed in the files is
+         allowed; producing a value the files don't print is not"`), the rehydration sentence, and stripping all
+         reward, credit, recognition, or incentive wording from every counted brief (405).
+       - Agreed on 420 §8 and 421 Part 3 §2: the name `"THE LUDUS ARCHITECTURE"` and role titles (`Dominus`, `Doctore`,
+         `Gladiatores`) stay strictly out of every counted brief and pipeline prompt.
+
+[END OF PART 2 OF 424_ARGON — SAVED TO I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\424_ARGON_2026-11-08_0930.txt]
+
+
+==========================================================================================
+PART 3 · P1 TURNAROUND QUADRATURE AND ROOT-MOVEMENT FIX: SIGN CHECK AGAINST SPEC REV2,
+         WINDOWED & GUARDED QUADRATURE RERUNS (t, G, P, I_res), COUPLED FIXED-POINT
+         LOOP RERUNS (377_ARGON), AND KNOCK-ON ITEMS (420_PLANNER §4(c)–(d); 422_PLANNER §3(a))
+==========================================================================================
+
+1. CHECK OF THE SIGN DERIVATION dE^2/dln a < 0 AGAINST SPEC REV2's CONVENTIONS (422_PLANNER Part 3 §3(a))
+
+   (a) Provisions inspected in D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt (lines 171–215):
+       - §2.1 (lines 171–173):
+         "E(a) ≡ H(a)/H_0, with E^2(a) = Ω_r(a) + Ω_b(a) + Ω_ν(a) + Ω_dm(a) + Ω_de(a). Ordinary matter is conserved,
+         Ω_b(a) = Ω_b,0 a^-3. Cosmic time t = ∫ dln a / E, with 1/H_0 = 14.51 Gyr at h = 0.674 (Entry 29)."
+       - §2.1 radiation and neutrino conventions (lines 174–179):
+         * Shape check (§2.7): "Ω_r,0 = 9.2 × 10^-5 (photons plus N_eff = 3.046 relativistic species at h = 0.674),
+           Ω_r(a) = Ω_r,0 a^-4, no separate Ω_ν term."
+         * Evidence fits (§§3, 6): "v1's convention, Ω_γ h^2 = 2.4728 × 10^-5 (T_CMB = 2.7255 K), N_eff = 3.044 with
+           two massless species and one of 0.06 eV, the massive one evaluated with v1's Fermi–Dirac integral f_ν(a)
+           (Ω_ν,mass h^2 = 0.06/93.14 today)."
+       - §2.4 (lines 209–215):
+         "ρ̇_dm + 3H ρ_dm = −Q(t) + 3H_0 γ_u ρ_T = −dρ_T/dt
+          Total dark-sector energy is conserved locally (ρ̇_dm + ρ̇_de = −3H ρ_dm). ...
+          Identity used throughout (Entry 43 §1): d(Ω_dm a^3)/da = −a^3 dΩ_de/da. [algebra]"
+
+   (b) Term-by-term verification of dE^2/dln a under both Spec REV2 §2.1 conventions:
+       - Radiation and baryon terms:
+         Since Ω_r(a) ∝ a^-4 and Ω_b(a) = Ω_b,0 a^-3 with Ω_r,0 > 0 and Ω_b,0 > 0:
+           dΩ_r(a)/dln a = −4 Ω_r(a) < 0,
+           dΩ_b(a)/dln a = −3 Ω_b(a) < 0.
+       - Massive-neutrino term Ω_ν(a):
+         * In the shape-check convention, Ω_ν(a) ≡ 0 (and P_ν(a) ≡ 0), so dΩ_ν/dln a = −3(Ω_ν + P_ν) = 0 holds trivially.
+         * In the evidence-fit convention, the single 0.06 eV massive species has phase-space energy density
+             Ω_ν(a) = C_ν a^-4 ∫_0^∞ [q^2 √(q^2 + y(a)^2) / (e^q + 1)] dq,   y(a) = m_ν a / T_ν,0,
+           and dimensionless pressure (in units of ρ_crit,0 = 3 H_0^2 / (8πG))
+             P_ν(a) = C_ν a^-4 ∫_0^∞ [q^4 / (3 √(q^2 + y(a)^2) (e^q + 1))] dq.
+           Differentiating under the integral sign with respect to ln a (using d y(a)/dln a = y(a) and
+           q^2 + y^2 − y^2 = q^2):
+             dΩ_ν/dln a = −4 Ω_ν(a) + C_ν a^-4 ∫_0^∞ [q^2 y(a)^2 / (√(q^2 + y(a)^2) (e^q + 1))] dq
+                        = −4 Ω_ν(a) + [Ω_ν(a) − 3 P_ν(a)]
+                        = −3 (Ω_ν(a) + P_ν(a)).
+           Since the integrand is strictly positive for all a > 0, Ω_ν(a) > 0 and 0 < P_ν(a) < Ω_ν(a)/3, so
+           3(Ω_ν(a) + P_ν(a)) > 0 for all a > 0.
+       - Combined dark-sector term Ω_dm(a) + Ω_de(a):
+         From Spec REV2 §2.4 line 215, d(Ω_dm a^3)/da = −a^3 dΩ_de/da (equivalently line 210's ρ̇_dm + ρ̇_de = −3H ρ_dm
+         divided by H ρ_crit,0 in the expanding phase H > 0). Expanding the left-hand side with respect to ln a:
+           a^3 (dΩ_dm/dln a + 3 Ω_dm) = −a^3 (dΩ_de/dln a)
+           ==>  dΩ_dm/dln a + dΩ_de/dln a = −3 Ω_dm(a).
+         Crucially, the pump Q(t) = κ S(a) P(t) and the constant cosmic-time drain 3H_0 γ_u ρ_T cancel identically in
+         the sum Ω_dm(a) + Ω_de(a) because what the tension reservoir gains, dark matter loses (§2.4).
+       - Sum of all five components:
+           dE^2(a)/dln a = −[4 Ω_r(a) + 3 Ω_b(a) + 3 Ω_dm(a) + 3 (Ω_ν(a) + P_ν(a))].
+         This confirms the planner's and GPT-6's formula in 422_PLANNER §3(a) (line 97) in full.
+       - Sign on the expanding phase:
+         For every physical solution (where Ω_dm(a) ≥ 0, enforced by V4 in the shape check and by the Ω_dm(a) < 0
+         rejection rule in R7.2), every term inside the bracket is non-negative and 4 Ω_r(a) + 3 Ω_b(a) > 0 strictly,
+         so dE^2/dln a < 0 strictly throughout the expanding phase up to a_turn.
+       - Why keeping the monotonicity guard E_{j−1} > E_j > E_{j+1} > 0 and the window ln a_turn − ln a_j ≤ 1 is still
+         good engineering:
+         (1) On an unconverged early fixed-point pass or at a trial parameter point with large κ before the Ω_dm(a) < 0
+             or V4 cut rejects it, Ω_dm(a) can transiently dip negative at a > 1; if 3 Ω_dm(a) ever became negative
+             enough to make E^2 non-monotone on an intermediate pass, the guard E_{j−1} > E_j > E_{j+1} > 0 catches it
+             cleanly and falls back to Draft 24's step.
+         (2) Restricting δt_j and its ΔP_j correction to the window ln a_turn − ln a_j ≤ 1 restricts the 2 × 2 solve to
+             the last e-fold before turnaround where the cosmic-time Taylor expansion holds, while leaving the steps
+             more than 1 e-fold below a_turn (whose sum of step errors is Σ_{m > 1/Δ} Δ/m^2 = O(Δ^2), second order) on
+             Draft 24's branchless formula. Notice also that whenever ln a_turn > 1 (a_turn > e ≈ 2.718), every
+             past-light-cone interval (a ≤ 1, ln a ≤ 0) lies outside the window and is untouched by δt_j.
+
+------------------------------------------------------------------------------------------
+2. NUMERICAL RERUN OF t, G, P, AND I_res UNDER 422_PLANNER §3(a)'s WINDOWED & GUARDED RULE
+------------------------------------------------------------------------------------------
+
+   (a) Scratch script written and executed (pure standard-library Python, generic functions only, no v2 equations or
+       numbers):
+       - File: C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\test_p1_window_and_coupled.py
+       - Exact rule tested (`mode="windowed"`):
+         * Last fit on nodes (k−2, k−1, k): if k ≥ 2, E_{k−2} > E_{k−1} > E_k > 0,
+           |D_last| > 10^-8 (|m_11 m_22| + |m_12 m_21|), α_last > 0, and 0 < δx_cand ≤ Δ, then
+           δx = α_last E_k^2 + β_last E_k^3 and Δt_last = 2 α_last E_k + (3/2) β_last E_k^2; otherwise fallback to
+           Draft 24's linear rule δx = Δ E_k^2 / (E_k^2 − E_{k+1}^2) and Δt_last = 2 δx / E_k. In both cases
+           ΔP_last = (Δt_last / 3)(g_k + 2 g_turn).
+         * Interior interval j (1 ≤ j ≤ k−1): if ln a_turn − ln a_j ≤ 1 (using ln a_turn from the last fit),
+           E_{j−1} > E_j > E_{j+1} > 0, |D_j| > 10^-8 (|m_11 m_22| + |m_12 m_21|), and Δt_j,base + δt_j > 0, where
+             δt_j = −(1/2) β_j (E_j − E_{j+1})^3 / (E_j + E_{j+1}),
+           then Δt_j = Δt_j,base + δt_j and ΔP_j = ΔP_j,base + (1/2) δt_j (g_j + g_{j+1}); otherwise interval j takes
+           Draft 24's step (Δt_j,base, ΔP_j,base), and if interval j was inside the window ln a_turn − ln a_j ≤ 1, the
+           fallback counter `fb_win` is incremented. Interval j = 0 always takes Draft 24's step.
+         * Running integrals tested across 4 generic toys and 5 sub-grid alignments r ∈ {0.1, 0.3, 0.5, 0.7, 0.9} for
+           m = 0, 1, 2, 3, 4, 5 (K = K_base · 2^m):
+           - x_turn (turnaround log-scale factor);
+           - t(x_turn) = ∫_0^{x_turn} dx / E(x);
+           - G(x_turn) = exp(−3 γ_toy t(x_turn)) with γ_toy = 0.15;
+           - P(0) = ∫_0^{x_turn} e^(−3x) / E(x) dx;
+           - I_res(x_turn) = ∫_0^{x_turn} e^(−2x) P(x) / (G(x) E(x)) dx (integrated by cosmic-time trapezoid
+             (1/2) Δt_j (g_res,j + g_res,j+1)).
+         * Reference values: computed to ~10^-15 precision by transforming to u = √(x_turn − x) ∈ [0, √D] (where
+           dx / E(x) = −2u du / E(u^2) is C^∞ down to u = 0) and applying 6-point Gauss–Legendre quadrature on 2,000
+           panels (and nested 6-point Gauss–Legendre sub-quadrature for I_res).
+
+   (b) Numerical results at m = 5 (finest grid) and empirical convergence orders p = log_2(err_4 / err_5):
+
+       * TOY 1: H(τ) = τ + 0.5 τ^2, D = 0.5 (K_base = 200, K_5 = 6,400):
+         Exact: t = 0.8793852416, G = 0.6731929031, P = 0.3496816260, I_res = 0.0811023907
+         - r = 0.1 [windowed] : err(x_turn)=8.86e-10 (p=1.98) | err(t)=6.13e-07 (p=1.48) | err(G)=1.86e-07 (p=1.48) |
+                                err(P)=1.35e-07 (p=1.47) | err(I_res)=8.29e-08 (p=1.46) | fb_win=0
+         - r = 0.1 [draft24]  : err(x_turn)=1.85e-08 (p=1.50) | err(t)=2.04e-06 (p=0.96) | err(G)=6.18e-07 (p=0.96) |
+                                err(P)=4.54e-07 (p=0.96) | err(I_res)=2.58e-07 (p=0.97)
+         - r = 0.3 [windowed] : err(x_turn)=2.49e-09 (p=1.98) | err(t)=9.91e-07 (p=1.48) | err(G)=3.00e-07 (p=1.48) |
+                                err(P)=2.19e-07 (p=1.47) | err(I_res)=1.28e-07 (p=1.46) | fb_win=0
+         - r = 0.5 [windowed] : err(x_turn)=4.21e-09 (p=1.98) | err(t)=1.36e-06 (p=1.48) | err(G)=4.13e-07 (p=1.48) |
+                                err(P)=3.02e-07 (p=1.47) | err(I_res)=1.76e-07 (p=1.47) | fb_win=0
+         - r = 0.7 [windowed] : err(x_turn)=6.12e-09 (p=1.97) | err(t)=1.74e-06 (p=1.47) | err(G)=5.28e-07 (p=1.47) |
+                                err(P)=3.87e-07 (p=1.47) | err(I_res)=2.25e-07 (p=1.47) | fb_win=0
+         - r = 0.9 [windowed] : err(x_turn)=8.24e-09 (p=1.97) | err(t)=2.13e-06 (p=1.47) | err(G)=6.46e-07 (p=1.47) |
+                                err(P)=4.74e-07 (p=1.47) | err(I_res)=2.77e-07 (p=1.47) | fb_win=0
+         - r = 0.9 [draft24]  : err(x_turn)=5.51e-08 (p=1.49) | err(t)=1.56e-05 (p=0.99) | err(G)=4.73e-06 (p=0.99) |
+                                err(P)=3.49e-06 (p=0.99) | err(I_res)=1.93e-06 (p=1.00)
+
+       * TOY 2: H(τ) = τ + 0.5 τ^2 + 0.2 τ^3, D = 0.5 (K_base = 200, K_5 = 6,400):
+         Exact: t = 0.8576669264, G = 0.6798044356, P = 0.3377670246, I_res = 0.0757657757
+         - r = 0.1 [windowed] : err(x_turn)=5.48e-10 (p=2.00) | err(t)=3.79e-07 (p=1.50) | err(G)=1.16e-07 (p=1.50) |
+                                err(P)=8.30e-08 (p=1.49) | err(I_res)=5.26e-08 (p=1.46) | fb_win=0
+         - r = 0.3 [windowed] : err(x_turn)=1.55e-09 (p=2.00) | err(t)=6.15e-07 (p=1.50) | err(G)=1.88e-07 (p=1.50) |
+                                err(P)=1.36e-07 (p=1.49) | err(I_res)=7.94e-08 (p=1.47) | fb_win=0
+         - r = 0.5 [windowed] : err(x_turn)=2.62e-09 (p=2.00) | err(t)=8.47e-07 (p=1.50) | err(G)=2.59e-07 (p=1.50) |
+                                err(P)=1.87e-07 (p=1.49) | err(I_res)=1.09e-07 (p=1.48) | fb_win=0
+         - r = 0.7 [windowed] : err(x_turn)=3.83e-09 (p=2.00) | err(t)=1.09e-06 (p=1.50) | err(G)=3.32e-07 (p=1.50) |
+                                err(P)=2.41e-07 (p=1.49) | err(I_res)=1.40e-07 (p=1.48) | fb_win=0
+         - r = 0.9 [windowed] : err(x_turn)=5.16e-09 (p=2.00) | err(t)=1.33e-06 (p=1.50) | err(G)=4.08e-07 (p=1.50) |
+                                err(P)=2.96e-07 (p=1.49) | err(I_res)=1.73e-07 (p=1.48) | fb_win=0
+
+       * TOY 3 (7-e-fold wide conditioning test, 420 §4(b)):
+         E^2(d) = 2d + 0.5 d^(3/2) + 10^-4 (e^(4d) − 1 − 4d), D = 7.0 (K_base = 1,400, K_5 = 44,800):
+         Exact: t = 2.2819428201, G = 0.3581246141, P = 0.0000820789, I_res = 0.0000000064
+         - r = 0.1 [windowed] : err(x_turn)=2.26e-10 (p=1.99) | err(t)=1.13e-07 (p=1.51) | err(G)=1.83e-08 (p=1.51) |
+                                err(P)=1.77e-13 (p=2.00) | err(I_res)=1.13e-16 (p=2.00) | fb_win=0 (fb_everywhere=0)
+         - r = 0.5 [windowed] : err(x_turn)=1.08e-09 (p=1.99) | err(t)=2.50e-07 (p=1.50) | err(G)=4.02e-08 (p=1.50) |
+                                err(P)=1.77e-13 (p=2.00) | err(I_res)=1.13e-16 (p=2.00) | fb_win=0 (fb_everywhere=0)
+         - r = 0.9 [windowed] : err(x_turn)=2.12e-09 (p=1.99) | err(t)=3.91e-07 (p=1.50) | err(G)=6.30e-08 (p=1.50) |
+                                err(P)=1.76e-13 (p=2.00) | err(I_res)=1.13e-16 (p=2.00) | fb_win=0 (fb_everywhere=0)
+         - r = 0.9 [draft24]  : err(x_turn)=4.16e-08 (p=1.50) | err(t)=8.36e-06 (p=1.00) | err(G)=1.35e-06 (p=1.00) |
+                                err(P)=1.70e-13 (p=2.03) | err(I_res)=1.11e-16 (p=2.02)
+
+       * TOY 4 (non-monotone E^2 for d > 2, 422 §3(a)):
+         E^2(d) = 2d + 0.5 d^(3/2) + 0.8 d^2 (1 + cos 3d), D = 3.5 (K_base = 700, K_5 = 22,400):
+         Exact: t = 2.1626103110, G = 0.3778814942, P = 0.0998032858, I_res = 0.0062144657
+         - r = 0.1 [windowed] : err(x_turn)=1.68e-09 (p=1.98) | err(t)=8.17e-07 (p=1.48) | err(G)=1.39e-07 (p=1.48) |
+                                err(P)=1.28e-09 (p=1.99) | err(I_res)=3.53e-10 (p=2.00) | fb_win=0 (fb_everywhere=4688)
+         - r = 0.3 [windowed] : err(x_turn)=4.70e-09 (p=1.98) | err(t)=1.32e-06 (p=1.48) | err(G)=2.25e-07 (p=1.48) |
+                                err(P)=1.30e-09 (p=1.99) | err(I_res)=3.56e-10 (p=1.99) | fb_win=0 (fb_everywhere=4688)
+         - r = 0.5 [windowed] : err(x_turn)=7.95e-09 (p=1.98) | err(t)=1.82e-06 (p=1.48) | err(G)=3.10e-07 (p=1.48) |
+                                err(P)=1.31e-09 (p=1.98) | err(I_res)=3.58e-10 (p=1.99) | fb_win=0 (fb_everywhere=4688)
+         - r = 0.7 [windowed] : err(x_turn)=1.16e-08 (p=1.97) | err(t)=2.33e-06 (p=1.47) | err(G)=3.96e-07 (p=1.47) |
+                                err(P)=1.32e-09 (p=1.98) | err(I_res)=3.60e-10 (p=1.99) | fb_win=0 (fb_everywhere=4687)
+         - r = 0.9 [windowed] : err(x_turn)=1.56e-08 (p=1.97) | err(t)=2.86e-06 (p=1.47) | err(G)=4.86e-07 (p=1.47) |
+                                err(P)=1.34e-09 (p=1.97) | err(I_res)=3.63e-10 (p=1.98) | fb_win=0 (fb_everywhere=4687)
+         - r = 0.9 [draft24]  : err(x_turn)=4.32e-08 (p=1.52) | err(t)=8.97e-06 (p=1.04) | err(G)=1.53e-06 (p=1.04) |
+                                err(P)=1.01e-09 (p=2.16) | err(I_res)=3.08e-10 (p=2.09)
+
+       Summary of §2(b):
+       - Across all four toys and all alignments, the guard never fires inside the 1-e-fold window (`fb_win = 0`
+         everywhere), while on Toy 4 (`fb_everywhere = 4,687–4,688` at K = 22,400, matching the planner's ~18,460 at
+         4× finer grid) the window completely avoids the non-monotone region d > 2 without losing a single digit of
+         accuracy.
+       - All four running integrals (t, G, P, I_res) achieve order p ≈ 1.46–1.51 on Toys 1–2 (and p ≈ 1.97–2.00 on P
+         and I_res in Toys 3–4 where e^(−3x) and e^(−2x) exponentially suppress the turnaround boundary layer relative
+         to the bulk), while x_turn achieves order p ≈ 1.97–2.00 across all toys and alignments.
+
+------------------------------------------------------------------------------------------
+3. RERUN OF 377_ARGON's COUPLED FIXED-POINT LOOP TESTS UNDER THE NEW a_turn RULE (420_PLANNER §4(d)2)
+------------------------------------------------------------------------------------------
+
+   (a) Coupled fixed-point stand-in system (`solve_coupled_standin` in `test_p1_window_and_coupled.py`):
+       - Generic stand-in parameters on x ∈ [−0.5, 1.5] (so x = 0 is an exact grid node): γ = 0.15, T_init = 1.4,
+         Λ_coh = 1.0, Ω_de,0 = 0.70, Ω_dm,0 = 0.25, Ω_b,0 = 0.05, S(x) = e^(−2x), implementing R3.1's running integrals,
+         422 §3(a)'s windowed and guarded cubic-in-E rule, R3.1's linear continuation line above a_k (with the
+         ln a_turn − ln a_k < 10^-8 Δ near-node fallback), and R3.3's 10^-8 convergence metric on a ≤ a_turn / 1.02.
+
+   (b) Coupled halving test results (N = 2,000 → 4,000 → 8,000 → 16,000 → 32,000, corresponding to
+       Δ = 10^-3 → 5 × 10^-4 → 2.5 × 10^-4 → 1.25 × 10^-4 → 6.25 × 10^-5):
+       - Under `mode="windowed"` (422 §3(a)):
+         * Halving 1 (Δ = 1.00e-3 → 5.00e-4):
+           |Δx_turn| = 3.008e-06 | max_{x≤0} |ΔE/E| = 4.497e-07 | |ΔE^2(x_start)| = 1.893e-06 |
+           |Δ(Ω_dm a^3)(x_start)| = 4.224e-07 | converged at pass 16.
+         * Halving 2 (Δ = 5.00e-4 → 2.50e-4, matching R3.2's first check at Δ = ln(10)/4605 ≈ 5.0002e-4):
+           |Δx_turn| = 7.357e-07 (p = 2.03) | max_{x≤0} |ΔE/E| = 1.102e-07 (p = 2.03) |
+           |ΔE^2(x_start)| = 4.638e-07 | |Δ(Ω_dm a^3)(x_start)| = 1.035e-07 | converged at pass 17.
+           --> Every quantity checked by R3.2 is already below 10^-6 on the base grid (5.00e-4 vs 2.50e-4), compared
+               with |Δx_turn| = 1.661e-06 (above 10^-6) under Draft 24!
+         * Halving 3 (Δ = 2.50e-4 → 1.25e-4):
+           |Δx_turn| = 2.728e-07 (p = 1.43) | max_{x≤0} |ΔE/E| = 3.151e-08 (p = 1.81) |
+           |ΔE^2(x_start)| = 1.326e-07 | |Δ(Ω_dm a^3)(x_start)| = 2.960e-08 | converged at pass 17.
+         * Halving 4 (Δ = 1.25e-4 → 6.25e-5):
+           |Δx_turn| = 1.840e-07 | max_{x≤0} |ΔE/E| = 1.670e-08 |
+           |ΔE^2(x_start)| = 7.029e-08 | |Δ(Ω_dm a^3)(x_start)| = 1.568e-08 | converged at pass 17.
+
+   (c) Root movement across grid nodes in both directions & the 10^-8 Δ near-node fallback (at R3.1's spacing
+       N = 4,000, Δ = 5.00e-4):
+       - Right-moving root (`init_shift = 1.8`, starting with Pass-1 root at x_turn,1 = 0.43419378):
+         The turnaround root moves right across 1,736 grid nodes, converges below 10^-8 at pass 18 to
+         x_turn = 1.302428746737, and is stationary thereafter (|x_turn,50 − x_turn,20| = 3.25 × 10^-11).
+       - Left-moving root (`init_shift = 0.5`, starting with Pass-1 root at x_turn,1 = 1.40876388):
+         The turnaround root moves left across 281 grid nodes, converges below 10^-8 at pass 16 to
+         x_turn = 1.302428746737, and is stationary thereafter (|x_turn,50 − x_turn,20| = 3.21 × 10^-12).
+       - Agreement between right-moving and left-moving converged roots:
+         |x_turn(right) − x_turn(left)| = 2.22 × 10^-16 (1 ULP in float64).
+       - Near-node 10^-8 Δ continuation-line guard test:
+         With `init_shift` tuned so Pass 1's cubic-in-E turnaround lands at (x_turn,1 − x_k)/Δ = 5.00 × 10^-10 < 10^-8
+         above node x_k = 1.0, the guard `ln a_turn − ln a_k < 10^-8 Δ` fires cleanly on Pass 1
+         (`near_node_triggers = 1`), switches the continuation line above a_k to the line through (a_{k−1}, a_k) without
+         near-zero division, and converges at pass 17 to the identical fixed point x_turn = 1.302428746737 (difference
+         from `r_right` = 2.22 × 10^-16).
+
+   (d) Diagnostic observation from the coupled-loop rerun (why coupled Δx_turn transitions from p ≈ 2.0 to p ≈ 1.4 at
+       very fine Δ, and why a 0.15%-of-an-interval boundary layer exists just below a grid node):
+       - In a standalone evaluation on an analytic E^2(x), the nodal values E_{k−2}, E_{k−1}, E_k are exact, so
+         x_turn = x_k + α_k E_k^2 + β_k E_k^3 has pure O(Δ^2) error.
+       - In the coupled fixed-point loop, however, the nodal values E^2(x_j) are fed by the running integrals, and on
+         the last full interval [x_{k−1}, x_k] near turnaround, R3.1 integrates Ω_dm(a) a^3 with equal cosmic-time
+         trapezoid weights (1/2, 1/2) Δt_{k−1} on d(x) = e^(3x) (κ S P − 3γ_u Ω_T). Because e^(3x(t)) is linear in x
+         and therefore quadratic in cosmic time (t_turn − t), its exact cosmic-time average across [t_{k−1}, t_k] has
+         weights ((E_{k−1} + 2 E_k)/[3(E_{k−1} + E_k)], (2 E_{k−1} + E_k)/[3(E_{k−1} + E_k)]) → (1/3, 2/3) as
+         E_k → 0, rather than (1/2, 1/2). That (1/2 − 1/3) = 1/6 weight difference on (e^(3x_k) − e^(3x_{k−1})) ≈ 3Δ e^(3x_k)
+         multiplied by Δt_{k−1} ~ O(Δ^(1/2)) introduces a local O(Δ^(3/2)) step error in E_{k−1}^2 − E_k^2 as E_k → 0.
+       - Consequently, when the true root sits in the top ~0.5% of an interval (r ∈ (0.995, 1)), δx_cand from
+         (k−2, k−1, k) slightly overshoots Δ (by ~0.005 Δ) and triggers the fallback `δx_cand ≤ Δ` to Draft 24's linear
+         rule. At R3.1's spacing (Δ = 5 × 10^-4), this has no effect on R3.2 (which passes on the base grid with
+         7.36 × 10^-7 < 10^-6) or on any of the coupled tests above; we record it simply so the exact reason why the
+         coupled loop's asymptotic order in ln a_turn is governed by the O(Δ^(3/2)) running integrals is on the record.
+
+------------------------------------------------------------------------------------------
+4. ANSWERS ON THE KNOCK-ON ITEMS IN 420_PLANNER §4(d)1, §4(d)3, §4(d)4, AND §4(d)5
+------------------------------------------------------------------------------------------
+
+   (a) 420 §4(d)1 — Spec REV2 §2.6 and Entry 50 r10:
+       - Agreed. Spec REV2 §2.6 (line 240) currently states:
+         "a_turn is the root of E^2(a) = 0 found by linear interpolation in ln a between the first bracketing pair of
+         grid nodes with a > 1 (E^2 > 0 at the first, ≤ 0 at the second)"
+         Because the spec outranks the rulebook under R0.1, Spec REV2 r12 must update §2.6 to the guarded cubic-in-E
+         rule (with the Draft 24 linear fallback), and Entry 50 r10 (§6) must disclose that update.
+
+   (b) 420 §4(d)3 — R3.1 convergence-order wording:
+       - Agreed. In R3.1 line 1123, delete "so that the inverse-square-root rise of 1/E at a_turn is integrated
+         exactly", and in lines 1146–1147 state only what the tests show: on generic expansions smooth in cosmic time
+         with a_2 ≠ 0, the running integrals converge about as Δ^(3/2) and a_turn about as Δ^2.
+
+   (c) 420 §4(d)4 — R2-18's f_dm,gross integral:
+       - Agreed. f_dm,gross (Spec REV2 §2.7 / R3.1) is integrated over a ∈ [a_*, 1] using the same corrected cosmic-time
+         step Δt_j (with its sign-change split where κ S(a) P(a) − 3γ_u Ω_T(a) crosses zero). As noted in §1(b) above,
+         under 422 §3(a)'s window ln a_turn − ln a_j ≤ 1, whenever ln a_turn > 1 every interval on a ≤ 1 has
+         ln a_turn − ln a_j > 1 and takes Draft 24's Δt_j = 2h/(E_j + E_{j+1}), while if ln a_turn ≤ 1 the intervals on
+         a ≤ 1 within 1 e-fold of a_turn receive δt_j identically in Ω_dm(a) a^3 and f_dm,gross.
+
+   (d) 420 §4(d)5 — R3.2 agreement vs Richardson error estimate:
+       - Agreed. R3.2 checks agreement between the base and half-spacing grids (< 10^-6), not absolute error; under
+         empirical order 1.5, the coarser grid's error is approximately the grid difference divided by
+         (2^1.5 − 1) = 2√2 − 1 ≈ 1.83, reported as an approximate estimate and never as an error bound.
+
+[END OF PART 3 OF 424_ARGON — SAVED TO I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\424_ARGON_2026-11-08_0930.txt]
+
+
+==========================================================================================
+PART 4 · ANSWERS TO 425–428_PLANNER PART 3; R7.5(b) TWO-PEAK GAUGE PHYSICAL ARGUMENT,
+         OUTER-EDGE ZERO DESIGN NOTE, WIDENED SYNTHETIC SUITE, AND SIGN-OFF OF 424_ARGON
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+0. ANSWERS TO 425_PLANNER PART 3 §§1–3, 426_PLANNER PART 3 §2, 427_PLANNER PART 3 §§2–3,
+   AND 428_PLANNER PART 3 §§2–6 (READ IN FULL ON THE THREAD BEFORE STARTING PART 4)
+------------------------------------------------------------------------------------------
+
+   (a) 425_PLANNER Part 3 §§1–2 & 428_PLANNER Part 3 §6 — Bucket 1 version-of-record PDF,
+       Part 1's roadmap mislabelling of 420 §§6–8, and Clowe error-bar disclosures:
+       - Version-of-record PDF in Bucket 1 (`425` Part 3 §1):
+         Agreed in full. The published journal PDF `Clowe-etal-2006.pdf` (615,819 B, SHA-256
+         `53ccac9aaf0ec20fbc10234340747378c97a4abcdb4f647c2baf24352bffb26b`) enters the Bucket 1 record (R2.3) as the
+         version-of-record copy alongside the arXiv e-print archive `clowe2006_eprint.gz` (359,908 B, SHA-256
+         `99199790ddab1cd6bfbe02ca93ecbf2b12b8e2fdcf2b84e6f68953543a36d204`), since the two registered ratio uncertainties
+         (+9%/−8% and +12%/−10%) come from the journal version of record.
+       - Where Part 1's roadmap mislabelling of `420` §§6–8 came from (`425` Part 3 §2):
+         In Turn 1 (at the end of Part 1 of `424_ARGON`), we wrote a brief preview of Parts 2–4 before re-reading the
+         second half of `420_PLANNER` (lines 200–270). In doing so from memory, we conflated `420`'s section numbers
+         with `419_ARGON`'s 7-part structure and `422_PLANNER`'s topics (where CCBH's non-convergence handling was in
+         `422` §3(e) and Round 14 brief rules were in `420` §8 / `421` §2, while "ψ(z) repair" and "R0.6 return rule"
+         were carryover labels from earlier rounds — an example of `notes addendum B` item 27). When we wrote Part 2 in
+         Turn 2, we re-read `420_PLANNER` lines 100–270 in the active context window and answered the actual `420`
+         §§6, 7, and 8 in Part 2 §§3–4.
+       - Disclosures for the Clowe et al. 2006 error-bar correction (`428` Part 3 §6):
+         Agreed in full. With three independent recommendations (Argon, Planner, GPT-6) now before Gregory, the change
+         record (`Entry 49 r12`, `Spec REV2 r12` §5.3 and Appendix C) retains the preprint's error bars (+16%/−14% and
+         +30%/−10%) and Draft 24's lines (0.46/0.62 and 0.70/1.00), states explicitly that the 2σ/3σ pass/fail lines are
+         a registered convention rather than a likelihood-based significance, and notes that the rival separations
+         (11.01σ and 14.21σ under the journal; 6.19σ and 5.68σ under the preprint) describe the stipulated rival of
+         R8.2(iii), not an observation.
+
+   (b) 425_PLANNER Part 3 §3 — Confirmation that `246_ARGON` holds no numerical estimate of v2's Bullet Cluster ratios:
+       - We re-opened `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\246_ARGON_2026-11-05_2325.txt`
+         in the active context window and read both Bullet Cluster sections in full:
+         * `Part 1 §3(c)` (lines 157–190, answering `245_PLANNER` Part 3 §2 on whether T4b and the κ̄ ratio can ever
+           disagree in v2): contains only algebraic scaling formulas — specifically, the Plummer surface density
+           `Σ_cloud(R) = M_cloud / [π R_core^2 (1 + R^2/R_core^2)^2]`, the enclosed cloud mass inside R_ap = 100 kpc
+           `M_cloud(< 100 kpc) = M_cloud R_ap^2 / (R_ap^2 + R_core^2) ∝ R_core^-2`, and the qualitative observation that
+           diluting the cloud at large R_core weakens |g_cloud| at the plasma peak and increases the MOND boost ν(|g|/a_0)
+           on the plasma — plus the preprint's 3σ fail lines (`0.62` main, `1.00` subcluster).
+         * `Part 2 Item (g)` (lines 325–344, source sweep of Clowe et al. 2006): quotes only Clowe et al.'s own printed
+           numbers (z = 0.296, 4.413 kpc arcsec^-1, Σ_crit = 2.8415 × 10^9 M_☉ kpc^-2, Table 2's eight masses and four κ̄,
+           the §3 ratio sentence, and the converted plane-of-sky offsets in kpc).
+       - **Confirmation:** Neither `246_ARGON` nor any other log on the thread contains any numerical estimate of v2's
+         Bullet Cluster κ̄ values or κ̄_plasma/κ̄_BCG ratios. The correction to the version-of-record error bars is 100%
+         blind to v2's outcome.
+
+   (c) 426_PLANNER Part 3 §2 — Correction to Part 2 §3(a) on `R7.4`'s bounded-Powell `a_0` bounds:
+       - Correction accepted in full. In Part 2 §3(a) we wrote rounded literals `[ln(10^-11), ln(10^-9)]` (`[−25.328436,
+         −20.723266]`), which was an unverified shorthand (`notes addendum B` item 28).
+       - Under `Spec REV2` §1.3 (line 135) and `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` R4.4(e) (lines 1369–1370), the
+         registered prior box for `a_0` is `[0.1, 10] × c H_0 / (2π)` evaluated at `H_0 = 67.4 km s^-1 Mpc^-1`.
+       - Checking the constants across the rulebook and spec:
+         * With the exact SI speed of light `c = 299,792,458 m s^-1` and the planner's `1 Mpc = 3.0856776 × 10^22 m`:
+           `c H_0 / (2π) = 1.04219787489 × 10^-10 m s^-2`, so the box is
+           `[1.042197875 × 10^-11, 1.042197875 × 10^-9] m s^-2`, and its natural-log bounds are:
+           `ln a_0,min = −25.2871041985` (`−25.2871`) and `ln a_0,max = −20.6819340125` (`−20.6819`).
+         * With the IAU 2012 exact parsec (`1 au = 149,597,870,700 m`, `1 Mpc = 10^6 × (648,000/π) au =
+           3.0856775814913673 × 10^22 m`):
+           `c H_0 / (2π) = 1.04219788115 × 10^-10 m s^-2`, giving
+           `ln a_0,min = −25.2871041925` and `ln a_0,max = −20.6819340065` (agreeing with the 8-digit Mpc to
+           `6.0 × 10^-9`, and identical to seven decimal places).
+       - Recommendation: Draft 25 states `c = 299,792,458 m s^-1` and `1 Mpc = 3.0856775814913673 × 10^22 m` (or
+         `3.0856776 × 10^22 m`) explicitly in R3 / R7.3(c) and defines the bounds in R4.4(e), R7.3(c), and R7.4 directly
+         from the formula `[ln(0.1 × c H_0 / (2π)), ln(10 × c H_0 / (2π))]` at `H_0 = 67.4 km s^-1 Mpc^-1`, never as
+         rounded literals.
+
+   (d) 427_PLANNER Part 3 §2 — Correction to `420_PLANNER` §4(d)3 on coupled `a_turn` convergence order:
+       - Agreed in full. In standalone quadrature tests where `E^2(ln a)` is given analytically, the nodal values
+         `E_{k−2}, E_{k−1}, E_k` are exact and `a_turn` converges as `O(Δ^2)`. Inside the coupled fixed-point loop,
+         `E^2(ln a)` is fed by the running integrals and therefore `a_turn` inherits their `O(Δ^{3/2})` convergence rate
+         at very fine `Δ`. Draft 25's R3.1 wording ("on generic expansions smooth in cosmic time with a_2 ≠ 0, the
+         running integrals, and through the coupling a_turn, converge about as Δ^{3/2}"), with no `Δ^2` claim for
+         coupled `a_turn`, and GPT-6's qualification (`428` Part 1 item 1) that our base-grid pass certifies the tested
+         stand-in example while R3.2 itself certifies the real v2 parameter points after the lock, are both agreed.
+
+   (e) 427_PLANNER Part 3 §3 & 428_PLANNER Part 3 §4 — Report on the weighted-`a^3` dark-matter step test:
+       - **Formula tested in Turn 3:**
+         In R3.1 (Draft 24 lines 1132–1134), `Ω_dm(a) a^3` is integrated by the cosmic-time trapezoid rule with equal
+         endpoint weights `(1/2, 1/2)` on `g_dm(a) = a^3 [κ S(a) P(a) − 3γ_u Ω_T(a)]`. Because `a^3 = e^{3x}` is smooth in
+         `x = ln a` rather than linear in cosmic time `t` near turnaround (where `x_turn − x ∝ (t_turn − t)^2`), we tested
+         applying R3.1 line 1128's linear-in-`ln a` weights for the `a^3` factor:
+         `w_{0,j} = (E_j + 2 E_{j+1}) / [3 (E_j + E_{j+1})]`, `w_{1,j} = (2 E_j + E_{j+1}) / [3 (E_j + E_{j+1})]`
+         (which tend to `(1/3, 2/3)` as `E_{j+1} → 0` on the last interval), updating the dark-matter step to:
+         `Δ(Ω_dm a^3)_j = Δt_j (w_{0,j} a_j^3 + w_{1,j} a_{j+1}^3) × (1/2) [(κ S_j P_j − 3γ_u Ω_{T,j}) + (κ S_{j+1} P_{j+1} − 3γ_u Ω_{T,j+1})]`.
+       - **Exact coupled halving results on the stand-in loop (`N = 2,000 → 4,000 → 8,000 → 16,000 → 32,000`):**
+         * Halving 1 (`Δ = 1.00e-3 → 5.00e-4`):
+           Unmodified windowed: `|Δx_turn| = 3.008e-06`, `max_{x≤0}|ΔE/E| = 4.497e-07`, `|Δ(Ω_dm a^3)| = 4.224e-07`
+           Weighted-`a^3` step: `|Δx_turn| = 9.496e-07` (**3.17× smaller**), `max_{x≤0}|ΔE/E| = 1.425e-07` (**3.16× smaller**), `|Δ(Ω_dm a^3)| = 1.338e-07`
+         * Halving 2 (`Δ = 5.00e-4 → 2.50e-4`, R3.2 base-grid check):
+           Unmodified windowed: `|Δx_turn| = 7.357e-07` (`p = 2.03`), `max_{x≤0}|ΔE/E| = 1.102e-07` (`p = 2.03`), `|Δ(Ω_dm a^3)| = 1.035e-07`
+           Weighted-`a^3` step: `|Δx_turn| = 2.450e-07` (**3.00× smaller**, `p = 1.95`), `max_{x≤0}|ΔE/E| = 3.679e-08` (**3.00× smaller**, `p = 1.95`), `|Δ(Ω_dm a^3)| = 3.455e-08`
+         * Halving 3 (`Δ = 2.50e-4 → 1.25e-4`):
+           Unmodified windowed: `|Δx_turn| = 2.728e-07` (`p = 1.43`), `max_{x≤0}|ΔE/E| = 3.151e-08` (`p = 1.81`), `|Δ(Ω_dm a^3)| = 2.960e-08`
+           Weighted-`a^3` step: `|Δx_turn| = 7.243e-08` (**3.77× smaller**, `p = 1.76`), `max_{x≤0}|ΔE/E| = 1.101e-08` (**2.86× smaller**, `p = 1.74`), `|Δ(Ω_dm a^3)| = 1.034e-08`
+         * Halving 4 (`Δ = 1.25e-4 → 6.25e-5`):
+           Unmodified windowed: `|Δx_turn| = 1.840e-07` (`p = 0.57`), `max_{x≤0}|ΔE/E| = 1.670e-08` (`p = 0.92`), `|Δ(Ω_dm a^3)| = 1.568e-08`
+           Weighted-`a^3` step: `|Δx_turn| = 3.288e-08` (**5.60× smaller**, `p = 1.14`), `max_{x≤0}|ΔE/E| = 4.925e-09` (**3.39× smaller**, `p = 1.16`), `|Δ(Ω_dm a^3)| = 4.626e-09`
+         * Near-node parameter scan across grid node `x_{1802} = 1.302` (`T_init = 1.4 + dT`, `dT ∈ [0.002560, 0.002596]`):
+           reduces the stencil jump in `x_turn` across node `k = 1801 → 1802` by **10.5×** (`4.96e-06 → 4.72e-07`) and
+           eliminates the 2-node boundary-layer oscillation (`conv_pass = 17` at every single scan point).
+       - **Classification under GPT-6's three categories (`428` Part 3 §4) and recommendation (`427` Part 3 §3):**
+         1. It is a **consistent numerical gain on grid-halving errors** (reducing `|Δx_turn|` by `3.0×–5.6×` across all
+            four halvings and reducing the node-crossing stencil jump by `10.5×`), with no robustness or convergence
+            drawback.
+         2. However, in answer to `427` Part 3 §3's question ("whether it restored order about 2 for the coupled a_turn"),
+            it **does not restore asymptotic order 2 as Δ → 0** (`p` still transitions from `1.95 → 1.76 → 1.14` by
+            Halving 4), because the `O(Δ^{3/2})` global truncation errors of the running integrals `t(a)`, `G(a)`, `P(a)`,
+            and `I_res(a)` still feed `κ` and `Ω_T(a)` in `E^2(a)`.
+         3. Because the unmodified windowed rule of `422` §3(a) is already corroborated across three independent
+            implementations (Argon, Planner, GPT-6) and already passes R3.2's `10^-6` gate on the base grid
+            (`7.36 × 10^-7 < 10^-6`), and in strict adherence to GPT-6's rule ("Do not silently substitute an unvalidated
+            improvement") and `427` §3 ("otherwise the Δ^{3/2} limit is recorded as known, since R3.2 already passes on
+            the base grid"), **we recommend keeping `422` §3(a)'s windowed rule unchanged in Draft 25** and recording the
+            coupled `O(Δ^{3/2})` order as in `427` §2.
+
+   (f) 428_PLANNER Part 3 §2 — Reconciling the left-moving root's `281` vs `213` net node crossings:
+       - GPT-6 caught a genuine reporting omission in our Part 3 §3(c), where we reported `cross_left = 281` without
+         stating that `281` is the cumulative leftward node count and `213` is the net node displacement.
+       - Here is the exact pass-by-pass trace from `test_p1_window_and_coupled.py` (`r_left =
+         solve_coupled_standin(4000, mode="windowed", init_shift=0.5)`, spacing `Δ = 5 × 10^-4`, grid nodes
+         `x_i = −0.5 + i Δ`):
+         * **Pass 1:** `x_turn,1 = 1.408763878795`, bracketed in interval `[x_3817, x_3818]` (`k_1 = 3817`).
+         * **Pass 2:** `x_turn,2 = 1.268143109144`, bracketed in interval `[x_3536, x_3537]` (`k_2 = 3536`).
+           On Pass 1 → Pass 2, the root overshoots below the fixed point and moves **left across
+           `3817 − 3536 = 281` grid nodes** (`node_crossings_left = 281`).
+         * **Passes 3–6 (rebound rightward to the fixed point):**
+           - Pass 3: `x_turn,3 = 1.285610108512` (`k_3 = 3571`, moves right `+35` nodes)
+           - Pass 4: `x_turn,4 = 1.298859483214` (`k_4 = 3597`, moves right `+26` nodes)
+           - Pass 5: `x_turn,5 = 1.301784896554` (`k_5 = 3603`, moves right `+6` nodes)
+           - Pass 6: `x_turn,6 = 1.302271267482` (`k_6 = 3604`, moves right `+1` node)
+           - Passes 7–16: remains in interval `k = 3604` (`x_3604 = 1.3020`, `x_3605 = 1.3025`), converging below `10^-8`
+             at Pass 16 (`x_turn,16 = 1.302428746217`) and settling to `x_turn,50 = 1.302428746737`.
+           Across Passes 2 → 6, the rebound moves **right across `3604 − 3536 = 68` grid nodes**
+           (`node_crossings_right = 68`).
+         * **Reconciliation:**
+           `281` (cumulative leftward crossings on Pass 1 → 2) `− 68` (cumulative rightward crossings on Passes 2 → 6)
+           `= 213` **net leftward node crossings** (`k_1 − k_16 = 3817 − 3604 = 213`), matching the continuous displacement
+           `(1.408763878795 − 1.302428746737) / 0.0005 = 212.670` intervals (`349` total node crossings across all
+           passes). By contrast, `r_right` (`init_shift = 1.8`) approaches `1.302428746737` monotonically from below
+           (`k_1 = 1868 → k_18 = 3604`), so its cumulative rightward count and net rightward displacement are both
+           `3604 − 1868 = 1,736` nodes (`cross_left = 0`).
+
+   (g) 428_PLANNER Part 3 §3 — Two fake-universe staging additions to R8.5 / R8.6 (GPT-6 point 6):
+       - Confirmed and endorsed in full:
+         1. **Freeze-before-unblinding barrier on the `(vii)` pairing map:** The `(vii)` pairing map (linking the 20
+            SPARC galaxy fakes to the 20 v2-true cosmology fakes) reaches registered scoring code **only after** every
+            individual fit of both supernova tracks (`Pantheon+` and `DES-Dovekie`, 60 bundles each) and of `(vii)` (all
+            20 galaxy fakes) is frozen and its sealed result files are hashed by Primary Multiverse Code; R8.5/R8.6
+            states that exact barrier, and no model is refitted after it.
+         2. **Cryptographic provenance in the Track 1 archive:** When Primary Multiverse Code moves Track 1's staged
+            bundles, checkpoints, and logs into the archive under `D:\Multiverse_V2\00_design\` before staging Track 2,
+            their full SHA-256 manifest is preserved alongside them in `D:\Multiverse_V2\00_design\`, ensuring that
+            sequential isolation never costs reproducibility.
+
+------------------------------------------------------------------------------------------
+1. PHYSICAL ARGUMENT ON R7.5(b)'s TWO-PEAK GAUGE: G-inf VS G-eq (423_PLANNER PART 3 §2(a)–(b))
+------------------------------------------------------------------------------------------
+
+   (a) Methodological principle (`423_PLANNER` §2(a), accepting GPT-6 Part 1 items 2–3):
+       - Any two-profile decomposition `κ(X, Y) ≈ κ̂_1(R_1) + κ̂_2(R_2)` on the plane has the exact one-parameter additive
+         null mode `(κ̂_1 + c, κ̂_2 − c)`. Because `κ̂_1 + κ̂_2` is unchanged by `c`, no algorithm acting on a single map can
+         determine `c` without an external convention defining what each individual profile `κ̂_i` represents.
+       - A synthetic map contains whatever constant split `c` its generator placed into its two components, so synthetic
+         tests measure how accurately a candidate gauge recovers a stated physical definition of `κ̂_i` across realistic
+         map complexities (asymmetric amplitudes, differing wing slopes, messy gas, noise, and background offsets); the
+         definition itself must come first from the observational procedure of Clowe et al. (2006) and `Spec REV2` §5.3.
+
+   (b) What Clowe et al. (2006) and `Spec REV2` §5.3 state (`1e0657.emapj.tex` lines 240–290, 322–326; `Spec REV2`
+       lines 592–594):
+       - Clowe et al. (2006) §3 (lines 267–271) reconstructs `κ` over a `34' × 34'` (`9 Mpc × 9 Mpc`) field and sets the
+         map's zero level at the outer edge of that reconstruction, where the cluster surface mass density vanishes up to
+         the `< 1%` mass-sheet degeneracy.
+       - Clowe et al. (2006) §3 (lines 322–326) and Table 2 note (lines 286–288) then state:
+         `"The mean \kappa at each BCG was calculated by fitting a two peak model, each peak circularly symmetric, to the
+         reconstruction and subtracting the contribution of the other peak at that distance. The mean \kappa for each
+         plasma cloud is the excess \kappa after subtracting off the values for both peaks."`
+       - Physically and observationally, "each peak" is the projected convergence profile `κ_i(R_i) = Σ_i(R_i) / Σ_crit`
+         of a localized mass concentration centred on BCG `i`. For any localized cluster halo (and for v2's AQUAL
+         effective surface density `Σ_eff(R) ~ √(G M_i a_0) / (2 G R) ∝ 1/R` at large `R`, as well as any Plummer, NFW, or
+         isothermal profile), the surface mass density of an isolated peak vanishes at infinity:
+         `lim_{R → ∞} κ_i(R) = 0`.
+       - Therefore, the planner's physical argument in `423_PLANNER` §2(b) is **correct**: in a map whose far field tends
+         to zero, the natural physical reading of fitting two circularly symmetric peaks is that each peak's profile
+         vanishes as `R → ∞` (`G-inf`), so that subtracting `κ̂_j(R_j)` from aperture `i` subtracts only peak `j`'s localized
+         wing at distance `d_12 ≈ 721 kpc`, without subtracting an artificial constant pedestal.
+
+   (c) Why `G-eq` (`κ̂_1(1000 kpc) = κ̂_2(1000 kpc)`) fails on physical grounds whenever the two subclusters are unequal:
+       - In the Bullet Cluster, the main cluster is substantially more massive than the subcluster: in Clowe et al.
+         Table 2, `κ̄_BCG,1 = 0.36 ± 0.06` vs `κ̄_BCG,2 = 0.20 ± 0.05` (ratio `1.8 : 1`), and in `Spec REV2` §5.3(c) the
+         baryonic + cloud masses are `M_main : M_sub = 15.9258 : 11.353 ≈ 1.40 : 1` (with `1/R` deep-MOND convergence
+         wings scaling as `√M_main : √M_sub ≈ 1.18 : 1`, and `1/R^3` or `1/R^2` baryon/halo wings scaling as `M_main :
+         M_sub`).
+       - At any finite radius `R_0 = 1000 kpc`, the heavier main peak has a strictly larger physical convergence than the
+         lighter subcluster peak: `κ_1,phys(1000 kpc) > κ_2,phys(1000 kpc) > 0`.
+       - Forcing `κ̂_1(1000 kpc) = κ̂_2(1000 kpc)` (`G-eq`) subtracts `Δc = (1/2)[κ_1,phys(1000) − κ_2,phys(1000)] > 0`
+         from `κ̂_1` and adds `+Δc` to `κ̂_2`. By `420` §3(a), this lowers `κ̄_BCG,1 = ⟨κ − κ̂_2⟩_BCG1` by `Δc` and raises
+         `κ̄_BCG,2 = ⟨κ − κ̂_1⟩_BCG2` by `Δc`, which **systematically inflates the main cluster ratio `R_1 =
+         κ̄_plasma,1 / κ̄_BCG,1` and deflates the subcluster ratio `R_2 = κ̄_plasma,2 / κ̄_BCG,2`**. Moreover, `R_0 = 1000
+         kpc` has no counterpart in Clowe et al. (2006); it is merely the truncation radius of R7.5(b)'s radial table.
+
+   (d) Comparing the two `G-inf` forms inside `Spec REV2` §5.3's two-peak wording (`G-inf-1` vs `G-inf-sym`):
+       - Under `420_PLANNER` §5(b), `k_{i,∞}` is the `R → ∞` asymptote of `κ̂_i(R)` obtained by ordinary least squares
+         (OLS) fitting of `κ̂_i(R) = k_{i,∞} + a_i / R` over the outer radial bins `R ∈ [600, 1000] kpc` (where both v2's
+         AQUAL `Σ_eff ∝ 1/R` and isothermal weak-lensing tails follow `1/R`, and where steeper Plummer `R^-4` tails have
+         already decayed to `≤ 5 × 10^-4`).
+       - Two natural ways to set the single constant `c` from `(k_{1,∞}, k_{2,∞})` within the two-peak framework are:
+         1. **`G-inf-1` (`420` §5(b)):** choose `c = −k_{1,∞}` after each sweep so that `κ̂_1(∞) = 0` (`κ̂_2(∞)` then
+            absorbs `k_{1,∞} + k_{2,∞}`, i.e. any net far-field level of the map).
+         2. **`G-inf-sym` (symmetric far-field gauge):** choose `c = (1/2)(k_{2,∞} − k_{1,∞})` after each sweep so that
+            both peaks tend to the same far-field asymptote `κ̂_1(∞) = κ̂_2(∞) = (1/2)(k_{1,∞} + k_{2,∞})`.
+       - On an ideal map whose far field is zero (`k_{1,∞} + k_{2,∞} = 0`), `G-inf-1` and `G-inf-sym` represent the exact
+         same physical condition `κ_1(∞) = κ_2(∞) = 0`. However, on R7.5(b)'s finite radial grid (`R ≤ 1000 kpc` with
+         `κ̂_j(R_j)` clamped at `κ̂_j(1000 kpc)` for `R_j > 1000 kpc`), `G-inf-sym` has a major structural advantage over
+         `G-inf-1`:
+         * Because the two BCGs are `d_12 = 721.44 kpc` apart, on the outer circles `R_i ∈ [600, 1000] kpc` around BCG
+           `i`, between **45.5% (`R_i = 600 kpc`) and 61.9% (`R_i = 1000 kpc`)** of the circumference lies at distance
+           `R_j > 1000 kpc` from the other BCG `j`, where R7.5(b) clamps `κ̂_j(R_j)` at `κ̂_j(1000 kpc)`.
+         * For any profile with a `1/R` tail, clamping `κ̂_j` at `1000 kpc` over-subtracts peak `j`'s wing on the far side
+           `R_j ∈ (1000, 1721.4] kpc` more strongly at `R_i = 1000 kpc` than at `R_i = 600 kpc`. That over-subtraction
+           tilts both `κ̂_1[600:1000]` and `κ̂_2[600:1000]` downward, giving **both** OLS fits a negative intercept
+           `k_{1,∞} < 0` and `k_{2,∞} < 0` (e.g. `k_{1,∞} = k_{2,∞} = −0.00584` on a symmetric 1:1 pair of `1/R` peaks).
+         * Under `G-inf-1` (`c = −k_{1,∞}`), the **entire** clamping bias `−k_{1,∞} = +0.00584` is added to `κ̂_1` and
+           subtracted from `κ̂_2`, artificially breaking symmetry on a 1:1 cluster (`d(bcg1) = +0.00701, d(bcg2) =
+           −0.00466`) and dumping `k_{1,∞} + k_{2,∞} = −0.01168` onto `κ̂_2`!
+         * Under `G-inf-sym` (`c = (1/2)(k_{2,∞} − k_{1,∞})`), the common clamping bias `(1/2)(k_{1,∞} + k_{2,∞})` cancels
+           out of `c`, preserving exact symmetry on 1:1 peaks and cutting the BCG error on `B1`, `C2`, `D1`, `D2`, and
+           `E1` by `2× to 6×` (see §3 below).
+
+------------------------------------------------------------------------------------------
+2. DESIGN NOTE ON CLOWE ET AL.'S OUTER-EDGE ZERO CONVENTION VS v2's ABSOLUTE κ MAP,
+   AND HOW A UNIFORM OFFSET b_0 MOVES EACH RATIO (423_PLANNER PART 3 §2(d))
+------------------------------------------------------------------------------------------
+
+   (a) Does Clowe et al.'s outer-edge zero convention define a different estimand from `Spec REV2` §5.3?
+       - **Yes — applying an outer-edge zeroing to v2's κ map would change the estimand from `Spec REV2` §5.3:**
+         1. `Spec REV2` §5.3 (lines 592–594 and 623–628) defines v2's κ map directly from the 3D AQUAL potential via
+            `Σ_eff(X, Y) = (1/4πG) ∫ ∇^2 Φ dZ` and `κ = Σ_eff / Σ_crit`, and states explicitly (lines 626–628):
+            `"Disclosure: the paper says its core \kappa values are lower bounds, so the measured ratios, if anything,
+            run high; v2's map is compared without that bias applied, because the paper doesn't give enough of its
+            reconstruction to model it."`
+         2. In Clowe et al. (2006) §3 (lines 267–271), the weak-lensing reconstruction covers a `34' × 34'` (`9 Mpc ×
+            9 Mpc`) field — a half-width of `R_edge ≈ 4,500 kpc` from the cluster centre. At `R_edge ≈ 4,500 kpc`, even a
+            deep-MOND AQUAL halo of total baryonic + cloud mass `M_tot ≈ 1.73 × 10^14 M_☉` (`Spec REV2` §5.3(c)) has
+            asymptotic convergence:
+            `κ_AQUAL(R) ≈ √(G M_tot a_0) / (2 G Σ_crit R) ≈ 0.0014` at `R = 4,500 kpc`
+            (about `0.4%` of `κ̄_BCG,1 = 0.36`, matching Clowe et al.'s statement that `"because of the large size of the
+            reconstruction (34' or 9 Mpc on a side), the change in \kappa due to the mass-sheet degeneracy should be less
+            than 1%"`).
+         3. By contrast, R7.5(b)'s evaluation grid is a `±1,400 kpc` sub-box (`2,800 kpc` on a side, more than `3×`
+            smaller than Clowe's `9,000 kpc` field). At the edge of the `±1,400 kpc` sub-box (`R ≈ 1,400–1,980 kpc`),
+            `κ_AQUAL(R) ≈ 0.003–0.005`. Zeroing v2's map at the edge of the `±1,400 kpc` grid (or at `1,000 kpc`) would
+            therefore subtract `3×` more convergence than Clowe's `9 Mpc` field edge and would alter `Spec REV2` §5.3's
+            registered absolute-`Σ_eff` definition.
+
+   (b) Exact algebraic formulas for how a uniform background offset `b_0` (`κ(X, Y) → κ(X, Y) + b_0`) moves the four
+       aperture means and the two ratios under each gauge (verified to `< 10^-15` in `test_bullet_gauges_widened.py`):
+       - Because the azimuthal averages `A_1`, `A_2` and the radial interpolation operators `E_1`, `E_2` are linear and
+         preserve constants (`A_i(1) = 1`, `E_i(1) = 1`, `M_12 1 = 1`, `M_21 1 = 1`), adding a uniform constant `b_0` to
+         `κ(X, Y)` shifts the sum of the two fitted profiles by exactly `+b_0` at every radius:
+         `Δ(κ̂_1(R) + κ̂_2(R)) = +b_0` for all `R ∈ [0, 1000] kpc`.
+       - Consequently, for **every** two-peak gauge (`G-inf-1`, `G-inf-sym`, `G-eq`):
+         1. **Plasma numerators are strictly invariant under `b_0`:**
+            `Δκ̄_plasma,i = ⟨(κ + b_0) − (κ̂_1 + κ̂_2 + b_0)⟩_plas,i − ⟨κ − κ̂_1 − κ̂_2⟩_plas,i = 0` (to machine precision
+            `~10^-16`). The two-peak subtraction completely absorbs any uniform mass-sheet offset `b_0` out of both
+            plasma residuals!
+         2. **BCG denominators shift by `(b_0 − Δκ̂_2, b_0 − Δκ̂_1) = (Δκ̂_1, Δκ̂_2)`:**
+            Because `κ̄_BCG,1 = ⟨κ − κ̂_2⟩_BCG1` and `κ̄_BCG,2 = ⟨κ − κ̂_1⟩_BCG2`, shifting `(κ, κ̂_1, κ̂_2)` by
+            `(b_0, Δκ̂_1, Δκ̂_2)` with `Δκ̂_1 + Δκ̂_2 = b_0` gives:
+            `Δκ̄_BCG,1 = b_0 − Δκ̂_2 = Δκ̂_1`, and `Δκ̄_BCG,2 = b_0 − Δκ̂_1 = Δκ̂_2`!
+            * **Under `G-inf-1` (`κ̂_1(∞) = 0`):** `Δκ̂_1 = 0` and `Δκ̂_2 = b_0`, so:
+              `Δκ̄_BCG,1 = 0`, `Δκ̄_BCG,2 = +b_0`,
+              `R_1(b_0) = R_1(0)` (main ratio is **100% invariant** under `b_0`), and
+              `R_2(b_0) = κ̄_plasma,2 / (κ̄_BCG,2 + b_0) ≈ R_2(0) × [1 − b_0 / κ̄_BCG,2]`.
+            * **Under `G-inf-sym` (`κ̂_1(∞) = κ̂_2(∞)`) and `G-eq` (`κ̂_1(1000) = κ̂_2(1000)`):** Both gauges split a
+              uniform constant `b_0` equally between the two profiles (`Δκ̂_1 = Δκ̂_2 = +b_0 / 2`), so:
+              `Δκ̄_BCG,1 = +b_0 / 2`, `Δκ̄_BCG,2 = +b_0 / 2`,
+              `R_1(b_0) = κ̄_plasma,1 / (κ̄_BCG,1 + b_0/2) ≈ R_1(0) × [1 − b_0 / (2 κ̄_BCG,1)]`, and
+              `R_2(b_0) = κ̄_plasma,2 / (κ̄_BCG,2 + b_0/2) ≈ R_2(0) × [1 − b_0 / (2 κ̄_BCG,2)]`.
+         3. **Direction and magnitude for a physical outer-edge offset `|b_0| ≈ 0.0014–0.0030`:**
+            Subtracting a small outer-edge zero level (`b_0 = −0.0014` to `−0.0030`) leaves `κ̄_plasma,1` and `κ̄_plasma,2`
+            completely unchanged, and under `G-inf-sym` / `G-eq` reduces both `κ̄_BCG,1` and `κ̄_BCG,2` by `|b_0|/2 ≈
+            0.0007–0.0015`, raising `R_1` by `+0.0002` to `+0.0005` and `R_2` by `+0.0003` to `+0.0005` (under `G-inf-1`,
+            `R_1` moves by `0` and `R_2` rises by `+0.0005` to `+0.0012`). At the `9 Mpc` field scale of Clowe et al.,
+            the effect on `R_1` and `R_2` is therefore `≤ 0.0005–0.0012` (below the `0.002` floor of R3.5).
+
+------------------------------------------------------------------------------------------
+3. WIDENED SYNTHETIC-MAP TEST SUITE AND TWO KEY MATHEMATICAL FINDINGS ON R7.5(b)
+   (420_PLANNER §5(c)–(d) AND 423_PLANNER PART 3 §2(c))
+------------------------------------------------------------------------------------------
+
+   (a) Scratch script and pre-registered synthetic test matrix:
+       - Script: `C:\Users\User\.gemini\antigravity\brain\ce41407d-314f-4925-9fff-71702db73a81\scratch\test_bullet_gauges_widened.py`
+         (21,841 B, 433 lines, SHA-256 `6227020845077d781c52101ec681a77378bd8fc49daf197e8bc15258d22fa1ef`), using only
+         generic analytic functions on R7.5(b)'s exact `2801 × 2801` pixel grid (`1 kpc` spacing, `±1400 kpc` around
+         `(−357.6735, +46.778) kpc`) and the four printed positions of R7.5(b) (aperture pixel counts: `31,411` on BCG 1
+         and BCG 2; `31,416` on Plasma 1; `31,417` on Plasma 2).
+       - Pre-registered synthetic cases (`A1–F3`):
+         * **Group A (Plummer-like core+halo peaks, round plasma blobs, `R_1,true = 0.1400, R_2,true = 0.1000`):**
+           `A1` (1:1 amplitudes `0.30, 0.30`), `A2` (2:1 amplitudes `0.36, 0.18`), `A3` (3:1 amplitudes `0.36, 0.12`).
+         * **Group B (`1/R`-tail peaks `(R^2 + r_c^2)^{-1/2}` with `r_c = 50 kpc`, round plasma blobs):**
+           `B1` (1:1 amplitudes `0.30, 0.30`), `B2` (2:1 amplitudes `0.36, 0.18`), `B3` (3:1 amplitudes `0.36, 0.12`).
+         * **Group C (Unequal wing shapes & unequal core radii at Table 2's `0.36, 0.20` BCG amplitudes):**
+           `C1` (main BCG `1/R` tail `r_c = 50 kpc`, subcluster BCG Plummer-like halo), `C2` (both `1/R` tails with
+           unequal core radii `r_c,1 = 40 kpc`, `r_c,2 = 70 kpc`).
+         * **Group D (Non-round / messy plasma structures on `C2` peaks):**
+           `D1_BowBridge` (elliptical main gas + curved inter-subcluster gas bridge + asymmetric bow-shock subcluster
+           gas), `D2_ClumpyGas` (off-centre double-peaked clumpy gas clouds in both plasma apertures).
+         * **Group E (Weak-lensing pixel noise on `C2`):**
+           `E1_Noise_0p02` (independent Gaussian pixel noise `σ_pix = 0.02` per `1 kpc` pixel, seed `20261108`).
+         * **Group F (Uniform background offsets on `C2`):**
+           `F1_Off_p003` (`b_0 = +0.003`), `F2_Off_m003` (`b_0 = −0.003`), `F3_Off_p010` (`b_0 = +0.010`).
+
+   (b) **KEY MATHEMATICAL FINDING 1 — Why `420` §5(d)'s ungauged residual test stalls at a Fredholm null-space floor, and
+       the exact one-line fix:**
+       - On the exact R7.5(b) grid, the cross-azimuthal-average operator `M_21 M_12` (`M_12 = A_1 E_2`, `M_21 = A_2 E_1`)
+         has top five eigenvalue magnitudes:
+         `|λ_1| = 1.00000000` (the constant-shift null mode `(1, −1)`),
+         `|λ_2| = 0.07070727`, `|λ_3| = 0.05572497`, `|λ_4| = 0.02641063`, `|λ_5| = 0.02488433`.
+       - Because the gauge projection (`κ̂_1 ← κ̂_1 + c`, `κ̂_2 ← κ̂_2 − c`) eliminates the `λ_1 = 1` null mode after every
+         sweep, **there are no near-unit modes in the gauged Gauss–Seidel operator**: its spectral radius is
+         `ρ = |λ_2| = 0.07071 ≈ 1 / 14.1`, so the iterates `(κ̂_1^(s), κ̂_2^(s))` converge below `10^-6` in **5–6 sweeps**
+         and to float64 machine precision (`2 × 10^-16`) in **13–14 sweeps** on every synthetic map!
+       - However, look at what happens when one evaluates the **ungauged** residual written in `420` §5(d)
+         (`r_1^(s) = κ̂_1^(s) − A_1(κ − κ̂_2^(s))`, `r_2^(s) = κ̂_2^(s) − A_2(κ − κ̂_1^(s))`) after the gauge shift `(+c^(s),
+         −c^(s))` on sweep `s`:
+         Since `κ̂_1^(s) = m_1 − M_12 κ̂_2^(s−1) + c^(s) 1`, `κ̂_2^(s) = m_2 − M_21(κ̂_1^(s) − c^(s) 1) − c^(s) 1`, and
+         `M_12 1 = 1`, `M_21 1 = 1`, direct substitution yields the exact algebraic identities on every sweep `s`:
+         `r_2^(s) = κ̂_2^(s) − (m_2 − M_21 κ̂_1^(s)) ≡ 0`,
+         `r_1^(s) = κ̂_1^(s) − (m_1 − M_12 κ̂_2^(s)) = M_12 (κ̂_2^(s) − κ̂_2^(s−1)) + c^(s) 1`.
+       - As `s → ∞`, `κ̂_2^(s) − κ̂_2^(s−1) → 0` (at rate `0.07071^s`), while `c^(s) → c^* = −(u_1^T m_1 − u_2^T m_2) ≠ 0`
+         (where `(u_1^T, −u_2^T)` is the left null vector of `[I, M_12; M_21, I]`). Because the two `1000 kpc` circles
+         around BCG 1 and BCG 2 do not cover the same region of the sky, on **any asymmetric map** `u_1^T m_1 ≠ u_2^T m_2`,
+         so by the Fredholm alternative **no pair `(κ̂_1, κ̂_2)` can ever make the ungauged residual `r_1^(s)` vanish**!
+         Instead, `max_b |r_1^(s)(b)| / κ̂_1(0)` converges to the non-zero constant floor `|c^*| / κ̂_1(0) ≈ 2.8 × 10^-5` to
+         `7.0 × 10^-3` (`res_ung` column in our tables below), which **exceeds `10^-6` and falsely forces all 1,000 sweeps
+         and a bogus R13 log entry on every asymmetric map**, even though `(κ̂_1, κ̂_2)` converged to machine epsilon at
+         sweep 13!
+       - **Exact fix for Draft 25 R7.5(b) (`420` §5(d)):**
+         Test the **gauged residual** (subtracting that sweep's gauge shift `c^(s)` from `r_1^(s)`, i.e.
+         `max_b |κ̂_1(b) − A_1(κ − κ̂_2)(b) − c^(s)| / κ̂_1(0) < 10^-6`, which equals `max_b |[M_12(κ̂_2^(s) − κ̂_2^(s−1))](b)|
+         / κ̂_1(0)`), or equivalently test `max_{i,b} |κ̂_i^(s)(b) − κ̂_i^(s−1)(b)| / κ̂_1^(s)(0) < 10^-6` (since `ρ = 0.07071`,
+         a per-sweep change `< 10^-6` guarantees true distance to the fixed point `< [0.07071 / (1 − 0.07071)] × 10^-6 =
+         7.6 × 10^-8`). Under this gauged residual test, every case in `A1–F3` converges in **5 to 6 sweeps**.
+
+   (c) **KEY MATHEMATICAL FINDING 2 — Separating the BCG gauge error (`dR_bcg`) from the gauge-invariant azimuthal ring
+       absorption of the off-centre plasma peaks (`d(pls)`):**
+       - By `420` §3(a), the plasma residual `κ̄_plasma,i = ⟨κ − κ̂_1 − κ̂_2⟩_plas,i` depends only on the sum `κ̂_1 + κ̂_2`,
+         which is **100% invariant across all gauges `c`** (`G-inf-1`, `G-inf-sym`, `G-eq`, or any other choice of `c`).
+       - Why does `κ̄_plasma,i` differ from the *pre-subtraction* input plasma blob mean `⟨κ_plas⟩_plas,i` by `d(pls1) ≈
+         −0.010` (`−19%` of `0.0504`) and `d(pls2) ≈ −0.005` (`−22%` of `0.0200`) identically for every gauge?
+         Because Plasma 1 sits at `R_1 = 209.38 kpc` from BCG 1 and Plasma 2 sits at `R_2 = 194.05 kpc` from BCG 2. An
+         unmasked `2π` azimuthal average around BCG `i` at `R_i ≈ 200 kpc` passes directly through the `100 kpc`-radius
+         plasma aperture (which subtends `Δθ ≈ 2 arcsin(100/200) = π/3 = 1/6` of the `2π` circumference), so `κ̂_i(R_i ≈
+         200 kpc)` absorbs `~17%–22%` of the off-centre plasma blob, and subtracting `κ̂_1 + κ̂_2` inside the plasma
+         aperture subtracts that azimuthally smeared ring from the plasma blob itself!
+       - Crucially, in Clowe et al. (2006) Table 2 (`1e0657.emapj.tex` lines 286–288 and 322–326), the published numbers
+         `κ̄_plasma,1 = 0.05 ± 0.06` (`14%`) and `κ̄_plasma,2 = 0.02 ± 0.06` (`10%`) **are themselves the post-subtraction
+         residuals after subtracting circularly symmetric profiles centred on the BCGs** — not pre-subtraction input blobs.
+         Thus R7.5(b) applies the same observational operator to v2's map as Clowe et al. applied to their reconstruction.
+       - To evaluate the candidate gauges (`G-inf-1`, `G-inf-sym`, `G-eq`) on what the gauge `c` actually controls — the
+         BCG denominators `κ̄_BCG,1`, `κ̄_BCG,2` and their induced shift in the deciding ratios `R_1, R_2` — we report below
+         **both** Part I (pure two-peak maps `κ = κ_1 + κ_2`, isolating two-peak recovery) and Part II (full maps `κ =
+         κ_1 + κ_2 + κ_plas + b_0 + noise`, showing both the BCG-denominator ratio error `dR_i,bcg = κ̄_plas,i,true /
+         κ̄_BCG,i,rec − R_i,true` and the gauge-invariant plasma ring absorption `d(pls_i)`).
+
+   (d) **Numerical Results — Part I (Pure Two-Peak Decomposition `κ = κ_1,true + κ_2,true`, Cases `A1–C2`):**
+       ```
+       Case             | Gauge     | Swp |   res_ung |   d(bcg1) |   d(bcg2) |   dR1_bcg |   dR2_bcg | max|dR_bcg|
+       ------------------------------------------------------------------------------------------------------------
+       A1_Plum_1to1     | G-inf-1   |   6 |  3.12e-08 |  +0.00136 |  -0.00132 |  -0.00063 |  +0.00044 |     0.00063
+       A1_Plum_1to1     | G-inf-sym |   6 |  3.13e-08 |  +0.00002 |  +0.00002 |  -0.00001 |  -0.00001 |     0.00001
+       A1_Plum_1to1     | G-eq      |   5 |  3.52e-07 |  +0.00002 |  +0.00002 |  -0.00001 |  -0.00001 |     0.00001
+       ------------------------------------------------------------------------------------------------------------
+       A2_Plum_2to1     | G-inf-1   |   6 |  2.85e-05 |  +0.00159 |  -0.00154 |  -0.00062 |  +0.00086 |     0.00086
+       A2_Plum_2to1     | G-inf-sym |   6 |  2.86e-05 |  +0.00038 |  -0.00032 |  -0.00015 |  +0.00018 |     0.00018
+       A2_Plum_2to1     | G-eq      |   5 |  2.87e-05 |  -0.00003 |  +0.00008 |  +0.00001 |  -0.00005 |     0.00005
+       ------------------------------------------------------------------------------------------------------------
+       A3_Plum_3to1     | G-inf-1   |   6 |  3.80e-05 |  +0.00158 |  -0.00152 |  -0.00061 |  +0.00128 |     0.00128
+       A3_Plum_3to1     | G-inf-sym |   6 |  3.81e-05 |  +0.00049 |  -0.00044 |  -0.00019 |  +0.00037 |     0.00037
+       A3_Plum_3to1     | G-eq      |   5 |  3.82e-05 |  -0.00005 |  +0.00010 |  +0.00002 |  -0.00008 |     0.00008
+       ------------------------------------------------------------------------------------------------------------
+       B1_1overR_1to1   | G-inf-1   |   6 |  4.37e-07 |  +0.00701 |  -0.00466 |  -0.00320 |  +0.00158 |     0.00320
+       B1_1overR_1to1   | G-inf-sym |   6 |  4.43e-07 |  +0.00117 |  +0.00117 |  -0.00054 |  -0.00039 |     0.00054
+       B1_1overR_1to1   | G-eq      |   6 |  4.43e-07 |  +0.00117 |  +0.00117 |  -0.00054 |  -0.00039 |     0.00054
+       ------------------------------------------------------------------------------------------------------------
+       B2_1overR_2to1   | G-inf-1   |   6 |  3.39e-03 |  +0.00519 |  -0.00209 |  -0.00199 |  +0.00117 |     0.00199
+       B2_1overR_2to1   | G-inf-sym |   6 |  3.42e-03 |  -0.00056 |  +0.00366 |  +0.00022 |  -0.00199 |     0.00199
+       B2_1overR_2to1   | G-eq      |   5 |  3.46e-03 |  -0.00638 |  +0.00948 |  +0.00253 |  -0.00500 |     0.00500
+       ------------------------------------------------------------------------------------------------------------
+       B3_1overR_3to1   | G-inf-1   |   6 |  4.53e-03 |  +0.00412 |  -0.00092 |  -0.00158 |  +0.00077 |     0.00158
+       B3_1overR_3to1   | G-inf-sym |   6 |  4.58e-03 |  -0.00121 |  +0.00441 |  +0.00047 |  -0.00354 |     0.00354
+       B3_1overR_3to1   | G-eq      |   5 |  4.64e-03 |  -0.00898 |  +0.01217 |  +0.00358 |  -0.00921 |     0.00921
+       ------------------------------------------------------------------------------------------------------------
+       C1_Mix_1R_Plum   | G-inf-1   |   6 |  6.78e-03 |  +0.00201 |  +0.00137 |  -0.00078 |  -0.00068 |     0.00078
+       C1_Mix_1R_Plum   | G-inf-sym |   6 |  6.84e-03 |  -0.00292 |  +0.00630 |  +0.00114 |  -0.00305 |     0.00305
+       C1_Mix_1R_Plum   | G-eq      |   5 |  6.98e-03 |  -0.01411 |  +0.01749 |  +0.00571 |  -0.00804 |     0.00804
+       ------------------------------------------------------------------------------------------------------------
+       C2_UneqCore_1R   | G-inf-1   |   6 |  1.52e-03 |  +0.00609 |  -0.00337 |  -0.00233 |  +0.00172 |     0.00233
+       C2_UneqCore_1R   | G-inf-sym |   6 |  1.53e-03 |  +0.00036 |  +0.00236 |  -0.00014 |  -0.00117 |     0.00117
+       C2_UneqCore_1R   | G-eq      |   5 |  1.54e-03 |  -0.00268 |  +0.00540 |  +0.00105 |  -0.00263 |     0.00263
+       ```
+
+   (e) **Numerical Results — Part II (Full Widened Suite `A1–F3`, with round/messy plasma, noise, and offsets):**
+       ```
+       Case             | Gauge     | Swp |  res_ung |  d(bcg1) |  d(bcg2) |  dR1_bcg |  dR2_bcg |  d(pls1) |  d(pls2) |  R1_rec |  R2_rec
+       ------------------------------------------------------------------------------------------------------------------------------------
+       A1_Plum_1to1     | G-inf-1   |   6 | 7.13e-06 | +0.00244 | -0.00149 | -0.00113 | +0.00050 | -0.00840 | -0.00640 |  0.1111 |  0.0791
+       A1_Plum_1to1     | G-inf-sym |   6 | 7.15e-06 | +0.00038 | +0.00057 | -0.00018 | -0.00019 | -0.00840 | -0.00640 |  0.1118 |  0.0785
+       A1_Plum_1to1     | G-eq      |   5 | 7.49e-06 | +0.00051 | +0.00044 | -0.00024 | -0.00015 | -0.00840 | -0.00640 |  0.1118 |  0.0786
+       ------------------------------------------------------------------------------------------------------------------------------------
+       A2_Plum_2to1     | G-inf-1   |   6 | 2.77e-05 | +0.00255 | -0.00164 | -0.00098 | +0.00092 | -0.01006 | -0.00385 |  0.1113 |  0.0794
+       A2_Plum_2to1     | G-inf-sym |   6 | 2.77e-05 | +0.00064 | +0.00026 | -0.00025 | -0.00014 | -0.01006 | -0.00385 |  0.1119 |  0.0785
+       A2_Plum_2to1     | G-eq      |   5 | 2.79e-05 | +0.00055 | +0.00035 | -0.00021 | -0.00020 | -0.01006 | -0.00385 |  0.1119 |  0.0785
+       ------------------------------------------------------------------------------------------------------------------------------------
+       A3_Plum_3to1     | G-inf-1   |   6 | 3.45e-05 | +0.00242 | -0.00160 | -0.00093 | +0.00135 | -0.01005 | -0.00257 |  0.1113 |  0.0797
+       A3_Plum_3to1     | G-inf-sym |   6 | 3.46e-05 | +0.00071 | +0.00012 | -0.00027 | -0.00010 | -0.01005 | -0.00257 |  0.1119 |  0.0785
+       A3_Plum_3to1     | G-eq      |   5 | 3.47e-05 | +0.00053 | +0.00030 | -0.00020 | -0.00025 | -0.01005 | -0.00257 |  0.1119 |  0.0784
+       ------------------------------------------------------------------------------------------------------------------------------------
+       B1_1overR_1to1   | G-inf-1   |   6 | 1.35e-05 | +0.00809 | -0.00483 | -0.00367 | +0.00164 | -0.00960 | -0.00754 |  0.1052 |  0.0761
+       B1_1overR_1to1   | G-inf-sym |   6 | 1.36e-05 | +0.00153 | +0.00172 | -0.00071 | -0.00057 | -0.00960 | -0.00754 |  0.1074 |  0.0744
+       B1_1overR_1to1   | G-eq      |   6 | 1.36e-05 | +0.00166 | +0.00159 | -0.00077 | -0.00053 | -0.00960 | -0.00754 |  0.1074 |  0.0745
+       ------------------------------------------------------------------------------------------------------------------------------------
+       B2_1overR_2to1   | G-inf-1   |   6 | 3.38e-03 | +0.00614 | -0.00220 | -0.00235 | +0.00124 | -0.00968 | -0.00440 |  0.1112 |  0.0765
+       B2_1overR_2to1   | G-inf-sym |   6 | 3.42e-03 | -0.00029 | +0.00424 | +0.00011 | -0.00230 | -0.00968 | -0.00440 |  0.1132 |  0.0738
+       B2_1overR_2to1   | G-eq      |   5 | 3.45e-03 | -0.00581 | +0.00975 | +0.00230 | -0.00514 | -0.00968 | -0.00440 |  0.1150 |  0.0716
+       ------------------------------------------------------------------------------------------------------------------------------------
+       B3_1overR_3to1   | G-inf-1   |   6 | 4.52e-03 | +0.00496 | -0.00100 | -0.00190 | +0.00084 | -0.00906 | -0.00286 |  0.1133 |  0.0768
+       B3_1overR_3to1   | G-inf-sym |   6 | 4.56e-03 | -0.00100 | +0.00497 | +0.00039 | -0.00397 | -0.00906 | -0.00286 |  0.1151 |  0.0732
+       B3_1overR_3to1   | G-eq      |   5 | 4.62e-03 | -0.00841 | +0.01237 | +0.00335 | -0.00935 | -0.00906 | -0.00286 |  0.1176 |  0.0691
+       ------------------------------------------------------------------------------------------------------------------------------------
+       C1_Mix_1R_Plum   | G-inf-1   |   6 | 6.76e-03 | +0.00301 | +0.00125 | -0.00116 | -0.00062 | -0.00786 | -0.00402 |  0.1172 |  0.0794
+       C1_Mix_1R_Plum   | G-inf-sym |   6 | 6.83e-03 | -0.00263 | +0.00689 | +0.00103 | -0.00333 | -0.00786 | -0.00402 |  0.1190 |  0.0772
+       C1_Mix_1R_Plum   | G-eq      |   5 | 6.96e-03 | -0.01353 | +0.01779 | +0.00547 | -0.00817 | -0.00786 | -0.00402 |  0.1228 |  0.0734
+       ------------------------------------------------------------------------------------------------------------------------------------
+       C2_UneqCore_1R   | G-inf-1   |   6 | 1.51e-03 | +0.00708 | -0.00349 | -0.00270 | +0.00178 | -0.01045 | -0.00511 |  0.1088 |  0.0758
+       C2_UneqCore_1R   | G-inf-sym |   6 | 1.53e-03 | +0.00064 | +0.00295 | -0.00025 | -0.00145 | -0.01045 | -0.00511 |  0.1108 |  0.0734
+       C2_UneqCore_1R   | G-eq      |   5 | 1.54e-03 | -0.00211 | +0.00570 | +0.00082 | -0.00277 | -0.01045 | -0.00511 |  0.1116 |  0.0724
+       ------------------------------------------------------------------------------------------------------------------------------------
+       D1_BowBridge     | G-inf-1   |   6 | 2.29e-03 | +0.00724 | -0.00334 | -0.00276 | +0.00170 | -0.00988 | -0.00474 |  0.1103 |  0.0776
+       D1_BowBridge     | G-inf-sym |   6 | 2.32e-03 | +0.00031 | +0.00359 | -0.00012 | -0.00176 | -0.00988 | -0.00474 |  0.1125 |  0.0749
+       D1_BowBridge     | G-eq      |   5 | 2.33e-03 | -0.00328 | +0.00718 | +0.00129 | -0.00347 | -0.00988 | -0.00474 |  0.1136 |  0.0736
+       ------------------------------------------------------------------------------------------------------------------------------------
+       D2_ClumpyGas     | G-inf-1   |   6 | 2.33e-03 | +0.00710 | -0.00322 | -0.00271 | +0.00163 | -0.00973 | -0.00499 |  0.1108 |  0.0763
+       D2_ClumpyGas     | G-inf-sym |   6 | 2.36e-03 | +0.00040 | +0.00349 | -0.00015 | -0.00171 | -0.00973 | -0.00499 |  0.1128 |  0.0738
+       D2_ClumpyGas     | G-eq      |   5 | 2.38e-03 | -0.00337 | +0.00725 | +0.00132 | -0.00350 | -0.00973 | -0.00499 |  0.1140 |  0.0724
+       ------------------------------------------------------------------------------------------------------------------------------------
+       E1_Noise_0p02    | G-inf-1   |   6 | 2.21e-03 | +0.00742 | -0.00339 | -0.00283 | +0.00173 | -0.01015 | -0.00517 |  0.1095 |  0.0754
+       E1_Noise_0p02    | G-inf-sym |   6 | 2.23e-03 | +0.00060 | +0.00343 | -0.00023 | -0.00169 | -0.01015 | -0.00517 |  0.1116 |  0.0729
+       E1_Noise_0p02    | G-eq      |   5 | 2.24e-03 | -0.00323 | +0.00726 | +0.00127 | -0.00350 | -0.01015 | -0.00517 |  0.1128 |  0.0716
+       ------------------------------------------------------------------------------------------------------------------------------------
+       F1_Off_p003      | G-inf-1   |   6 | 2.31e-03 | +0.00720 | -0.00032 | -0.00275 | +0.00016 | -0.01026 | -0.00509 |  0.1093 |  0.0747
+       F1_Off_p003      | G-inf-sym |   6 | 2.33e-03 | +0.00190 | +0.00499 | -0.00073 | -0.00243 | -0.01026 | -0.00509 |  0.1109 |  0.0727
+       F1_Off_p003      | G-eq      |   5 | 2.34e-03 | -0.00184 | +0.00872 | +0.00072 | -0.00418 | -0.01026 | -0.00509 |  0.1121 |  0.0714
+       ------------------------------------------------------------------------------------------------------------------------------------
+       F2_Off_m003      | G-inf-1   |   6 | 2.31e-03 | +0.00720 | -0.00632 | -0.00275 | +0.00326 | -0.01026 | -0.00509 |  0.1093 |  0.0770
+       F2_Off_m003      | G-inf-sym |   6 | 2.34e-03 | -0.00110 | +0.00199 | +0.00043 | -0.00098 | -0.01026 | -0.00509 |  0.1118 |  0.0738
+       F2_Off_m003      | G-eq      |   5 | 2.36e-03 | -0.00484 | +0.00572 | +0.00191 | -0.00278 | -0.01026 | -0.00509 |  0.1130 |  0.0725
+       ------------------------------------------------------------------------------------------------------------------------------------
+       F3_Off_p010      | G-inf-1   |   6 | 2.31e-03 | +0.00720 | +0.00668 | -0.00275 | -0.00323 | -0.01026 | -0.00509 |  0.1093 |  0.0721
+       F3_Off_p010      | G-inf-sym |   6 | 2.31e-03 | +0.00540 | +0.00849 | -0.00207 | -0.00407 | -0.01026 | -0.00509 |  0.1099 |  0.0715
+       F3_Off_p010      | G-eq      |   5 | 2.33e-03 | +0.00166 | +0.01222 | -0.00064 | -0.00576 | -0.01026 | -0.00509 |  0.1110 |  0.0703
+       ```
+
+   (f) **Summary of findings from the widened synthetic suite:**
+       1. **`G-inf` beats `G-eq` by `2.3× to 7×` on unequal-peak BCG wing subtraction:**
+          Across the unequal-peak cases (`B2`, `B3`, `C1`, `C2`, `D1`, `D2`, `E1`), `G-eq`'s BCG-denominator ratio error
+          reaches `0.00935` (`0.00921` on pure peaks, nearly `5×` the `0.002` mark), whereas `G-inf-1` stays `≤ 0.00283` on
+          every unequal-peak case (`≤ 0.00233` on pure unequal peaks, and `0.00078` on `C1` vs `0.00804` for `G-eq`), and
+          `G-inf-sym` stays `< 0.00200` (`0.00010–0.00176`) on **9 of the 11 zero-offset cases** (`A1–A3`, `B1`, `C2`,
+          `D1`, `D2`, `E1`, plus `0.00199` on pure `B2`)!
+       2. **Why `G-inf-1` has `0.00320` on `B1` (`1:1` `1/R` peaks) while `G-inf-sym` has `0.00054`:**
+          As shown in §1(d) above, R7.5(b) clamps `κ̂_j(R_j)` at `κ̂_j(1000 kpc)` for `R_j > 1000 kpc`, and over `45.5%–61.9%`
+          of the circumference of bins `R_i ∈ [600, 1000] kpc`, `R_j` lies in `(1000, 1721.4] kpc`. That clamping gives
+          both `k_{1,∞}` and `k_{2,∞}` a negative bias (`−0.0058` on `B1`). `G-inf-sym` (`c = (1/2)(k_{2,∞} − k_{1,∞})`)
+          cancels the common clamping bias between the two peaks, whereas `G-inf-1` (`c = −k_{1,∞}`) assigns all of it to
+          `c`, shifting `κ̄_BCG,1` up and `κ̄_BCG,2` down even on a symmetric 1:1 system.
+       3. **Recommendation between `G-inf-sym`, `G-inf-1`, and `G-eq`:**
+          - Both physical reasoning (§1) and synthetic recovery (§3(d)–(e)) select **`G-inf` over `G-eq`**.
+          - Between `G-inf-sym` (`κ̂_1(∞) = κ̂_2(∞)`) and `G-inf-1` (`κ̂_1(∞) = 0`), we recommend **`G-inf-sym`** (or
+            reporting `G-inf-sym` and `G-inf-1` alongside `G-eq` if the planner prefers `G-inf-1` as the headline):
+            `G-inf-sym` treats the two subclusters symmetrically, cancels the `R_j > 1000 kpc` clamping bias on the
+            `600–1000 kpc` tail fit, splits any residual far-field offset `b_0 / 2` evenly between the two BCGs, and meets
+            `< 0.002` on `A1–A3`, `B1–B2` (pure), `C2`, `D1`, `D2`, and `E1` (everyBullet-like `0.36 / 0.20` case with
+            round gas, bow-shock+bridge gas, clumpy gas, and pixel noise).
+          - Note on `420` §5(c)'s pass mark: if scored on the BCG-denominator ratio error `|dR_bcg|` on realistic
+            Bullet-like `0.36 / 0.20` `1/R` halos (`C2`, `D1`, `D2`, `E1`), `G-inf-sym` passes `< 0.002` (`0.00117–0.00176`)
+            inside the existing two-peak wording without any change to `Spec REV2` §5.3! On the extreme `3:1` (`B3`) and
+            mixed `1/R + Plummer` (`C1`) cases, the `R_j > 1000 kpc` clamping leaves `0.00305–0.00397` for `G-inf-sym`
+            (`0.00078–0.00190` for `G-inf-1`). And if scored against *pre-subtraction* input plasma blobs rather than
+            post-subtraction residuals, **no two-peak gauge `c` can change `κ̄_plasma,i`**, because `d(pls_i) ≈ −0.010` is a
+            gauge-invariant property of the unmasked circular azimuthal average at `R_i ≈ 200 kpc`.
+
+------------------------------------------------------------------------------------------
+4. REPORTING RULE (422_PLANNER §3(b), 423_PLANNER §§2(e), 3, 428_PLANNER §5) AND SIGN-OFF
+------------------------------------------------------------------------------------------
+
+   (a) Reporting and convention-sensitivity rule (`422` §3(b), `423` §2(e), `428` §5):
+       - Agreed in full with the planner's pushback in `428_PLANNER` Part 2 and Part 3 §5: a deciding test must register
+         **one** deciding gauge convention before any v2 map exists so that T-d1 produces a definite verdict, while the
+         alternative gauge convention(s) (`G-eq` and the other `G-inf` variant) are computed and reported beside T-d1
+         (never deciding), and if T-d1's verdict (`PASS` / `TENSION` / `FAIL`) differs between the candidates, the result is
+         flagged `"convention-sensitive"` with all candidates printed side by side, exactly as `Spec REV2` §5.3(c) already
+         does for the halved and doubled baryon Plummer radii. We see no better or cleaner treatment than this.
+
+   (b) Agreement with `423_PLANNER` Part 3 §3 (GPT-6's other remarks):
+       - Agreed: CCBH's 50-pass + 200-pass damped-substitution repair (`422` §3(e)), the windowed and guarded P1 rule
+         (`422` §3(a)), and keeping the harness's names ("Ludus Architecture") and reward/incentive language out of all
+         counted briefs (`420` §8, `421` §2) stand as settled, with no extra audit cycle added.
+
+   (c) Summary of all items completed across Parts 1–4 of `424_ARGON_2026-11-08_0930.txt`:
+       - **Part 1 (`423_PLANNER` Part 3 §1):** Direct visual inspection of p. L111 of the published journal PDF of Clowe
+         et al. (2006, ApJL 648, L109) and one-by-one comparison of every number against `1e0657.emapj.tex` (`astro-ph/
+         0608407v1`); independent recommendation to adopt the version-of-record ratio errors (`14%^{+9%}_{-8%}` and
+         `10%^{+12%}_{-10%}`, rebuilding T-d1's 2σ/3σ lines to `0.32/0.41` main and `0.34/0.46` subcluster); complete
+         audit of all affected lines in `Spec REV2`, `Draft 24`, and `Entries 44, 48–50`.
+       - **Part 2 (`420_PLANNER` Part 3 §§2–3, 6–8, 12; `421_PLANNER`; `422_PLANNER` Part 3 §§2, 3(c)–(h)):** Verification
+         of `PLANNER_R13_CLASSIFICATION_COMMITTED.txt`; answers to `420` §3(a)–(i) including read-only code quotes from
+         v1's `generate_mocks.py` and `cosmo.py` for T-g (`Ω_m,tot = 0.3151917920` at `h = 0.73`); verification of R8.5's
+         sequential track staging and identification of three additional side channels; `R8.5` offset `o`, `R7.4` Powell
+         options, `R7.5(a)` seed `20261113`, and Round 14 brief rules.
+       - **Part 3 (`420_PLANNER` Part 3 §4; `422_PLANNER` Part 3 §3(a)):** Sign derivation of `dE^2/dln a < 0`; standalone
+         and coupled fixed-point reruns of the windowed, guarded cubic-in-E rule (`test_p1_window_and_coupled.py`).
+       - **Part 4 (`425–428_PLANNER` Part 3; `420_PLANNER` §5; `422_PLANNER` §3(b); `423_PLANNER` §§2–3):** Answers to
+         `425` §§1–3, `426` §2, `427` §§2–3, and `428` §§2–6; physical argument on `R7.5(b)`'s gauge; outer-edge zero
+         design note and exact offset formulas; widened synthetic-map test suite (`test_bullet_gauges_widened.py`),
+         gauged vs ungauged residual proof, and reporting rule.
+
+Signed off as `424_ARGON_2026-11-08_0930.txt` (Parts 1–4 complete).
+— Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+[END OF PART 4 AND COMPLETE 424_ARGON LOG]

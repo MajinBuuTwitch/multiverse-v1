@@ -1,0 +1,85 @@
+619_RAW_MANIFEST.txt — Results-Free Raw Operator-Output Extract for Independent Scoring From File A
+==================================================================================================
+
+1. SPECIFICATION REFERENCE AND EXTRACT ARCHIVE FILES
+--------------------------------------------------------------------------------------------------
+- Governing Case Specification (File A): 619_ARGON_2026-11-17_0415_A_CASES.txt | 82,201 B | SHA-256 41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249
+- Extract Archive 1 (Split A Banks):     619_RAW_BANKS_A.npz                   | 6,181,714 B | SHA-256 98cad23be75ffff9bb6a88665115a47b590648b68edd3560a2c8a46a11fa1c8f
+- Extract Archive 2 (Split B Banks):     619_RAW_BANKS_B.npz                   | 6,182,208 B | SHA-256 1c5841c409b3f59b48ea704b8eaf986f3a1cf5936f75d8414f0bc5fa1d421438
+- Extract Archive 3 (Clean & Obs Pools): 619_RAW_OBS_CLEAN.npz                 | 1,635,111 B | SHA-256 50f97dcc0537c8c37b9d605926ba6f7be34ac53f80d685b227a9d0e4871cbbd7
+- Content guarantee: Contains ONLY unrounded IEEE 754 float64 per-draw operator outputs (P1, B1, P2, B2)
+  and integer draw_id indices (1..N). Contains zero ranks, p-values, denominator flags, selections, or outcomes.
+
+2. OPERATOR AXIS ORDER (LENGTH 9: AXIS 1 IN (N, 9, 4) POOL ARRAYS; AXIS 0 IN (9, 4) CLEAN ARRAYS)
+--------------------------------------------------------------------------------------------------
+  Index 0 : A2-C1   (Smooth-Param-Unmask-b0zero; File A Sec. 4.3 item 1, line 219)
+  Index 1 : A2-C2   (Smooth-Param-Mask-b0zero;   File A Sec. 4.3 item 2, line 220)
+  Index 2 : A2-C3   (Smooth-Param-Mask-b0free;   File A Sec. 4.3 item 3, line 221)
+  Index 3 : A2-C4'  (Smooth-Param-Unmask-b0free; File A Sec. 4.3 item 4, line 222)
+  Index 4 : A2-C5   (CR-pwc-16kpc-Unmask;        File A Sec. 4.3 item 5, line 223)
+  Index 5 : A1-V1   ((f1, c1, r1, p1);           File A Sec. 4.4 item 5, line 249)
+  Index 6 : A1-V3   ((f2, c1, r2, p1);           File A Sec. 4.4 item 5, line 250)
+  Index 7 : A1-V4   ((f1, c1, r1, p2);           File A Sec. 4.4 item 5, line 251)
+  Index 8 : A1-V6   ((f2, c1, r2, p2);           File A Sec. 4.4 item 5, line 252)
+
+3. OUTPUT COLUMN MEANING (LAST AXIS, LENGTH 4, FLOAT64)
+--------------------------------------------------------------------------------------------------
+  Column 0 : P1  — Main cluster plasma observable P_{O,1} (numerator of ratio R_{O,1} = P_{O,1} / B_{O,1})
+  Column 1 : B1  — Main cluster BCG observable    B_{O,1} (denominator of ratio R_{O,1} = P_{O,1} / B_{O,1})
+  Column 2 : P2  — Subcluster plasma observable   P_{O,2} (numerator of ratio R_{O,2} = P_{O,2} / B_{O,2})
+  Column 3 : B2  — Subcluster BCG observable      B_{O,2} (denominator of ratio R_{O,2} = P_{O,2} / B_{O,2})
+
+4. COMPLETE KEY INVENTORY ACROSS THE THREE .NPZ FILES (43 KEYS TOTAL)
+--------------------------------------------------------------------------------------------------
+
+4.1. 619_RAW_BANKS_A.npz (5 keys — all in strict draw_id = 1..5000 order along axis 0)
+  - M1                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M1 = SD1_T2_C06Gas (Split A, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 146, Sec. 6.1 line 331)
+  - M2                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M2 = SD7_T2_Gap2sig (Split A, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 147, Sec. 6.1 line 332)
+  - M3                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M3 = SD8_T2_Over3sig (Split A, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 148, Sec. 6.1 line 333)
+  - M4                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M4 = SD9_Wing_Over3sig (Split A, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 153, Sec. 6.1 line 334)
+  - M5                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M5 = SD9_Wing_C06Gas (Split A, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 149, Sec. 6.1 line 335)
+
+4.2. 619_RAW_BANKS_B.npz (5 keys — all in strict draw_id = 1..5000 order along axis 0)
+  - M1                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M1 = SD1_T2_C06Gas (Split B, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 146, Sec. 6.1 line 331)
+  - M2                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M2 = SD7_T2_Gap2sig (Split B, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 147, Sec. 6.1 line 332)
+  - M3                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M3 = SD8_T2_Over3sig (Split B, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 148, Sec. 6.1 line 333)
+  - M4                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M4 = SD9_Wing_Over3sig (Split B, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 153, Sec. 6.1 line 334)
+  - M5                       | shape=(5000, 9, 4)   | dtype=float64  | Null Bank M5 = SD9_Wing_C06Gas (Split B, N-LOO; File A Sec. 2.2 line 125, Sec. 3.1 line 149, Sec. 6.1 line 335)
+
+4.3. 619_RAW_OBS_CLEAN.npz (33 keys: 5 noiseless (9, 4) arrays + 14 observed pools + 14 draw_ids)
+  - M1_clean                 | shape=(9, 4)         | dtype=float64  | Noiseless reference field M1 = SD1_T2_C06Gas (File A Sec. 5.1.1 line 279, Sec. 6.3 line 359)
+  - M2_clean                 | shape=(9, 4)         | dtype=float64  | Noiseless reference field M2 = SD7_T2_Gap2sig (File A Sec. 5.1.1 line 279, Sec. 6.3 line 359)
+  - M3_clean                 | shape=(9, 4)         | dtype=float64  | Noiseless reference field M3 = SD8_T2_Over3sig (File A Sec. 5.1.1 line 279, Sec. 6.3 line 359)
+  - M4_clean                 | shape=(9, 4)         | dtype=float64  | Noiseless reference field M4 = SD9_Wing_Over3sig (File A Sec. 5.1.1 line 279, Sec. 6.3 line 359)
+  - M5_clean                 | shape=(9, 4)         | dtype=float64  | Noiseless reference field M5 = SD9_Wing_C06Gas (File A Sec. 5.1.1 line 279, Sec. 6.3 line 359)
+  - Train_N1_W1              | shape=(500, 9, 4)    | dtype=float64  | Split A outer sky pool Train_N1/W1: 500 fresh draws of SD1_T2_C06Gas (File A Sec. 2.2 line 126, Sec. 5.3 lines 315-319)
+  - Train_N1_W1_draw_ids     | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for Train_N1_W1
+  - Train_N2_W2              | shape=(500, 9, 4)    | dtype=float64  | Split A outer sky pool Train_N2/W2: 500 fresh draws of SD9_Wing_C06Gas (File A Sec. 2.2 line 126, Sec. 5.3 lines 315-319)
+  - Train_N2_W2_draw_ids     | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for Train_N2_W2
+  - Train_W3                 | shape=(250, 9, 4)    | dtype=float64  | Split A outer sky pool Train_W3: 250 fresh draws of SD4_EllipCored_C06Gas (File A Sec. 2.2 line 126, Sec. 5.3 lines 315-319)
+  - Train_W3_draw_ids        | shape=(250,)         | dtype=int64    | 1-indexed draw_id = 1..250 for Train_W3
+  - Train_W4                 | shape=(250, 9, 4)    | dtype=float64  | Split A outer sky pool Train_W4: 250 fresh draws of SD5_ShockBridge_DiffuseICM (File A Sec. 2.2 line 126, Sec. 5.3 lines 315-319)
+  - Train_W4_draw_ids        | shape=(250,)         | dtype=int64    | 1-indexed draw_id = 1..250 for Train_W4
+  - ObsPool_B1               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B1: 500 draws from M1 Split B N-LOO law for S01_TRUE_NULL_NFW (File A Sec. 6.2 line 341)
+  - ObsPool_B1_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B1
+  - ObsPool_B2               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B2: 500 draws from M5 Split B N-LOO law for S02_TRUE_NULL_WING (File A Sec. 6.2 line 342)
+  - ObsPool_B2_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B2
+  - ObsPool_B3               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B3: 500 fresh draws of SD1_T2_C06Gas shared by S03, S04, S05 (File A Sec. 6.2 lines 343-345)
+  - ObsPool_B3_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B3
+  - ObsPool_B4               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B4: 500 fresh draws of SD0_T2_Null for S06_WRONG_3SIG_ZERO_GAS (File A Sec. 6.2 line 346)
+  - ObsPool_B4_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B4
+  - ObsPool_B5               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B5: 500 fresh draws of SD9_Wing_C06Gas for S07_WRONG_3SIG_WING (File A Sec. 6.2 line 347)
+  - ObsPool_B5_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B5
+  - ObsPool_B6               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B6: 500 fresh draws of SD4_EllipCored_C06Gas for S08_WRONG_3SIG_ELLIP_CORED (File A Sec. 6.2 line 348)
+  - ObsPool_B6_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B6
+  - ObsPool_B7               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B7: 500 fresh draws of SD5_ShockBridge_DiffuseICM for S09_WRONG_3SIG_SHOCK_ICM (File A Sec. 6.2 line 349)
+  - ObsPool_B7_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B7
+  - ObsPool_B8               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B8: 500 fresh draws of SD6_RadialZDilution for S10_DILUTION_Z_MISMATCH (File A Sec. 6.2 line 350)
+  - ObsPool_B8_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B8
+  - ObsPool_B9               | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B9: 500 draws of SD1_T2_C06Gas + corr shear 0.008 for S11_STRESS_CORR_008 (File A Sec. 6.2 line 351)
+  - ObsPool_B9_draw_ids      | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B9
+  - ObsPool_B10              | shape=(500, 9, 4)    | dtype=float64  | Split B observed pool ObsPool_B10: 500 draws of SD1_T2_C06Gas + corr shear 0.016 for S12_STRESS_CORR_016 (File A Sec. 6.2 line 352)
+  - ObsPool_B10_draw_ids     | shape=(500,)         | dtype=int64    | 1-indexed draw_id = 1..500 for ObsPool_B10
+
+==================================================================================================
+[END OF 619_RAW_MANIFEST.txt]

@@ -1,0 +1,45 @@
+{
+  "step": "R4.3",
+  "timestamp_utc": "2026-11-30T08:07:38.696323+00:00",
+  "inputs": {
+    "Xi": 1.403,
+    "omega_c": 0.1237,
+    "omega_b_proj": 0.02238,
+    "k": 3.0,
+    "a_i": 0.047619047619047616,
+    "h_start": 0.6994,
+    "mf_scale_factor_at_z4": 2.2580562230327352,
+    "n_grid_nodes": 6090
+  },
+  "convergence": {
+    "converged": true,
+    "n_passes": 5,
+    "max_rel_diff": 6.698562898697286e-11
+  },
+  "subcheck_i": {
+    "n_vertices": 100,
+    "rho_path_z0_1e11": 0.973182,
+    "rho_ours_z0_1e11": 0.9897770934334276,
+    "max_abs_diff_1e11": 0.016595093433427577,
+    "max_frac_of_z0": 0.017052404826052657,
+    "worst_vertex_z": 0.0,
+    "tolerance_frac_of_z0": 0.02,
+    "met": true
+  },
+  "subcheck_ii": {
+    "s_today": 0.701113390188713,
+    "target": 0.7,
+    "abs_diff": 0.001113390188713037,
+    "tolerance": 0.02,
+    "met": true
+  },
+  "subcheck_iii": {
+    "H0_kms_mpc": 70.47698862828064,
+    "H0_closure_check_kms_mpc": 70.47698862828071,
+    "target": 69.94,
+    "abs_diff": 0.5369886282806391,
+    "tolerance": 0.81,
+    "met": true
+  },
+  "all_met": true
+}

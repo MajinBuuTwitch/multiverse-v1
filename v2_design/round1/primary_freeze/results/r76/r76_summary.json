@@ -1,0 +1,66 @@
+{
+  "step": "R7.6",
+  "repeat_suffix": "",
+  "status": "computed",
+  "r_core_kpc": 927.6388229215366,
+  "a0_ms2": 1.2046754546336641e-10,
+  "m_pred_2p7": 649973719.6864965,
+  "m_pred_3p1": 771879661.2081338,
+  "outcome": "FAIL",
+  "adopted_aqual_run": {
+    "solver": "aqual",
+    "r_core_kpc": 927.6388229215366,
+    "a0_ms2": 1.2046754546336641e-10,
+    "cloud_ratio": 5.36,
+    "h_df2_kpc": 0.3,
+    "l_box_kpc": 1200.0,
+    "grid_shape": [
+      214,
+      84,
+      84
+    ],
+    "solve_info": {
+      "nl_iters": 13,
+      "total_lin_iters": 89,
+      "rel_res": 6.914466099539267e-10,
+      "converged": true
+    },
+    "m_pred_2p7": 649973719.6864965,
+    "m_pred_3p1": 771879661.2081338,
+    "lebedev": {
+      "points_used": 590,
+      "pair_max_rel_diff": 7.082218250528025e-06,
+      "converged": true
+    },
+    "outcome": "FAIL",
+    "modal_image_id": "im-t9vc6QcoxMEvOyn9R7wduS",
+    "wall_seconds": 74.051523667
+  },
+  "r35b_resolution_checks": [
+    {
+      "attempt": 0,
+      "h_coarse": 0.3,
+      "h_fine": 0.15,
+      "max_rel_diff": 0.0004480248680525744
+    }
+  ],
+  "r35c_box_checks": [
+    {
+      "attempt": 0,
+      "l_box": 600.0,
+      "l_box_doubled": 1200.0,
+      "max_rel_diff": 0.006058224759348488
+    },
+    {
+      "attempt": 1,
+      "l_box": 1200.0,
+      "l_box_doubled": 2400.0,
+      "max_rel_diff": 0.0009027114935618452
+    }
+  ],
+  "r35d_aqual_vs_qumond_rel_diff": 0.07714496103112245,
+  "modal_app_id": "ap-pdfzYJV7KYyLejluo8T4Er",
+  "modal_volume": "mv2-primary-r76",
+  "wall_seconds": 491.653761900001,
+  "timestamp_utc": "2026-12-01T11:32:01.752799+00:00"
+}

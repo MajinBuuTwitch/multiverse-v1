@@ -1,0 +1,45 @@
+483_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, on the Cellar Court's cost setting. On the record (software design).
+Subject: CHEAP JUDGES / EXPENSIVE JUDGES toggle adopted with tier recording and no mid-case switching; GPT-6's
+precedent-exposure and finality-scope points carried from the chapter discussion into the specification.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+""One cost note for the software: the wine court calls up a fresh AI for every award. Use the cheapest model tier for
+it. Judging a bottle against a written checklist doesn't need a top model, and it keeps the tavern from costing more
+than the cosmology."
+
+We'll just add an extra setting toggle. CHEAP JUDGES - EXPENSIVE JUDGES"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Done: a CHEAP JUDGES / EXPENSIVE JUDGES toggle goes in the spec. Two small rules make it safe:
+1. **Every ruling records which tier judged it.** Then the precedent audit can check later whether cheap and expensive judges rule differently.
+2. **No switching tiers mid-case.** If you could flip to expensive judges after seeing a nomination you care about, that's judge-shopping by price. The toggle is a standing setting, and a change applies from the next case, not the one in front of you.
+
+I've also put GPT's two points from the chapter discussion into this entry, as promised: judges see a fixed set of past rulings picked by a stated rule, and rulings are final inside the tavern only.
+
+Logged as 483.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. SOFTWARE SPECIFICATION ADDITIONS (Ludus Architecture tool; extends 482 Part 3 §2).
+   (a) Cellar Court tier setting (Gregory): a toggle, CHEAP JUDGES / EXPENSIVE JUDGES, replacing 482 §2(h)'s fixed
+       cheapest tier. Planner's rules: the tier is recorded in every case record, so the Precedent Integrity Audit can
+       compare rulings by tier; the setting is standing and a change applies from the next case, never to a pending one
+       (no tier-shopping).
+   (b) Precedent exposure (GPT-6, attachment 8b71c301, noted in documentary Addendum M r2): every ruling stays in the
+       ledger, but the judge receives a controlled, reproducible precedent set chosen by a stated selection rule, not
+       the whole history, since context limits and retrieval ranking would otherwise bias it silently.
+   (c) Scope of finality (GPT-6, same source): rulings are final within the tavern only; the rules may be amended
+       prospectively without rewriting past outcomes, and no ruling has authority over software configuration or users.
+
+2. No action for Argon.
+
+==========================================================================================
+[END OF 483_PLANNER]

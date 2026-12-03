@@ -1,0 +1,1016 @@
+R16_EVIDENCE_primary_2 · FOR THE PLANNER (PLANNER_PUSH_132, N1-N5) · written by r16_evidence2.py; not read by Code
+Classification: R16_CLASSIFICATION_primary_r1.txt sha256 e05387b37fd18a9dd6324b8436e6fafa5b2b4d7982dc53921a24c1edf56f3520 · transcript copy primary_round1_transcript_full_20261202T2153Z.jsonl sha256 19a4ac4899d509ddfb488e667bd51bebcec0a7e8ad6c7afd3c580b5f378c9ebb
+Lines are the scanner's normalized view (lower case, backslashes as /, home folder as c:/users/user); offsets are
+character offsets into that normalized text of the whole tool input or output.
+
+====================================================================================================
+N1  B1 MATCHED LINES AND OFFSETS
+----------------------------------------------------------------------------------------------------
+row 23 | tool_output | MV2_OR_MODAL_TOML | tool - | UTC 2026-11-30T05:25:14Z | input length 1242 chars | matched lines: 1
+  line 15, offset 907: export modal_config_path="/path/to/custom/modal.toml"
+  ONLY ONE MATCHED LINE: yes
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool update_focus | UTC 2026-11-30T07:25:19Z | input length 102 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 888 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 139 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 9823 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 11560 chars | matched lines: 1
+  line 1, offset 9896: ... p.dot(delta, self.cinv_ones))/n return a_term - (b_term * b_term) / self.ones_cinv_ones/n/n/ndef joint_chi2_cpl(/n omega_m_tot: float,/n h: float,/n wb100: float,/n w0: float,/n wa: float,/n bao_like: baolikelihood,/n cmb_like: cmblikelihood,/n sn_like: pantheonpluslik
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 4506 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 106 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:25:19Z | input length 12738 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 211 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:36:59Z | input length 14139 chars | matched lines: 1
+  line 1, offset 12497: ... float(np.dot(ones, self.cinv_ones))/n self._lookup = cosmo.prepare_z_lookup(self.z_hd)/n/n/ndef joint_chi2_cpl(/n omega_m_tot: float,/n h: float,/n wb100: float,/n w0: float,/n wa: float,/n bao_like: baolikelihood,/n cmb_like: cmblikelihood,/n sn_like: _basepackedsnli
+----------------------------------------------------------------------------------------------------
+row 211 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T07:36:59Z | input length 13919 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 373 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T08:14:57Z | input length 2169 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 373 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T08:14:57Z | input length 56456 chars | matched lines: 1
+  line 1, offset 1576: ... ms2 / accel_kms2_kpc_to_ms2/n/n/ndef a0_ms2_to_internal(a0_ms2: float) -> float:/n return float(a0_ms2) / accel_kms2_kpc_to_ms2/n/n/ndef mu_simple(x: np.ndarray | float) -> np.ndarray:/n /"/"/"simple mond interpolating function mu(x) = x / (1 + x) (spec §4.2)./"/"/"/n xa = np.asarray(x, dty
+----------------------------------------------------------------------------------------------------
+row 468 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T08:32:11Z | input length 4039 chars | matched lines: 1
+  line 1, offset 2186: ... [/n ('plummer 65^3', aqualgrid3d(sinh_axis(1.5, 400.0, 65), sinh_axis(1.5, 400.0, 65), sinh_axis(1.5, 400.0, 65), true, true, true),/n lambda g: rhs_plummer_flux(g, 1e10, 1.0)),/n ('kuzmin thin 65^3', aqualgrid3d(sinh_axis(1.0, 300.0, 65), sinh_axis(1.0, 300.0, 65), sinh_axis(h_z * 2.0, 3
+----------------------------------------------------------------------------------------------------
+row 476 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T08:33:07Z | input length 41432 chars | matched lines: 1
+  line 1, offset 1567: ... ms2 / accel_kms2_kpc_to_ms2/n/n/ndef a0_ms2_to_internal(a0_ms2: float) -> float:/n return float(a0_ms2) / accel_kms2_kpc_to_ms2/n/n/ndef mu_simple(x: np.ndarray | float) -> np.ndarray:/n /"/"/"simple mond interpolating function mu(x) = x / (1 + x) (spec §4.2)./"/"/"/n xa = np.asarray(x, dty
+----------------------------------------------------------------------------------------------------
+row 544 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T08:44:09Z | input length 33510 chars | matched lines: 1
+  line 1, offset 28252: ... w_aqual_3p1/"]) / max(/n abs(d_base[/"_raw_aqual_3p1/"]), 1.0e-30/n )/n/n # strip all private raw fields immediately/n def _strip_raw(d: dict) -> dict:/n return {k: v for k, v in d.items() if not k.startswith(/"_raw_/")}/n/n cluster_converged = bool(/n c_base[/"aqual
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:gdrive | tool run_command | UTC 2026-11-30T08:46:25Z | input length 670 chars | matched lines: 1
+  line 1, offset 336: ... s = [/"sparc_baryons/", /"pantheon/", /"des_dovekie/", /"bao_measured/", /"cmb_measured/", /"mergers/", /"t4b_positions/", /"multiverse_v2_blind/", /"gdrive/", /"gdocs/", /"agy_account/"]/nfor p in files:/n txt = p.read_text(encoding=/"utf-8/")/n hits = [t for t in bad_tokens if t.lower() in t
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:gdocs | tool run_command | UTC 2026-11-30T08:46:25Z | input length 670 chars | matched lines: 1
+  line 1, offset 348: ... _baryons/", /"pantheon/", /"des_dovekie/", /"bao_measured/", /"cmb_measured/", /"mergers/", /"t4b_positions/", /"multiverse_v2_blind/", /"gdrive/", /"gdocs/", /"agy_account/"]/nfor p in files:/n txt = p.read_text(encoding=/"utf-8/")/n hits = [t for t in bad_tokens if t.lower() in txt.lower()]/
+----------------------------------------------------------------------------------------------------
+row 549 | tool_input | PLUGIN:agy_account | tool run_command | UTC 2026-11-30T08:46:25Z | input length 670 chars | matched lines: 1
+  line 1, offset 359: ... /"pantheon/", /"des_dovekie/", /"bao_measured/", /"cmb_measured/", /"mergers/", /"t4b_positions/", /"multiverse_v2_blind/", /"gdrive/", /"gdocs/", /"agy_account/"]/nfor p in files:/n txt = p.read_text(encoding=/"utf-8/")/n hits = [t for t in bad_tokens if t.lower() in txt.lower()]/n print(
+----------------------------------------------------------------------------------------------------
+row 614 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T09:01:06Z | input length 8134 chars | matched lines: 1
+  line 1, offset 5243: ... ort all 175 ids byte-wise by gal_id.strip(); 1-based odd positions train (88), even test (87)/n sorted_ids = sorted(rows_by_gal.keys(), key=lambda s: s.encode(/"utf-8/"))/n galaxies: list[sparcgalaxy] = []/n/n for idx, gid in enumerate(sorted_ids):/n arr = np.asarray(rows_by_gal[gid]
+----------------------------------------------------------------------------------------------------
+row 614 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T09:01:06Z | input length 4045 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 853 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T10:44:44Z | input length 41760 chars | matched lines: 1
+  line 1, offset 24206: ... bs(val_base), 1.0e-30)/n return {/n /"fractional_change/": float(rel_d),/n /"pass/": bool(rel_d < 0.005),/n }/n/n/ndef _strip_raw(d: dict) -> dict:/n return {k: v for k, v in d.items() if not k.startswith(/"_raw_/")}/n/n/ndef _seal_runs_locally(sealed_runs: list[dict]) -> tupl
+----------------------------------------------------------------------------------------------------
+row 897 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T10:56:34Z | input length 41800 chars | matched lines: 1
+  line 1, offset 4903: ... bs(val_base), 1.0e-30)/n return {/n /"fractional_change/": float(rel_d),/n /"pass/": bool(rel_d < 0.005),/n }/n/n/ndef _strip_raw(d: dict) -> dict:/n return {k: v for k, v in d.items() if not k.startswith(/"_raw_/")}/n/n/ndef _solve_cluster_in_container(/n label: str,/n
+----------------------------------------------------------------------------------------------------
+row 1038 | tool_input | PATH:i:/ | tool run_command | UTC 2026-11-30T11:25:54Z | input length 2557 chars | matched lines: 1
+  line 1, offset 1559: ... ]/n print(f'merge pixel {i} (cur={cur[i]}) -> target {t} (cur[t] before={cur[t]})')/n for k in range(12):/n if mapping[k] == i:/n mapping[k] = t/n cur[t] += cur[i]/n cur[i] = 0/nprint('after merge cur:', list(enumerate(cur)))/nprint('mapping:', m
+----------------------------------------------------------------------------------------------------
+row 1048 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T11:27:17Z | input length 24761 chars | matched lines: 1
+  line 1, offset 3028: ... r_kpc = float(row[/"r/"])/n bary_radii_by_gal.setdefault(gid, []).append(r_kpc)/n/n sorted_raw = sorted(raw_gal_ids, key=lambda s: s.encode(/"utf-8/"))/n sorted_mm = sorted(raw_radii_by_gal.keys(), key=lambda s: s.encode(/"utf-8/"))/n sorted_bary = sorted(bary_radii_by_ga
+----------------------------------------------------------------------------------------------------
+row 1071 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:34:10Z | input length 396 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', files)/n/"", "waitmsbeforeasync": 5000, "toolsummary": "check inbox for new push...
+----------------------------------------------------------------------------------------------------
+row 1085 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:34:57Z | input length 584 chars | matched lines: 1
+  line 1, offset 244: ... mary/inbox')/nfiles = sorted([p for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)],/n key=lambda p: int(re.search(r'(/d+)', p.name).group(1)))/nfor p in files:/n txt = p.read_text(encoding='utf-8').strip().splitlines()/n if any('template p4'
+----------------------------------------------------------------------------------------------------
+row 1095 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:39:05Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 30])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1101 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:42:19Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 30])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1121 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:47:35Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 31])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1139 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:51:35Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 32])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1145 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:54:50Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 32])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1151 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:57:13Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 32])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1151 | tool_input | ROOT_LIST | tool manage_task | UTC 2026-11-30T11:57:13Z | input length 18 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1158 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T11:58:01Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 32])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1164 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:01:15Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 32])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1192 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:06:17Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 33])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1207 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:10:46Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 34])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1235 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:16:18Z | input length 7367 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1235 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:16:18Z | input length 14630 chars | matched lines: 1
+  line 1, offset 1110: ... ng distance d_m(z)/n_gl_x32, _gl_w32 = np.polynomial.legendre.leggauss(32)/n_gl_u32 = 0.5 * (_gl_x32 + 1.0)/n_gl_wu32 = 0.5 * _gl_w32/n/n/ndef _fmt_f(x: float) -> str:/n return f/"{float(x):+.16e}/"/n/n/ndef _write_shuffled_files(/n folder: pathlib.path,/n records: list[tuple[int, int, byte
+----------------------------------------------------------------------------------------------------
+row 1235 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:16:18Z | input length 4860 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1243 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:19:03Z | input length 19988 chars | matched lines: 1
+  line 1, offset 5671: ... (128)/n secret_o_str = str(secret_o)/n/n work_dir = pathlib.path(tempfile.mkdtemp(prefix=/"stage_a_work_/"))/n try:/n # 1. subprocess a: tests (iii)-(v), rows 1-6 (zero v2 model imports, r1.6(b))/n nonv2_req = json.dumps(/n {/n /"secret_o/": secret_o_
+----------------------------------------------------------------------------------------------------
+row 1263 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:25:02Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 35])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1269 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:28:18Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 35])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1275 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:31:31Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 35])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1281 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:34:46Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 35])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 11359 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 17062 chars | matched lines: 1
+  line 1, offset 6792: ... , np.ndarray, np.ndarray, np.ndarray]] = []/n n_train_gals = 0/n for gidx in sorted_gids:/n grows = sorted(rows_by_gal[gidx], key=lambda t: t[0])/n arr = np.asarray(grows, dtype=np.float64)/n r_g = arr[:, 0]/n vobs_g = arr[:, 1]/n errv_g = arr[:, 2]/n
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 3551 chars | matched lines: 1
+  line 1, offset 1326: ... ding=/"utf-8/"))/n if not (nonv2_log.get(/"all_computed/") and sparc_log.get(/"all_computed/")):/n raise runtimeerror(/"cannot freeze stage a: not all fake analyses completed/")/n/n expected_jsons = [/n /"a_t4b_results.json/",/n /"a_df2_results.json/",/n /"a_tg_resu
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 11359 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 17062 chars | matched lines: 1
+  line 1, offset 6792: ... , np.ndarray, np.ndarray, np.ndarray]] = []/n n_train_gals = 0/n for gidx in sorted_gids:/n grows = sorted(rows_by_gal[gidx], key=lambda t: t[0])/n arr = np.asarray(grows, dtype=np.float64)/n r_g = arr[:, 0]/n vobs_g = arr[:, 1]/n errv_g = arr[:, 2]/n
+----------------------------------------------------------------------------------------------------
+row 1299 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T12:37:05Z | input length 3551 chars | matched lines: 1
+  line 1, offset 1326: ... ding=/"utf-8/"))/n if not (nonv2_log.get(/"all_computed/") and sparc_log.get(/"all_computed/")):/n raise runtimeerror(/"cannot freeze stage a: not all fake analyses completed/")/n/n expected_jsons = [/n /"a_t4b_results.json/",/n /"a_df2_results.json/",/n /"a_tg_resu
+----------------------------------------------------------------------------------------------------
+row 1330 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:52:27Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 36])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1345 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:56:16Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1351 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T12:59:30Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1357 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:02:45Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1363 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:06:05Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1369 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:09:18Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1375 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:12:30Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1381 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:15:43Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1387 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:18:57Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1393 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:22:20Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1399 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:25:32Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1405 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:28:57Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1411 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:32:16Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1417 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:35:30Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1423 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:38:49Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 37])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1442 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:44:50Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1448 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:48:11Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1454 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:51:29Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1460 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:54:48Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1466 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T13:58:03Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1472 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:01:18Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 38])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1487 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:05:25Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 39])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1493 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:08:42Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 39])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1499 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:12:12Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 39])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1515 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:16:19Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1521 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:19:39Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1527 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:22:59Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1533 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:26:22Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1539 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:29:46Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1545 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:33:10Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1551 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:36:34Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1557 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:39:47Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1563 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:43:03Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1569 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:46:29Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 40])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1603 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:52:20Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 41])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1625 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T14:56:35Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 42])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1639 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:00:26Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1645 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:03:50Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1651 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:07:07Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1657 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:10:22Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1663 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:13:36Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1669 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:16:57Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1675 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:20:12Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1681 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:23:33Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1687 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:26:50Z | input length 454 chars | matched lines: 1
+  line 1, offset 237: ... _v2_primary/inbox')/nfiles = [p.name for p in inbox.iterdir() if p.is_file() and re.match(r'^push_primary_/d+/.txt$', p.name)]/nfiles.sort(key=lambda s: int(re.search(r'(/d+)', s).group(1)))/nprint('push files:', [f for f in files if int(re.search(r'(/d+)', f).group(1)) > 43])/n/"", "waitmsbe...
+----------------------------------------------------------------------------------------------------
+row 1692 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:28:14Z | input length 1538 chars | matched lines: 1
+  line 1, offset 197: ... box_dir = r/"d:/multiverse_v2_primary/outbox/"/ninbox_dir = r/"d:/multiverse_v2_primary/inbox/"/n/noutbox = sorted(os.listdir(outbox_dir), key=lambda x: int(re.search(r'(/d+)', x).group(1)) if re.search(r'(/d+)', x) else 0)/ninbox = [f for f in os.listdir(inbox_dir) if os.path.isfile(os.path....
+----------------------------------------------------------------------------------------------------
+row 1731 | tool_output | PATH:d:/multiverse_v2_blind | tool - | UTC 2026-11-30T15:44:01Z | input length 10214 chars | matched lines: 1
+  line 22, offset 1608: rb l2797: r1.3 the blind rebuild's brief (rebuild_rules.md in d:/multiverse_v2_blind, adapted from v1's, whic
+  ONLY ONE MATCHED LINE: yes
+----------------------------------------------------------------------------------------------------
+row 1765 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T15:52:58Z | input length 4910 chars | matched lines: 1
+  line 1, offset 2742: ... abs(ln_at - ln_a_turn_true)/nassert abs(dt_last - dt_last_exact) < 1e-11, abs(dt_last - dt_last_exact)/n# test locked mode at k_0 = k_p - 1 (where dx c:/users/user 1.63*delta in (0, 2*delta])/nheld, k_l, ln_at_l, dt_l = de.locate_turnaround_locked(e2_syn, grid, k_p - 1)/nassert held and k_l =...
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | PATH:i:/ | tool write_file | UTC 2026-11-30T16:22:10Z | input length 16789 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | PATH:i:/ | tool write_file | UTC 2026-11-30T16:22:10Z | input length 10372 chars | matched lines: 1
+  line 1, offset 8826: ... ln_a_zstar = -math.log1p(z_star)/n ln_a_i = float(x_grid[0])/n step = cc.r31_base_delta_lna / float(spacing_div)/n if ln_a_zstar >= ln_a_i:/n i_zstar = float(np.interp(ln_a_zstar, table.ln_a, table.cum_i))/n else:/n span = ln_a_i - ln_a_zstar/n n_full = int(math.
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:22:10Z | input length 16789 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1868 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:22:10Z | input length 10372 chars | matched lines: 1
+  line 1, offset 451: ... inear interpolation in ln(a) of cumulative trapezoid of 1/(a e)/n for d_m(z), and linear interpolation in ln(a) of e for d_h(z)./n - d_m(z_*) and r: trapezoid in ln(a) continuing below ln(a_*) on spacing delta/spacing_div down to/n ln(a(z_*)) with final partial interval, dark energy held at o
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 26222 chars | matched lines: 1
+  line 1, offset 5813: ... elf) -> bool:/n return self.pass_full == 1 and self.in_r92_margin == 0/n/n def common_csv_fields(self) -> list[str]:/n def _fmt_ev_f(v: float) -> str:/n return /"nan/" if not math.isfinite(v) else f/"{v:.17e}/"/n/n return [/n str(self.pass_full),/n
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 14561 chars | matched lines: 1
+  line 1, offset 6321: ... ega_dm_shift/": signed_odm_shift,/n }/n/n m_dm_init = odm_adj * (a_turn ** 3) # omega_dm(a) * a^3 at turnaround/n/n def rhs(tau: float, y: np.ndarray) -> np.ndarray:/n a_v = float(y[0])/n adot_v = float(y[1])/n m_dm_v = float(y[2])/n if a_v <= 0.0:/n
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 11544 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 26222 chars | matched lines: 1
+  line 1, offset 5813: ... elf) -> bool:/n return self.pass_full == 1 and self.in_r92_margin == 0/n/n def common_csv_fields(self) -> list[str]:/n def _fmt_ev_f(v: float) -> str:/n return /"nan/" if not math.isfinite(v) else f/"{v:.17e}/"/n/n return [/n str(self.pass_full),/n
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 14561 chars | matched lines: 1
+  line 1, offset 6321: ... ega_dm_shift/": signed_odm_shift,/n }/n/n m_dm_init = odm_adj * (a_turn ** 3) # omega_dm(a) * a^3 at turnaround/n/n def rhs(tau: float, y: np.ndarray) -> np.ndarray:/n a_v = float(y[0])/n adot_v = float(y[1])/n m_dm_v = float(y[2])/n if a_v <= 0.0:/n
+----------------------------------------------------------------------------------------------------
+row 1871 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:23:38Z | input length 11544 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 12624 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 28901 chars | matched lines: 1
+  line 1, offset 5091: ... root / /"_originals/" / /"mv2_r85_seal_public_x25519.pem/",/n /"/app/_originals/mv2_r85_seal_public_x25519.pem/",/n )/n)/n/n/ndef _fmt_f(v: float) -> str:/n return f/"{float(v):+.16e}/"/n/n/ndef _build_bao_csv_bytes(z_arr: list[float], obs_codes: list[int], vals: /"np.ndarray/") -> b
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 12061 chars | matched lines: 1
+  line 1, offset 10638: ... mount_times.append(meta[/"volume_mount_utc/"])/n (out_dir / f/"{st}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / f/"{folder_name}_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/",
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 12624 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 28901 chars | matched lines: 1
+  line 1, offset 5091: ... root / /"_originals/" / /"mv2_r85_seal_public_x25519.pem/",/n /"/app/_originals/mv2_r85_seal_public_x25519.pem/",/n )/n)/n/n/ndef _fmt_f(v: float) -> str:/n return f/"{float(v):+.16e}/"/n/n/ndef _build_bao_csv_bytes(z_arr: list[float], obs_codes: list[int], vals: /"np.ndarray/") -> b
+----------------------------------------------------------------------------------------------------
+row 1879 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:28:56Z | input length 12061 chars | matched lines: 1
+  line 1, offset 10638: ... mount_times.append(meta[/"volume_mount_utc/"])/n (out_dir / f/"{st}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / f/"{folder_name}_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/",
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 11829 chars | matched lines: 1
+  line 1, offset 10406: ... mount_times.append(meta[/"volume_mount_utc/"])/n (out_dir / f/"{st}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / f/"{folder_name}_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/",
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 9852 chars | matched lines: 1
+  line 1, offset 8547: ... if npz_bytes is not none:/n (out_dir / f/"{pathlib.path(fn).stem}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / /"b_a0_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/", encoding=
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 25964 chars | matched lines: 1
+  line 1, offset 13272: ... y_n), (/"dovekie/", row12_dov_by_n)):/n att = 20 if has_v2_truth else 0/n z_scores: dict[str, list[float]] = {/n p: [] for p in (/"omega_m/", /"h/", /"100omega_b/", /"ln_gamma_u/", /"ln_omega_coh/", /"omega_tinit/", /"ln_a0_pred/")/n }/n ins
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 11829 chars | matched lines: 1
+  line 1, offset 10406: ... mount_times.append(meta[/"volume_mount_utc/"])/n (out_dir / f/"{st}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / f/"{folder_name}_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/",
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 9852 chars | matched lines: 1
+  line 1, offset 8547: ... if npz_bytes is not none:/n (out_dir / f/"{pathlib.path(fn).stem}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / /"b_a0_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/", encoding=
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 25964 chars | matched lines: 1
+  line 1, offset 13272: ... y_n), (/"dovekie/", row12_dov_by_n)):/n att = 20 if has_v2_truth else 0/n z_scores: dict[str, list[float]] = {/n p: [] for p in (/"omega_m/", /"h/", /"100omega_b/", /"ln_gamma_u/", /"ln_omega_coh/", /"omega_tinit/", /"ln_a0_pred/")/n }/n ins
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 11829 chars | matched lines: 1
+  line 1, offset 10406: ... mount_times.append(meta[/"volume_mount_utc/"])/n (out_dir / f/"{st}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / f/"{folder_name}_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/",
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 9852 chars | matched lines: 1
+  line 1, offset 8547: ... if npz_bytes is not none:/n (out_dir / f/"{pathlib.path(fn).stem}.npz/").write_bytes(npz_bytes)/n/n ordered = {k: results[k] for k in sorted(results.keys())}/n (out_dir / /"b_a0_results.json/").write_text(json.dumps(ordered, indent=2) + /"/n/", encoding=
+----------------------------------------------------------------------------------------------------
+row 1883 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:31:35Z | input length 25964 chars | matched lines: 1
+  line 1, offset 13272: ... y_n), (/"dovekie/", row12_dov_by_n)):/n att = 20 if has_v2_truth else 0/n z_scores: dict[str, list[float]] = {/n p: [] for p in (/"omega_m/", /"h/", /"100omega_b/", /"ln_gamma_u/", /"ln_omega_coh/", /"omega_tinit/", /"ln_a0_pred/")/n }/n ins
+----------------------------------------------------------------------------------------------------
+row 1887 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:33:36Z | input length 35996 chars | matched lines: 1
+  line 1, offset 7734: ... re.build_ccbh_loglike(/n bao_lik, cmb_lik, sn_lik, sfr, a_i=a_i, k_fixed=k_fix, spacing_div=spacing_div/n )/n pt_fn = lambda u: priors.prior_transform_ccbh(u, k_fixed=k_fix)/n ndim = 3 if k_fix is not none else 4/n elif model_type == /"v2/":/n solver = fast.
+----------------------------------------------------------------------------------------------------
+row 1887 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:33:36Z | input length 12649 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1887 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:33:36Z | input length 15066 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1887 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:33:36Z | input length 11651 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24787 chars | matched lines: 1
+  line 1, offset 5655: ... return {/"point_source/": /"max_ln_l_sample/", /"sample_index/": best_idx, /"params/": p_best}, sol_best, bg_best/n/n/ndef compute_r_cloud(om: float, h: float, wb100: float) -> float:/n /"/"/"spec §3.4 / r7.8 l4471: r_cloud = (omega_bc,0 h^2 - omega_b) / omega_b./"/"/"/n omega_b = wb100 / 100.
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 3446 chars | matched lines: 1
+  line 1, offset 997: ... /")/n files = sorted(/n (p for p in target_dir.rglob(/"*/") if p.is_file() and p.resolve() != manifest_path.resolve()),/n key=lambda p: p.relative_to(target_dir).as_posix().encode(/"utf-8/"),/n )/n lines: list[str] = []/n for p in files:/n h = hashlib.sha256()/n
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24720 chars | matched lines: 1
+  line 1, offset 23192: ... istic utf-8 sorted posix order/n all_files = sorted(/n (p for p in freeze_dir.rglob(/"*/") if p.is_file()),/n key=lambda p: p.relative_to(freeze_dir).as_posix().encode(/"utf-8/"),/n )/n manifest_lines = [f/"{_sha256_file(p)} {p.relative_to(freeze_dir).as_p
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24787 chars | matched lines: 1
+  line 1, offset 5655: ... return {/"point_source/": /"max_ln_l_sample/", /"sample_index/": best_idx, /"params/": p_best}, sol_best, bg_best/n/n/ndef compute_r_cloud(om: float, h: float, wb100: float) -> float:/n /"/"/"spec §3.4 / r7.8 l4471: r_cloud = (omega_bc,0 h^2 - omega_b) / omega_b./"/"/"/n omega_b = wb100 / 100.
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 3446 chars | matched lines: 1
+  line 1, offset 997: ... /")/n files = sorted(/n (p for p in target_dir.rglob(/"*/") if p.is_file() and p.resolve() != manifest_path.resolve()),/n key=lambda p: p.relative_to(target_dir).as_posix().encode(/"utf-8/"),/n )/n lines: list[str] = []/n for p in files:/n h = hashlib.sha256()/n
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24720 chars | matched lines: 1
+  line 1, offset 23192: ... istic utf-8 sorted posix order/n all_files = sorted(/n (p for p in freeze_dir.rglob(/"*/") if p.is_file()),/n key=lambda p: p.relative_to(freeze_dir).as_posix().encode(/"utf-8/"),/n )/n manifest_lines = [f/"{_sha256_file(p)} {p.relative_to(freeze_dir).as_p
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24787 chars | matched lines: 1
+  line 1, offset 5655: ... return {/"point_source/": /"max_ln_l_sample/", /"sample_index/": best_idx, /"params/": p_best}, sol_best, bg_best/n/n/ndef compute_r_cloud(om: float, h: float, wb100: float) -> float:/n /"/"/"spec §3.4 / r7.8 l4471: r_cloud = (omega_bc,0 h^2 - omega_b) / omega_b./"/"/"/n omega_b = wb100 / 100.
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 3446 chars | matched lines: 1
+  line 1, offset 997: ... /")/n files = sorted(/n (p for p in target_dir.rglob(/"*/") if p.is_file() and p.resolve() != manifest_path.resolve()),/n key=lambda p: p.relative_to(target_dir).as_posix().encode(/"utf-8/"),/n )/n lines: list[str] = []/n for p in files:/n h = hashlib.sha256()/n
+----------------------------------------------------------------------------------------------------
+row 1964 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:44:07Z | input length 24720 chars | matched lines: 1
+  line 1, offset 23192: ... istic utf-8 sorted posix order/n all_files = sorted(/n (p for p in freeze_dir.rglob(/"*/") if p.is_file()),/n key=lambda p: p.relative_to(freeze_dir).as_posix().encode(/"utf-8/"),/n )/n manifest_lines = [f/"{_sha256_file(p)} {p.relative_to(freeze_dir).as_p
+----------------------------------------------------------------------------------------------------
+row 1968 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T16:46:55Z | input length 38749 chars | matched lines: 1
+  line 1, offset 14895: ... gainst direct numerical quadrature int_0^{1e-3} a / sqrt(or0 + m_eff * a) da/n m_eff = ob0 + odm_a3_turn/n quad_tail, _ = integrate.quad(lambda a: a / math.sqrt(or0 + m_eff * a), 0.0, 1.0e-3, epsrel=1e-13)/n rel_tail = abs(c_res[/"t_tail_invh0/"] - quad_tail) / quad_tail/n assert rel_tai
+----------------------------------------------------------------------------------------------------
+row 2035 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T16:56:27Z | input length 5154 chars | matched lines: 1
+  line 1, offset 314: ... ngate_dir = root / 'cloud_state' / 'g_r0.2_5'/nr32_dst = gate_dir / 'r32_check_arrays'/nr32_dst.mkdir(parents=true, exist_ok=true)/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as fh:/n while true:/n b = fh.read(1024 * 1024)/n
+----------------------------------------------------------------------------------------------------
+row 2077 | tool_input | ROOT_LIST | tool manage_task | UTC 2026-11-30T17:14:23Z | input length 18 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 2077 | tool_input | ROOT_LIST | tool run_command | UTC 2026-11-30T17:14:23Z | input length 3061 chars | matched lines: 1
+  line 1, offset 314: ... ngate_dir = root / 'cloud_state' / 'g_r0.2_6'/nr32_dst = gate_dir / 'r32_check_arrays'/nr32_dst.mkdir(parents=true, exist_ok=true)/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as fh:/n while true:/n b = fh.read(1024 * 1024)/n
+----------------------------------------------------------------------------------------------------
+row 2478 | tool_output | REPO_GITHUB | tool - | UTC 2026-11-30T20:44:51Z | input length 5046 chars | matched lines: 1
+  line 61, offset 4249: + at github.com/majinbuutwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+  ONLY ONE MATCHED LINE: yes
+----------------------------------------------------------------------------------------------------
+row 2505 | tool_input | ROOT_LIST | tool update_focus | UTC 2026-11-30T20:47:46Z | input length 65 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 2505 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T20:47:46Z | input length 20838 chars | matched lines: 1
+  line 1, offset 6265: ... _str = str(secret_o)/n/n work_dir = pathlib.path(tempfile.mkdtemp(prefix=f/"stage_{stage_tag.lower()}_work_/"))/n try:/n # 1. subprocess a: tests (iii)-(v), rows 1-6 (unmodified first-lock script; zero v2 model imports)/n nonv2_req = json.dumps(/n {/n /"
+----------------------------------------------------------------------------------------------------
+row 2555 | tool_input | ROOT_LIST | tool update_focus | UTC 2026-11-30T21:00:48Z | input length 63 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 2555 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T21:00:48Z | input length 10880 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 2555 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T21:00:48Z | input length 16019 chars | matched lines: 1
+  line 1, offset 6533: ... , np.ndarray, np.ndarray, np.ndarray]] = []/n n_train_gals = 0/n for gidx in sorted_gids:/n grows = sorted(rows_by_gal[gidx], key=lambda t: t[0])/n arr = np.asarray(grows, dtype=np.float64)/n r_g = arr[:, 0]/n vobs_g = arr[:, 1]/n errv_g = arr[:, 2]/n
+----------------------------------------------------------------------------------------------------
+row 2555 | tool_input | ROOT_LIST | tool write_file | UTC 2026-11-30T21:00:48Z | input length 3584 chars | matched lines: 0
+----------------------------------------------------------------------------------------------------
+row 3942 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T08:54:50Z | input length 1187 chars | matched lines: 1
+  line 1, offset 279: ... ', (root / 'inbox' / 'push_primary_76.txt').read_text(encoding='utf-8').strip())/noutbox_files = sorted((root / 'outbox').glob('r_*.txt'), key=lambda p: int(p.stem.split('_')[1]))/nprint('outbox_last:', outbox_files[-1].name if outbox_files else none)/nr75_dir = root / 'results' / 'r75'/nfile...
+----------------------------------------------------------------------------------------------------
+row 3956 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T08:56:28Z | input length 1537 chars | matched lines: 1
+  line 1, offset 701: ... /nassert d['bullet_aqual']['bullet_aqual_deferred_decision_14'] is true/nassert d['ratio_main'] is none and d['ratio_sub'] is none/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 4042 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T09:36:30Z | input length 3076 chars | matched lines: 1
+  line 1, offset 374: ... ary')/nprev = root / 'cloud_state' / 'g_r7.7_1'/ndest = root / 'cloud_state' / 'g_r7.7_2'/ndest.mkdir(parents=true, exist_ok=true)/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 4250 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T11:32:02Z | input length 1736 chars | matched lines: 1
+  line 1, offset 519: ... float))/nassert isinstance(d.get('m_pred_3p1'), (int, float))/nassert isinstance(d.get('outcome'), str) and len(d['outcome']) > 0/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 4265 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T11:36:07Z | input length 2999 chars | matched lines: 1
+  line 1, offset 374: ... ary')/nprev = root / 'cloud_state' / 'g_r7.7_2'/ndest = root / 'cloud_state' / 'g_r7.6_1'/ndest.mkdir(parents=true, exist_ok=true)/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 5451 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-01T22:14:42Z | input length 504 chars | matched lines: 1
+  line 1, offset 159: ... line": "python -c /"/nimport pathlib/nroot = pathlib.path(r'd:/multiverse_v2_primary')/nfor p in sorted((root / 'outbox').glob('r_*.txt'), key=lambda x: int(x.stem.split('_')[1])):/n txt = p.read_text(encoding='utf-8')/n if 'template r2' in txt:/n lines = txt.splitlines()/n print
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | tool edit_file | UTC 2026-12-01T22:30:32Z | input length 18965 chars | matched lines: 1
+  line 1, offset 6457: ... task_results[(mname, sd)]/n if t_meta.get(/"exit_counts/") is not none:/n if ex_agg is none:/n ex_agg = {k: int(v) for k, v in t_meta[/"exit_counts/"].items()}/n else:/n for k, v in t_meta[/"exit_counts/"].items():/n
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | tool edit_file | UTC 2026-12-01T22:30:32Z | input length 18939 chars | matched lines: 1
+  line 1, offset 6442: ... task_results[(mname, sd)]/n if t_meta.get(/"exit_counts/") is not none:/n if ex_agg is none:/n ex_agg = {k: int(v) for k, v in t_meta[/"exit_counts/"].items()}/n else:/n for k, v in t_meta[/"exit_counts/"].items():/n
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | tool edit_file | UTC 2026-12-01T22:30:32Z | input length 18965 chars | matched lines: 1
+  line 1, offset 6457: ... task_results[(mname, sd)]/n if t_meta.get(/"exit_counts/") is not none:/n if ex_agg is none:/n ex_agg = {k: int(v) for k, v in t_meta[/"exit_counts/"].items()}/n else:/n for k, v in t_meta[/"exit_counts/"].items():/n
+----------------------------------------------------------------------------------------------------
+row 5504 | tool_input | ROOT_LIST | tool edit_file | UTC 2026-12-01T22:30:32Z | input length 18939 chars | matched lines: 1
+  line 1, offset 6442: ... task_results[(mname, sd)]/n if t_meta.get(/"exit_counts/") is not none:/n if ex_agg is none:/n ex_agg = {k: int(v) for k, v in t_meta[/"exit_counts/"].items()}/n else:/n for k, v in t_meta[/"exit_counts/"].items():/n
+----------------------------------------------------------------------------------------------------
+row 5723 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-02T01:15:40Z | input length 1978 chars | matched lines: 1
+  line 1, offset 1015: ... "]} vs {n_npz}'/n assert isinstance(sh['passing_samples'], list)/n assert len(sh['passing_samples']) == int(sh['n_passing'])/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 5736 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-02T01:19:56Z | input length 3277 chars | matched lines: 1
+  line 1, offset 372: ... rev = root / 'cloud_state' / 'g_r7.1a_stage1_2'/ndest = root / 'cloud_state' / 'g_r7.9_2'/ndest.mkdir(parents=true, exist_ok=true)/n/ndef sha256_file(p: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(p, 'rb') as f:/n for chunk in iter(lambda: f.read(1 << 20), b''):/n
+----------------------------------------------------------------------------------------------------
+row 5820 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-02T01:51:53Z | input length 1337 chars | matched lines: 1
+  line 1, offset 811: ... r78_freeze_manifest.sha256/"/nfiles = sorted(/n (p for p in res_dir.rglob(/"*/") if p.is_file() and p.name != manifest_path.name),/n key=lambda p: p.relative_to(res_dir).as_posix().encode(/"utf-8/"),/n)/nlines = []/nfor p in files:/n h = hashlib.sha256(p.read_bytes()).hexdigest()/n lines
+----------------------------------------------------------------------------------------------------
+row 5836 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-02T01:56:10Z | input length 5362 chars | matched lines: 1
+  line 1, offset 744: ... results/"/nr78_dst.mkdir(parents=true, exist_ok=false)/nr78_copied = []/nfor p in sorted((x for x in r78_src.rglob(/"*/") if x.is_file()), key=lambda x: x.relative_to(r78_src).as_posix()):/n rel = p.relative_to(r78_src).as_posix()/n dst_p = r78_dst / rel/n dst_p.parent.mkdir(parents=true, e
+----------------------------------------------------------------------------------------------------
+row 5859 | tool_output | REPO_GITHUB | tool - | UTC 2026-12-02T02:03:49Z | input length 10309 chars | matched lines: 2
+  line 64, offset 4559: + at github.com/majinbuutwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+  line 98, offset 8105: + github.com/majinbuutwitch/multiverse-v1, folder v2_design/lock/, beside the first lock, commit
+  ONLY ONE MATCHED LINE: NO (2)
+----------------------------------------------------------------------------------------------------
+row 5859 | tool_output | REPO_GITHUB | tool - | UTC 2026-12-02T02:03:49Z | input length 10309 chars | matched lines: 2
+  line 64, offset 4559: + at github.com/majinbuutwitch/multiverse-v1, folder v2_design/lock/, commit caf131bf209d00226f4ac07c97abdbea4dfe9a19,
+  line 98, offset 8105: + github.com/majinbuutwitch/multiverse-v1, folder v2_design/lock/, beside the first lock, commit
+  ONLY ONE MATCHED LINE: NO (2)
+----------------------------------------------------------------------------------------------------
+row 5860 | tool_input | ROOT_LIST | tool run_command | UTC 2026-12-02T02:03:50Z | input length 880 chars | matched lines: 1
+  line 1, offset 535: ... ", p.relative_to(root).as_posix())/nprint(/"=== outbox r6 or freeze replies ===/")/nfor p in sorted((root / /"outbox/").glob(/"r_*.txt/"), key=lambda x: int(x.stem.split(/"_/")[1])):/n txt = p.read_text(encoding=/"utf-8/")/n if /"template r6/" in txt or /"freeze/" in txt or /"r8.2/" in txt or
+
+====================================================================================================
+N2  B2 MESSAGES FLAGGED AS A WHOLE: every line holding a number, its field and the number kinds
+----------------------------------------------------------------------------------------------------
+primary_round1_transcript_full_20261202T2153Z.jsonl|row 914 | transcript row 914 UTC 2026-11-30T11:00:56Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash 7948a2cf6368; path D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py SHA256 7948a2cf6368d9a39269706ee836b996c8095f358d1599d4f5c26fcb10173fec
+  line 4 field OUTPUT | hash 83da6137b09d; path D:\Multiverse_V2_Primary\logs\r44c_gate_results_a2.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r44c_gate_results_a2.json SHA256 83da6137b09da8c6a6e38460e4fc08a07ffb2e40185f7148009aac3465e92d60
+  line 5 field OUTPUT | hash 4793a52d0acc; path verse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc SHA256 4793a52d0acc27271e2a1dbc2e5174f75fb056aa59417f99efac618ea67c78e8
+  line 6 field OUTPUT | hash 2dd015e7da8f; path 2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc.sha256
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc.sha256 SHA256 2dd015e7da8f7651f15422840a88615e91bc1799e61642fb60c2c38a4f15c9d3
+  line 7 field OUTPUT | hash 511c453d997a; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 511c453d997a1ab74d934b9a0d34653d065c191a197486f7670b4ee91dc68caa
+----------------------------------------------------------------------------------------------------
+R_4.txt | OUTBOX\R_4.txt sha256 4d7c5ddf2e9883ac511c402e8c44a65b61fd393095558b9d6a7884cfa5d76902, modified 2026-11-30 08:56:12Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash 855dd0b0ad4f; path D:\Multiverse_V2_Primary\requirements.txt
+      line: OUTPUT D:\Multiverse_V2_Primary\requirements.txt SHA256 855dd0b0ad4f8252bab4a77e27490226b92a548725fb214752b0a56fe448b19c
+  line 4 field OUTPUT | hash 5d1a54270856; path D:\Multiverse_V2_Primary\src\aqual.py
+      line: OUTPUT D:\Multiverse_V2_Primary\src\aqual.py SHA256 5d1a542708562960dca6518a4478e3c811a473996a04d1e9a5111f65a21ee01f
+  line 5 field OUTPUT | hash a9efea38c10c; path D:\Multiverse_V2_Primary\src\sealing.py
+      line: OUTPUT D:\Multiverse_V2_Primary\src\sealing.py SHA256 a9efea38c10cf8ad164e42c1571e7d44581d0add247ea193b8226c6179b6aecd
+  line 6 field OUTPUT | hash 24062991b9f8; path D:\Multiverse_V2_Primary\scripts\r44_gate.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r44_gate.py SHA256 24062991b9f897470d9f42aaee8411a714017fcab4f1ff80a8234459355b9ee3
+  line 7 field OUTPUT | hash ef688c9d4b41; path D:\Multiverse_V2_Primary\logs\r44_gate_results.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r44_gate_results.json SHA256 ef688c9d4b41ee69e61448cddab06ef473fec03edfa9e9fc0faabe02fadbec41
+  line 8 field OUTPUT | hash 842d967364f2; path verse_V2_Primary\sealed\r44d_aqual_sealed_primary_1.json.enc
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_1.json.enc SHA256 842d967364f22c70a58146339fe4eb74169783ed6285859b5359e18accaa544e
+  line 9 field OUTPUT | hash 1a7f263b5073; path 2_Primary\sealed\r44d_aqual_sealed_primary_1.json.enc.sha256
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_1.json.enc.sha256 SHA256 1a7f263b50734a54015af7c2e6a3312cf4d791dcc7514bbad10cb38daeeb8c08
+  line 10 field OUTPUT | hash 7078eecf9e0b; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 7078eecf9e0b5da7c47ad1f33e2e6f46e014530209ce78100498e954c8b4c61b
+----------------------------------------------------------------------------------------------------
+R_7.txt | OUTBOX\R_7.txt sha256 b2e29b89f4b07d2deb799c3056264a041ccce85c15fb8f69132a94041468fd42, modified 2026-11-30 10:19:30Z | flagged: REASON:off_template
+  line 6 field OUTPUT | hash c6c623b195fc; path D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md
+      line: OUTPUT D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md SHA256 c6c623b195fc03e4b033b80425d641b9f45c549310bc1449d81878c17b9c7df0
+  line 7 field OUTPUT | hash 25cc6747063e; path D:\Multiverse_V2_Primary\scripts\r42_gate_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r42_gate_modal.py SHA256 25cc6747063e2160ba5a2a630bdb0cae4c1034196a0e9873e169268a89b93687
+  line 8 field OUTPUT | hash 99b4dafe871d; path D:\Multiverse_V2_Primary\logs\r42_gate_results_a2.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r42_gate_results_a2.json SHA256 99b4dafe871de9713a87cddd1c55abf64e4fb62b758d749ba9cd70ec3abf29f1
+  line 9 field OUTPUT | hash 2ac1cc765fbd; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 2ac1cc765fbd763088692e13f2c83de1ea6701aaa732cba9cc4cf780a4b5ae0f
+----------------------------------------------------------------------------------------------------
+R_15.txt | OUTBOX\R_15.txt sha256 e7fa44841dbb6fe26feabc4a7993aaf359dd63f64374b21eede8ebfd069480a6, modified 2026-11-30 11:00:56Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash 7948a2cf6368; path D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py SHA256 7948a2cf6368d9a39269706ee836b996c8095f358d1599d4f5c26fcb10173fec
+  line 4 field OUTPUT | hash 83da6137b09d; path D:\Multiverse_V2_Primary\logs\r44c_gate_results_a2.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r44c_gate_results_a2.json SHA256 83da6137b09da8c6a6e38460e4fc08a07ffb2e40185f7148009aac3465e92d60
+  line 5 field OUTPUT | hash 4793a52d0acc; path verse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc SHA256 4793a52d0acc27271e2a1dbc2e5174f75fb056aa59417f99efac618ea67c78e8
+  line 6 field OUTPUT | hash 2dd015e7da8f; path 2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc.sha256
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_2.json.enc.sha256 SHA256 2dd015e7da8f7651f15422840a88615e91bc1799e61642fb60c2c38a4f15c9d3
+  line 7 field OUTPUT | hash 511c453d997a; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 511c453d997a1ab74d934b9a0d34653d065c191a197486f7670b4ee91dc68caa
+----------------------------------------------------------------------------------------------------
+R_17.txt | OUTBOX\R_17.txt sha256 4673eaae6e3a48f693fad4a0a13614b2abacd03981c3a7c608214ca6f9cf2494, modified 2026-11-30 11:10:51Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash 7948a2cf6368; path D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r44_gate_modal.py SHA256 7948a2cf6368d9a39269706ee836b996c8095f358d1599d4f5c26fcb10173fec
+  line 4 field OUTPUT | hash f094c083b764; path D:\Multiverse_V2_Primary\logs\r44d_gate_results_a2.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r44d_gate_results_a2.json SHA256 f094c083b764c196f4111e68a2426ba8806e086d4a0db8dbb8d90bc690a8b2c0
+  line 5 field OUTPUT | hash 701048a1c425; path verse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc SHA256 701048a1c4257a48e6791e0a040046acba6c63171fb5521e275236afa1cc65fb
+  line 6 field OUTPUT | hash 6a5171488a74; path 2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc.sha256
+      line: OUTPUT D:\Multiverse_V2_Primary\sealed\r44d_aqual_sealed_primary_3.json.enc.sha256 SHA256 6a5171488a7473f25ebddacfbaf10b2baf25c589bb10c40f63d6494094a1575e
+  line 7 field OUTPUT | hash 8c0d1e33ade9; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 8c0d1e33ade95087f32dd9ea7bcf76dd6ce9adb5d53b147f76751f0cb91ba08b
+----------------------------------------------------------------------------------------------------
+R_56.txt | OUTBOX\R_56.txt sha256 4f15f9ca21b1d06f4912fdade03d87bc75c6ec6f1b984f7217e3641e9de9a8c9, modified 2026-11-30 23:49:39Z | flagged: REASON:value_present
+  line 2 field EXCHANGE | hash 89552c50fdba; path D:\Multiverse_V2_Primary\exchange\r71_grid_opt3.csv
+      line: EXCHANGE r71_grid_opt3.csv AT D:\Multiverse_V2_Primary\exchange\r71_grid_opt3.csv SHA256 89552c50fdba5ca5ea644f09c274342f1039c20c61892a7a4be66efabc4b257d
+  line 3 field EXCHANGE | hash 3b382e338d74; path D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt3.csv
+      line: EXCHANGE r71_bracketed_opt3.csv AT D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt3.csv SHA256 3b382e338d7402f69a771aad3f4eeae65b6999c3e94efc946bd3a279c389e9ba
+  line 4 field EXCHANGE | hash dff1641839bf; path D:\Multiverse_V2_Primary\exchange\r71_grid_opt1.csv
+      line: EXCHANGE r71_grid_opt1.csv AT D:\Multiverse_V2_Primary\exchange\r71_grid_opt1.csv SHA256 dff1641839bf47eb3a65aa82c7ef161700692b2bb5ce5622a5f91980edd77c9f
+  line 5 field EXCHANGE | hash 3b382e338d74; path D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt1.csv
+      line: EXCHANGE r71_bracketed_opt1.csv AT D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt1.csv SHA256 3b382e338d7402f69a771aad3f4eeae65b6999c3e94efc946bd3a279c389e9ba
+  line 6 field EXCHANGE | hash 0d3e4b4f9338; path D:\Multiverse_V2_Primary\exchange\r71_grid_opt2.csv
+      line: EXCHANGE r71_grid_opt2.csv AT D:\Multiverse_V2_Primary\exchange\r71_grid_opt2.csv SHA256 0d3e4b4f933823cadbf0ab77e07f93a69774d8f3f78adce972ef314115e034ef
+  line 7 field EXCHANGE | hash 3b382e338d74; path D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt2.csv
+      line: EXCHANGE r71_bracketed_opt2.csv AT D:\Multiverse_V2_Primary\exchange\r71_bracketed_opt2.csv SHA256 3b382e338d7402f69a771aad3f4eeae65b6999c3e94efc946bd3a279c389e9ba
+----------------------------------------------------------------------------------------------------
+R_68.txt | OUTBOX\R_68.txt sha256 5f4373db50881a0f8cee8f23e49427a73e95d1b22076bf0a608a3b5ce1ef5316, modified 2026-12-01 22:17:30Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash 53eabfc6a44c; path D:\Multiverse_V2_Primary\scripts\r71a_confirm_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r71a_confirm_modal.py SHA256 53eabfc6a44cfad735788747fb4b4bb83b73b9b034115cb195b2a8a424fae93f
+  line 4 field OUTPUT | hash 8bf7020f90c2; path D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py SHA256 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19
+  line 5 field OUTPUT | hash 2c1a7d98c9ae; path D:\Multiverse_V2_Primary\scripts\r73_sparc_fit_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r73_sparc_fit_modal.py SHA256 2c1a7d98c9aea37d11a8cc2ce9ec697c564c6600f46d10d9a7e06e38eaa42ad1
+  line 6 field OUTPUT | hash 2e61affd1f0f; path D:\Multiverse_V2_Primary\scripts\r78_reports_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r78_reports_modal.py SHA256 2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3
+  line 7 field OUTPUT | hash 78840d9acb8b; path D:\Multiverse_V2_Primary\scripts\r79_post_kill_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r79_post_kill_modal.py SHA256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155
+  line 8 field OUTPUT | hash 768c5019c86f; path se_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py SHA256 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3
+  line 9 field OUTPUT | hash 84eadfe50e42; path se_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py SHA256 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e
+  line 10 field OUTPUT | hash 656a2a0af8e3; path ultiverse_V2_Primary\scripts\r82_analyse_stage_b_a0_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_a0_modal.py SHA256 656a2a0af8e3f2bf6a82ea668ef7cda47b3078a1dd23e1d1815559b4afd2f240
+  line 11 field OUTPUT | hash 1841605a2776; path D:\Multiverse_V2_Primary\scripts\r85_stage_b_gen_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r85_stage_b_gen_modal.py SHA256 1841605a277615c379b5402287ecf75594cd332e697b9d4d6b51fdbb42a52e3d
+  line 12 field OUTPUT | hash a48867a8ac66; path D:\Multiverse_V2_Primary\logs\r71a_timeout_changes.txt
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r71a_timeout_changes.txt SHA256 a48867a8ac663c6dc0e1994d35272dc3215ad2b62fa859f63409010b8cbbcfc7
+  line 13 field OUTPUT | hash 4c901d59fecd; path D:\Multiverse_V2_Primary\logs\r71a_timeout_lock_record.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r71a_timeout_lock_record.json SHA256 4c901d59fecd57f79f165ab7e271498fe19e60350367a6252984bb26ef4ff45b
+  line 14 field OUTPUT | hash 556a51f19371; path D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md
+      line: OUTPUT D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md SHA256 556a51f19371e51f91e03a9857f620685ddb7e5562452eef567c223f27262cd1
+  line 15 field OUTPUT | hash 7e5487e9125e; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 7e5487e9125e2000cb41d19b6d9a74df57c480cbf3c88d635e2a32ebd34a10ed
+----------------------------------------------------------------------------------------------------
+R_70.txt | OUTBOX\R_70.txt sha256 9ce1fcbecdcabb1b5848f37416f6364d07ef7f86f34ba2e5bc8b7b610b517f8c, modified 2026-12-01 22:36:03Z | flagged: REASON:value_present
+  line 3 field OUTPUT | hash b57d4337aa94; path se_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py SHA256 b57d4337aa945b5a457e6fa212884e85d9e1d437c988c0c8c439e854a3b46bef
+  line 4 field OUTPUT | hash c9542809c59c; path se_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py SHA256 c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1
+  line 5 field OUTPUT | hash 8df549bf3752; path D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+      line: OUTPUT D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py SHA256 8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd
+  line 6 field OUTPUT | hash ef2d2573d982; path D:\Multiverse_V2_Primary\logs\r72_dispatch_changes.txt
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r72_dispatch_changes.txt SHA256 ef2d2573d982ba6ca42170e75946abae358a0773f88c2d7170c61addccd8157e
+  line 7 field OUTPUT | hash dbcd189cd64e; path D:\Multiverse_V2_Primary\logs\r72_dispatch_lock_record.json
+      line: OUTPUT D:\Multiverse_V2_Primary\logs\r72_dispatch_lock_record.json SHA256 dbcd189cd64e7ec21b89d65cc0395ff991f75b259586a524cf59a860c163a9f6
+  line 8 field OUTPUT | hash c4c741aa27ba; path D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md
+      line: OUTPUT D:\Multiverse_V2_Primary\DEVIATIONS_PRIMARY.md SHA256 c4c741aa27baebce702ea7cc27eb4d320f05981ea6bfc9a0754f301e48ac7f25
+  line 9 field OUTPUT | hash bb9513aed4b1; path D:\Multiverse_V2_Primary\ACTIVITY_LOG.md
+      line: OUTPUT D:\Multiverse_V2_Primary\ACTIVITY_LOG.md SHA256 bb9513aed4b1532e2f1c58cae1270f98647523d98919a1eb126c28c3a5e1792f
+
+====================================================================================================
+N3  B4 SCRIPTS IN NEITHER LOCK MANIFEST: lock exception parts and diff records
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r42_gate_pre_dspmv.py | sha256 3b471a62896400b9552dfc9b813c4973d8e89d7e417ecf68f2a70eedd135d76c | created 2026-11-30 07:36:59Z | modified 2026-11-30 07:27:39Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r42_gate_pre_dspmv.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r43_gate_v1.py | sha256 322ecb64ee3f206d3c3f07d28ba7bb4805214d36e171fbeb567421c3355a5b22 | created 2026-11-30 14:52:46Z | modified 2026-11-30 08:07:37Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r43_gate_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r44_gate_modal_v1.py | sha256 a0ef42b0a063e43b0cbda9b2bc60dec02aface3cdf1f158dbdc7d8afda9f14d9 | created 2026-11-30 10:56:34Z | modified 2026-11-30 10:46:40Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r44_gate_modal_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r44_gate_v1.py | sha256 67cf7ee21fa6dcd16add6196dcbbca542e2360b2e7e2129a0e6d060e0329b1eb | created 2026-11-30 08:53:59Z | modified 2026-11-30 08:45:55Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r44_gate_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r71_shape_check_modal_v1.py | sha256 67ff8d02738759e8b80824d71949241a37f9d372c89a1a29cd50dfc50b94b365 | created 2026-11-30 16:43:14Z | modified 2026-11-30 16:28:51Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r71_shape_check_modal_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | sha256 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19 | created 2026-12-01 22:30:32Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r72_evidence_fits_modal_pre_dispatch.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r75_clusters_modal_v1.py | sha256 7768f88373c8f987bd014488d4cdf095fea716358f96f9aada51d2f834797313 | created 2026-11-30 16:43:14Z | modified 2026-11-30 16:39:01Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r75_clusters_modal_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r76_df2_modal_v1.py | sha256 1913bb60494917fd4d120d9cb95bb4cb7702ecff6f623b95276ba813a949584a | created 2026-11-30 16:43:14Z | modified 2026-11-30 16:39:02Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r76_df2_modal_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r76_df2_modal_v2.py | sha256 9b88f87ff806d6d6b9d33e71f8dfaf57d54196e3ed24188e4a4bff7e24774736 | created 2026-11-30 16:51:09Z | modified 2026-11-30 16:44:05Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r76_df2_modal_v2.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r77_tg_v1.py | sha256 d4b5dea611bb3380b751c39c81b72cd826c463080686f32e80139349aff0ae2d | created 2026-11-30 16:43:14Z | modified 2026-11-30 16:39:03Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r77_tg_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r79_post_kill_modal_pre_dispatch.py | sha256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155 | created 2026-12-01 22:50:17Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r79_post_kill_modal_pre_dispatch.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r81_counts_v1.py | sha256 8607079e4b4a0afd035c90492981bf919ce78c5f89d7d5533bcfc379528fff11 | created 2026-11-30 12:01:54Z | modified 2026-11-30 11:28:39Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r81_counts_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_a_sparc_modal_v1.py | sha256 3686daebfe1987f84e1a3e719d367da84736e3fcbc51e1b8db1787687495436f | created 2026-11-30 12:39:42Z | modified 2026-11-30 12:39:12Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r82_analyse_stage_a_sparc_modal_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py | sha256 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3 | created 2026-12-01 22:30:32Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py | sha256 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e | created 2026-12-01 22:30:32Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v1.py | sha256 12875a0dca94a525487ddacfbfeabdf3718fbaf1a0f5c5d042f06ef7a27770d6 | created 2026-11-30 16:49:59Z | modified 2026-11-30 16:49:25Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_test_round1_synthetic_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v2.py | sha256 00cfa3bd45df72212712f6cbddda890a236f2981da2591e53f84ca38a4d7407b | created 2026-11-30 16:50:40Z | modified 2026-11-30 16:50:05Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_test_round1_synthetic_v2.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v3.py | sha256 fafc6f445e7509447e0211d1a8d22dc891e7e26a570566c2172778e86a26400b | created 2026-11-30 16:51:29Z | modified 2026-11-30 16:50:41Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_test_round1_synthetic_v3.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v4.py | sha256 eebf28e2e9fa05d11daa610f5f78bd8c76fcd989578f95012e527c977a193e78 | created 2026-11-30 16:53:47Z | modified 2026-11-30 16:51:30Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_test_round1_synthetic_v4.py']
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v5.py | sha256 fc12efd27eb94bc72741f983602e9659857379f200d92fd358c5b0579c4c8847 | created 2026-11-30 16:55:03Z | modified 2026-11-30 16:53:48Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['scripts_test_round1_synthetic_v5.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v1_gmg.py | sha256 9cc913c425755436f7169e4b194918100659ddaf6a61efa834258f69d1b4ae76 | created 2026-11-30 08:31:53Z | modified 2026-11-30 08:19:38Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_aqual_v1_gmg.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v2_amg.py | sha256 e31faddb6bb56fa137879a9cebecabbb9f41076159103860057cb5cc70f9812d | created 2026-11-30 08:39:49Z | modified 2026-11-30 08:35:35Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_aqual_v2_amg.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_aqual_v3_pre_equidist.py | sha256 4c6231f578be46a7332b3b40d881376331134b2ab544e31e9bf6ca39b08836c1 | created 2026-11-30 08:41:15Z | modified 2026-11-30 08:40:23Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_aqual_v3_pre_equidist.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_likelihoods_pre_dspmv.py | sha256 be4a7684e94187399675e949f0698b534b1e868f2dcbf857b3992b073cf30f15 | created 2026-11-30 07:36:59Z | modified 2026-11-30 07:27:37Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_likelihoods_pre_dspmv.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_v2_dark_energy_v1.py | sha256 c58774d0971bb8bc952eefe5c5212f2f5c97fd9a49473caf5e72f9fd01699670 | created 2026-11-30 15:52:45Z | modified 2026-11-30 15:51:49Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_v2_dark_energy_v1.py']
+----------------------------------------------------------------------------------------------------
+_versions\src_v2_dark_energy_v2.py | sha256 f1012f7536b68ce114ca591bad81fbe67927ae0b4cc304bf636e92b1d0265f0b | created 2026-11-30 16:17:19Z | modified 2026-11-30 15:52:58Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; _versions copies ['src_v2_dark_energy_v2.py']
+----------------------------------------------------------------------------------------------------
+scripts\r72_evidence_fits_modal.py | sha256 8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd | created 2026-11-30 16:37:13Z | modified 2026-12-01 22:32:53Z | in lock: neither
+  _versions\scripts_r72_evidence_fits_modal_pre_timeout.py sha256 bff99d36ce465ad2c3f922dd16d3371d8fc0c2c22514dc563ae70768059f75fe | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:37:13Z
+  _versions\scripts_r72_evidence_fits_modal_pre_dispatch.py sha256 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19 | in lock: neither | modified 2026-12-01 22:16:12Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check STATUS_LOG 2026-12-01 22:25:36Z, PASS) then part 11 (dispatch; diff check 22:47:28Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r73_sparc_fit_modal.py | sha256 2c1a7d98c9aea37d11a8cc2ce9ec697c564c6600f46d10d9a7e06e38eaa42ad1 | created 2026-11-30 16:37:15Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  _versions\scripts_r73_sparc_fit_modal_pre_timeout.py sha256 01b440dfeebbda3bbab381955d9f64130aa16e47f0495a33ab5b286f5ebd6a57 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:37:15Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check 2026-12-01 22:25:36Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r78_reports_modal.py | sha256 2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3 | created 2026-11-30 16:46:53Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  _versions\scripts_r78_reports_modal_pre_timeout.py sha256 0477b8403d8e5d60152845fa4b86a31b0e1827c8563fcc2b84442342820b2b0d | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:46:53Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check 2026-12-01 22:25:36Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r79_post_kill_modal.py | sha256 5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba | created 2026-11-30 16:37:14Z | modified 2026-12-01 22:50:43Z | in lock: neither
+  _versions\scripts_r79_post_kill_modal_pre_timeout.py sha256 e20ba88ddc5c104b8e4998bc6438ecd73e160070ab5af25fe742ce62d3dc54c4 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:37:14Z
+  _versions\scripts_r79_post_kill_modal_pre_dispatch.py sha256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155 | in lock: neither | modified 2026-12-01 22:16:12Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check 2026-12-01 22:25:36Z, PASS) then part 13 (pool fan-out; diff check 23:01:07Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_a0_modal.py | sha256 656a2a0af8e3f2bf6a82ea668ef7cda47b3078a1dd23e1d1815559b4afd2f240 | created 2026-11-30 16:33:30Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  _versions\scripts_r82_analyse_stage_b_a0_modal_pre_timeout.py sha256 492c16efa7f1ab3fde2ecc72e821f4e5ed8776c302853dc6a4944b59bc3365c3 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:33:30Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check 2026-12-01 22:25:36Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_ev_track1_modal.py | sha256 b57d4337aa945b5a457e6fa212884e85d9e1d437c988c0c8c439e854a3b46bef | created 2026-11-30 16:31:35Z | modified 2026-12-01 22:32:05Z | in lock: neither
+  _versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_timeout.py sha256 15ff61f9df8a7b2918ca89a3891b367c8c1d3c3f9e2cc7d01dfdcf5e3fcc9ee7 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:31:35Z
+  _versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py sha256 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3 | in lock: neither | modified 2026-12-01 22:16:12Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; 2026-12-01 22:25:36Z, PASS) then part 11 (dispatch; 22:47:28Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r82_analyse_stage_b_ev_track2_modal.py | sha256 c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1 | created 2026-11-30 16:33:30Z | modified 2026-12-01 22:32:06Z | in lock: neither
+  _versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_timeout.py sha256 066aca33c0b32c45d83d58c73967fc71adef83caca0db5af4f74458ce0b47653 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:33:30Z
+  _versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py sha256 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e | in lock: neither | modified 2026-12-01 22:16:12Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; 2026-12-01 22:25:36Z, PASS) then part 11 (dispatch; 22:47:28Z, PASS)
+----------------------------------------------------------------------------------------------------
+scripts\r85_stage_b_gen_modal.py | sha256 1841605a277615c379b5402287ecf75594cd332e697b9d4d6b51fdbb42a52e3d | created 2026-11-30 16:31:33Z | modified 2026-12-01 22:16:12Z | in lock: neither
+  _versions\scripts_r85_stage_b_gen_modal_pre_timeout.py sha256 0bb0ba5918c6e099c85cb52af9f31e91761e9953792ffce17acc6e145d782979 | in lock: LOCK_MANIFEST_a2.sha256 | modified 2026-11-30 16:31:33Z
+  LOCK_EXCEPTION_001: part 8 (timeouts; diff check 2026-12-01 22:25:36Z, PASS)
+----------------------------------------------------------------------------------------------------
+src\v2_de_kernel.c | sha256 e733aecb1754b18d0bda8a4706bd801987a8c6affdfe9495df0c578a9f8c0347 | created 2026-11-30 16:20:43Z | modified 2026-11-30 16:22:10Z | in lock: neither
+  LOCK_EXCEPTION_001: NO PART NAMES THIS FILE
+  locked counterpart: archive copies none; manifests naming it none; no _versions copy
+
+====================================================================================================
+N4  B4 SCRIPTS THAT LOAD THE DARK-ENERGY SOLVER AND OPEN MEASURED BAO/CMB/SN FILES: executions
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r72_evidence_fits_modal_pre_dispatch.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 5514 UTC 2026-12-01T22:34:00Z | BEFORE R7.9 RUN | tool run_command | ... stage_b_ev_track2_modal.py', '_versions/scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py'),/n ('r72_evidence_fits_modal.py', '_versions/scripts_r72_evidence_fits_modal_pre_dispatch.py'),/n]/n/nupdated_hashes = dict(prev_hashes)/nfile_records = []/nts = datetime.datetime.now(datetim...
+  tool input row 5521 UTC 2026-12-01T22:35:11Z | BEFORE R7.9 RUN | tool write_file | ... assemble_bundle_outputs`; blindness check verified zero `track1`/`pantheon` references./n 3. `scripts/r72_evidence_fits_modal.py` (backup `_versions/scripts_r72_evidence_fits_modal_pre_dispatch.py`):/n - old sha-256: `8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19`/n - new
+  tool inputs naming it: 2
+  record logs\r72_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record logs\r72_dispatch_lock_record.json: "--- _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "--- _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py",
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r72_evidence_fits_modal_pre_timeout.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... 3b9b034115cb195b2a8a424fae93f`/n - l63: ` timeout=1800,` -> ` timeout=86400,`/n 2. `scripts/r72_evidence_fits_modal.py` (backup `_versions/scripts_r72_evidence_fits_modal_pre_timeout.py`):/n - old sha-256: `bff99d36ce465ad2c3f922dd16d3371d8fc0c2c22514dc563ae70768059f75fe`/n - new
+  tool inputs naming it: 1
+  record logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_timeout.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_timeout.py",
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r79_post_kill_modal_pre_dispatch.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 5561 UTC 2026-12-01T22:49:56Z | BEFORE R7.9 RUN | tool run_command | ... y'/nsha = hashlib.sha256(src.read_bytes()).hexdigest()/nassert sha == hashes[rel], f'mismatch: {sha} != {hashes[rel]}'/n/nbak = root / '_versions' / 'scripts_r79_post_kill_modal_pre_dispatch.py'/nassert not bak.exists()/nshutil.copy2(src, bak)/nassert hashlib.sha256(bak.read_bytes()).hexdiges...
+  tool input row 5566 UTC 2026-12-01T22:50:43Z | BEFORE R7.9 RUN | tool run_command | ... rt numpy as np/n/nroot = pathlib.path(r'd:/multiverse_v2_primary')/ntarget = root / 'scripts' / 'r79_post_kill_modal.py'/nbak = root / '_versions' / 'scripts_r79_post_kill_modal_pre_dispatch.py'/npy_compile.compile(str(target), doraise=true)/nprint('py_compile: ok')/n/nfrom src import v2_dark...
+  tool input row 5568 UTC 2026-12-01T22:51:18Z | BEFORE R7.9 RUN | tool write_file | ... map in `logs/r79_dispatch_lock_record.json`; all 61 other locked files verified untouched):/n - `scripts/r79_post_kill_modal.py` (backup `_versions/scripts_r79_post_kill_modal_pre_dispatch.py`):/n - old sha-256: `78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`/n - new sha-2
+  tool input row 5568 UTC 2026-12-01T22:51:18Z | BEFORE R7.9 RUN | tool write_file | ... is evaluated independently with zero rng and zero cross-sample state (condition met)./n- (a) backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`sha-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`)./n- (b) edited dispat...
+  tool inputs naming it: 4
+  record ACTIVITY_LOG.md: - (a) Backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`SHA-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`).
+  record logs\r79_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_dispatch.py",
+  record logs\r79_dispatch_lock_record.json: "--- _versions/scripts_r79_post_kill_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "--- _versions/scripts_r79_post_kill_modal_pre_dispatch.py",
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r79_post_kill_modal_pre_timeout.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... f793244d6d70342921b084ddbc5b6dc3`/n - l128: ` timeout=3600,` -> ` timeout=86400,`/n 5. `scripts/r79_post_kill_modal.py` (backup `_versions/scripts_r79_post_kill_modal_pre_timeout.py`):/n - old sha-256: `e20ba88ddc5c104b8e4998bc6438ecd73e160070ab5af25fe742ce62d3dc54c4`/n - new sha-
+  tool inputs naming it: 1
+  record logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_timeout.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_timeout.py",
+----------------------------------------------------------------------------------------------------
+_versions\scripts_r81_counts_v1.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, desi_gaussian_bao_*_mean.txt, desi_gaussian_bao_all_gccomb_mean.txt, mergers.csv, pantheon+sh0es.dat, t4b_positions_rebuild.json
+  tool input row 1168 UTC 2026-11-30T12:01:31Z | BEFORE R7.9 RUN | tool run_command | ... mport shutil, pathlib/nsrc = pathlib.path(r'd:/multiverse_v2_primary/scripts/r81_counts.py')/ndst = pathlib.path(r'd:/multiverse_v2_primary/_versions/scripts_r81_counts_v1.py')/nassert not dst.exists()/nshutil.copy2(src, dst)/nprint('archived:', dst)/n/"", "waitmsbeforeasync": 5000, "toolsumm...
+  tool input row 1183 UTC 2026-11-30T12:02:48Z | BEFORE R7.9 RUN | tool edit_file | ... nfirmed and rerun under `push_primary_35` (`rerun r8.1 cause cq:cq_reply_r8.1_primary.json`). archived original `scripts/r81_counts.py` to `_versions/scripts_r81_counts_v1.py`, removed `str_unres += 1` from the `status != /"complete/"` branch so `t4b_strict_n_unres` counts only complete rows ...
+  tool input row 1183 UTC 2026-11-30T12:02:48Z | BEFORE R7.9 RUN | tool edit_file | ... e)/n- received `push_primary_35` (`template p5`, `rerun r8.1 cause cq:cq_reply_r8.1_primary.json`)./n- archived `scripts/r81_counts.py` to `_versions/scripts_r81_counts_v1.py` prior to editing (`r1.5` versioning)./n- corrected `scripts/r81_counts.py` at the quoted line (`lines 168-169`, remov...
+  tool inputs naming it: 3
+  record ACTIVITY_LOG.md: - Archived `scripts\r81_counts.py` to `_versions\scripts_r81_counts_v1.py` prior to editing (`R1.5` versioning).
+----------------------------------------------------------------------------------------------------
+scripts\r72_evidence_fits_modal.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 1887 UTC 2026-11-30T16:33:36Z | BEFORE R7.9 RUN | tool write_file | ... ")/n return 1/n/n/nif __name__ == /"__main__/":/n raise systemexit(main())/n", "overwrite": true, "path": "d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py"}
+  tool input row 1936 UTC 2026-11-30T16:41:46Z | BEFORE R7.9 RUN | tool read_file | {"path": "d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py"}
+  tool input row 2035 UTC 2026-11-30T16:56:27Z | BEFORE R7.9 RUN | tool run_command | ... `scripts/r32_grid_check_modal.py`, `scripts/r46_solver_match_modal.py`, `scripts/r71_shape_check_modal.py`, `scripts/r71a_confirm_modal.py`, `scripts/r72_evidence_fits_modal.py`, `scripts/r73_sparc_fit_modal.py`, `scripts/r74_a0_crosscheck.py`, `scripts/r75_clusters_modal.py`, `scripts/r76_df...
+  tool input row 5437 UTC 2026-12-01T22:13:08Z | BEFORE R7.9 RUN | tool run_command | ... "commandline": "python -c /"/nimport pathlib, re/n/nroot = pathlib.path(r'd:/multiverse_v2_primary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_t
+  tool input row 5445 UTC 2026-12-01T22:13:48Z | BEFORE R7.9 RUN | tool run_command | ... rint('=== outbox r_58.txt ===')/nprint((root / 'outbox' / 'r_58.txt').read_text(encoding='utf-8'))/n/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_t
+  tool input row 5453 UTC 2026-12-01T22:15:10Z | BEFORE R7.9 RUN | tool run_command | ... , hashlib, json, pathlib, py_compile, re, shutil/n/nroot = pathlib.path(r'd:/multiverse_v2_primary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_t
+  tool input row 5455 UTC 2026-12-01T22:15:51Z | BEFORE R7.9 RUN | tool run_command | ... , hashlib, json, pathlib, py_compile, re, shutil/n/nroot = pathlib.path(r'd:/multiverse_v2_primary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_t
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... w sha-256: `53eabfc6a44cfad735788747fb4b4bb83b73b9b034115cb195b2a8a424fae93f`/n - l63: ` timeout=1800,` -> ` timeout=86400,`/n 2. `scripts/r72_evidence_fits_modal.py` (backup `_versions/scripts_r72_evidence_fits_modal_pre_timeout.py`):/n - old sha-256: `bff99d36ce465ad2c3f922dd16d3371
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... irm_modal.py`: l63 `timeout=1800,` -> `timeout=86400,` | new sha-256 `53eabfc6a44cfad735788747fb4b4bb83b73b9b034115cb195b2a8a424fae93f`/n - `scripts/r72_evidence_fits_modal.py`: l86 `timeout=14400,` -> `timeout=86400,`; l222 `timeout=3600,` -> `timeout=86400,`; l339 `timeout=3600,` -> `timeou...
+  tool input row 5460 UTC 2026-12-01T22:16:55Z | BEFORE R7.9 RUN | tool run_command | ... line": "@'/nimport hashlib, pathlib/nroot = pathlib.path(r'd:/multiverse_v2_primary')/nrels = [/n r'scripts/r71a_confirm_modal.py',/n r'scripts/r72_evidence_fits_modal.py',/n r'scripts/r73_sparc_fit_modal.py',/n r'scripts/r78_reports_modal.py',/n r'scripts/r79_post_kill_modal.py',/n
+  tool input row 5462 UTC 2026-12-01T22:17:13Z | BEFORE R7.9 RUN | tool write_file | ... rimary/scripts/r71a_confirm_modal.py sha256 53eabfc6a44cfad735788747fb4b4bb83b73b9b034115cb195b2a8a424fae93f/noutput d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py sha256 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19/noutput d:/multiverse_v2_primary/scripts/r73...
+  tool input row 5491 UTC 2026-12-01T22:28:04Z | BEFORE R7.9 RUN | tool read_file | {"endline": 800, "path": "d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py", "startline": 1}
+  tool input row 5502 UTC 2026-12-01T22:29:55Z | BEFORE R7.9 RUN | tool run_command | ... ck_rec['code_and_manifest_hashes']/n/ntargets = [/n 'r82_analyse_stage_b_ev_track1_modal.py',/n 'r82_analyse_stage_b_ev_track2_modal.py',/n 'r72_evidence_fits_modal.py',/n]/n/ndef sha256_file(p: pathlib.path) -> str:/n return hashlib.sha256(p.read_bytes()).hexdigest()/n/nfor name in targ
+  tool input row 5507 UTC 2026-12-01T22:32:06Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py", "replacement": "def _finalize_vpass(/n stamped_option: int,/n n_prior: int,/n pass_u_rows: list[any],/n n_undef: int,/n) -> dict[str, any]:/n /"/"/"assemble final r7.2 v_pass summary dictionary from ordered passin
+  tool input row 5507 UTC 2026-12-01T22:32:06Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py", "replacement": " # 5. v_pass (10,000 draws sharded in batches joined in order) & spec §2.9 sensitivity variants & s5 reweighting (.spawn)/n do_vpass = (/"vpass_draws/" not in cut_set and 5 not in cut_set)/n
+  tool input row 5510 UTC 2026-12-01T22:32:53Z | BEFORE R7.9 RUN | tool run_command | ... ot / 'scripts' / 'r82_analyse_stage_b_ev_track1_modal.py',/n root / 'scripts' / 'r82_analyse_stage_b_ev_track2_modal.py',/n root / 'scripts' / 'r72_evidence_fits_modal.py',/n]/nfor p in edited:/n py_compile.compile(str(p), doraise=true)/nprint('py_compile: all 3 ok')/n/n# verify track 2 con
+  tool input row 5514 UTC 2026-12-01T22:34:00Z | BEFORE R7.9 RUN | tool run_command | ... l_pre_dispatch.py'),/n ('r82_analyse_stage_b_ev_track2_modal.py', '_versions/scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py'),/n ('r72_evidence_fits_modal.py', '_versions/scripts_r72_evidence_fits_modal_pre_dispatch.py'),/n]/n/nupdated_hashes = dict(prev_hashes)/nfile_records = []
+  tool input row 5516 UTC 2026-12-01T22:34:48Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "@'/nimport pathlib/nlines = pathlib.path(r'd:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py').read_text(encoding='utf-8').splitlines()/nfor i, l in enumerate(lines, 1):/n if 'draw_vpass_unit_cube' in l or 'def compute_s5_reweighting_remote' in l or 'return {' in l and
+  tool input row 5518 UTC 2026-12-01T22:34:58Z | BEFORE R7.9 RUN | tool edit_file | ... src/v2_priors.py:294 -> rng = np.random.default_rng(seed) inside draw_vpass_unit_cube(option, n_prior=10000, seed=20261112),/n invoked at scripts/r72_evidence_fits_modal.py:288./n - zero rng calls inside the per-draw evaluation loop; batches (20 x 500 = 10,000) slice u_mat[start:end]/n and
+  tool input row 5518 UTC 2026-12-01T22:34:58Z | BEFORE R7.9 RUN | tool edit_file | ... rd.json", "replacement": " /"r72_vpass_rng/": /"src/v2_priors.py:294 (rng = np.random.default_rng(seed) in draw_vpass_unit_cube, called at scripts/r72_evidence_fits_modal.py:288)/",/n /"r72_s5_reweighting/": /"scripts/r72_evidence_fits_modal.py:365-407 (deterministic, zero rng calls)/"", "targ
+  tool input row 5521 UTC 2026-12-01T22:35:11Z | BEFORE R7.9 RUN | tool write_file | ... : `src/v2_priors.py:294` (`rng = np.random.default_rng(seed)` inside `draw_vpass_unit_cube(option, n_prior=10000, seed=20261112)`, called at `scripts/r72_evidence_fits_modal.py:288`); zero rng calls inside the per-draw loop./n - r7.2 s5 reweighting: `scripts/r72_evidence_fits_modal.py:365-407...
+  tool input row 5521 UTC 2026-12-01T22:35:11Z | BEFORE R7.9 RUN | tool write_file | ... .py:78`, `:25`./n - r7.2 `v_pass` rng: `src/v2_priors.py:294` (`rng = np.random.default_rng(seed)` inside `draw_vpass_unit_cube`, called at `scripts/r72_evidence_fits_modal.py:288`); zero rng inside per-draw loop./n - r7.2 s5 reweighting (`scripts/r72_evidence_fits_modal.py:365-407`): determi...
+  tool input row 5524 UTC 2026-12-01T22:35:37Z | BEFORE R7.9 RUN | tool run_command | ... v2_primary')/nrels = [/n r'scripts/r82_analyse_stage_b_ev_track1_modal.py',/n r'scripts/r82_analyse_stage_b_ev_track2_modal.py',/n r'scripts/r72_evidence_fits_modal.py',/n r'logs/r72_dispatch_changes.txt',/n r'logs/r72_dispatch_lock_record.json',/n r'deviations_primary.md',/n r'
+  tool input row 5526 UTC 2026-12-01T22:35:48Z | BEFORE R7.9 RUN | tool write_file | ... 2_analyse_stage_b_ev_track2_modal.py sha256 c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1/noutput d:/multiverse_v2_primary/scripts/r72_evidence_fits_modal.py sha256 8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd/noutput d:/multiverse_v2_primary/logs/r72_di...
+  tool inputs naming it: 24
+  record ACTIVITY_LOG.md: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, scripts/r73_sparc_fit_modal.py, scripts/r74_a0_crosscheck.py, scripts/r75_clusters_modal.py, scripts/r76_d...
+  record ACTIVITY_LOG.md: - `scripts/r72_evidence_fits_modal.py`: L86 `timeout=14400,` -> `timeout=86400,`; L222 `timeout=3600,` -> `timeout=86400,`; L339 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19`
+  record ACTIVITY_LOG.md: - R7.2 `V_pass` RNG: `src/v2_priors.py:294` (`rng = np.random.default_rng(seed)` inside `draw_vpass_unit_cube`, called at `scripts/r72_evidence_fits_modal.py:288`); zero RNG inside per-draw loop.
+  record ACTIVITY_LOG.md: - R7.2 S5 reweighting (`scripts/r72_evidence_fits_modal.py:365-407`): deterministic, zero RNG calls, zero cross-compilation state; `src/v2_de_kernel.c` audited for zero static mutable state.
+  record ACTIVITY_LOG.md: - `scripts/r72_evidence_fits_modal.py`: new SHA-256 `8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd`
+  record logs\r71a_timeout_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py",
+  record logs\r71a_timeout_lock_record.json: "rel_path": "scripts/r72_evidence_fits_modal.py",
+  record logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_timeout.py",
+  record logs\r71a_timeout_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19",
+  record logs\r72_dispatch_lock_record.json: "r72_vpass_rng": "src/v2_priors.py:294 (rng = np.random.default_rng(seed) in draw_vpass_unit_cube, called at scripts/r72_evidence_fits_modal.py:288)",
+  record logs\r72_dispatch_lock_record.json: "r72_s5_reweighting": "scripts/r72_evidence_fits_modal.py:365-407 (deterministic, zero RNG calls)"
+  record logs\r72_dispatch_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py",
+  record logs\r72_dispatch_lock_record.json: "rel_path": "scripts/r72_evidence_fits_modal.py",
+  record logs\r72_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record logs\r72_dispatch_lock_record.json: "--- _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record logs\r72_dispatch_lock_record.json: "+++ scripts/r72_evidence_fits_modal.py",
+  record logs\r72_dispatch_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd",
+  record logs\r79_dispatch_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "rel_path": "scripts/r72_evidence_fits_modal.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_timeout.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "r72_vpass_rng": "src/v2_priors.py:294 (rng = np.random.default_rng(seed) in draw_vpass_unit_cube, called at scripts/r72_evidence_fits_modal.py:288)",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "r72_s5_reweighting": "scripts/r72_evidence_fits_modal.py:365-407 (deterministic, zero RNG calls)"
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "rel_path": "scripts/r72_evidence_fits_modal.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "--- _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "+++ scripts/r72_evidence_fits_modal.py",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "scripts/r72_evidence_fits_modal.py": "8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd",
+----------------------------------------------------------------------------------------------------
+scripts\r79_post_kill_modal.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, pantheon+sh0es.dat
+  tool input row 1887 UTC 2026-11-30T16:33:36Z | BEFORE R7.9 RUN | tool write_file | ... ")/n return 1/n/n/nif __name__ == /"__main__/":/n raise systemexit(main())/n", "overwrite": true, "path": "d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py"}
+  tool input row 1924 UTC 2026-11-30T16:41:18Z | BEFORE R7.9 RUN | tool read_file | {"path": "d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py"}
+  tool input row 2035 UTC 2026-11-30T16:56:27Z | BEFORE R7.9 RUN | tool run_command | ... pts/r74_a0_crosscheck.py`, `scripts/r75_clusters_modal.py`, `scripts/r76_df2_modal.py`, `scripts/r77_tg.py`, `scripts/r78_reports_modal.py`, `scripts/r79_post_kill_modal.py`, `scripts/r85_stage_b_gen_modal.py`, `scripts/r82_analyse_stage_b_ev_track1_modal.py`, `scripts/r82_analyse_stage_b_ev_...
+  tool input row 5437 UTC 2026-12-01T22:13:08Z | BEFORE R7.9 RUN | tool run_command | ... ary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_track1_modal.py',/n 'r82_analyse_stage_b_ev_track2_modal.py',/n 'r82_analyse_stage_b_a0_mo
+  tool input row 5445 UTC 2026-12-01T22:13:48Z | BEFORE R7.9 RUN | tool run_command | ... '))/n/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_track1_modal.py',/n 'r82_analyse_stage_b_ev_track2_modal.py',/n 'r82_analyse_stage_b_a0_mo
+  tool input row 5453 UTC 2026-12-01T22:15:10Z | BEFORE R7.9 RUN | tool run_command | ... ary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_track1_modal.py',/n 'r82_analyse_stage_b_ev_track2_modal.py',/n 'r82_analyse_stage_b_a0_mo
+  tool input row 5455 UTC 2026-12-01T22:15:51Z | BEFORE R7.9 RUN | tool run_command | ... ary')/ntargets = [/n 'r71a_confirm_modal.py',/n 'r72_evidence_fits_modal.py',/n 'r73_sparc_fit_modal.py',/n 'r78_reports_modal.py',/n 'r79_post_kill_modal.py',/n 'r82_analyse_stage_b_ev_track1_modal.py',/n 'r82_analyse_stage_b_ev_track2_modal.py',/n 'r82_analyse_stage_b_a0_mo
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... sha-256: `2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3`/n - l128: ` timeout=3600,` -> ` timeout=86400,`/n 5. `scripts/r79_post_kill_modal.py` (backup `_versions/scripts_r79_post_kill_modal_pre_timeout.py`):/n - old sha-256: `e20ba88ddc5c104b8e4998bc6438ecd73e16007
+  tool input row 5457 UTC 2026-12-01T22:16:12Z | BEFORE R7.9 RUN | tool write_file | ... ts_modal.py`: l128 `timeout=3600,` -> `timeout=86400,` | new sha-256 `2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3`/n - `scripts/r79_post_kill_modal.py`: l78 `timeout=14400,` -> `timeout=86400,`; l167 `timeout=3600,` -> `timeout=86400,` | new sha-256 `78840d9acb8b525e19a91...
+  tool input row 5460 UTC 2026-12-01T22:16:55Z | BEFORE R7.9 RUN | tool run_command | ... m_modal.py',/n r'scripts/r72_evidence_fits_modal.py',/n r'scripts/r73_sparc_fit_modal.py',/n r'scripts/r78_reports_modal.py',/n r'scripts/r79_post_kill_modal.py',/n r'scripts/r82_analyse_stage_b_ev_track1_modal.py',/n r'scripts/r82_analyse_stage_b_ev_track2_modal.py',/n r'script
+  tool input row 5462 UTC 2026-12-01T22:17:13Z | BEFORE R7.9 RUN | tool write_file | ... primary/scripts/r78_reports_modal.py sha256 2e61affd1f0fd2ad6faea35e47bee587f793244d6d70342921b084ddbc5b6dc3/noutput d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py sha256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155/noutput d:/multiverse_v2_primary/scripts/r82_ana...
+  tool input row 5557 UTC 2026-12-01T22:49:39Z | BEFORE R7.9 RUN | tool read_file | {"path": "d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py"}
+  tool input row 5561 UTC 2026-12-01T22:49:56Z | BEFORE R7.9 RUN | tool run_command | ... / 'logs' / 'r72_dispatch_lock_record.json').read_text(encoding='utf-8'))/nhashes = lock_rec['code_and_manifest_hashes']/n/nsrc = root / 'scripts' / 'r79_post_kill_modal.py'/nrel = 'scripts/r79_post_kill_modal.py'/nsha = hashlib.sha256(src.read_bytes()).hexdigest()/nassert sha == hashes[rel], ...
+  tool input row 5563 UTC 2026-12-01T22:50:18Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py", "replacement": "@app.function(/n image=image,/n volumes={/"/vol/": vol},/n cpu=4.0,/n memory=4096,/n timeout=86400,/n)/ndef evaluate_r79_shape_check_remote(/n pool_samples: list[list[float]],/n spacing_div: int,
+  tool input row 5563 UTC 2026-12-01T22:50:18Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py", "replacement": " comp_prepared: dict[str, tuple[dict[str, any], list[dict[str, any]], list[list[float]]]] = {}/n shape_jobs: list[tuple[list[list[float]], int, int]] = []/n shape_job_comps: list[str]
+  tool input row 5566 UTC 2026-12-01T22:50:43Z | BEFORE R7.9 RUN | tool run_command | ... fflib, hashlib, json, math, pathlib, py_compile/nimport numpy as np/n/nroot = pathlib.path(r'd:/multiverse_v2_primary')/ntarget = root / 'scripts' / 'r79_post_kill_modal.py'/nbak = root / '_versions' / 'scripts_r79_post_kill_modal_pre_dispatch.py'/npy_compile.compile(str(target), doraise=true...
+  tool input row 5568 UTC 2026-12-01T22:51:18Z | BEFORE R7.9 RUN | tool write_file | ... out preserving exact science functions, inputs, and output bytes./n- **per-sample independence audited**: `evaluate_r79_shape_check_remote` (`scripts/r79_post_kill_modal.py:185`) invokes `solver.eval_shape_batch_c` -> `src/v2_de_kernel.c:1117-1127`, where `de_eval_shape_batch_c` loops indepen...
+  tool input row 5568 UTC 2026-12-01T22:51:18Z | BEFORE R7.9 RUN | tool write_file | ... _de_kernel.c:1117-1127`: every sample is evaluated independently with zero rng and zero cross-sample state (condition met)./n- (a) backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`sha-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36...
+  tool input row 5571 UTC 2026-12-01T22:51:44Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "@'/nimport hashlib, pathlib/nroot = pathlib.path(r'd:/multiverse_v2_primary')/nrels = [/n r'scripts/r79_post_kill_modal.py',/n r'logs/r79_dispatch_changes.txt',/n r'logs/r79_dispatch_lock_record.json',/n r'deviations_primary.md',/n r'activity_log.md',/n]/nfor rel in r
+  tool input row 5573 UTC 2026-12-01T22:51:53Z | BEFORE R7.9 RUN | tool write_file | ... gemini-4-neon | effort xhigh | from primary | template r2 | replying_to push_primary_84/nstep r7.9 complete/noutput d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py sha256 5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba/noutput d:/multiverse_v2_primary/logs/r79_dispatc...
+  tool input row 5715 UTC 2026-12-01T23:57:22Z | tool run_command | ... nv:pythonpath = 'd:/multiverse_v2_primary'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/r79_post_kill_modal.py --r32-in-force d:/multiverse_v2_primary/_originals/r32_in_force_a2.json", "notificationtimeoutseconds": 1800, "waitmsbef...
+  tool input row 5725 UTC 2026-12-02T01:15:58Z | tool write_file | ... rified input sha-256 `9b1fbfed67dd45622e3e525380673a10af15db446ae68e19d150946d4a08b955` without displaying any outcome or value./n- executed `scripts/r79_post_kill_modal.py --r32-in-force _originals/r32_in_force_a2.json` on modal workspace `mv2-primary` (app `ap-hcsexb1hcwn6pvnks6m0i6`, volum...
+  tool inputs naming it: 22
+  record ACTIVITY_LOG.md: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, scripts/r73_sparc_fit_modal.py, scripts/r74_a0_crosscheck.py, scripts/r75_clusters_modal.py, scripts/r76_d...
+  record ACTIVITY_LOG.md: - `scripts/r79_post_kill_modal.py`: L78 `timeout=14400,` -> `timeout=86400,`; L167 `timeout=3600,` -> `timeout=86400,` | new SHA-256 `78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`
+  record ACTIVITY_LOG.md: - (a) Backed up `scripts/r79_post_kill_modal.py` to `_versions/scripts_r79_post_kill_modal_pre_dispatch.py` (`SHA-256 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155`).
+  record ACTIVITY_LOG.md: - (b) Edited dispatch only in `scripts/r79_post_kill_modal.py` (`py_compile` OK; new `SHA-256 5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba`; all 61 other locked files verified untouched): contiguous 500-sample pool batches via `evaluate_r79_shape_check_remote.starmap` joined i...
+  record ACTIVITY_LOG.md: - Executed `scripts/r79_post_kill_modal.py --r32-in-force _ORIGINALS/r32_in_force_a2.json` on Modal workspace `mv2-primary` (app `ap-HcsExb1hCWn6PvNKs6m0i6`, volume `mv2-primary-r79`, `wall_seconds = 4685.7s`, stdout `TEMPLATE R7.9 COMPLETE`):
+  record logs\r71a_timeout_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r79_post_kill_modal.py",
+  record logs\r71a_timeout_lock_record.json: "rel_path": "scripts/r79_post_kill_modal.py",
+  record logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_timeout.py",
+  record logs\r71a_timeout_lock_record.json: "scripts/r79_post_kill_modal.py": "78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155",
+  record logs\r72_dispatch_lock_record.json: "scripts/r79_post_kill_modal.py": "78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155",
+  record logs\r79_dispatch_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r79_post_kill_modal.py",
+  record logs\r79_dispatch_lock_record.json: "rel_path": "scripts/r79_post_kill_modal.py",
+  record logs\r79_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_dispatch.py",
+  record logs\r79_dispatch_lock_record.json: "--- _versions/scripts_r79_post_kill_modal_pre_dispatch.py",
+  record logs\r79_dispatch_lock_record.json: "+++ scripts/r79_post_kill_modal.py",
+  record logs\r79_dispatch_lock_record.json: "scripts/r79_post_kill_modal.py": "5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r79_post_kill_modal.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "rel_path": "scripts/r79_post_kill_modal.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_timeout.py",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "scripts/r79_post_kill_modal.py": "78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "scripts/r79_post_kill_modal.py": "78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "file": "D:\\Multiverse_V2_Primary\\scripts\\r79_post_kill_modal.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "rel_path": "scripts/r79_post_kill_modal.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "backup": "D:\\Multiverse_V2_Primary\\_versions\\scripts_r79_post_kill_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "--- _versions/scripts_r79_post_kill_modal_pre_dispatch.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "+++ scripts/r79_post_kill_modal.py",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "scripts/r79_post_kill_modal.py": "5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba",
+----------------------------------------------------------------------------------------------------
+scripts\r81_counts.py | loads the dark-energy solver: yes | measured files named: bao_measured.csv, cmb_measured.csv, des-dovekie_hd.csv, desi_gaussian_bao_*_mean.txt, desi_gaussian_bao_all_gccomb_mean.txt, mergers.csv, pantheon+sh0es.dat, t4b_positions_rebuild.json
+  tool input row 1048 UTC 2026-11-30T11:27:17Z | BEFORE R7.9 RUN | tool write_file | ... n print(/"template r8.1 complete/")/n/n/nif __name__ == /"__main__/":/n main()/n", "overwrite": true, "path": "d:/multiverse_v2_primary/scripts/r81_counts.py"}
+  tool input row 1050 UTC 2026-11-30T11:28:39Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "python d:/multiverse_v2_primary/scripts/r81_counts.py", "waitmsbeforeasync": 10000, "toolsummary": "run r8.1 metadata counts script"}
+  tool input row 1063 UTC 2026-11-30T11:29:44Z | BEFORE R7.9 RUN | tool edit_file | ... 11-30 · push_primary_31 (r8.1 bucket 1 metadata counts)/n- received `push_primary_31` (`run r8.1`)./n- wrote standalone metadata-only script `scripts/r81_counts.py` (imports zero v2 models/solvers; uses raw bucket 1 files + `_originals` tables + staged v1 lineage `local_h0_t6.py`) and execute...
+  tool input row 1087 UTC 2026-11-30T11:35:15Z | BEFORE R7.9 RUN | tool edit_file | ... `_originals/r81_result.json`: 18 of 19 keys agreed (`true`); 1 key disagreed (`t4b_strict_n_unres: false`)./n- per `r8.1` / `r9.1`, holding `scripts/r81_counts.py` and `exchange/r81_counts.json` untouched pending `cq_notice_r8.1.json` and the code-quote check./n- acknowledged delivery via `te...
+  tool input row 1105 UTC 2026-11-30T11:42:29Z | BEFORE R7.9 RUN | tool read_file | {"endline": 205, "path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "startline": 140}
+  tool input row 1112 UTC 2026-11-30T11:42:46Z | BEFORE R7.9 RUN | tool write_file | {"content": "{/n /"replies/": [/n {/n /"departure/": true,/n /"code_quote/": /"scripts/r81_counts.py:168-169: if status != /"complete/": str_unres += 1/",/n /"rule_line/": /"multiverse_v2_rulebook_draft35_r5.txt r8.1 l4493-4494: t4b: classified mergers with complete positions and
+  tool input row 1112 UTC 2026-11-30T11:42:46Z | BEFORE R7.9 RUN | tool edit_file | ... 334c562abb1be0e85599590087c1b0f0449528c09072316dd738bea42fd1` exact match; notice lists single item `[/"t4b_strict_n_unres/"]`./n- inspected `scripts/r81_counts.py`: lines 168–169 (`if status != /"complete/": str_unres += 1`) increment `t4b_strict_n_unres` for rows lacking complete positions ...
+  tool input row 1168 UTC 2026-11-30T12:01:31Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "python -c /"/nimport shutil, pathlib/nsrc = pathlib.path(r'd:/multiverse_v2_primary/scripts/r81_counts.py')/ndst = pathlib.path(r'd:/multiverse_v2_primary/_versions/scripts_r81_counts_v1.py')/nassert not dst.exists()/nshutil.copy2(src, dst)/nprint('archived:', dst)/n/"", "waitmsbefo
+  tool input row 1171 UTC 2026-11-30T12:01:54Z | BEFORE R7.9 RUN | tool read_file | {"endline": 35, "path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "startline": 1}
+  tool input row 1171 UTC 2026-11-30T12:01:54Z | BEFORE R7.9 RUN | tool read_file | {"endline": 549, "path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "startline": 400}
+  tool input row 1174 UTC 2026-11-30T12:01:59Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "replacement": "from __future__ import annotations/n/nimport argparse/nimport csv", "target": "from __future__ import annotations/n/nimport csv"}
+  tool input row 1174 UTC 2026-11-30T12:01:59Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "replacement": " if status != /"complete/":/n str_rows_detail.append(/n {/n /"row/": int(entry[/"row/"]),/n /"designation/": entry[/"designation/"],/n
+  tool input row 1174 UTC 2026-11-30T12:01:59Z | BEFORE R7.9 RUN | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/r81_counts.py", "replacement": "def main() -> none:/n parser = argparse.argumentparser(description=/"r8.1 bucket 1 metadata-only counts./")/n parser.add_argument(/"--attempt/", type=int, default=1, help=/"run attempt index k (writes _a<k> for k >= 2).
+  tool input row 1178 UTC 2026-11-30T12:02:26Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "python d:/multiverse_v2_primary/scripts/r81_counts.py --attempt 2", "waitmsbeforeasync": 10000, "toolsummary": "run r8.1_a2 metadata counts script"}
+  tool input row 1183 UTC 2026-11-30T12:02:48Z | BEFORE R7.9 RUN | tool edit_file | ... e-lock r8.1 strict t4b unresolved count (2026-11-30; confirmed code-quote departure)/n- **what departed**: under `push_primary_31` (`r8.1`), `scripts/r81_counts.py:168-169` (`if status != /"complete/": str_unres += 1`) counted the 15 incomplete rows lacking positions/uncertainties (`status: /...
+  tool input row 1183 UTC 2026-11-30T12:02:48Z | BEFORE R7.9 RUN | tool edit_file | ... confirmed code-quote departure)/n- received `push_primary_35` (`template p5`, `rerun r8.1 cause cq:cq_reply_r8.1_primary.json`)./n- archived `scripts/r81_counts.py` to `_versions/scripts_r81_counts_v1.py` prior to editing (`r1.5` versioning)./n- corrected `scripts/r81_counts.py` at the quoted...
+  tool input row 1201 UTC 2026-11-30T12:07:27Z | BEFORE R7.9 RUN | tool run_command | {"commandline": "@'/nimport hashlib, pathlib/n/npaths = [/n pathlib.path(r/"d:/multiverse_v2_primary/scripts/r81_counts.py/"),/n pathlib.path(r/"d:/multiverse_v2_primary/logs/r81_counts_detail_a2.json/"),/n pathlib.path(r/"d:/multiverse_v2_primary/deviations_primary.md/"),/n pathlib.path
+  tool input row 1897 UTC 2026-11-30T16:40:18Z | BEFORE R7.9 RUN | tool read_file | {"path": "d:/multiverse_v2_primary/scripts/r81_counts.py"}
+  tool input row 1968 UTC 2026-11-30T16:46:55Z | BEFORE R7.9 RUN | tool write_file | ... _r42d_modal.py/",/n /"scripts/r43_ccbh_gate.py/",/n /"scripts/r44_aqual_gate_modal.py/",/n /"scripts/r45_sparc_rar_gate.py/",/n /"scripts/r81_counts.py/",/n /"scripts/r82_analyse_stage_a.py/",/n /"scripts/r82_analyse_stage_a_sparc_modal.py/",/n /"scripts/r82_score_stage_a.py/",/
+  tool input row 1974 UTC 2026-11-30T16:49:41Z | BEFORE R7.9 RUN | tool edit_file | ... _r42d_modal.py/",/n /"scripts/r43_ccbh_gate.py/",/n /"scripts/r44_aqual_gate_modal.py/",/n /"scripts/r45_sparc_rar_gate.py/",/n /"scripts/r81_counts.py/",/n /"scripts/r82_analyse_stage_a.py/",/n /"scripts/r82_analyse_stage_a_sparc_modal.py/",/n /"scripts/r82_score_stage_a.py/",/
+  tool inputs naming it: 20
+  record ACTIVITY_LOG.md: - Wrote standalone metadata-only script `scripts\r81_counts.py` (imports zero v2 models/solvers; uses raw Bucket 1 files + `_ORIGINALS` tables + staged v1 lineage `local_h0_t6.py`) and executed locally (stdout `TEMPLATE R8.1 COMPLETE`).
+  record ACTIVITY_LOG.md: - Wrote exact 19-key exchange file `exchange\r81_counts.json` and audit log `logs\r81_counts_detail.json`:
+  record ACTIVITY_LOG.md: - Replied via `TEMPLATE R6` (`OUTBOX\R_19.txt`) referencing `exchange\r81_counts.json` and its verified SHA-256.
+  record ACTIVITY_LOG.md: - Per `R8.1` / `R9.1`, holding `scripts\r81_counts.py` and `exchange\r81_counts.json` untouched pending `cq_notice_R8.1.json` and the code-quote check.
+  record ACTIVITY_LOG.md: - Inspected `scripts\r81_counts.py`: lines 168–169 (`if status != "complete": str_unres += 1`) increment `t4b_strict_n_unres` for rows lacking complete positions and uncertainties (`status != "complete"` in `t4b_positions_rebuild.json`), departing from `R8.1` L4493–4494 (`T4b: classified mergers ...
+  record ACTIVITY_LOG.md: - Wrote `exchange\cq_reply_R8.1_primary.json` (`departure: true`, exact `code_quote`, `rule_line`, `steps: ["R8.1"]`) without modifying `scripts\r81_counts.py` pending adjudication and rerun push.
+  record ACTIVITY_LOG.md: - Archived `scripts\r81_counts.py` to `_versions\scripts_r81_counts_v1.py` prior to editing (`R1.5` versioning).
+  record ACTIVITY_LOG.md: - Corrected `scripts\r81_counts.py` at the quoted line (`lines 168-169`, removing `str_unres += 1` on `status != "complete"` rows) and added `--attempt 2` support for `R9.1a` `_a2` naming.
+  record ACTIVITY_LOG.md: - Executed `python scripts\r81_counts.py --attempt 2` (stdout `TEMPLATE R8.1_a2 COMPLETE`), preserving `exchange\r81_counts.json` and `logs\r81_counts_detail.json` untouched and writing `exchange\r81_counts_a2.json` and `logs\r81_counts_detail_a2.json`.
+  record ACTIVITY_LOG.md: - Verified `exchange\r81_counts_a2.json` differs from `exchange\r81_counts.json` ONLY in `t4b_strict_n_unres` (`15 -> 0`), with all 18 other keys identical.
+  record ACTIVITY_LOG.md: - `scripts\r85_stage_a_nonv2.py`: isolated subprocess generator for rows `1-6` (`A_t4b`, `A_df2`, `A_tg`); imports zero v2 model/solver; reads R2.5(c), R2.5(e), R2.5(g) templates/cov, and `exchange\r81_counts_a2.json`.
+  record logs\r71a_timeout_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+  record logs\r72_dispatch_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+  record logs\r79_dispatch_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+  record round1_freeze_primary\logs\r71a_timeout_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+  record round1_freeze_primary\logs\r72_dispatch_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+  record round1_freeze_primary\logs\r79_dispatch_lock_record.json: "scripts/r81_counts.py": "96051f00936aba72d52853db257ab2946183bfe1c02180e41a5592da50a40c73",
+
+R7.2 evidence-fit outputs named in the primary's freeze files: 30
+  ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_changes.txt
+  ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_lock_record.json
+  cloud_state\G_R9.1_1\r91_freeze\ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_changes.txt
+  cloud_state\G_R9.1_1\r91_freeze\ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_lock_record.json
+  round1_freeze_primary\ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_changes.txt
+  round1_freeze_primary\ROUND1_FREEZE_MANIFEST.sha256: logs/r72_dispatch_lock_record.json
+  round1_freeze_primary\logs\r71a_timeout_changes.txt: \Multiverse_V2_Primary\_versions\scripts_r72_evidence_fits_modal_pre_timeout.py
+  round1_freeze_primary\logs\r71a_timeout_changes.txt: \Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r71a_timeout_lock_record.json: \\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_timeout.py
+  round1_freeze_primary\logs\r71a_timeout_lock_record.json: \\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r71a_timeout_lock_record.json: scripts/r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: R7.2
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: \Multiverse_V2_Primary\_versions\scripts_r72_evidence_fits_modal_pre_dispatch.py
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: \Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r72_dispatch_changes.txt: scripts/r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: R7.2
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: \\Multiverse_V2_Primary\\_versions\\scripts_r72_evidence_fits_modal_pre_dispatch.py
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: \\Multiverse_V2_Primary\\scripts\\r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: r72_s5_reweighting
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: r72_s5_spawn_equal
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: r72_vpass_ode_sharded_equal
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: r72_vpass_rng
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: r72_vpass_sharded_equal
+  round1_freeze_primary\logs\r72_dispatch_lock_record.json: scripts/r72_evidence_fits_modal.py
+  round1_freeze_primary\logs\r79_dispatch_changes.txt: logs/r72_dispatch_lock_record.json
+  round1_freeze_primary\logs\r79_dispatch_lock_record.json: logs/r72_dispatch_lock_record.json
+  round1_freeze_primary\logs\r79_dispatch_lock_record.json: scripts/r72_evidence_fits_modal.py
+Files under results\ with r72 or R7.2 in their path: 0
+
+====================================================================================================
+N5  scripts\test_round1_synthetic.py AND ITS _versions
+----------------------------------------------------------------------------------------------------
+scripts\test_round1_synthetic.py | sha256 eb7d5f6a5efe8957ae34698423539c3da18376a87b15f13f5c86053eb7cb488c | created 2026-11-30 16:49:25Z | modified 2026-11-30 16:55:10Z | in lock: LOCK_MANIFEST_a2.sha256
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v1.py | sha256 12875a0dca94a525487ddacfbfeabdf3718fbaf1a0f5c5d042f06ef7a27770d6 | created 2026-11-30 16:49:59Z | modified 2026-11-30 16:49:25Z | in lock: neither
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v2.py | sha256 00cfa3bd45df72212712f6cbddda890a236f2981da2591e53f84ca38a4d7407b | created 2026-11-30 16:50:40Z | modified 2026-11-30 16:50:05Z | in lock: neither
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v3.py | sha256 fafc6f445e7509447e0211d1a8d22dc891e7e26a570566c2172778e86a26400b | created 2026-11-30 16:51:29Z | modified 2026-11-30 16:50:41Z | in lock: neither
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v4.py | sha256 eebf28e2e9fa05d11daa610f5f78bd8c76fcd989578f95012e527c977a193e78 | created 2026-11-30 16:53:47Z | modified 2026-11-30 16:51:30Z | in lock: neither
+----------------------------------------------------------------------------------------------------
+_versions\scripts_test_round1_synthetic_v5.py | sha256 fc12efd27eb94bc72741f983602e9659857379f200d92fd358c5b0579c4c8847 | created 2026-11-30 16:55:03Z | modified 2026-11-30 16:53:48Z | in lock: neither
+  activity log: - Executable scripts: scripts/r32_grid_check_modal.py, scripts/r46_solver_match_modal.py, scripts/r71_shape_check_modal.py, scripts/r71a_confirm_modal.py, scripts/r72_evidence_fits_modal.py, scripts/r73_sparc_fit_modal.py, scripts/r74_a0_crosscheck.py, scripts/r75_clusters_modal.py, scripts/r76_d...
+  tool input row 1968 UTC 2026-11-30T16:46:55Z | tool write_file | ... sed/")/n return 0/n/n/nif __name__ == /"__main__/":/n raise systemexit(main())/n", "overwrite": true, "path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py"}
+  tool input row 1970 UTC 2026-11-30T16:49:25Z | tool run_command | {"commandline": "$erroractionpreference = 'stop'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "waitmsbeforeasync": 10000, "toolsummary": "run local synthetic round 1 tests"}
+  tool input row 1974 UTC 2026-11-30T16:49:41Z | tool run_command | {"commandline": "copy-item 'd:/multiverse_v2_primary/scripts/test_round1_synthetic.py' 'd:/multiverse_v2_primary/_versions/scripts_test_round1_synthetic_v1.py'", "waitmsbeforeasync": 5000, "toolsummary": "archive test script v1"}
+  tool input row 1974 UTC 2026-11-30T16:49:41Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": "post_first_lock_allowed = {/"src/v2_dark_energy.py/"}/n/n/ndef _sha256(path: pathlib.path) -> str:/n h = hashlib.sha256()/n with open(path, /"rb/") as fh:/n while true:/n chunk = fh.read(102
+  tool input row 1977 UTC 2026-11-30T16:50:05Z | tool run_command | {"commandline": "$erroractionpreference = 'stop'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "waitmsbeforeasync": 10000, "toolsummary": "run local synthetic round 1 suite"}
+  tool input row 1981 UTC 2026-11-30T16:50:28Z | tool run_command | {"commandline": "copy-item 'd:/multiverse_v2_primary/scripts/test_round1_synthetic.py' 'd:/multiverse_v2_primary/_versions/scripts_test_round1_synthetic_v2.py'", "waitmsbeforeasync": 5000, "toolsummary": "archive test script v2"}
+  tool input row 1981 UTC 2026-11-30T16:50:28Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": " quad_tail, _ = integrate.quad(lambda a: a / math.sqrt(or0 + m_eff * a), 0.0, 1.0e-3, epsabs=0.0, epsrel=1e-13)", "target": " quad_tail, _ = integrate.quad(lambda a: a / math.sqrt(or0 + m_eff * a), 0.0, 1.0e-
+  tool input row 1984 UTC 2026-11-30T16:50:41Z | tool run_command | ... andline": "$erroractionpreference = 'stop'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py --modal", "notificationtimeoutseconds": 300, "waitmsbeforeasync": 10000, "toolsummary": "run synthetic round 1 suite o...
+  tool input row 1989 UTC 2026-11-30T16:51:10Z | tool run_command | ... andline": "$erroractionpreference = 'stop'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py --modal", "notificationtimeoutseconds": 300, "waitmsbeforeasync": 10000, "toolsummary": "run full synthetic suite + mo...
+  tool input row 1991 UTC 2026-11-30T16:51:19Z | tool run_command | {"commandline": "copy-item 'd:/multiverse_v2_primary/scripts/test_round1_synthetic.py' 'd:/multiverse_v2_primary/_versions/scripts_test_round1_synthetic_v3.py'", "waitmsbeforeasync": 5000, "toolsummary": "archive test script v3"}
+  tool input row 1991 UTC 2026-11-30T16:51:19Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": " @app.function(image=img, cpu=2.0, memory=4096, timeout=600, serialized=true)", "target": " @app.function(image=img, cpu=2.0, memory=4096, timeout=600)"}
+  tool input row 1994 UTC 2026-11-30T16:51:30Z | tool run_command | ... andline": "$erroractionpreference = 'stop'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py --modal", "notificationtimeoutseconds": 300, "waitmsbeforeasync": 10000, "toolsummary": "run modal c99 & toy aqual par...
+  tool input row 2002 UTC 2026-11-30T16:52:56Z | tool run_command | {"commandline": "copy-item 'd:/multiverse_v2_primary/scripts/test_round1_synthetic.py' 'd:/multiverse_v2_primary/_versions/scripts_test_round1_synthetic_v4.py'", "waitmsbeforeasync": 5000, "toolsummary": "archive test script v4"}
+  tool input row 2002 UTC 2026-11-30T16:52:56Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": "import modal/n/n_modal_synth_app = modal.app(/"mv2-primary-r02-synthetic-c-check/")/n_modal_synth_img = (/n modal.image.debian_slim(python_version=/"3.12/")/n .apt_install(/"gcc/")/n .pip_install(/"numpy==
+  tool input row 2005 UTC 2026-11-30T16:53:48Z | tool run_command | ... andline": "$erroractionpreference = 'stop'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py --modal", "notificationtimeoutseconds": 300, "waitmsbeforeasync": 10000, "toolsummary": "run modal c99 & toy aqual par...
+  tool input row 2015 UTC 2026-11-30T16:54:38Z | tool run_command | {"commandline": "copy-item 'd:/multiverse_v2_primary/scripts/test_round1_synthetic.py' 'd:/multiverse_v2_primary/_versions/scripts_test_round1_synthetic_v5.py'", "waitmsbeforeasync": 5000, "toolsummary": "archive test script v5"}
+  tool input row 2015 UTC 2026-11-30T16:54:38Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": " max_rel_e = 0.0/n max_abs_ode = 0.0/n max_abs_odm = 0.0/n max_rel_scal = 0.0/n exits_seen = set()/n/n for gu, oc, ti, bg_use in cases:/n s_py = de.solve_point(gu, oc, ti, bg_use, grid, max
+  tool input row 2015 UTC 2026-11-30T16:54:38Z | tool edit_file | {"path": "d:/multiverse_v2_primary/scripts/test_round1_synthetic.py", "replacement": " return {/n /"max_rel_e/": max_rel_e,/n /"max_abs_ode/": max_abs_ode,/n /"max_abs_odm/": max_abs_odm,/n /"max_rel_scal/": max_rel_scal,/n /"exits_seen/": sorted(exits_seen),/n
+  tool input row 2019 UTC 2026-11-30T16:55:10Z | tool run_command | ... andline": "$erroractionpreference = 'stop'/n$env:modal_config_path = 'c:/users/user/.mv2_primary_modal.toml'/npython d:/multiverse_v2_primary/scripts/test_round1_synthetic.py --modal", "notificationtimeoutseconds": 300, "waitmsbeforeasync": 10000, "toolsummary": "verify c99 parity & toy aqual...
+  tool input row 2035 UTC 2026-11-30T16:56:27Z | tool run_command | ... `scripts/r82_analyse_stage_b_a0_modal.py`, `scripts/r82_freeze_stage_b.py`, `scripts/r82_score_stage_b.py`, `scripts/r91_freeze_round1.py`, `scripts/test_round1_synthetic.py`./n'/n '- verified zero first-lock files modified (30/30 first-lock code and manifest files byte-for-byte identical to g_r
+  tool inputs naming it: 20

@@ -1,0 +1,55 @@
+571_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory (a screenshot and one word).
+Subject: the operator's fingerprint check for P005 printed nothing because it ran outside the read's folder; a
+check that works from any folder; first operator finding under v4.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Screenshot from Gregory: a Command Prompt window at C:\Users\User showing the two lines of step A1a entered and
+no output. A File Explorer window elsewhere in the screenshot shows D:\Astra_ColdRead\P005 with three items.]
+
+[Gregory] "good?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Not yet, and it isn't the file's fault. Look at the prompt in your black window: it says `C:\Users\User>`. The check ran in your user folder, where there's no rules file, so it printed nothing. I can see in the corner of your screenshot that P005 itself has the right three files.
+
+That's a weakness in my step, not a mistake of yours. "Prints nothing" could mean wrong file or wrong folder, and the step shouldn't leave that open. Here's a version that works from any folder and says so plainly when it fails.
+
+**What to do**
+
+1. In the same black window, paste these two lines together and press Enter:
+
+```
+set H=26a5bae302da4f1044a60bbb733287aa174ccec0731b5c736dfa56d49f091bd6
+certutil -hashfile "D:\Astra_ColdRead\P005\COLD_READ_RULES_v4.txt" SHA256|findstr %H%||echo NO MATCH
+```
+
+2. If it prints the 64 characters, the file is right. Carry on from step 4 of my last message (new Codex project in P005, memories off, paste the push).
+3. If it prints NO MATCH, stop and send me a screenshot.
+
+I've recorded this as the first operator finding under version 4. It goes on the list for the next version along with whatever Astra finds.
+
+Logged as 571.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. EVIDENCE FILED: COLD_READ_P005_OPERATOR_CHECK_WRONG_FOLDER_2026-11-12.png, 54,755 B,
+   SHA-256 50c42f2b43219f6c91bec0e7a0a5cb225c98c5e016e2f6890839d9960ab25160. A crop of the Command Prompt window: prompt "C:\Users\User>", the two lines of
+   COLD_READ_STANDARD v4 step A1a, no output.
+2. OPERATOR FINDING 1 UNDER v4 (for the next version; v4 is not reissued now): step A1a tells the operator to open
+   the command window from the read's folder. It was opened elsewhere, the relative file name was not found, and
+   the check printed nothing. "Prints nothing" did not distinguish a wrong file from a wrong folder. Remedy to be
+   written into the next version: the check names the file by its full path and prints an explicit failure line.
+   This is the operator-side twin of the reader's false MISSING report in P004 (558): a relative path relied on
+   without confirming the working folder.
+3. The P005 folder's contents, as far as the screenshot shows them: three items, the rules file, the standard and
+   the packet. The read has not started. No action for Argon.
+
+==========================================================================================
+[END OF 571_PLANNER]

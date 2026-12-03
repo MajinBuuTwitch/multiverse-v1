@@ -1,0 +1,249 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\605_ARGON_2026-11-13_0825_A_CASES.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+DATE: 2026-11-13
+SUBJECT: Step 2 Standalone Pre-Computation Specification for Targeted K6 Listed-Case Gas Calculation — Complete Synthetic Lens Model Equations, Exact Cosmological and Physical Constants, Complete Fixed Case List (4 Halo Points x 6 Main-Gas Variants x 49 Subcluster-Gas Variants x 6 (b, eps) Pairs = 7,056 Listed Cases; Zero Factors Thinned), and ATTRIB-CC Topological Attribution Protocol
+STATUS: Pre-computation specification ONLY — written, saved to the thread, and SHA-256 fingerprinted BEFORE any case in this calculation is computed. Contains ZERO case results and stands completely alone so an independent recomputation without access to Argon's script or answers can reproduce every row. 518_ARGON is NOT revised; NO mask is chosen or recommended; K6 stays open; zero estimator pipelines run; zero pixels or data values of clowe_release_2006 (including 1e0657_central_gasmass_mod.fits) read; zero SEALED_ files read; Bradac et al. (2006) unopened; zero tested-model (v2) numbers used.
+==========================================================================================
+
+SECTION 0 · PRE-COMPUTATION ORDERING, RUNTIME DECLARATION, AND FENCE STATEMENT
+==========================================================================================
+
+1. **Strict Pre-Computation Ordering (`STEP 2`):**
+   - KNOWN: This file (`605_ARGON_2026-11-13_0825_A_CASES.txt`) is saved to `I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION` and fingerprinted with SHA-256 strictly before writing or running any case-evaluation script for this push. It will not be edited, overwritten, or deleted after fingerprinting.
+
+2. **Full Cartesian Product Retained — Zero Factors Thinned (`STEP 2`):**
+   - REASONED: The complete case list comprises `4` halo+star configurations x `6` main-gas variants x `49` subcluster-gas variants = `1,176` distinct synthetic `(kappa_ref, gamma_ref)` lens fields, each evaluated at `2` source efficiencies `b` x `3` margins `eps` = `6` `(b, eps)` pairs, giving **`7,056` listed cases** in total. Because the `4` elliptical NFW halo fields depend only on Factor (a) and all `6` main-gas and `49` subcluster-gas components are closed-form circular analytic profiles, the entire `7,056`-case list runs in well under two hours (estimated ~1–5 minutes on 28 CPU cores under `C:\Python314\python.exe`). Accordingly, **zero factors are thinned**.
+
+3. **Standing Fences:**
+   - KNOWN: Zero pixels or data values of `clowe_release_2006` (explicitly including `1e0657_central_gasmass_mod.fits`, `1e0657.release1.shear.dat`, and `1e0657.release1.kappa.fits`) are read; zero files named `SEALED_*` are opened; `Bradac et al. (2006)` remains closed; zero numbers from the tested model (`v2`) enter; nothing is overwritten or deleted.
+
+==========================================================================================
+SECTION 1 · STANDALONE COORDINATE FRAME, DOMAIN, AND PHYSICAL / COSMOLOGICAL CONSTANTS
+==========================================================================================
+
+Every floating-point constant required for an independent recomputation is fixed explicitly below:
+
+1. **Cluster Cosmology and Reference Lensing Units (`1e0657.emapj.tex` lines 131–134; `518_ARGON_2026-11-12_0325_P1.txt` lines 132–144; `REGISTER_518_CONSOLIDATED_FINDINGS_2026-11-12_r3.txt` `C04` line 36):**
+   - Cluster redshift: `z_l = 0.296`
+   - Flat LambdaCDM parameters: `Omega_m0 = 0.3`, `Omega_L0 = 0.7`, `H0 = 70.0 km s^-1 Mpc^-1`
+   - Angular plate scale adopted by Clowe et al. (2006): `s_plate = 4.413 kpc / arcsec`
+   - Coarse WFI reconstruction pixel scale (`CDELT = 9.866108e-4 deg`):
+     `Delta_theta_kappa = 3600.0 * 9.866108e-4 = 3.55179888 arcsec`
+     `Delta_x_kappa     = 3.55179888 * 4.413   = 15.6740884574400017 kpc`
+     `A_pix_kappa       = Delta_x_kappa^2      = 245.6770489716539032 kpc^2`
+   - Reference `z_ref ~ 1` critical surface mass density (`518_P1` lines 139–144):
+     `Sigma_crit_ref = 7.0e11 M_sun / A_pix_kappa = 2.8492690014392252e9 M_sun kpc^-2`
+   - Reference critical mass inside a circular aperture of radius `R_ap = 100.0 kpc`:
+     `M_crit_100 = pi * (100.0 kpc)^2 * Sigma_crit_ref = 8.9512425630225953e13 M_sun`
+   - Gravitational constant and critical density of the universe at `z_l = 0.296`:
+     `G_ast       = 4.300917270e-6 kpc M_sun^-1 (km s^-1)^2`
+     `E^2(z_l)    = 0.3 * (1.0 + 0.296)^3 + 0.7 = 1.3530347008`
+     `H(z_l)      = 0.070 * sqrt(E^2(z_l)) km s^-1 kpc^-1`
+     `rho_crit_zl = 3.0 * H(z_l)^2 / (8.0 * pi * G_ast) = 184.00317676228546 M_sun kpc^-3`
+
+2. **Full Estimator Domain `Omega_est` and Component Positions (`1e0657.emapj.tex` lines 279–282; `518_ARGON_2026-11-12_0325_P1.txt` lines 123–137, 188–219; `566_ARGON_2026-11-12_1310_A2_ENVELOPE_ADDENDUM.txt` lines 25–28):**
+   - Right-handed tangent-plane coordinates `(x, y)` in `kpc` (`+x` West, `+y` North) on the `590 x 586` WFI reconstruction domain:
+     `Omega_est = [0.0, 590.0 * Delta_x_kappa] x [0.0, 586.0 * Delta_x_kappa]`
+               `= [0.0, 9247.712189889601] x [0.0, 9185.015836059841] kpc`
+   - Canonical C06 Table 2 positions:
+     * `BCG1` (`Main cluster BCG`):       `(x_1, y_1)           = (5168.77, 5016.90) kpc`
+     * `Plas1` (`Main cluster plasma`):   `(x_plas1, y_plas1)   = (5358.13, 5106.27) kpc`
+     * `BCG2` (`Subcluster BCG`):         `(x_2, y_2)           = (5884.53, 5107.68) kpc`
+     * `Plas2` (`Subcluster plasma`):     `(x_plas2, y_plas2)   = (5691.86, 5131.01) kpc`
+   - Derived geometric separations and merger-axis position angle:
+     * `sep(BCG1, BCG2)   = hypot(715.76, 90.78)  = 721.4943825145141 kpc`
+     * `phi_axis_rad      = atan2(90.78, 715.76)  = 0.1261566519118606 rad`
+     * `phi_axis_deg      = degrees(phi_axis_rad) = 7.2282437120506415 deg`
+     * `sep(BCG1, Plas1)  = hypot(189.36, 89.37)  = 209.3900821433527 kpc`
+     * `sep(BCG2, Plas2)  = hypot(-192.67, 23.33) = 194.0773912644129 kpc`
+   - Circular `100.0 kpc` plasma apertures:
+     * `Ap_plas,1 = { (x, y) in Omega_est : hypot(x - 5358.13, y - 5106.27) <= 100.0 }`
+     * `Ap_plas,2 = { (x, y) in Omega_est : hypot(x - 5691.86, y - 5131.01) <= 100.0 }`
+
+==========================================================================================
+SECTION 2 · STANDALONE COMPONENT EQUATIONS (LINEAR LENSING SUPERPOSITION)
+==========================================================================================
+
+At every point `x_vec = (x, y)` in `Omega_est`, the reference (`z_ref ~ 1`) convergence and two-component shear are the linear sum of six mass components (with zero external convergence sheet, `kappa_ext = 0.0`):
+  `kappa_ref(x_vec)  = kappa_NFW,1 + kappa_NFW,2 + kappa_*,1 + kappa_*,2 + kappa_mg + kappa_sg`
+  `gamma1_ref(x_vec) = gamma1_NFW,1 + gamma1_NFW,2 + gamma1_*,1 + gamma1_*,2 + gamma1_mg + gamma1_sg`
+  `gamma2_ref(x_vec) = gamma2_NFW,1 + gamma2_NFW,2 + gamma2_*,1 + gamma2_*,2 + gamma2_mg + gamma2_sg`
+  `|gamma_ref(x_vec)| = hypot(gamma1_ref(x_vec), gamma2_ref(x_vec))`
+
+For any circularly symmetric component centred at `(x_c, y_c)` with convergence `kappa_c(R)` and tangential shear `gamma_t,c(R) >= 0` at `R = hypot(dx, dy)` (`dx = x - x_c`, `dy = y - y_c`), its global Cartesian shear is `(0.0, 0.0)` at `R = 0` and, for `R > 0`:
+  `gamma1_c(x, y) = -gamma_t,c(R) * (dx^2 - dy^2) / R^2`
+  `gamma2_c(x, y) = -gamma_t,c(R) * (2.0 * dx * dy) / R^2`
+
+1. **Homoeoidal Elliptical NFW Dark-Matter Haloes (`i in {1, 2}` at `(x_i, y_i)`, `566_ARGON_2026-11-12_0930_A_ENVELOPE.txt` lines 30–41):**
+   - Given halo mass `M_200,i > 0`, concentration `c_200,i > 0`, projected axis ratio `q_i in (0, 1]`, and major-axis angle `phi_i` (measured counter-clockwise from `+x`):
+     `r_200,i   = (3.0 * M_200,i / (800.0 * pi * rho_crit_zl))^(1/3)`
+     `r_s,i     = r_200,i / c_200,i`
+     `delta_c,i = (200.0 / 3.0) * c_200,i^3 / (ln(1.0 + c_200,i) - c_200,i / (1.0 + c_200,i))`
+     `kappa_s,i = delta_c,i * rho_crit_zl * r_s,i / Sigma_crit_ref`
+   - Principal-axis coordinates and area-preserving homoeoidal radius `xi_i`:
+     `x_i' =  (x - x_i) * cos(phi_i) + (y - y_i) * sin(phi_i)`
+     `y_i' = -(x - x_i) * sin(phi_i) + (y - y_i) * cos(phi_i)`
+     `xi_i = sqrt(q_i * x_i'^2 + y_i'^2 / q_i)`
+   - Dimensionless Bartelmann (1996) / Wright & Brainerd (2000) NFW projection `f(u)` (`u = xi_i / r_s,i > 0`):
+     * `0 < u < 1`: `f(u) = (1.0 / (u^2 - 1.0)) * (1.0 - (2.0 / sqrt(1.0 - u^2)) * artanh(sqrt((1.0 - u)/(1.0 + u))))`
+     * `u = 1`:     `f(1) = 1.0 / 3.0` (for `|u - 1| <= 1e-3`, evaluate the exact power series in `w = u^2 - 1`: `f = 1/3 - 2w/5 + 3w^2/7 - 4w^3/9 + ...`)
+     * `u > 1`:     `f(u) = (1.0 / (u^2 - 1.0)) * (1.0 - (2.0 / sqrt(u^2 - 1.0)) * atan(sqrt((u - 1.0)/(u + 1.0))))`
+     with `kappa_NFW,i(x, y) = 2.0 * kappa_s,i * f(xi_i / r_s,i)` and radial derivative `dkappa_i/dxi = (2.0 * kappa_s,i / r_s,i) * f'(xi_i / r_s,i)` where `f'(u) = [1.0 - (2.0 + u^2) * f(u)] / [u * (1.0 - u^2)]` (power series around `u = 1` for `|u - 1| <= 1e-3`).
+   - Exact circular `100.0 kpc` aperture normalisation (`1e0657.emapj.tex` lines 284–285):
+     For each halo `i`, `M_200,i` is the unique positive root of:
+       `(1 / (pi * 100.0^2)) * integral_{R=0..100.0} R dR integral_{theta=0..2*pi} kappa_NFW,i(x_i + R cos theta, y_i + R sin theta) dtheta = kappabar_BCG,i`
+     (evaluated with `64 x 64` Gauss-Legendre polar quadrature over `[0, 100.0] x [0, pi/2]` exploiting 4-fold symmetry and solved by Brent root-finding to `rtol <= 1e-13`).
+   - Exact homoeoidal shear (`Schramm 1990 / Keeton 2001`, `566_A_ENVELOPE.txt` lines 37–41):
+     For `q_i = 1.0`, use closed-form spherical NFW shear `gamma_t = kappabar(<R) - kappa(R)`. For `0 < q_i < 1`, with `W_i(u) = 1.0 - (1.0 - q_i^2) * u` and `eta_i(u) = sqrt(q_i * u * (x_i'^2 + y_i'^2 / W_i(u)))`:
+       `psi_x'x' = q_i * integral_0^1 [ kappa_i(eta_i(u)) + (q_i * u * x_i'^2 / eta_i(u)) * kappa_i'(eta_i(u)) ] / W_i(u)^(1/2) du`
+       `psi_y'y' = q_i * integral_0^1 [ kappa_i(eta_i(u)) + (q_i * u * y_i'^2 / (eta_i(u) * W_i(u))) * kappa_i'(eta_i(u)) ] / W_i(u)^(3/2) du`
+       `psi_x'y' = q_i^2 * x_i' * y_i' * integral_0^1 [ u * kappa_i'(eta_i(u)) / (eta_i(u) * W_i(u)^(3/2)) ] du`
+     (regularised via `u = t^4` on `t in [0, 1]` with `96`-node Gauss-Legendre quadrature, accurate to `< 3e-14`), then `gamma1' = 0.5 * (psi_x'x' - psi_y'y')`, `gamma2' = psi_x'y'`, rotated by `2 * phi_i`:
+       `gamma1_NFW,i = gamma1' * cos(2*phi_i) - gamma2' * sin(2*phi_i)`
+       `gamma2_NFW,i = gamma1' * sin(2*phi_i) + gamma2' * cos(2*phi_i)`
+
+2. **Concentric Spherical Plummer BCG Stellar Bulges (`i in {1, 2}` at `(x_i, y_i)`, `566_A_ENVELOPE.txt` lines 44–46):**
+   - At `R_i = hypot(x - x_i, y - y_i)`, with total bulge mass `M_*,i` and Plummer scale `a_*,i = 10.0 kpc` (superposed on top of the NFW halo):
+     `kappa_*,i(R_i)   = (M_*,i * a_*,i^2) / (pi * Sigma_crit_ref * (R_i^2 + a_*,i^2)^2)`
+     `gamma_t,*,i(R_i) = (M_*,i * R_i^2)   / (pi * Sigma_crit_ref * (R_i^2 + a_*,i^2)^2)`
+
+3. **Main-Cluster Gas Profiles (`centred on Plas1 = (5358.13, 5106.27) kpc`):**
+   - **Explicit Centring Assumption (`STEP 2(b)`; `G002_CLEAN_REPORT.md` line 50; `604_PLANNER` lines 115–116):** Centring T98's primary X-ray beta-model on the C06 Table 2 `Main cluster plasma` coordinate `(5358.13, 5106.27) kpc` is an **assumption** made solely as specified by this listed-case test; Tucker et al. (1998) prints no sky coordinates, and it is NOT established that T98's ROSAT primary peak coincides with C06 Table 2's Chandra main-plasma centroid.
+   - **Family M-Beta — Spherical Isothermal Beta-Model Projected Surface Mass Density (`G002_CLEAN_REPORT.md` lines 31–48):**
+     For 3D gas density `rho(r) = rho_0 * (1 + r^2 / a^2)^(-3*beta/2)` with `1/3 < beta < 1`, line-of-sight projection `z in (-inf, +inf)` gives at projected radius `R = hypot(x - 5358.13, y - 5106.27)`:
+       `kappa_mg(R) = kappa_0,mg * (1.0 + R^2 / a^2)^(-(3.0*beta - 1.0)/2.0)`
+     Define `p = 1.5 * (1.0 - beta) > 0`. Integrating `2*pi*R' * kappa_mg(R')` from `0` to `R` yields the exact closed-form circular mean convergence and tangential shear:
+       `kappabar_mg(<R) = kappa_0,mg`                                                       for `R = 0`,
+       `kappabar_mg(<R) = kappa_0,mg * (a^2 / (p * R^2)) * [ (1.0 + R^2 / a^2)^p - 1.0 ]`   for `R > 0`
+       (evaluated via `expm1(p * log1p(R^2 / a^2))` when `R / a < 1e-4` to avoid cancellation),
+       `gamma_t,mg(R)   = kappabar_mg(<R) - kappa_mg(R)`.
+     * **Step 1 Aperture-Amount Normalisation (`MG1`, `MG3`, `MG4`):** Setting `kappabar_mg(<100.0) = kappabar_X,mp` gives
+       `kappa_0,mg = kappabar_X,mp * p * (100.0 / a)^2 / [ (1.0 + 100.0^2 / a^2)^p - 1.0 ]`.
+     * **T98 Central-Electron-Density Normalisation (`MG2_T98_NE0_62_062`):**
+       - T98's published cosmology (`G002_CLEAN_REPORT.md` line 22): `q_0 = Lambda = 0`, `H_0 = 50 * h_50 km s^-1 Mpc^-1`, `z_l = 0.296`. With `c_light = 299792.458 km s^-1`, exact Mattig angular-diameter distance at `h_50 = 1`:
+         `D_A,T98 = (c_light / 50.0) * z_l * (1.0 + 0.5 * z_l) / (1.0 + z_l)^2 = 1213.0376891868616 Mpc`.
+       - Target cosmology: C06's flat LambdaCDM (`Omega_m0 = 0.3, Omega_L0 = 0.7, H_0 = 70.0 km s^-1 Mpc^-1, z_l = 0.296`):
+         `D_A,LCDM = (c_light / (70.0 * (1.0 + z_l))) * integral_0^{z_l} [0.3*(1+z)^3 + 0.7]^(-1/2) dz = 910.2514270192405 Mpc`.
+       - Because X-ray surface brightness scales as `S_X ~ n_e,0^2 * theta_c * D_A` at fixed observed flux and angular core radius `theta_c = 62 arcsec`, T98's `n_e,0 = 7.5e-3 * h_50^(1/2) cm^-3` (`G002_CLEAN_REPORT.md` line 43) rescales to C06's flat LambdaCDM as:
+         `n_e,0^LCDM = 7.5e-3 * sqrt(D_A,T98 / D_A,LCDM) = 8.658002887621652e-3 cm^-3`.
+       - Adopting IAU 2015 / CODATA 2018 constants `m_p = 1.67262192369e-24 g`, `1 kpc = 3.0856775814913673e21 cm`, `M_sun = 1.988409870698051e33 g`, C06 plate scale `a = 62.0 * 4.413 = 273.606 kpc`, `beta = 0.62`, and mean nucleon mass per free electron `mu_e = 1.16` (the explicit value printed in `G002_CLEAN_REPORT.md` line 243 from H09 Eq. 7; T98 §2.2 prints no `mu_e`):
+         `Sigma_0,mg = mu_e * m_p * n_e,0^LCDM * (a * kpc_cm) * sqrt(pi) * [Gamma(1.5*beta - 0.5) / Gamma(1.5*beta)] * (kpc_cm^2 / M_sun)`
+                     `= 2.372150141748802e8 M_sun kpc^-2`,
+         `kappa_0,mg = Sigma_0,mg / Sigma_crit_ref = 0.0832546940106270`
+         (which implies `kappabar_mg(<100.0) = 0.0810045302680494`).
+   - **Family M-Plummer (`MG5_PLUMMER50_STEP1`):** Spherical Plummer cloud at `(5358.13, 5106.27)` with scale `a_mg = 50.0 kpc` normalised to `kappabar_mg(<100.0) = kappabar_X,mp`:
+     `kappa_0,mg     = kappabar_X,mp * (1.0 + 100.0^2 / a_mg^2)`
+     `kappa_mg(R)    = kappa_0,mg / (1.0 + R^2 / a_mg^2)^2`
+     `gamma_t,mg(R)  = kappa_0,mg * (R^2 / a_mg^2) / (1.0 + R^2 / a_mg^2)^2`
+
+4. **Subcluster-Gas Profiles (`centred on Plas2 = (5691.86, 5131.01) kpc`):**
+   - At projected radius `R = hypot(x - 5691.86, y - 5131.01)` and target `100.0 kpc` projected cylindrical aperture mean convergence `kappabar_X,sp`:
+   - *(Note on Step 1 aperture ambiguity: C06 line 292 describes Table 2's `M_X` as `"The projected cluster galaxy stellar mass and plasma mass within 100 kpc apertures"`, while lines 297–299 state it came from a 3D Chandra model fit without printing line-of-sight integration bounds. In this specification, every gas variant normalised to Step 1 fixes the projected cylindrical mass inside `R <= 100.0 kpc` to `M_X`. For the sharp-edge 3D sphere, whenever `R_edge <= 100.0 kpc` — i.e., `20, 30, 40, 50, 75, 100 kpc` — the entire sphere lies inside both the `100 kpc` 3D sphere and the `100 kpc` projected cylinder so 3D-spherical and 2D-cylindrical normalisation are identical; only at `R_edge = 150.0 kpc` do they differ.)*
+   - **Family S-Plummer (`a_sg in {10, 15, 20, 25, 35, 50, 75, 100, 150} kpc`):**
+     `kappa_0,sg     = kappabar_X,sp * (1.0 + 100.0^2 / a_sg^2)`
+     `kappa_sg(R)    = kappa_0,sg / (1.0 + R^2 / a_sg^2)^2`
+     `gamma_t,sg(R)  = kappa_0,sg * (R^2 / a_sg^2) / (1.0 + R^2 / a_sg^2)^2`
+   - **Family S-UniformSphere — Uniform-Density 3D Sphere with Sharp Edge (`R_e in {20, 30, 40, 50, 75, 100, 150} kpc`, `G002_CLEAN_REPORT.md` lines 112–123):**
+     A 3D sphere of constant density `rho_0` for `r <= R_e` and `0` for `r > R_e` projects to `Sigma_sg(R) = Sigma_0,sg * sqrt(1 - R^2 / R_e^2)` for `R < R_e` and `0` for `R >= R_e`. Let
+       `f_cyl,100(R_e) = 1.0`                                  if `R_e <= 100.0`,
+       `f_cyl,100(R_e) = 1.0 - (1.0 - 100.0^2 / R_e^2)^(3/2)`  if `R_e > 100.0`.
+     Normalising projected `100.0 kpc` aperture mean convergence to `kappabar_X,sp` gives:
+       `kappa_0,sg = 1.5 * (100.0 / R_e)^2 * kappabar_X,sp / f_cyl,100(R_e)`.
+     Then at any `R >= 0`:
+     * For `0 <= R < R_e`, let `u = R^2 / R_e^2 in [0, 1)`:
+       `kappa_sg(R)   = kappa_0,sg * sqrt(1.0 - u)`
+       `gamma_t,sg(R) = kappa_0,sg * u * (1.0 + u / 3.0) / [ 2.0 + (2.0 + u) * sqrt(1.0 - u) ]`
+       (algebraically identical to `kappabar_sg(<R) - kappa_sg(R)` and free of `0/0` cancellation at `R = 0`).
+     * For `R >= R_e`:
+       `kappa_sg(R)   = 0.0`
+       `gamma_t,sg(R) = (2.0 / 3.0) * kappa_0,sg * (R_e / R)^2`
+       (outside the 3D sphere edge, enclosed projected mass is constant `M_tot = (2*pi/3) * R_e^2 * Sigma_0,sg`, so `gamma_t(R) = kappabar(<R) ~ R^-2` is non-zero and continuous across `R = R_e`).
+
+==========================================================================================
+SECTION 3 · COMPLETE FIXED CASE LIST (`4 x 6 x 49 x 6 = 7,056` CASES)
+==========================================================================================
+
+Every case is the ordered tuple `(halo_id, main_gas_id, sub_gas_id, b, eps)` from the Cartesian product `(a) x (b) x (c) x (d)`:
+
+1. **Factor (a) — Four Named `E-narrow` Halo + Stellar Points (`566_ARGON_2026-11-12_0930_A_ENVELOPE.txt` lines 58–70; `566_ARGON_2026-11-12_1310_B2_REPLY_ADDENDUM.txt` lines 164–165; `_D2_RESULTS_ADDENDUM.csv` lines 24, 110–145, 599):**
+   All four have `a_*,1 = 10.0 kpc`, `a_*,2 = 10.0 kpc`, `kappa_ext = 0.0`:
+   - `H1_ENARROW_CENTRE` (`566` `_C2_SCRIPT_ADDENDUM.py.txt` lines 1640–1652, `_D2_RESULTS_ADDENDUM.csv` lines 110–145):
+     * `kappabar_BCG,1 = 0.36`,                `kappabar_BCG,2 = 0.20`
+     * `c_200,1        = 3.5`,                 `c_200,2        = 3.5`
+     * `q_1            = 0.90`,                `q_2            = 0.90`
+     * `phi_1_deg      = 7.2282437120506415`,  `phi_2_deg      = 7.2282437120506415` (`atan2(90.78, 715.76)`)
+     * `M_*,1          = 2.70e11 M_sun`,       `M_*,2          = 2.90e11 M_sun`
+   - `H2_ENARROW_MAX_BCG1` (`SAMPLED MAXIMUM` `BCG1` point of `E-narrow:two_halo_no_gas` at `b=1.4297, eps=0.10`, `B2` line 165, `D2` line 24):
+     * `kappabar_BCG,1 = 0.42`,                `kappabar_BCG,2 = 0.25`
+     * `c_200,1        = 6.0`,                 `c_200,2        = 2.0`
+     * `q_1            = 0.80`,                `q_2            = 0.80`
+     * `phi_1_deg      = 7.2282437120506415`,  `phi_2_deg      = 7.2282437120506415` (`atan2(90.78, 715.76)`)
+     * `M_*,1          = 5.40e11 M_sun`,       `M_*,2          = 5.80e11 M_sun`
+   - `H3_ENARROW_MAX_BCG2` (`SAMPLED MAXIMUM` `BCG2` point of `E-narrow:two_halo_no_gas` at `b=1.4297, eps=0.10`, `B2` line 165, `D2` line 24):
+     * `kappabar_BCG,1 = 0.42`,                `kappabar_BCG,2 = 0.25`
+     * `c_200,1        = 2.0`,                 `c_200,2        = 6.0`
+     * `q_1            = 0.80`,                `q_2            = 0.80`
+     * `phi_1_deg      = 7.2282437120506415`,  `phi_2_deg      = 7.2282437120506415` (`atan2(90.78, 715.76)`)
+     * `M_*,1          = 5.40e11 M_sun`,       `M_*,2          = 5.80e11 M_sun`
+   - `H4_ENARROW_INT_HALTON0021` (strictly interior witness `HALTON_0021`, index `21` in prime bases `(2,3,5,7,11,13,17,19,23,29)` of `E-narrow:full_system` that showed a `NEITHER` island at `b=1.4297, eps=0.10`, `B2` line 164, `D2` line 599; exact rational unit coordinates `u = (21/32, 5/27, 9/25, 3/49, 111/121, 105/169, 69/289, 39/361, 21/23, 21/29)`):
+     * `kappabar_BCG,1 = 0.3787500000000000` (`0.30 + (21/32)*0.12`),   `kappabar_BCG,2 = 0.1685185185185185` (`0.15 + (5/27)*0.10 = 91/540`)
+     * `c_200,1        = 2.9702543963421739` (`2 * 3^(9/25)`),          `c_200,2        = 2.1391512910810091` (`2 * 3^(3/49)`)
+     * `q_1            = 0.9834710743801653` (`119/121`),               `q_2            = 0.9242603550295858` (`781/845`)
+     * `phi_1_deg      = 42.9757785467128031` (`12420/289 deg`),        `phi_2_deg      = 19.4459833795013850` (`7020/361 deg`)
+     * `M_*,1          = 4.9304347826086951e11 M_sun` (`(21/23)*5.4e11`), `M_*,2        = 4.2000000000000000e11 M_sun` (`(21/29)*5.8e11`)
+
+2. **Factor (b) — Six Main-Gas Variants at `Plas1 = (5358.13, 5106.27) kpc`:**
+   Step 1 central amount for `Main cluster plasma` (`1e0657.emapj.tex` line 280): `M_X,mp = 6.6e12 M_sun` -> `kappabar_X,mp(<100) = 0.0737327801535003`.
+   - `MG0_NONE`:              No main gas (`kappa_0,mg = 0.0`, `kappabar_mg(<100) = 0.0`)
+   - `MG1_T98_STEP1_62_062`:  M-Beta, `a = 62" = 273.606 kpc`, `beta = 0.62`, normalised to Step 1 (`kappabar_mg(<100) = 0.0737327801535003`, `kappa_0,mg = 0.0757809474361868`)
+   - `MG2_T98_NE0_62_062`:    M-Beta, `a = 62" = 273.606 kpc`, `beta = 0.62`, normalised from T98 `n_e,0` under C06 flat LambdaCDM (`kappa_0,mg = 0.0832546940106270`, `kappabar_mg(<100) = 0.0810045302680494`)
+   - `MG3_T98_STEP1_52_069`:  M-Beta, `a = 52" = 229.476 kpc`, `beta = 0.69`, normalised to Step 1 (`kappabar_mg(<100) = 0.0737327801535003`, `kappa_0,mg = 0.0773193697748148`)
+   - `MG4_T98_STEP1_72_055`:  M-Beta, `a = 72" = 317.736 kpc`, `beta = 0.55`, normalised to Step 1 (`kappabar_mg(<100) = 0.0737327801535003`, `kappa_0,mg = 0.0748883041701475`)
+   - `MG5_PLUMMER50_STEP1`:   M-Plummer, `a_mg = 50.0 kpc`, normalised to Step 1 (`kappabar_mg(<100) = 0.0737327801535003`, `kappa_0,mg = 0.3686639007675015`)
+
+3. **Factor (c) — Forty-Nine Subcluster-Gas Variants at `Plas2 = (5691.86, 5131.01) kpc`:**
+   Step 1 amounts for `Subcluster plasma` (`1e0657.emapj.tex` line 282: `M_X = (5.8 +/- 0.6)e12 M_sun`):
+   - `minus1sig` (`M1S`): `M_X,sp = 5.2e12 M_sun` -> `kappabar_X,sp(<100) = 0.0580924934542730`
+   - `central`   (`CEN`): `M_X,sp = 5.8e12 M_sun` -> `kappabar_X,sp(<100) = 0.0647954734682276`
+   - `plus1sig`  (`P1S`): `M_X,sp = 6.4e12 M_sun` -> `kappabar_X,sp(<100) = 0.0714984534821822`
+   Variants (`1 + 3*9 + 3*7 = 49` total):
+   - Comparison (`1` variant): `SG0_NONE` (`kappa_0,sg = 0.0`, `kappabar_sg(<100) = 0.0`)
+   - Family S-Plummer (`27` variants): `SG_PLUM_<AMT>_<SCALE>` for `<AMT> in {M1S, CEN, P1S}` and `a_sg in {10, 15, 20, 25, 35, 50, 75, 100, 150} kpc`
+   - Family S-UniformSphere (`21` variants): `SG_USPH_<AMT>_<RADIUS>` for `<AMT> in {M1S, CEN, P1S}` and `R_e in {20, 30, 40, 50, 75, 100, 150} kpc`
+
+4. **Factor (d) — Six `(b, eps)` Efficiency and Margin Pairs:**
+   - Source lensing efficiency: `b in {1.2405, 1.4297}`
+   - Weak-branch eigenvalue margin: `eps in {0.00, 0.10, 0.20}`
+   - Failure threshold on `S_ref(x_vec) = kappa_ref(x_vec) + |gamma_ref(x_vec)|`:
+     `lambda_tan(x_vec; b) = 1.0 - b * S_ref(x_vec) <= eps  <==>  S_ref(x_vec) >= tau(b, eps) = (1.0 - eps) / b`
+
+==========================================================================================
+SECTION 4 · ATTRIBUTION PROTOCOL (`ATTRIB-CC`), NUMERICAL GRID, AND OUTPUT COLUMNS
+==========================================================================================
+
+1. **Exact `ATTRIB-CC` Topological Attribution (`566_ARGON_2026-11-12_1310_A2_ENVELOPE_ADDENDUM.txt` lines 30–59):**
+   - Decompose `F(b, eps) = { x_vec in Omega_est : lambda_tan(x_vec; b) <= eps }` into path-connected components `C_alpha`.
+   - Let `C(BCG1)` and `C(BCG2)` be the unique components containing `BCG1` and `BCG2`.
+   - **`MERGED_BCG`:** `True` iff `C(BCG1) == C(BCG2)`.
+     * If `MERGED_BCG == False`: `F_1 = C(BCG1)`, `F_2 = C(BCG2)`, `F_neither = F(b, eps) \ (F_1 U F_2)`.
+     * If `MERGED_BCG == True`: split `C_12 = C(BCG1)` along the perpendicular Voronoi bisector `||x_vec - BCG1|| == ||x_vec - BCG2||` into `F_1 = C_12 cap H_1` and `F_2 = C_12 cap H_2`, with `F_neither = F(b, eps) \ C_12`.
+   - **Attributed BCG Radii:** `R_BCG,1^att = sup_{x_vec in F_1} ||x_vec - BCG1||`, `R_BCG,2^att = sup_{x_vec in F_2} ||x_vec - BCG2||` (plus diagnostic `PLASMA_MERGED_1 = (Plas1 in F_1)` and `PLASMA_MERGED_2 = (Plas2 in F_2)`).
+   - **`NEITHER` Island Existence and Areas (`STEP 3`):**
+     * `NEITHER_EXISTS = (F_neither != empty)`
+     * `NEITHER_AREA_AP_PLAS1_KPC2 = Area(F_neither cap Ap_plas,1)`
+     * `NEITHER_AREA_AP_PLAS2_KPC2 = Area(F_neither cap Ap_plas,2)`
+     * `NEITHER_AREA_TOTAL_KPC2    = Area(F_neither)` across all of `Omega_est`
+   - **Two-Circle Coverage Flag (`STEP 3`):**
+     Let `U_circ^att = D(BCG1, R_BCG,1^att) U D(BCG2, R_BCG,2^att)`. Then `TWO_CIRCLES_COVER_ALL = True` iff `Area(F(b, eps) \ U_circ^att) == 0`.
+
+2. **Spatial Discretisation and Verification Protocol:**
+   - **Connected-component & area grid:** `8`-connected uniform `Delta_x = 1.0 kpc` Cartesian grid covering `[4850.0, 6150.0] x [4750.0, 5400.0] kpc` (`1301 x 651 = 846,951` nodes), certified by an `8.0 kpc` full-`Omega_est` outer guard check confirming `F(b, eps)` is empty outside `[4850.0, 6150.0] x [4750.0, 5400.0] kpc`, **plus** exact analytical evaluation at `Plas1` and `Plas2` and a `0.25 kpc` (`0.0625 kpc^2`/cell) local refinement disc `r <= 30.0 kpc` around `Plas1` and `Plas2` so sub-`kpc` cusps near scale transitions cannot fall between `1.0 kpc` grid nodes and compact island areas are resolved to `0.0625 kpc^2`.
+   - **Attributed BCG radii:** `N_theta = 1,440` polar rays (`Delta_theta = 0.25 deg`) from `BCG1` and `BCG2` restricted to `F_1` and `F_2`, bracketed at `Delta_r = 0.5 kpc` and polished by `brentq` (`xtol = 1e-9 kpc`), plus a separate spatial grid-refinement check on representative transition cases (`Delta_x: 1.0 -> 0.5 kpc`, `N_theta: 1440 -> 2880`).
+
+3. **Mandatory Specification & Output Columns in `D_RESULTS.csv` (`STEP 3`):**
+   Every CSV row names its complete generating specification (`case_index`, `halo_id`, `main_gas_id`, `main_gas_family`, `main_gas_a_kpc`, `main_gas_beta`, `main_gas_kbar100`, `sub_gas_id`, `sub_gas_family`, `sub_gas_amount_label`, `sub_gas_kbar100`, `sub_gas_scale_kpc`, `b`, `eps`, `tau_thresh`) followed by `bcg1_r_att_kpc`, `bcg2_r_att_kpc`, `merged_bcg`, `plasma_merged_1`, `plasma_merged_2`, `neither_exists`, `neither_comp_count`, `neither_area_ap_plas1_kpc2`, `neither_area_ap_plas2_kpc2`, `neither_area_total_kpc2`, `two_circles_cover_all`, `uncovered_area_kpc2`, `min_lambda_ap_plas1`, and `min_lambda_ap_plas2`.
+
+==========================================================================================
+END OF FILE A (605_ARGON_2026-11-13_0825_A_CASES.txt)
+==========================================================================================

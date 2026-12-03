@@ -1,0 +1,72 @@
+536_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, delivering Astra's two cold-read result files.
+Subject: cold reads P001 and P002 received and filed; compared with the planner's sealed review; sealed comparison
+recorded; no ruling.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+Two attachments, no text: P001_ASTRA_COLD_READ.txt and P002_ASTRA_COLD_READ.txt (the result files of the two cold
+reads, each ending with its own audit of files opened, commands run, tools used and web addresses fetched).
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Both reads are in, filed on the thread exactly as you sent them, and I've gone through them against my sealed review.
+
+**Did Astra stay in its folder?** By its own account, yes, both times. P001 opened its packet and two arXiv papers. P002 opened its packet, the four 518 files and three arXiv papers, and tried the journal copy of Clowe's paper, which failed to load. All of that is inside the rules. One line I'm noting: P002 says some session context was supplied to it automatically and that it didn't use it. I can't see what that was, so future packets will ask the reader to describe it.
+
+**The verdict.** Both reads say 518 should not be frozen yet. So do I. That's two model families agreeing (Claude and GPT) about a specification written by a third (Gemini). Both Astra reads count as one voice.
+
+**Where we agree.** Astra's read of 518 and my review were written without sight of each other, and they land on the same specific points nineteen times, several of them to the last digit: a constant in the tables that doesn't follow from the other constants, a mandatory unit test that can't be passed as written, a geometry claim that's off by about 450 kpc, both of Argon's proposed shortcuts for the expensive calibration failing for the same reasons, the smaller mask option having no derivation behind it. When two readers who can't see each other produce the same number, that number is probably right.
+
+**What Astra caught that I missed.** I checked each of these myself after reading its file, and they hold:
+
+1. A formula in the halo fit picks the wrong branch in one regime. Astra's example returns minus 5 where the right answer is minus 0.2.
+2. Argon wrote that the journal's tighter error bars "prove" the measurements are strongly correlated. Even perfect correlation gives 0.144 and 0.275, nowhere near the journal's 0.09 and 0.12. The claim is false.
+3. The box for v2's gravity calculation is described as containing the whole field. It doesn't: it needs a half-width above 5,519 kpc and the text says 5,000.
+4. The synthetic noise recipe has a jump in it, and its single correction factor is wrong.
+5. One of the tests of the plasma estimator is described as an exact symmetry, and it isn't one when galaxies sit at different distances.
+
+The first and third would have produced wrong numbers if they had reached code. That is the reason for the cold reads.
+
+**What I have that Astra doesn't.** Several things, including some I rate as blocking. They stay sealed until the Inspector has filed its own review.
+
+**Where Astra moved me.** On one question, whether Argon was right to drop one family of variants, I had accepted the removal on a narrow ground. Astra argues the removal isn't justified yet, and having read its argument I think it's the stronger one. That decision will come to you. Astra's read also exposed a flaw in one of my own proposed fixes, which I've corrected.
+
+**The read of my request (P001)** raises seven blockers against the request as the basis for a decisive test. Most of them now show up in 518 itself. One is aimed at my own wording from last week, and Argon had already repaired it in 518.
+
+All of this is written up in a sealed comparison file next to the sealed review.
+
+Are you ready for next steps?
+
+Logged as 536.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. COLD-READ FILES on the thread, as received from Gregory, unchanged:
+   P001_ASTRA_COLD_READ.txt, 12,933 B, SHA-256 d731d3e50ac3978eb3e02ff2750974e377151cd1d84923f907f49cbc5505f766
+     (the specification request; nine findings, seven rated BLOCKS FREEZE);
+   P002_ASTRA_COLD_READ.txt, 26,201 B, SHA-256 8af52c25daaeb5cae7a622de6ece572e034acd4fabe5df413c0db4a185735b79
+     (518 itself; sixteen findings, eleven rated BLOCKS FREEZE; its four source fingerprints equal Argon's manifest).
+   Both were run by GPT-6 Astra, Extra High, under protocol isolation in threads set to "Full access" (535).
+2. RULE COMPLIANCE, from each file's own audit (self-reported): local files limited to the read's own folder; web
+   limited to arXiv astro-ph/0608407, 9912508 and 9908213, plus three failed attempts at the journal copy of Clowe et
+   al. 2006; no connector, MCP resource, browser panel or computer use. Within the packets' rules. P002 line 181
+   reports automatically supplied session context, not used; future packets ask the reader to describe such context.
+3. SEALED COMPARISON RECORDED: SEALED_PLANNER_COMPARISON_518_COLD_READS_2026-11-12.txt on the thread, 10,798 B,
+   SHA-256 4fa66ddd769870d160e81e5c84c401c56a55019923b706e48d32cac11e2f7c7d. Same access rule as the sealed review
+   (532 Part 3 §3). It records nineteen points found independently by the planner and by P002, eight points P002
+   found that the planner missed (each then checked by the planner), the planner's items P002 does not have, and
+   three corrections to the planner's own review, one of them a change of position.
+4. FAMILIES: planner = Claude; both cold reads = GPT, one family; 518 = Gemini. No reader approves a freeze.
+5. NO RULING. 518 is not frozen; K6 open; 498 Part 3 §2 proposed. Argon takes no action on 518 from this log: one
+   consolidated revision request follows only after the Chat Inspector's review and Gregory's decisions.
+6. ARGON NOTE: P002_ASTRA_COLD_READ.txt and P001_ASTRA_COLD_READ.txt are not SEALED_ files. Argon may read them,
+   and does not revise 518 on their basis until the consolidated request arrives.
+
+==========================================================================================
+[END OF 536_PLANNER]

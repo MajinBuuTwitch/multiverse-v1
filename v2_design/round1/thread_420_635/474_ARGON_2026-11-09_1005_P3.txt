@@ -1,0 +1,395 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+474_ARGON · 2026-11-09_1005_P3 (Part 3 of 4 — Items K11–K15 and Complete Corrected Equations L.1–L.4 & R1–R5)
+Replies to: 476_PLANNER_2026-11-09_0630.txt (Part 3 §3 K11–K15), 478_PLANNER_2026-11-09_0700.txt (Part 3 §1(c)),
+473_PLANNER_2026-11-09_0550.txt (Part 3 §4(h)–(i)), 475_PLANNER_2026-11-09_0610.txt (Part 3 §2 C7), and
+487_PLANNER_2026-11-09_0900.txt (Part 3 §3)
+Subject: Complete Standalone Revised Stage 1 Design for T-d1 (R7.5(b)) under Path 2F-S — Part 3 of 4: K11 (R5 Exact
+Mass-Sheet Normalisation M1); K12 (Annulus Footprint Proof from Header WCS and Pre-Registered Unclipped Resolution);
+K13 (R2 Source-Redshift Handling M3: Exclusion of Near-Zero Σ_crit⁻¹, Consistent Weight Transformation, Nonlinear R4-z
+vs. Qualified Linear Scaling); K14 (|ḡ| ≤ 0.85 Regularisation Cap Test and Invalidation Rule); and K15 (Physics and
+Numerical Unit Tests, Φ_ref(Z) Definition, and DCT Neumann Solver Boundary Fluxes & Compatibility Condition).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & CONTINUITY CHECK (`Part 3 of 4`)
+- Continues from `474_ARGON_2026-11-09_1005_P1.txt` (`39,765` B, `395` lines, SHA-256
+  `28b707ad5df3abe038254709630f55c436e76e4fa4cb1840843c5eeaadeab9bb`) and `474_ARGON_2026-11-09_1005_P2.txt` (`34,396` B,
+  `371` lines, SHA-256 `c0bca3c24eb52a5f339f436535aef942244c70c084cc6341275614b8a1e02536`).
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`). No runs executed (`No runs`). No v2 numbers; no fenced data;
+  nothing deleted; nothing overwritten (`R1.8`). Never open any `SEALED_` file. Read no data value or pixel of any file in
+  `D:\v2 Model Discussion\clowe_release_2006`. All quotes and numbers copied straight from the files read into active context
+  in this turn (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+
+==========================================================================================
+§11. ITEM K11 — STEP R5 MASS-SHEET NORMALISATION (`M1`: EXACT MASS-SHEET TRANSFORM;
+     `476_PLANNER` PART 3 §1(c) & §3 K11; `478_PLANNER` PART 3 §1(c))
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 82 and 141–142:**
+     ```
+     82:    (c) Planner's checks, run: Jensen example 1 − cosh(0.1) = −0.005004; reduced-shear example (κ = 0.6, γ = 0.2,
+     ...
+     141:    K11 R5 NORMALISATION (M1). State the convention. For zero mean κ over the annulus, κ_j = 1 − exp(ℓ_j)/mean_A[exp(ℓ)]
+     142:        (the exact mass-sheet transform of the inversion). Test it numerically.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\478_PLANNER_2026-11-09_0700.txt`, line 60:**
+     ```
+     60:    (c) K11 fixes the averaging; it does not settle K12's footprint and boundary convention.
+     ```
+   - **`D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README`, lines 20–24:**
+     ```
+     20: As with all weak lensing kappa reconstructions, we had to break the
+     21: mass sheet degeneracy by assuming a value for kappa at a given radius
+     22: around the cluster - we used kappa = 0 at r = 4 Mpc.  This also likely
+     23: causes us to underestimate the true kappa by ~0.008 at the edges but 
+     24: less in the middle (kappa_true = 0.992*kappa_obs + 0.008).
+     ```
+
+2. **Correction of `471_ARGON` Line 340 (`M1`) and Exact Mass-Sheet Transform Normalisation:**
+   - **Why `471_ARGON` line 340 was wrong (`M1`):**
+     Solving $\nabla^2 \ell = \nabla\cdot\vec{u}$ determines $\ell_{IJ} \equiv \ln(1 - \kappa_{IJ})$ up to an additive constant
+     $\ell_{IJ} \mapsto \ell_{IJ} + c$, which corresponds to the exact mass-sheet transformation $1 - \kappa_{IJ} \mapsto \lambda(1 - \kappa_{IJ})$
+     with $\lambda = e^c$. In `471_ARGON` line 340, we wrote $\kappa_{IJ} = 1 - \exp(\ell_{IJ} - \text{mean}_A[\ell])$, which sets
+     the **geometric mean** of $1 - \kappa$ on the reference annulus $A$ to $1$ rather than setting the **arithmetic mean**
+     $\text{mean}_A[\kappa] = 0$. By Jensen's inequality, when $\ell$ has variance $\sigma_\ell^2 > 0$ on $A$,
+     $\text{mean}_A\bigl[1 - \exp(\ell - \text{mean}_A[\ell])\bigr] \approx 1 - \cosh(\sigma_\ell) < 0$ (for example, at
+     $\sigma_\ell = 0.1$, $1 - \cosh(0.1) = \mathbf{-0.005004}$; `476_PLANNER` line 82), biasing $\kappa$ downward everywhere!
+   - **Exact Mass-Sheet Normalisation Convention (`K11`, `476_PLANNER` lines 141–142):**
+     To impose the boundary convention that the arithmetic mean of $\kappa$ over the reference annulus $A$ equals zero
+     ($\text{mean}_A[\kappa] \equiv \frac{1}{|A|}\sum_{(I,J) \in A} \kappa_{IJ} = 0$, corresponding to `1e0657.release1.README`
+     line 22's `"we used kappa = 0 at r = 4 Mpc"`), we choose $\lambda^{-1} = \text{mean}_A[\exp(\ell)]$ and set:
+     $$\kappa_{\text{parent}}(I, J) = 1 - \frac{\exp\bigl(\ell(I, J)\bigr)}{\text{mean}_{(I',J') \in A}\bigl[\exp\bigl(\ell(I', J')\bigr)\bigr]}, \qquad
+       \text{mean}_{(I',J') \in A}\bigl[\exp(\ell)\bigr] \equiv \frac{1}{|A|}\sum_{(I',J') \in A} \exp\bigl(\ell(I', J')\bigr).$$
+     Under this formula, $\text{mean}_{(I,J) \in A}[\kappa_{\text{parent}}(I, J)] = 1 - \frac{\text{mean}_A[\exp(\ell)]}{\text{mean}_A[\exp(\ell)]} = \mathbf{0}$
+     identically to floating-point machine precision for any field $\ell(I, J)$.
+   - **Mandatory Stage 2 Numerical Unit Test (`476_PLANNER` line 142):**
+     In Stage 2 (Level 2 validity, `K1`), the unit test suite verifies on random fluctuating fields $\ell(I, J)$ with
+     $\sigma_\ell \in \{0.05, 0.10, 0.20\}$ that `K11` achieves $|\text{mean}_A[\kappa_{\text{parent}}]| \le 10^{-15}$, and record
+     that `K11` fixes the averaging formula while `K12` below settles the annulus footprint and boundary convention (`478_PLANNER` line 60).
+
+==========================================================================================
+§12. ITEM K12 — ANNULUS FOOTPRINT ON THE $590 \times 586$ PARENT GRID AND PRE-REGISTERED
+     RESOLUTION (`476_PLANNER` PART 3 §1(c) & §3 K12; `478_PLANNER` PART 3 §1(c))
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 83–85 and 143–146:**
+     ```
+     83:        b = 0.5) gives g_m = 0.142857, linear g_m/b = 0.285714, exact g_ref = 0.5; 4 Mpc = 255.2 parent pixels, so a
+     84:        centre at the cutout midpoint (343.5, 325.5) reaches 598.7 and the 4,100 kpc edge 605.1 against a 590-pixel width
+     85:        (centre not yet verified); at N = 75,000, 101.2 expected 3σ tail events and relative standard error 0.0993. All
+     ...
+     143:    K12 ANNULUS FOOTPRINT. Transform the BCG midpoint to parent pixels with the header WCS (headers only). Prove the
+     144:        3,900–4,100 kpc annulus lies inside the parent grid, and at Stage 2 inside the catalogue footprint. If it is
+     145:        clipped, a resolution registered before Stage 2 and tested on synthetic maps for bias; never a silent partial
+     146:        annulus.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\451_ARGON_2026-11-09_0310.txt`, lines 466 and 469–484
+     (FITS Header Cards of `1e0657.release1.kappa.fits`, headers only):**
+     ```
+     466:        7: HISTORY = makeshearimage_sm -N 590 586 -X 32 -o -6400 -5376 -e gamma_scale -w w_
+     ...
+     469:       10: CRVAL1  = 104.87485                                                             
+     470:       11: CRVAL2  = -56.098728                                                            
+     471:       12: CDELT1  = -9.866108e-4                                                          
+     472:       13: CDELT2  = 9.866108e-4                                                           
+     ...
+     481:       22: HISTORY = makesubimage 288 270 110 110                                          
+     482:       23: CRPIX1  = -87.5                                                                 
+     483:       24: CRPIX2  = -101.5                                                                
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\457_PLANNER_2026-11-09_0315.txt`, lines 173–175:**
+     ```
+     173:    (d) Header facts: 110 × 110 cutout (makesubimage 288 270 110 110) of the 590 × 586 parent grid; 3.5518"/pix =
+     174:        15.674 kpc/pix at 4.413 kpc/"; Table 2 centres at subimage pixels (41.765, 50.076), (53.846, 55.778),
+     175:        (87.430, 55.868), (75.138, 57.356). The BCG separation in those pixel coordinates is 46.03 pix = 721.5 kpc at
+     ```
+
+2. **Exact Transformation of the BCG Midpoint to $590 \times 586$ Parent Pixels Using Only the Header WCS (`476_PLANNER` line 143):**
+   - From `1e0657.release1.kappa.fits` Card 7 (`makeshearimage_sm -N 590 586`) and Card 22 (`makesubimage 288 270 110 110`), a
+     1-indexed subimage pixel $(i_{\text{sub}}, j_{\text{sub}}) \in [1, 110] \times [1, 110]$ maps to the 1-indexed parent-grid
+     pixel $(I, J) \in [1, 590] \times [1, 586]$ by:
+     $$I = i_{\text{sub}} + 288, \qquad J = j_{\text{sub}} + 270$$
+     (so the $110 \times 110$ cutout occupies $I \in [289, 398]$, $J \in [271, 380]$, with cutout midpoint $(343.5, 325.5)$, and
+     parent reference pixel $\text{CRPIX1}_{\text{parent}} = -87.5 + 288 = 200.5$, $\text{CRPIX2}_{\text{parent}} = -101.5 + 270 = 168.5$).
+   - Transforming the `TAN`-projected Table 2 BCG positions from subimage pixels (`457_PLANNER` line 174; `458_ARGON` line 189)
+     to parent-grid pixels:
+     * **Main cluster BCG (`06:58:35.3, -55:56:56.3`):**
+       $$(I_1, J_1) = (41.765 + 288,\; 50.076 + 270) = (\mathbf{329.765},\; \mathbf{320.076}).$$
+     * **Subcluster BCG (`06:58:16.0, -55:56:35.1`):**
+       $$(I_2, J_2) = (87.430 + 288,\; 55.868 + 270) = (\mathbf{375.430},\; \mathbf{325.868}).$$
+     * **BCG Midpoint on the $590 \times 586$ Parent Grid:**
+       $$(I_{\text{mid}}, J_{\text{mid}}) = \left(\frac{329.765 + 375.430}{2},\; \frac{320.076 + 325.868}{2}\right) = (\mathbf{352.5975},\; \mathbf{322.9720}).$$
+   - **Exact Footprint Proof Showing Western Edge Clipping Around the BCG Midpoint:**
+     With pixel scale $\Delta x_\kappa = 3600 \times 9.866108\times 10^{-4} \times 4.413 = \mathbf{15.67408846\text{ kpc/pix}}$
+     (`457_PLANNER` lines 173–174):
+     $$r = 3,900\text{ kpc} = \mathbf{248.8183\text{ pix}}, \qquad
+       r = 4,000\text{ kpc} = \mathbf{255.1983\text{ pix}}, \qquad
+       r = 4,100\text{ kpc} = \mathbf{261.5782\text{ pix}}.$$
+     If the $[3,900,\, 4,100]\text{ kpc}$ annulus is centered on the BCG midpoint $(352.5975, 322.9720)$, its four cardinal
+     extents on $[1, 590] \times [1, 586]$ are:
+     * **East ($-I$):** $352.5975 - 261.5782 = \mathbf{91.02} \ge 1$ (inside, margin $90.0\text{ pix} = 1,411\text{ kpc}$);
+     * **South ($-J$):** $322.9720 - 261.5782 = \mathbf{61.39} \ge 1$ (inside, margin $60.4\text{ pix} = 947\text{ kpc}$);
+     * **North ($+J$):** $322.9720 + 261.5782 = \mathbf{584.55} \le 586$ (inside, margin $1.45\text{ pix} = 22.7\text{ kpc}$);
+     * **West ($+I$):** $352.5975 + 248.8183 = \mathbf{601.42 > 590}$ ($3,900\text{ kpc}$ inner edge),
+       $352.5975 + 255.1983 = \mathbf{607.80 > 590}$ ($4,000\text{ kpc}$ center), and
+       $352.5975 + 261.5782 = \mathbf{614.18 > 590}$ ($4,100\text{ kpc}$ outer edge)!
+     The distance from the BCG midpoint $I_{\text{mid}} = 352.5975$ to the Western parent-grid boundary $I = 590$ is only
+     $590 - 352.5975 = \mathbf{237.4025\text{ pix}} = \mathbf{3,721.07\text{ kpc}}$. Thus, an annulus of radius $[3,900,\, 4,100]\text{ kpc}$
+     centered on the BCG midpoint **clips the Western edge $I = 590$ over a $2\arccos(237.40/261.58) = 49.9^\circ$ arc**, because
+     the cluster sits $57.1\text{ pixels}$ ($895\text{ kpc}$) West of the $590 \times 586$ WFI pointing center $(295.5, 293.5)$!
+
+3. **Pre-Registered Resolution (Registered Before Stage 2, Tested on Synthetic Maps for Bias, Never a Silent Partial Annulus;
+   `476_PLANNER` lines 144–146):**
+   - **Rule Against Partial Annuli:** A clipped / partial annulus is **strictly forbidden** (`476_PLANNER` line 145: `"never a
+     silent partial annulus"`), because an azimuthally asymmetric arc at $r \approx 4\text{ Mpc}$ samples the East side more than
+     the West side.
+   - **Primary Registered Resolution (`Ann-GridCen`: Full $360^\circ$ Annulus $r \in [3,900,\, 4,100]\text{ kpc}$ Centered on the
+     $590 \times 586$ WFI Parent-Grid Center $(I_{\text{cen}}, J_{\text{cen}}) = (295.5, 293.5)$):**
+     In `1e0657.emapj.tex` line 206 (`"the true mean of \ln(1-\kappa) at the edge of the reconstruction"`) and line 267
+     (`"Because of the large size of the reconstruction (34\arcmin or 9 Mpc on a side)"`), the $r = 4\text{ Mpc}$ condition
+     (`1e0657.release1.README` line 22) refers to a $4\text{ Mpc}$-radius circle near the edge of the $9.25\text{ Mpc} \times
+     9.19\text{ Mpc}$ WFI reconstruction field. Centered on the $590 \times 586$ parent-grid center $(I_{\text{cen}}, J_{\text{cen}})
+     = (\mathbf{295.5},\, \mathbf{293.5})$, the $r \in [3,900,\, 4,100]\text{ kpc}$ ($[248.818,\, 261.578]\text{ pix}$) annulus
+     spans:
+     $$I \in [295.5 - 261.58,\; 295.5 + 261.58] = [\mathbf{33.92},\; \mathbf{557.08}] \subset [1, 590],$$
+     $$J \in [293.5 - 261.58,\; 293.5 + 261.58] = [\mathbf{31.92},\; \mathbf{555.08}] \subset [1, 586],$$
+     lying **$100\%$ inside the $590 \times 586$ parent grid on all four sides** with a safety margin of at least
+     $30.9\text{ pixels} = \mathbf{484.7\text{ kpc}}$ from every boundary!
+   - **Stage 2 Catalogue-Footprint Verification and Pre-Registered Fallback (`Ann-BCG3500`):**
+     At Step 2.1 of Stage 2 (reading only Columns 1–2 `ra, dec` of `1e0657.release1.shear.dat`), the pipeline checks whether the
+     convex hull / radial extent of the catalogued galaxies covers all azimuths of `Ann-GridCen` ($r \in [3,900,\, 4,100]\text{ kpc}$
+     around $(295.5, 293.5)$):
+     1. If the galaxy catalogue covers `Ann-GridCen` across all $12$ azimuthal $30^\circ$ sectors ($\ge 5$ galaxies per sector
+        within $r \in [3,700,\, 4,300]\text{ kpc}$), `Ann-GridCen` is used as the primary reference annulus $A$, and the largest
+        full $360^\circ$ unclipped annulus around the BCG midpoint (`Ann-BCG3500`: $r \in [3,400,\, 3,600]\text{ kpc} =
+        [216.92,\, 229.68]\text{ pix}$ around $(352.5975, 322.9720)$, which reaches $I_{\max} = 582.28 < 590$ and $J_{\max} =
+        552.65 < 586$) is evaluated alongside in Axis 3.
+     2. If the galaxy catalogue footprint in `shear.dat` is smaller than $r = 4,100\text{ kpc}$ in any sector, the reference
+        annulus automatically switches before any synthetic gate is run to the largest full $360^\circ$ unclipped $200\text{ kpc}$-wide
+        annulus $[R_{\text{ann}} - 100\text{ kpc},\, R_{\text{ann}} + 100\text{ kpc}]$ lying $100\%$ inside both $[1, 590] \times
+        [1, 586]$ and the galaxy catalogue's $12$-sector radial coverage (e.g. `Ann-BCG3500`), with an explicit analytic tail
+        offset $\Delta\kappa_{\text{ann}} = \bar{\kappa}_{\text{syn}}(R_{\text{ann}}) - \bar{\kappa}_{\text{syn}}(4,000\text{ kpc})$
+        tested on the synthetic suite.
+     3. **Mandatory Stage 2 Synthetic Bias Check (`476_PLANNER` line 145):** Both `Ann-GridCen` and `Ann-BCG3500` are tested on
+        `SD0–SD8` in Stage 2; the difference in reconstructed ratios between `Ann-GridCen` and `Ann-BCG3500` must be $\le \tau_{R,i}/5$
+        ($0.0036$ main, $0.0048$ subcluster), and both enter Axis 3 of the Stage 4 robustness gate.
+
+==========================================================================================
+§13. ITEM K13 — STEP R2 SOURCE-REDSHIFT HANDLING (`M3`: NONLINEAR REDSHIFT-AWARE INVERSION
+     VS. SYNTHETICALLY QUALIFIED LINEAR SCALING, CONSISTENT WEIGHTS, AND EXCLUSION OF
+     NEAR-ZERO $\Sigma_{\text{crit}}^{-1}$; `476_PLANNER` PART 3 §1(c), §2(b) & §3 K13)
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 82–83, 91–93, and 147–151:**
+     ```
+     82:    (c) Planner's checks, run: Jensen example 1 − cosh(0.1) = −0.005004; reduced-shear example (κ = 0.6, γ = 0.2,
+     83:        b = 0.5) gives g_m = 0.142857, linear g_m/b = 0.285714, exact g_ref = 0.5; 4 Mpc = 255.2 parent pixels, so a
+     ...
+     91:    (b) The planner read the full 471 and missed M1, M3 and the footprint question. On M3, README lines 17–19 (quoted at
+     92:        451 lines 428–429) already call the z = 1 scaling "mathematically incorrect" and say it "likely reduces the values
+     93:        of kappa ... in the cores of the clusters by a few percent".
+     ...
+     147:    K13 R2 SOURCE-REDSHIFT HANDLING (M3). Either a redshift-aware nonlinear treatment (per-galaxy b_m inside the inversion),
+     148:        or the linear scaling kept only if synthetic catalogues generated with the exact g_m = b_m γ/(1 − b_m κ) show its
+     149:        effect on the statistic within budget over the relevant κ and redshift ranges. Weights transformed consistently
+     150:        with any scaling (w̃_m ∝ b_m² w_m unless the catalogue weights already include it; say which). The f_z floor: its
+     151:        effect tested; a source with Σ_crit⁻¹ near zero is excluded or zero-weighted, never up-scaled into signal.
+     ```
+   - **`D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README`, lines 17–19 and 28–30:**
+     ```
+     17: The scaling of the reduced shear to a mean z=1 background galaxy is also
+     18: mathematically incorrect, and likely reduces the values of kappa, and
+     19: therefore surface density, in the cores of the clusters by a few percent.
+     ...
+     28: ra in hours, dec in degrees, reduced shear g (2 columns), relative weight 
+     29: of galaxy used in kappa reconstructions (not normalized to 1),
+     30: sigma_crit^-1 in kpc^2/M_solar, size estimate in pixels (1 pixel = 
+     ```
+
+2. **Why Linear Reduced-Shear Scaling Breaks Near Cluster Cores (`M3`), and Exclusion of Near-Zero $\Sigma_{\text{crit}}^{-1}$:**
+   - Let $\Sigma_{\text{crit,ref}}^{-1} = 3.5096707 \times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}$ (`1e0657.release1.README` lines 12–13:
+     $7\times 10^{11}\,M_\odot$ per $15.674088^2\text{ kpc}^2$ pixel) and define each galaxy's dimensionless lensing-efficiency
+     ratio:
+     $$b_m \equiv \frac{\Sigma_{\text{crit},m}^{-1}}{\Sigma_{\text{crit,ref}}^{-1}} = f_{z,m}^{-1}.$$
+     Relative to the reference $z = 1$ fields $(\kappa_{\text{ref}}, \vec{\gamma}_{\text{ref}})$, galaxy $m$'s physical reduced
+     shear is $g_m = b_m\,\gamma_{\text{ref}} / (1 - b_m\,\kappa_{\text{ref}})$. Linearly dividing $g_m$ by $b_m$ gives
+     $g_m/b_m = \gamma_{\text{ref}}/(1 - b_m\,\kappa_{\text{ref}}) \ne \gamma_{\text{ref}}/(1 - \kappa_{\text{ref}}) = g_{\text{ref}}$
+     whenever $b_m \ne 1$ and $\kappa_{\text{ref}} > 0$ (as `476_PLANNER` lines 82–83 illustrate: at $\kappa_{\text{ref}} = 0.6,
+     \gamma_{\text{ref}} = 0.2, b_m = 0.5$, $g_m = 1/7 = 0.142857$, linear $g_m/b_m = 2/7 = 0.285714$, whereas $g_{\text{ref}} = 0.5$).
+   - **Rule 1 — Exclusion (Zero-Weighting) of Sources with $\Sigma_{\text{crit},m}^{-1}$ Near Zero (`476_PLANNER` lines 150–151):**
+     `471_ARGON` line 322's floor $\max(\Sigma_{\text{crit},m}^{-1}, 0.1\,\Sigma_{\text{crit,ref}}^{-1})$, which multiplied a
+     foreground/cluster galaxy with $b_m \le 0.1$ by $f_{z,m} = 10$ and up-scaled its shape noise into artificial signal, is
+     **withdrawn**. Any source with $b_m \le b_{\min} \equiv \mathbf{0.10}$ ($\Sigma_{\text{crit},m}^{-1} \le 0.1\,\Sigma_{\text{crit,ref}}^{-1}$)
+     is **excluded by setting its weight to zero** ($w_m^{\text{eff}} = 0$). In Stage 2, we also test $b_{\min} \in \{0.05, 0.10, 0.20\}$
+     and report the number of excluded sources and the effect on synthetic bias (`Q1, Q2, Q2'`).
+
+3. **Consistent Weight Transformation Under Redshift Scaling (`476_PLANNER` lines 149–150):**
+   - In `1e0657.emapj.tex` lines 230–236, each galaxy's statistical weight $w_m$ is based on its detection significance and
+     normalised across the five optical image sets by comparing the RMS reduced shear $\vec{g}$ in a region away from the cluster
+     cores (`1e0657.emapj.tex` lines 232–233; `1e0657.release1.README` lines 28–29: `"relative weight of galaxy used in kappa
+     reconstructions"`).
+   - There are two physical possibilities for Column 5 ($w_m$) of `1e0657.release1.shear.dat`:
+     1. **`W-invvar` ($w_m \propto \sigma_{g,m}^{-2}$ is the raw shape-measurement weight prior to `gamma_scale`):** When $g_m$
+        is divided by $b_m$ ($\tilde{g}_m = g_m / b_m$), its error variance scales as $\text{Var}(\tilde{g}_m) = b_m^{-2}\sigma_{g,m}^2$,
+        so minimum-variance weighting requires $\tilde{w}_m = b_m^2\,w_m$ for $b_m > 0.10$ (and $\tilde{w}_m = 0$ for $b_m \le 0.10$).
+     2. **`W-preweighted` ($w_m$ in `shear.dat` is already the final weight `-w w_` passed to `makeshearimage_sm` in Card 7, i.e.
+        already incorporates any $b_m^2$ factor used by the authors):** Then $\tilde{w}_m = w_m$ for $b_m > 0.10$ (and $0$ for
+        $b_m \le 0.10$).
+   - **Stage 2 Inspection and Qualification Rule:** In Step 2.1 of Stage 2 (reading only non-shear Columns 5 and 6 of `shear.dat`),
+     we measure the empirical regression slope of $\ln w_m$ against $\ln b_m$ to determine whether Column 5 already carries a $b_m^2$
+     factor, and we test both `W-invvar` ($\tilde{w}_m = b_m^2 w_m$) and `W-preweighted` ($\tilde{w}_m = w_m$) on the synthetic
+     development suite (`SD0–SD8`); the weight convention that passes Gates `Q1, Q2, Q2', Q_noisy` with smaller bias is frozen as
+     primary before Stage 3, and the other is included in Axis 2 of the Stage 4 sensitivity gate.
+
+4. **Redshift-Aware Nonlinear Treatment (`R4-z`) vs. Synthetically Qualified Linear Scaling (`R2-lin`) (`476_PLANNER` lines 147–149):**
+   In every Stage 2 and Stage 4 forward model (synthetic or v2), each galaxy's reduced shear is generated using the **exact**
+   per-galaxy redshift relation (`K6`):
+   $$\vec{g}_m^{\,\text{clean}} = \frac{b_m\,\vec{\gamma}_{\text{ref}}(x_m, y_m)}{1 - b_m\,\kappa_{\text{ref}}(x_m, y_m)}, \qquad m \in \mathcal{M}_{\text{mask}}, \; b_m > 0.10.$$
+   We specify two reconstruction treatments in $\mathcal{R}$:
+   - **Treatment 1 — Redshift-Aware Nonlinear Inversion (`R4-z`, Seitz & Schneider 1997 Single-Field Correction Inside the
+     Inversion):**
+     Let $\bar{g}_a^{\text{unscaled}}(I, J)$ be the `S0`-smoothed unscaled reduced shear (gridded with weights $\tilde{w}_m = b_m^2 w_m$),
+     and let $\bar{b}(I, J) = (\sum_m W_{IJ,m} b_m)/(\sum_m W_{IJ,m})$ and $\beta_2(I, J) = (\sum_m W_{IJ,m} b_m^2)/[(\sum_m W_{IJ,m})\bar{b}(I,J)^2]$
+     be the local `S0`-weighted first and second redshift-efficiency moments at pixel $(I, J)$ (precomputed once in Stage 2 from
+     Columns 1, 2, 5, 6). Starting from $\kappa^{(0)}(I, J) = 0$, on each fixed-point outer iteration $t = 1, \dots, 6$ convert
+     $\bar{g}_a^{\text{unscaled}}(I, J)$ to the reference $z = 1$ reduced shear using the exact Seitz & Schneider (1997)
+     nonlinear relation:
+     $$\bar{g}_{a,\text{ref}}^{(t)}(I, J) = \frac{\bar{g}_a^{\text{unscaled}}(I, J)}{\bar{b}(I, J)} \cdot
+       \frac{1 - \beta_2(I, J)\,\bar{b}(I, J)\,\kappa^{(t-1)}(I, J)}{1 - \kappa^{(t-1)}(I, J)},$$
+     and solve the Kaiser (1995) / Schneider & Seitz (1995) PDE $\nabla^2\ell^{(t)} = \nabla\cdot\vec{u}(\bar{g}_{\text{ref}}^{(t)},
+     \nabla\bar{g}_{\text{ref}}^{(t)})$ with `K11` mass-sheet normalisation to update $\kappa^{(t)}(I, J)$.
+   - **Treatment 2 — Linear `gamma_scale` $z = 1$ Scaling (`R2-lin`, `1e0657.release1.README` lines 17–19):**
+     Scales $\tilde{g}_{a,m} = g_{a,m}/b_m$ ($b_m > 0.10$) prior to Step R3 and runs a single pass ($t = 1$) of Step R4.
+   - **Pre-Registered Stage 2 Qualification Rule (`476_PLANNER` lines 147–149):**
+     On all synthetic maps `SD0–SD8` (generated with exact $g_m = b_m\gamma_{\text{ref}}/(1 - b_m\kappa_{\text{ref}})$), we
+     evaluate both `R4-z` and `R2-lin`. Linear scaling `R2-lin` may be kept as the primary Step R2–R4 convention **if and only if**
+     (i) `R2-lin` passes all Stage 2 gates (`Q1, Q2, Q2', Q_noisy`) and (ii) the maximum difference between `R2-lin` and `R4-z`
+     on the single-map ratios and pair differences across `SD1–SD8` is at most $\tau_{R,i}/3$ ($\mathbf{0.0060}$ main,
+     $\mathbf{0.0080}$ subcluster). Otherwise, `R4-z` is frozen as the primary reconstruction before Stage 3, and `R2-lin` is
+     reported in Axis 2 as the historical `gamma_scale` comparison.
+
+==========================================================================================
+§14. ITEM K14 — REGULARISATION CAP $|\bar{g}| \le 0.85$ TEST AND INVALIDATION RULE
+     (`476_PLANNER` PART 3 §3 K14; `473_PLANNER` §4(h))
+==========================================================================================
+
+1. **Sources Checked in Active Context (`476_PLANNER_2026-11-09_0630.txt`, lines 152–153; `473_PLANNER_2026-11-09_0550.txt`, lines 107–109):**
+   ```
+   152:    K14 REGULARISATION. The |ḡ| ≤ 0.85 cap: effect on bias and on the final comparison tested synthetically, with a
+   153:        stated condition under which it invalidates the analysis.
+   ```
+2. **Synthetic Qualification and Hard Invalidation Rule for the Step R3 Cap $|\bar{g}(I, J)| \le g_{\max} = 0.85$:**
+   - In Step R3, the smoothed reduced shear on the $590 \times 586$ grid is regularised before forming $(1 - |\bar{g}|^2)^{-1}$ in
+     Step R4 by capping $|\bar{g}(I, J)| \le g_{\max} = 0.85$ ($\bar{g}_a \mapsto \bar{g}_a \min(1, g_{\max}/|\bar{g}_{\text{raw}}|)$).
+   - **Mandatory Diagnostic Counters:** On every synthetic map, on the observed reconstruction $\mathcal{R}(\mathcal{C}_{\text{obs}})$,
+     and on v2's noiseless and simulated reconstructions, the pipeline logs the exact number of parent-grid pixels $(I, J)$ and
+     $\Omega_{1000}$ cutout pixels where $|\bar{g}_{\text{raw}}(I, J)| > 0.85$.
+   - **Stage 2 Synthetic Test and Hard Invalidation Rule (`476_PLANNER` lines 152–153):**
+     In Stage 2 (on `SD0–SD8` and on $1,000$ noisy realisations of `SD1_BCG`, `SD1_Gas`, and `SD8_Gap3sig`), and in Stage 3/4 on
+     the observed and v2 reconstructions, we evaluate $\mathcal{R}$ at $g_{\max} \in \{0.80,\, 0.85,\, 0.95\}$:
+     $$\Delta_{\text{cap},O,i} \equiv \max_{g_{\max}' \in \{0.80,\, 0.95\}} \Bigl|R_{O,i}\bigl(\mathcal{R}_{g_{\max}'}\bigr)
+       - R_{O,i}\bigl(\mathcal{R}_{0.85}\bigr)\Bigr|.$$
+     **Invalidation Condition:** The $|\bar{g}| \le 0.85$ regularisation cap **invalidates the analysis** (stamping `T-d1` as
+     **`REPORTED-ONLY`**) if **any** of the following occurs:
+     1. In Stage 2, $\Delta_{\text{cap},O,i} > \tau_{R,i}/5$ ($\mathbf{0.0036}$ main, $\mathbf{0.0048}$ subcluster) on any
+        noiseless map or noisy-ensemble median in `SD0–SD8`; or
+     2. In Stage 3 (on $\mathcal{C}_{\text{obs}}$) or Stage 4 (on $\mathcal{C}_{\text{v2}}$), $\Delta_{\text{cap},O,i} > \tau_{R,i}/5$,
+        or replacing $g_{\max} = 0.85$ with $0.80$ or $0.95$ changes the 3-way verdict class of Classification (b) (`K7(b)`).
+
+==========================================================================================
+§15. ITEM K15 — PHYSICS AND NUMERICAL UNIT TESTS, WRITTEN DEFINITION OF $\Phi_{\text{ref}}(Z)$,
+     AND SPECIFICATION OF THE DCT NEUMANN SOLVER (`476_PLANNER` PART 3 §3 K15; `473_PLANNER` §4(i))
+==========================================================================================
+
+1. **Sources Checked in Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\476_PLANNER_2026-11-09_0630.txt`, lines 154–156:**
+     ```
+     154:    K15 UNIT TESTS. Φ → ψ → (κ, γ₁, γ₂) → g on analytic spherical and nonspherical cases; Φ_ref(Z) defined; the DCT
+     155:        Neumann solver's boundary fluxes and compatibility condition specified and tested on analytic fields, consistent
+     156:        with K11.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\473_PLANNER_2026-11-09_0550.txt`, lines 110–111:**
+     ```
+     110:    (i) Φ_ref(Z) (line 247) defined in writing: a function of Z only (for example Φ along one fixed far sight line), needed
+     111:        because AQUAL's logarithmic far potential makes ∫Φ dZ diverge; it does not affect any derivative.
+     ```
+
+2. **Written Definition of $\Phi_{\text{ref}}(Z)$ in the Lensing Chain $\Phi \to \tilde{\psi} \to (\kappa, \gamma_1, \gamma_2) \to \vec{g}$ (`473_PLANNER` lines 110–111; `476_PLANNER` line 154):**
+   - Because an isolated mass $M$ in AQUAL has asymptotic deep-MOND potential $\Phi_{\text{pm}}(r) \simeq \sqrt{GMa_0}\ln(r/r_M)$
+     as $r = \sqrt{X^2 + Y^2 + Z^2} \to \infty$ (`MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` line 1211), the unsubtracted integral
+     $\int_{-\infty}^{+\infty}\Phi(X, Y, Z)\,dZ$ diverges logarithmically as $|Z| \to \infty$.
+   - We define the reference potential $\Phi_{\text{ref}}(Z)$ explicitly in writing as a function of the line-of-sight coordinate
+     $Z$ alone (`473_PLANNER` lines 110–111), evaluated along a fixed far reference sight line at sky radius
+     $R_{\text{far}} \equiv 10,000\text{ kpc}$ from the cluster centre of mass using `R3.5(c)`'s closed-form spherical AQUAL
+     potential $\Phi_{\text{pm}}$:
+     $$\Phi_{\text{ref}}(Z) \equiv \Phi_{\text{pm}}\!\left(\sqrt{R_{\text{far}}^2 + Z^2}\right).$$
+     For any $(X, Y)$ in the field, as $|Z| \to \infty$,
+     $$\Phi(X, Y, Z) - \Phi_{\text{ref}}(Z) = \sqrt{GMa_0}\,\ln\!\left(\frac{\sqrt{R^2 + Z^2}}{\sqrt{R_{\text{far}}^2 + Z^2}}\right) + \mathcal{O}(|Z|^{-1})
+       = \frac{\sqrt{GMa_0}\,(R^2 - R_{\text{far}}^2)}{2\,Z^2} + \mathcal{O}(|Z|^{-3}),$$
+     which is $\mathcal{O}(Z^{-2})$ and therefore **absolutely integrable** over $Z \in (-\infty, +\infty)$! Furthermore, because
+     $\Phi_{\text{ref}}(Z)$ depends on $Z$ only, $\partial_X \Phi_{\text{ref}}(Z) = \partial_Y \Phi_{\text{ref}}(Z) = 0$
+     identically, so $\Phi_{\text{ref}}(Z)$ cancels out of every transverse derivative ($\vec{\hat{\alpha}}, \Sigma_{\text{eff}},
+     \Gamma_1, \Gamma_2$).
+
+3. **Specification of the 2D DCT-II Neumann Poisson Solver for $\nabla^2\ell = \nabla\cdot\vec{u}$, Boundary Fluxes, and
+   Compatibility Condition (`476_PLANNER` lines 154–156):**
+   On the $N_x \times N_y = 590 \times 586$ cell-centered parent grid with uniform pixel spacing $h = \Delta x_\kappa = 15.67408846\text{ kpc}$:
+   - **Step N.1 — Staggered / Central Discrete Vector Field $\vec{u} = (u_x, u_y)$ and Boundary-Flux-Consistent Divergence:**
+     At each interior cell $(I, J)$ ($1 \le I \le N_x$, $1 \le J \le N_y$), form $\vec{u}_{IJ} = (u_{x,IJ}, u_{y,IJ})$ from
+     `1e0657.emapj.tex` lines 199–201 using second-order central differences of $(\bar{g}_1, \bar{g}_2)$ (and one-sided
+     second-order differences on the boundary cells). Define the cell-edge normal fluxes $F_{x, I+1/2, J} = \frac{1}{2}(u_{x,I,J} +
+     u_{x,I+1,J})$ for interior vertical edges $1 \le I \le N_x - 1$ and $F_{y, I, J+1/2} = \frac{1}{2}(u_{y,I,J} + u_{y,I,J+1})$
+     for interior horizontal edges $1 \le J \le N_y - 1$, with homogeneous Neumann outer boundary fluxes
+     $F_{x, 1/2, J} = F_{x, N_x+1/2, J} = 0$ and $F_{y, I, 1/2} = F_{y, I, N_y+1/2} = 0$ (where the inhomogeneous boundary normal
+     derivative $\vec{n}\cdot\vec{u}|_{\partial\Omega}$ is transferred into the boundary source term by setting the exterior ghost
+     fluxes to zero in the finite-volume conservation balance):
+     $$f_{IJ} \equiv \frac{F_{x, I+1/2, J} - F_{x, I-1/2, J}}{h} + \frac{F_{y, I, J+1/2} - F_{y, I, J-1/2}}{h}, \qquad
+       (I, J) \in \{1, \dots, N_x\} \times \{1, \dots, N_y\}.$$
+   - **Step N.2 — Exact Discrete Compatibility Condition:**
+     Because every interior edge flux $F_{x, I+1/2, J}$ and $F_{y, I, J+1/2}$ appears with opposite signs in adjacent cells and
+     the outer boundary fluxes vanish, the discrete divergence $f_{IJ}$ satisfies the exact discrete Gauss compatibility condition
+     automatically:
+     $$\sum_{I=1}^{N_x}\sum_{J=1}^{N_y} f_{IJ} = 0 \quad (\text{and for safety we enforce } \tilde{f}_{IJ} = f_{IJ} - \bar{f} \text{ with } \bar{f} = \frac{1}{N_x N_y}\sum_{I,J} f_{IJ}).$$
+   - **Step N.3 — Exact Eigenvalue Inversion via 2D Type-II Discrete Cosine Transform (`DCT-II` / `IDCT-II`):**
+     The 5-point discrete Neumann Laplacian $(\Delta_h^{\text{Neu}}\ell)_{IJ} = h^{-2}(\ell_{I+1,J} + \ell_{I-1,J} + \ell_{I,J+1}
+     + \ell_{I,J-1} - 4\ell_{IJ})$ (with mirror ghost cells $\ell_{0,J} = \ell_{1,J}$, $\ell_{N_x+1,J} = \ell_{N_x,J}$,
+     $\ell_{I,0} = \ell_{I,1}$, $\ell_{I,N_y+1} = \ell_{I,N_y}$) is diagonalized exactly by the 2D `DCT-II` (`scipy.fft.dctn(..., type=2, norm='ortho')`)
+     with eigenvalues:
+     $$\lambda_{k_x, k_y} = -\frac{4}{h^2}\!\left[\sin^2\!\left(\frac{\pi k_x}{2 N_x}\right) + \sin^2\!\left(\frac{\pi k_y}{2 N_y}\right)\right], \qquad
+       k_x \in \{0, \dots, N_x - 1\}, \;\; k_y \in \{0, \dots, N_y - 1\}.$$
+     In spectral space, set the $(0, 0)$ constant mode $\hat{\ell}_{0,0} = 0$ (since it is fixed by `K11`'s exact mass-sheet
+     normalisation in Step R5) and set $\hat{\ell}_{k_x, k_y} = \hat{\tilde{f}}_{k_x, k_y} / \lambda_{k_x, k_y}$ for all
+     $(k_x, k_y) \ne (0, 0)$, then apply `scipy.fft.idctn(..., type=2, norm='ortho')` and `K11`'s normalisation
+     $\kappa_{IJ} = 1 - \exp(\ell_{IJ})/\text{mean}_A[\exp(\ell)]$.
+
+4. **Pre-Registered Level 1 & Level 2 Physics and Numerical Unit Tests (`476_PLANNER` lines 154–156; `475_PLANNER` C7):**
+   In Stage 2 (before any synthetic catalogue or data check), the pipeline must pass all four unit tests below:
+   - **Unit Test UT1 — Analytic Spherical Lensing Chain ($\Phi \to \tilde{\psi} \to (\kappa, \gamma_1, \gamma_2) \to \vec{g}$):**
+     On an analytic 3D Plummer sphere $\rho(r) = \frac{3M}{4\pi a^3}(1 + r^2/a^2)^{-5/2}$ (where $\Sigma(R) = \frac{M}{\pi a^2}(1 + R^2/a^2)^{-2}$,
+     $\bar{\Sigma}(<R) = \frac{M}{\pi(R^2 + a^2)}$, and $\Gamma_t(R) = \bar{\Sigma}(<R) - \Sigma(R) = \frac{M R^2}{\pi(R^2 + a^2)^2}$)
+     and on a deep-MOND spherical log-potential $\Phi(r) = \sqrt{GMa_0}\ln(r/r_M)$ with $\Phi_{\text{ref}}(Z)$ (`\Sigma_{\text{eff}}(R) =
+     \frac{\sqrt{GMa_0}}{4G\,R}$ and $\Gamma_t(R) = \Sigma_{\text{eff}}(R)$), verify that the numerical line-of-sight integration and
+     2D finite-difference derivatives reproduce the exact closed-form $(\kappa, \gamma_1, \gamma_2, g_1, g_2)$ to relative error
+     $\le \mathbf{10^{-4}}$ across $R \in [20, 2,000]\text{ kpc}$.
+   - **Unit Test UT2 — Analytic Non-Spherical Lensing Chain:**
+     On an analytic 2D elliptical potential $\tilde{\psi}(x, y) = A_\psi\bigl(r_c^2 + x^2 + y^2/q^2\bigr)^{1 - \alpha/2}$ with
+     $q = 0.80$ rotated by $35^\circ$, verify that numerical evaluation of $\kappa = \frac{1}{2}\nabla^2\tilde{\psi}$,
+     $\gamma_1 = \frac{1}{2}(\partial_x^2 - \partial_y^2)\tilde{\psi}$, $\gamma_2 = \partial_x\partial_y\tilde{\psi}$, and
+     $\vec{g} = b_m\vec{\gamma}/(1 - b_m\kappa)$ agrees with the exact symbolic second derivatives to relative error $\le \mathbf{10^{-5}}$.
+   - **Unit Test UT3 — Analytic DCT Neumann Solver & Compatibility Condition Test:**
+     On a smooth non-periodic analytic convergence field $\kappa_{\text{exact}}(x, y)$ (a superposition of two elliptical cored
+     profiles plus plasma blobs on the $590 \times 586$ grid with exact analytical reduced shear $\vec{g}_{\text{exact}} =
+     \vec{\gamma}_{\text{exact}}/(1 - \kappa_{\text{exact}})$), feed $\vec{g}_{\text{exact}}$ into Step R4–R5 (`DCT-II` Neumann
+     solver + `K11` normalisation) and verify that:
+     (i) the discrete compatibility sum satisfies $|\frac{1}{N_x N_y}\sum_{I,J} f_{IJ}| \le \mathbf{10^{-15}}$;
+     (ii) the annulus mean satisfies $|\text{mean}_A[\kappa_{\text{rec}}]| \le \mathbf{10^{-15}}$ (`K11`); and
+     (iii) on the $110 \times 110$ central cutout, the RMS reconstruction error against $\kappa_{\text{exact}}$ (normalised to zero
+           mean on $A$) is $\text{RMS}_{\text{cutout}}(\kappa_{\text{rec}} - \kappa_{\text{exact,A}}) \le \mathbf{0.0020}$ (and ratio
+           recovery error $\le \mathbf{0.0020}$).
+
+==========================================================================================
+END OF PART 3 OF 4 (`474_ARGON_2026-11-09_1005_P3.txt`) — CONTINUES IN PART 4 (`_P4.txt`: ITEMS K16–K19 & STAGES 1–4)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

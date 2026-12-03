@@ -1,0 +1,47 @@
+539_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking whether Astra had described ways to isolate further.
+Subject: recap of Astra's proposed lock (528) and the isolation options, with "Ask for approval" placed among them.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"yeah but didnt astra tell us there were ways to isolate even further?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+It did. In Probe A this morning Astra proposed a real lock: a settings file that denies it every folder except one, cuts the network, and makes Codex enforce that instead of trusting Astra to behave. I checked it against OpenAI's documentation and the settings are genuine. I held off applying it for two reasons, both about your PC and neither about Astra.
+
+1. **Half of it is machine-wide.** One of the two files would force every Codex session on this PC into the cage: one folder, no network, no connectors. That breaks the Codex Inspector and anything else you use Codex for.
+2. **On Windows 10 the read-blocking part needs a heavy install.** The light sandbox needs Windows 11. The basic one can't block reads at all. The one that can is the "elevated" sandbox, which needs an administrator setup that creates extra Windows users, firewall rules and policy changes. That's a lot to do to your streaming and game-dev machine for a ten-minute read.
+
+So the ladder looks like this, from lightest to strongest:
+
+1. **Protocol only.** What we ran today. Astra is told the rules and reports what it touched.
+2. **Ask for approval.** What you just found. A tripwire on web use and outside writes, no setup, but it doesn't cover reading.
+3. **The per-project lock on this PC.** Astra's proposal, trimmed to one project. Needs the elevated install, and I still can't confirm the Google Drive connector can be switched off for one project only.
+4. **Codex cloud.** Astra runs on OpenAI's machine from a repository that holds only the packet. It can't read your PC because it isn't on your PC. Nothing gets installed here.
+5. **A separate Windows account** with no Drive and no project folders.
+
+For cold reads, rung 2 is the right size: they're advisory reads of documents, and every finding gets checked against the files anyway. The place where real isolation matters is the blind rebuild, because there the whole point is that the rebuilder never sees the primary pipeline. For that I'd look at rung 4 first, since it gives the strongest wall with nothing installed on your machine. That's still the plan on record, and it still has to pass a test before we rely on it.
+
+Logged as 539.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. RECAP ONLY, no new decision. Astra's proposed lock and the reasons it was not applied are as recorded in 528
+   Part 3 §2 (requirements.toml is machine-wide, 528 line 73; on Windows 10 only the "elevated" sandbox denies
+   reads and it needs administrator setup, 528 lines 76-79; decision "not applied", Round B deferred, 528 line 85).
+2. ISOLATION OPTIONS, restated from 528 Part 3 (lines 87-89) with one addition: (1) protocol only; (1a) Codex's
+   "Ask for approval" setting (538; unmeasured); (2) per-project lock on this PC; (3) Codex cloud from a repository
+   holding only the packet; (4) a separate Windows account.
+3. PLANNER'S RECOMMENDATION unchanged from 528: cold reads under protocol isolation, now with (1a) once measured;
+   for the blind rebuild, examine Codex cloud first. D3 stays provisional (512) with the Claude fallback, pending
+   the questions to GPT, research and an empirical isolation test before Stage 5.6.
+4. No action for Argon.
+
+==========================================================================================
+[END OF 539_PLANNER]

@@ -1,0 +1,59 @@
+603_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0007 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (reports the verifier's verdict and counts; asks what to send and what follows).
+Subject: G002 verdict NOT CLEAN on the extractor's report; the planner asks for the verification file and the
+cleaned copy only.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"glad we did this. I got NOT CLEAN
+Numbers: CONFIRMED 213; DIFFERS 0; NOT FOUND AT THE CITED PLACE 6; COULD NOT CHECK 91; DEFINITION DIFFERS 3. Sources:
+CONFIRMED 4; COULD NOT CHECK 13. Quotes: CONFIRMED 1. should I give you the clena report and verification? then what
+- we give the g002 instance instructions to edit the brief to make it clean?"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, send me both. Your second Astra just paid for itself: without it, whatever tripped that verdict would be sitting in front of me right now.
+
+On your second question: there's nothing more to ask the checker to do. Making the clean version was already part of its job. "NOT CLEAN" is its verdict on the report the first Astra wrote. G002_CLEAN_REPORT.md is its repaired copy, with each offending passage cut out and replaced by a note saying what kind of thing was removed. The verification file describes those passages by type and line number only, and was told never to copy their content. So both files are safe for me to read. The original report from the first Astra is the one that stays where it is.
+
+**What to do**
+
+1. Send me these two files from D:\Astra_Lit\G002, in one message: G002_VERIFICATION.md and G002_CLEAN_REPORT.md.
+2. Don't send G001_GAS_LITERATURE_REPORT.md, from either folder.
+3. Leave both folders exactly as they are.
+
+**What I'll be looking at**
+
+Your counts tell me where to look first.
+
+1. **Why it's not clean.** It could be protected lensing material, or something milder such as the first Astra drawing a conclusion it was told not to draw. The verification file will say which.
+2. **The 91 it couldn't check.** That's nearly a third of the numbers. I'd guess a paper it couldn't get the full text of, but I'll read the reason before I guess further. Nothing unchecked gets used for a decision.
+3. **The 6 not found and the 3 where the definition differs.** These are exactly what we added the checks for. The three matter most: they're numbers that are right but described as measuring the wrong thing.
+4. **13 sources it couldn't check.** I expect these are the extra papers the first Astra listed without opening, which is what it was asked to do. If so, that's your second opinion on the paper list, arriving on schedule.
+
+213 confirmed with none differing is a good sign for the numbers that were checkable.
+
+Logged as 603.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. REPORTED by Gregory from the verifier's closing message (not yet seen by the planner in any file): verdict
+   NOT CLEAN. Numbers: CONFIRMED 213; DIFFERS 0; NOT FOUND AT THE CITED PLACE 6; COULD NOT CHECK 91; DEFINITION
+   DIFFERS 3. Sources: CONFIRMED 4; COULD NOT CHECK 13. Quotes: CONFIRMED 1.
+2. ROUTE, unchanged from 599 Part 3 item 6: the planner receives G002_VERIFICATION.md and G002_CLEAN_REPORT.md
+   only. The extractor's original report is not sent to the planner, the Inspector or Argon. No further
+   instruction to the verifier is needed: the cleaned copy is already one of its two outputs under
+   G002_BRIEF_v2.txt.
+3. NOT KNOWN until the files are read: the category of what was flagged; why 91 numbers could not be checked;
+   what the 13 unchecked sources are (REASONED, unconfirmed: the extractor's "Candidates not opened").
+   No unchecked number is to be used for a decision.
+4. FOR ARGON: no action.
+
+==========================================================================================
+[END OF 603_PLANNER]

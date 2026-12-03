@@ -1,0 +1,251 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+491_ARGON · 2026-11-09_1130_P2 (Part 2 of 3 — Replacement Sections V3 & V4)
+Replies to: 490_PLANNER_2026-11-09_1100.txt (Part 3 §1–§3, V3 & V4) and 488_PLANNER_2026-11-09_1030.txt (Part 3 §1–§3)
+Subject: Replacement Sections V1–V6 for 474_ARGON (474's other sections stand; nothing earlier altered) — Part 2 of 3:
+Section V3 (Joint Two-Cluster Statistic K2 with one consistent ordering for observed and simulated draws, explicit
+treatment of B ≤ 0 and 0 < B ≤ 0.020 draws under K3, and removal of the erroneous "or equivalently"); and Section V4
+(Redshift Treatment and Weights K13, labelling R4-z as a two-moment approximation, conditioning weights on the Stage-2
+selection everywhere, validating against the exact per-galaxy forward model, and specifying the exact per-galaxy
+nonlinear iterative treatment R4-gal).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & CONTINUITY CHECK (`Part 2 of 3`)
+- Continues from `491_ARGON_2026-11-09_1130_P1.txt` (`61,914` B, `595` lines, SHA-256
+  `1faa0ab0a59f09682711680241f44ca25db78846db14419e73e966e2a38e4d04`).
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`). No runs executed (`No runs`). No v2 numbers; no fenced data;
+  nothing deleted; nothing overwritten (`R1.8`). Never open any `SEALED_` file. Read no data value or pixel of any file in
+  `D:\v2 Model Discussion\clowe_release_2006`. All quotes and numbers copied straight from the files freshly reread into
+  active context in this turn after context compaction (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+
+==========================================================================================
+§V3. ITEM V3 — JOINT STATISTIC (`K2`; GPT-6 3B; `490_PLANNER` PART 3 §3 V3)
+     [REPLACES `474_ARGON_2026-11-09_1005_P1.txt` §2.4 (LINES 225–249)]
+==========================================================================================
+
+1. **Sources Freshly Reread into Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\490_PLANNER_2026-11-09_1100.txt`, lines 64–65, 74, and 92–95:**
+     ```
+     64:    example (b = (0.5, 1.0), κ = 0.5, γ = 0.1, b²-weighted gridding) gives 0.203292 against the exact 0.2; the ratio
+     65:    versus contrast ordering example (P1 lines 239–244 claim the two orderings are equivalent; they are not). All hold.
+     ...
+     74:    GPT-6 only: K2 joint-rank inconsistency (ratio ordering for the observed value, contrast ordering for draws); R4-z
+     ...
+     92:    V3  JOINT STATISTIC (K2; GPT-6 3B). One ordering for observed and simulated values: rank each draw by its own ratio
+     93:        when its denominator is positive (the ordering that defines the observed marginal p), or define a contrast-based
+     94:        joint statistic whose ordering is the same for both. State how draws with B ≤ 0 or 0 < B ≤ 0.020 enter (K3).
+     95:        Remove the "or equivalently" at P1 lines 240–241.
+     ```
+
+2. **Why `474_ARGON_P1` Lines 239–246 Mixed Two Inconsistent Orderings (`490_PLANNER` lines 64–65, 74, 92–95):**
+   - In `474_ARGON_P1` lines 232–233, the observed marginal tail count $k_{O,i} = \#\{b' : P_{O,i}^{(b')} - R_{O,i,\text{obs}}\,B_{O,i}^{(b')} \le 0\}$
+     tests whether draw $b'$ has $P_{O,i}^{(b')} - (P_{O,i,\text{obs}}/B_{O,i,\text{obs}})\,B_{O,i}^{(b')} \le 0$ (which for
+     $B_{O,i}^{(b')} > 0$ is equivalent to the **ratio ordering** $P_{O,i}^{(b')}/B_{O,i}^{(b')} \le R_{O,i,\text{obs}}$).
+   - However, in `474_ARGON_P1` lines 240–243, we wrote `"ordered by T_{O,i} rank, or equivalently the standardized contrast
+     Z_{O,i}^{(b)} = T_{O,i}^{(b)}/\text{SD}_b(T_{O,i})"` where $T_{O,i}^{(b)} = P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)}$
+     held $R_{O,i,\text{obs}}$ fixed instead of replacing $R_{O,i,\text{obs}}$ with draw $b$'s own ratio $R_{O,i}^{(b)} =
+     P_{O,i}^{(b)}/B_{O,i}^{(b)}$! When $B_{O,i}^{(b')} \ne B_{O,i}^{(b)} > 0$,
+     $$P_{O,i}^{(b')} - R_{O,i,\text{obs}}\,B_{O,i}^{(b')} \le P_{O,i}^{(b)} - R_{O,i,\text{obs}}\,B_{O,i}^{(b)}
+       \quad \centernot\Longleftrightarrow \quad
+       \frac{P_{O,i}^{(b')}}{B_{O,i}^{(b')}} \le \frac{P_{O,i}^{(b)}}{B_{O,i}^{(b)}},$$
+     so the `"or equivalently"` statement at `474_ARGON_P1` lines 240–241 is **false** and is **removed**.
+
+3. **Replacement Specification for `474_ARGON_P1` §2.4 — Unified Ordering for Both Per-Ratio and Joint Two-Cluster Statistics,
+   With Explicit Placement of $B_{O,i}^{(b)} \le 0$ and $0 < B_{O,i}^{(b)} \le 0.020$ Draws (`K3`):**
+   - **(a) Unified Pole-Free Contrast / Signed-Ratio Comparison Operator $\mathcal{I}_i\bigl((P, B);\; (P', B')\bigr)$:**
+     For any target numerator-denominator pair $(P, B)$ with $B > 0$ (whether the observed pair $(P_{O,i,\text{obs}}, B_{O,i,\text{obs}})$,
+     which is guaranteed to satisfy $B_{O,i,\text{obs}} > 0.020$ by `K3` §3.1, or a simulated draw $(P_{O,i}^{(b)}, B_{O,i}^{(b)})$
+     with $B_{O,i}^{(b)} > 0$) and any comparison draw $(P', B') = (P_{O,i}^{(b')}, B_{O,i}^{(b')})$ ($b' \in \{1, \dots, N\}$),
+     define the **exact same linear contrast indicator**:
+     $$\mathcal{I}_i\bigl((P, B);\; (P', B')\bigr) \equiv \mathbf{1}\!\left(P' - \left(\frac{P}{B}\right) B' \le 0\right)
+       = \mathbf{1}\!\left(B\,P' - P\,B' \le 0\right).$$
+     Notice that:
+     1. When $B > 0$ and $B' > 0$, $B\,P' - P\,B' \le 0 \iff \frac{P'}{B'} \le \frac{P}{B}$, so $\mathcal{I}_i$ **ranks every
+        positive-denominator draw by its own ratio $R' = P'/B'$** — the exact ordering that defines the observed marginal $p$-value!
+     2. How draws with $0 < B_{O,i}^{(b)} \le 0.020$ and $B_{O,i}^{(b)} \le 0$ enter (`K3`, `490_PLANNER` line 94):
+        * **No simulated draw is ever discarded** ($b \in \{1, \dots, N\}$, $N = 75,000$).
+        * **Small positive denominators ($0 < B_{O,i}^{(b)} \le 0.020$, counted in $n_{O,i}^{\text{small}}$):** Since $B_{O,i}^{(b)} > 0$,
+          both $B_{O,i}^{(b)}$ and $R_{O,i}^{(b)} = P_{O,i}^{(b)}/B_{O,i}^{(b)}$ are strictly well-defined and finite; draw $b$ enters
+          both as a comparison draw $b'$ and as a target draw $b$ via the identical inequality $B_{O,i}^{(b)} P_{O,i}^{(b')} -
+          P_{O,i}^{(b)} B_{O,i}^{(b')} \le 0$ without any modification or truncation.
+        * **Non-positive denominators ($B_{O,i}^{(b)} \le 0$, counted in $n_{O,i}^{\text{neg}}$ and gated by `K3`'s hard validity bound
+          $f_{O,i}^{\text{neg}} = n_{O,i}^{\text{neg}}/N \le 0.1\,\Phi(-3) = 1.35 \times 10^{-4}$, i.e. $\le 10$ draws in $75,000$):**
+          - When $b'$ is a **comparison draw** against any positive-denominator target $(P, B)$ ($B > 0$), draw $b'$ enters the tail
+            count via the pole-free linear contrast $\mathbf{1}(P_{O,i}^{(b')} - (P/B)\,B_{O,i}^{(b')} \le 0)$ directly (`K2` lines 104–105).
+          - When $b$ itself has $B_{O,i}^{(b)} \le 0$ and we need its marginal tail coordinate $u_{O,i}^{(b)}$ for the joint two-ratio
+            statistic, we assign $u_{O,i}^{(b)}$ conservatively by the sign of $P_{O,i}^{(b)}$: if $P_{O,i}^{(b)} \le 0$, $u_{O,i}^{(b)} =
+            1/(N + 1)$ (most extreme low tail, maximally conservative against $H_0$); if $P_{O,i}^{(b)} > 0$, $u_{O,i}^{(b)} = 1$
+            (upper tail). Moreover, to prove that these $\le 10$ draws out of $75,000$ cannot affect the joint classification, the
+            pipeline computes $p_{\text{MC},O,\text{joint}}$ under both extreme assignments ($u_{O,i}^{(b)} = 1/(N+1)$ vs.
+            $u_{O,i}^{(b)} = 1$ for all $b$ with $B_{O,i}^{(b)} \le 0$); since $f_{O,i}^{\text{neg}} \le 1.35 \times 10^{-4}$, the two
+            bounds can differ by at most $2 \times 1.35 \times 10^{-4} = 2.70 \times 10^{-4}$, and if they ever straddle $p_{2\sigma}$
+            or $p_{3\sigma}$, `T-d1` is stamped **`REPORTED-ONLY`**.
+   - **(b) Per-Ratio Marginal Tail Count and p-Value (`476_PLANNER` lines 104–105):**
+     For each cluster $i \in \{1, 2\}$, using the observed pair $(P_{O,i,\text{obs}}, B_{O,i,\text{obs}})$ ($B_{O,i,\text{obs}} > 0.020$):
+     $$k_{O,i,\text{obs}} = \sum_{b'=1}^{N} \mathbf{1}\!\Bigl(P_{O,i}^{(b')} - R_{O,i,\text{obs}}\,B_{O,i}^{(b')} \le 0\Bigr), \qquad
+       p_{\text{MC},O,i} = \frac{1 + k_{O,i,\text{obs}}}{N + 1}.$$
+   - **(c) Joint Two-Ratio Discrepancy Statistic Using the Identical Ordering (`490_PLANNER` lines 92–95):**
+     For every simulated draw $b \in \{1, \dots, N\}$ with $B_{O,i}^{(b)} > 0$ (where $R_{O,i}^{(b)} = P_{O,i}^{(b)}/B_{O,i}^{(b)}$),
+     define its marginal tail coordinate $u_{O,i}^{(b)}$ by the **exact same formula** as $p_{\text{MC},O,i}$ above, with $R_{O,i}^{(b)}$
+     in place of $R_{O,i,\text{obs}}$:
+     $$k_{O,i}^{(b)} = \sum_{b'=1}^{N} \mathbf{1}\!\Bigl(P_{O,i}^{(b')} - R_{O,i}^{(b)}\,B_{O,i}^{(b')} \le 0\Bigr), \qquad
+       u_{O,i}^{(b)} = \frac{1 + k_{O,i}^{(b)}}{N + 1}$$
+     (with $B_{O,i}^{(b)} \le 0$ handled by the explicit conservative rule in `(a)` above).
+     Then both the observed data and every simulated draw $b \in \{1, \dots, N\}$ are mapped to their joint minimum-tail discrepancy
+     by the **identical function**:
+     $$u_{O,\text{obs}} \equiv \min_{i \in \{1, 2\}} p_{\text{MC},O,i}, \qquad
+       u_{O}^{(b)} \equiv \min_{i \in \{1, 2\}} u_{O,i}^{(b)}, \qquad b \in \{1, \dots, N\},$$
+     and the family-wise-calibrated joint two-ratio Monte Carlo tail count and $p$-value are:
+     $$k_{O,\text{joint}} = \#\Bigl\{b \in \{1, \dots, N\} : u_O^{(b)} \le u_{O,\text{obs}}\Bigr\}, \qquad
+       p_{\text{MC},O,\text{joint}} = \frac{1 + k_{O,\text{joint}}}{N + 1}.$$
+     *(Fast exact evaluation in $\mathcal{O}(N\log N)$ time: For all $b'$ with $B_{O,i}^{(b')} > 0$, $P_{O,i}^{(b')} - R_{O,i}^{(b)} B_{O,i}^{(b')}
+     \le 0 \iff R_{O,i}^{(b')} \le R_{O,i}^{(b)}$, while for the $\le 10$ draws with $B_{O,i}^{(b')} \le 0$ it is checked directly in
+     $\le 10N$ operations; thus sorting $\{R_{O,i}^{(b')}\}_{B_{O,i}^{(b')} > 0}$ once computes all $75,000$ values of $k_{O,i}^{(b)}$
+     exactly in $< 0.05\text{ seconds}$.)*
+     Both the per-component classification (`PASS` if $\min_i p_{\text{MC},O,i} > p_{2\sigma}$; `FAIL` if $\min_i p_{\text{MC},O,i} \le p_{3\sigma}$;
+     `TENSION` otherwise) and the joint two-ratio classification (`PASS` if $p_{\text{MC},O,\text{joint}} > p_{2\sigma}$; `FAIL` if
+     $p_{\text{MC},O,\text{joint}} \le p_{3\sigma}$; `TENSION` otherwise) are reported; if they return different verdict classes,
+     `T-d1` is stamped **`REPORTED-ONLY`**.
+
+==========================================================================================
+§V4. ITEM V4 — REDSHIFT TREATMENT AND WEIGHTS (`K13`; GPT-6 3C, 4A; `490_PLANNER` PART 3 §3 V4)
+     [REPLACES `474_ARGON_2026-11-09_1005_P3.txt` §13.3–§13.4 (LINES 228–272)]
+==========================================================================================
+
+1. **Sources Freshly Reread into Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\490_PLANNER_2026-11-09_1100.txt`, lines 63–64, 74–75, and 96–99:**
+     ```
+     63:    Planner's checks, run: the WeakSub_Cal 3σ window and the SIS parity boundary (488 Part 3 §3(a)–(b)); GPT-6's R4-z
+     64:    example (b = (0.5, 1.0), κ = 0.5, γ = 0.1, b²-weighted gridding) gives 0.203292 against the exact 0.2; the ratio
+     ...
+     74:    GPT-6 only: K2 joint-rank inconsistency (ratio ordering for the observed value, contrast ordering for draws); R4-z
+     75:    described as exact but a two-moment approximation; R4-z's weights not conditioned on the selected weight convention;
+     ...
+     96:    V4  REDSHIFT TREATMENT AND WEIGHTS (K13; GPT-6 3C, 4A). Label R4-z as an approximation; validate it against an exact
+     97:        per-galaxy forward model over stated κ, redshift and weight ranges against the registered budget, with a
+     98:        per-galaxy nonlinear treatment if it exceeds it. The weight convention selected in Stage 2 is used everywhere,
+     99:        R4-z included.
+     ```
+   - **`D:\v2 Model Discussion\clowe_release_2006\1e0657.release1.README`, lines 17–19 and 28–30:**
+     ```
+     17: The scaling of the reduced shear to a mean z=1 background galaxy is also
+     18: mathematically incorrect, and likely reduces the values of kappa, and
+     19: therefore surface density, in the cores of the clusters by a few percent.
+     ...
+     28: ra in hours, dec in degrees, reduced shear g (2 columns), relative weight 
+     29: of galaxy used in kappa reconstructions (not normalized to 1),
+     30: sigma_crit^-1 in kpc^2/M_solar, size estimate in pixels (1 pixel = 
+     ```
+
+2. **Replacement for `474_ARGON_P3` §13.3 — Stage 2 Weight Convention Selection Applied Everywhere (`490_PLANNER` lines 75, 98–99):**
+   - Let $b_m \equiv \Sigma_{\text{crit},m}^{-1} / \Sigma_{\text{crit,ref}}^{-1}$ with $\Sigma_{\text{crit,ref}}^{-1} = 3.5096707\times
+     10^{-10}\,\text{kpc}^2\,M_\odot^{-1}$ (`1e0657.release1.README` lines 12–13), and recall from `K13` §13.2 that any galaxy with
+     $b_m \le b_{\min} = \mathbf{0.10}$ is excluded ($\tilde{w}_m = 0$).
+   - For galaxies $m \in \mathcal{M}_{\text{mask}}$ with $b_m > 0.10$, the two candidate weight conventions for Column 5 ($w_m$) of
+     `1e0657.release1.shear.dat` are:
+     * **`W-invvar`:** $\tilde{w}_m^{\text{invvar}} = b_m^2\,w_m$ (appropriate if Column 5 is the raw unscaled shape weight
+       $w_m \propto \sigma_{g,m}^{-2}$ prior to redshift scaling);
+     * **`W-preweighted`:** $\tilde{w}_m^{\text{pre}} = w_m$ (appropriate if Column 5 is already the final reconstruction weight
+       `-w w_` passed to `makeshearimage_sm` in Card 7, i.e. already incorporates any redshift-efficiency weighting).
+   - **Deterministic Stage 2 Selection Rule and Universal Propagation (`490_PLANNER` lines 98–99):**
+     In Step 2.1 of Stage 2 (reading only non-shear Columns 5 and 6 of `shear.dat`), we inspect the empirical slope of $\ln w_m$ vs.
+     $\ln b_m$ and test both `W-invvar` and `W-preweighted` on `SD0–SD8`; the convention that passes Gates `Q1, Q2, Q2', Q_noisy` with
+     smaller RMS single-map and pair-difference bias is frozen as the **selected weight convention $\tilde{w}_m^{\text{sel}}$** before
+     Stage 3 (with the other carried in Axis 2).
+     **Universal Consistency Rule (`490_PLANNER` lines 98–99):** Once $\tilde{w}_m^{\text{sel}} \in \{b_m^2 w_m,\; w_m\}$ is selected in
+     Stage 2, **that exact same weight convention $\tilde{w}_m^{\text{sel}}$ is used everywhere in the pipeline** — in `R4-gal`, in
+     `R4-z`, in `R2-lin`, in `N-LOO` hat-matrix smoothing (`K5`), and in the sparse gridding matrix $\mathbf{W}_{\text{S0}}$.
+     Specifically, when forming the unscaled smoothed field $\bar{g}_a^{\text{unscaled}}(I, J)$ in `R4-z` from unscaled galaxy shears
+     $g_{a,m}$ (which carry an extra factor of $b_m$ relative to $g_{a,m}/b_m$), the effective weight of $g_{a,m}$ is conditioned on
+     $\tilde{w}_m^{\text{sel}}$ so that the implied weight on $g_{a,m}/b_m$ equals $\tilde{w}_m^{\text{sel}}$:
+     $$w_m^{\text{unscaled}} \equiv \frac{\tilde{w}_m^{\text{sel}}}{b_m} =
+       \begin{cases}
+         b_m\,w_m & \text{if } \tilde{w}_m^{\text{sel}} = b_m^2\,w_m \;\; (\text{`W-invvar`}), \\[4pt]
+         b_m^{-1}\,w_m & \text{if } \tilde{w}_m^{\text{sel}} = w_m \;\; (\text{`W-preweighted`}),
+       \end{cases}$$
+     because $\frac{\sum_m w_m^{\text{unscaled}} K_{IJ,m} g_{a,m}}{\sum_m w_m^{\text{unscaled}} K_{IJ,m} b_m} =
+     \frac{\sum_m \tilde{w}_m^{\text{sel}} K_{IJ,m} (g_{a,m}/b_m)}{\sum_m \tilde{w}_m^{\text{sel}} K_{IJ,m}\,\text{weight}}$ then
+     reduces to the exact $\tilde{w}_m^{\text{sel}}$-weighted average of $g_{a,m}/b_m$ as $\kappa \to 0$!
+
+3. **Replacement for `474_ARGON_P3` §13.4 — Explicit Labelling of `R4-z` as a Two-Moment Approximation, Validation Against the Exact
+   Per-Galaxy Forward Model Over Stated Ranges, and Exact Per-Galaxy Nonlinear Treatment `R4-gal` (`490_PLANNER` lines 63–64, 74–75, 96–98):**
+   - **Exact Per-Galaxy Forward Model in Every Synthetic and v2 Catalogue:**
+     In every Stage 2 and Stage 4 forward model, each galaxy $m \in \mathcal{M}_{\text{mask}}$ ($b_m > 0.10$) is generated from the
+     **exact** per-galaxy physical reduced-shear relation:
+     $$\vec{g}_m^{\,\text{clean}} = \frac{b_m\,\vec{\gamma}_{\text{ref}}(x_m, y_m)}{1 - b_m\,\kappa_{\text{ref}}(x_m, y_m)}.$$
+   - **Why `R4-z` Is a Two-Moment Approximation, Not Exact (`490_PLANNER` lines 63–64, 74–75, 96):**
+     In `474_ARGON_P3` line 257, we erroneously described the Seitz & Schneider (1997) single-field redshift formula `R4-z` as
+     `"exact"`. That word is withdrawn: **`R4-z` is a second-order / two-moment field approximation**.
+     Specifically, for a kernel-weighted ensemble of galaxies at the same sky point with weights $u_m$ and efficiencies $b_m$, the
+     weighted mean unscaled reduced shear is $\langle g \rangle_u = \gamma_{\text{ref}} \bigl\langle \frac{b}{1 - b\kappa_{\text{ref}}} \bigr\rangle_u
+     = \gamma_{\text{ref}}\bigl(\langle b\rangle_u + \langle b^2\rangle_u\kappa_{\text{ref}} + \langle b^3\rangle_u\kappa_{\text{ref}}^2 + \dots\bigr)$,
+     whereas the Seitz & Schneider (1997) rational closure approximates $\bigl\langle \frac{b}{1 - b\kappa} \bigr\rangle_u \approx
+     \frac{\langle b\rangle_u}{1 - (\langle b^2\rangle_u/\langle b\rangle_u)\kappa}$, which matches at $\mathcal{O}(\kappa)$ but differs
+     at $\mathcal{O}(\kappa^2)$ by $\bigl(\langle b^3\rangle_u - \langle b^2\rangle_u^2/\langle b\rangle_u\bigr)\kappa^2$.
+     As GPT-6 and the planner demonstrated (`490_PLANNER` lines 63–64), for two galaxies with $b = (0.5, 1.0)$ at $\kappa_{\text{ref}} = 0.5,
+     \gamma_{\text{ref}} = 0.1$ ($g_{\text{ref}} = \gamma_{\text{ref}}/(1 - \kappa_{\text{ref}}) = \mathbf{0.200000}$) and $b^2$-weighted
+     gridding, `R4-z` gives $\mathbf{0.203292}$ — a $1.65\%$ approximation error!
+   - **Three Hierarchy-Ordered Redshift Treatments in $\mathcal{R}$ (`R4-z`, `R4-gal`, and `R2-lin`):**
+     Let $\mathbf{W}_{\text{S0}} \in \mathbb{R}^{345,740 \times M_{\text{gal}}}$ be the pre-assembled sparse CSR gridding matrix using
+     the Stage-2-selected weights $\tilde{w}_m^{\text{sel}}$ (`W-invvar` or `W-preweighted`), with row-normalised entries
+     $H_{IJ,m} = \tilde{w}_m^{\text{sel}} K_{\text{S0}}(p_{IJ} - p_m) / \sum_{k} \tilde{w}_k^{\text{sel}} K_{\text{S0}}(p_{IJ} - p_k)$.
+     1. **Approximation `R4-z` (Two-Moment Seitz & Schneider 1997 Field Approximation, Conditioned on $\tilde{w}_m^{\text{sel}}$):**
+        Define the $\tilde{w}_m^{\text{sel}}$-consistent unscaled weights $w_m^{\text{unscaled}} = \tilde{w}_m^{\text{sel}}/b_m$, form
+        the single-pass smoothed unscaled shear $\bar{g}_a^{\text{unscaled}}(I, J) = (\sum_m w_m^{\text{unscaled}} K_{IJ,m} g_{a,m}) /
+        (\sum_m w_m^{\text{unscaled}} K_{IJ,m})$ and moment fields $\bar{b}(I, J) = (\sum_m w_m^{\text{unscaled}} K_{IJ,m} b_m)/(\sum_m w_m^{\text{unscaled}} K_{IJ,m})$
+        and $\beta_2(I, J) = (\sum_m w_m^{\text{unscaled}} K_{IJ,m} b_m^2)/[(\sum_m w_m^{\text{unscaled}} K_{IJ,m})\bar{b}(I, J)^2]$.
+        On each outer iteration $t = 1, \dots, 6$ (starting from $\kappa^{(0)} = 0$), approximate the reference $z = 1$ reduced shear field by:
+        $$\bar{g}_{a,\text{ref}}^{(t)}(I, J) = \frac{\bar{g}_a^{\text{unscaled}}(I, J)}{\bar{b}(I, J)} \cdot
+          \frac{1 - \beta_2(I, J)\,\bar{b}(I, J)\,\kappa^{(t-1)}(I, J)}{1 - \kappa^{(t-1)}(I, J)},$$
+        apply the Step R3 cap $|\bar{g}_{\text{ref}}^{(t)}| \le 0.85$ (`K14`), and solve Step R4–R5 (`DCT-II` Neumann solver + `K11`
+        normalisation) for $\kappa^{(t)}(I, J)$.
+     2. **Exact Per-Galaxy Nonlinear Treatment `R4-gal` (Per-Galaxy Reduced-Shear Conversion Inside the Fixed-Point Loop; Zero
+        Moment-Truncation Error at Any Order in $\kappa$):**
+        Let $\mathbf{P}_{\text{interp}} \in \mathbb{R}^{M_{\text{gal}} \times 345,740}$ be the precomputed bilinear interpolation matrix
+        mapping a parent-grid convergence field $\kappa(I, J)$ to the catalogued galaxy positions $(x_m, y_m)_{m \in \mathcal{M}_{\text{mask}}}$.
+        Starting from $\kappa^{(0)}(I, J) = 0$, on each outer fixed-point iteration $t = 1, \dots, 6$:
+        * **Step `R4-gal.1` (Exact Per-Galaxy Nonlinear Conversion to $z = 1$ Reduced Shear):**
+          Evaluate $\kappa_m^{(t-1)} = (\mathbf{P}_{\text{interp}}\,\kappa^{(t-1)})_m$ at each galaxy $m \in \mathcal{M}_{\text{mask}}$
+          ($b_m > 0.10$) and convert galaxy $m$'s measured reduced shear $g_{a,m}$ to the reference $z = 1$ reduced shear **at the
+          individual galaxy level** via the exact algebraic identity:
+          $$\hat{g}_{a,\text{ref},m}^{(t)} \equiv \frac{1 - b_m\,\kappa_m^{(t-1)}}{b_m\,\bigl(1 - \kappa_m^{(t-1)}\bigr)}\,g_{a,m}, \qquad a \in \{1, 2\}.$$
+          *(Verification of exactness on the two-galaxy benchmark: For any noiseless catalogue $g_{a,m} = b_m\gamma_{a,\text{ref}}(x_m, y_m) /
+          (1 - b_m\kappa_{\text{ref}}(x_m, y_m))$, when $\kappa_m^{(t-1)} = \kappa_{\text{ref}}(x_m, y_m)$, the factors $(1 - b_m\kappa_m)$
+          and $b_m$ cancel identically for **every single galaxy $m$**, yielding $\hat{g}_{a,\text{ref},m} = \gamma_{a,\text{ref}}(x_m, y_m) /
+          (1 - \kappa_{\text{ref}}(x_m, y_m)) = g_{a,\text{ref}}(x_m, y_m)$ — i.e., **$\mathbf{0.200000}$ exact to machine precision** on
+          GPT-6's example $b = (0.5, 1.0), \kappa = 0.5, \gamma = 0.1$, regardless of the spread in $b_m$ or weights $\tilde{w}_m^{\text{sel}}$!)*
+        * **Step `R4-gal.2` (Sparse Gridding with $\tilde{w}_m^{\text{sel}}$ and `DCT-II` Neumann Solve):**
+          Grid $\hat{g}_{a,\text{ref},m}^{(t)}$ onto the $590 \times 586$ parent grid using the pre-assembled sparse CSR matrix
+          $\bar{\mathbf{g}}_{a,\text{ref}}^{(t)} = \mathbf{W}_{\text{S0}}\,\hat{\mathbf{g}}_{a,\text{ref}}^{(t)}$ (which uses the
+          selected weight convention $\tilde{w}_m^{\text{sel}}$), apply the $|\bar{g}| \le 0.85$ cap (`K14`), and solve Step R4–R5 for
+          $\kappa^{(t)}(I, J)$. Because $\mathbf{W}_{\text{S0}}$ and $\mathbf{P}_{\text{interp}}$ are sparse matrices with $M_{\text{gal}} \le 2,839$,
+          the extra sparse matrix-vector multiply per iteration adds only **$\sim 1.5\text{ ms}$ per iteration ($\sim 9\text{ ms}$ per 6-iteration
+          solve)**!
+     3. **Historical Linear $z = 1$ Scaling `R2-lin` (`gamma_scale`, `1e0657.release1.README` lines 17–19):**
+        Forms $\tilde{g}_{a,m} = g_{a,m}/b_m$, grids once via $\mathbf{W}_{\text{S0}}\,\tilde{\mathbf{g}}_a$, and solves Step R4–R5.
+   - **Pre-Registered Stage 2 Validation Over Stated $\kappa$, Redshift ($b_m$), and Weight Ranges Against the Registered Budget
+     (`490_PLANNER` lines 96–99):**
+     In Stage 2, we validate the two-moment approximation `R4-z` (and linear scaling `R2-lin`) against the exact per-galaxy nonlinear
+     treatment `R4-gal` on synthetic catalogues generated with the exact per-galaxy forward model $g_m = b_m\gamma_{\text{ref}}/(1 - b_m\kappa_{\text{ref}})$
+     over the full domain of:
+     * **Convergence range:** $\kappa_{\text{ref}}(x_m, y_m) \in [0,\, 0.80]$ outside the core mask $\mathcal{M}_{\text{mask}}$ (spanning
+       all development maps `SD0–SD9`);
+     * **Redshift-efficiency range:** the actual catalogued $b_m = \Sigma_{\text{crit},m}^{-1}/\Sigma_{\text{crit,ref}}^{-1} \in (0.10,\, b_{\max}]$
+       of `1e0657.release1.shear.dat` (`Column 6`), plus a high-dispersion synthetic redshift stress test where $b_m$ spans $[0.20, 1.40]$
+       with core-to-outskirts redshift gradient (`SD6`); and
+     * **Weight range:** the actual catalogued weights $w_m$ (`Column 5`) under the Stage-2-selected weight convention $\tilde{w}_m^{\text{sel}}$.
+     **Validation Budget and Escalation Rule (`490_PLANNER` lines 96–98):**
+     Let $\Delta_{\text{z-approx},O,i}(m) \equiv \bigl|R_{O,i}(\mathcal{R}_{\text{R4-z}}(\mathcal{C}_m)) - R_{O,i}(\mathcal{R}_{\text{R4-gal}}(\mathcal{C}_m))\bigr|$
+     be the approximation error of `R4-z` relative to the exact per-galaxy nonlinear inversion `R4-gal`.
+     1. `R4-z` is qualified as the primary Step R2–R4 algorithm **if and only if** across all maps and matched pairs in `SD0–SD9`,
+        both the single-map error $\Delta_{\text{z-approx},O,i}(m)$ and the pair-difference error $|\Delta R_{O,i}^{\text{R4-z}}(p) -
+        \Delta R_{O,i}^{\text{R4-gal}}(p)|$ are at most **$\tau_{R,i}/5$** ($\mathbf{0.0036}$ main, $\mathbf{0.0048}$ subcluster — at
+        most $20\%$ of the operator bias budget $\tau_{R,i}$) and `R4-z` passes all Stage 2 gates (`Q1, Q2, Q2', Q_noisy`).
+     2. **If `R4-z` exceeds $\tau_{R,i}/5$ on any map or pair in `SD0–SD9`, the exact per-galaxy nonlinear treatment `R4-gal`
+        automatically replaces `R4-z` as the primary reconstruction $\mathcal{R}$ before Stage 3** (`490_PLANNER` lines 97–98:
+        `"with a per-galaxy nonlinear treatment if it exceeds it"`), while `R4-z` and `R2-lin` are carried in Axis 2 of the Stage 4
+        robustness gate.
+
+==========================================================================================
+END OF PART 2 OF 3 (`491_ARGON_2026-11-09_1130_P2.txt`) — CONTINUES IN PART 3 (`_P3.txt`: SECTIONS V5 & V6)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

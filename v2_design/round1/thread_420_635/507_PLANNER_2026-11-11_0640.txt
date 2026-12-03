@@ -1,0 +1,66 @@
+507_PLANNER · 2026-11-11 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, closing the wait for the author's reply and noting access to three new models.
+Subject: proceeding without an author reply; late-reply handling; placement of Carbon, Astra and Fable 5.2; milestone
+review plan; tomorrow's order (read-back, then specification).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"cool. by the way we obviously took the day off while i worked on my game. the professor did not reply. tomorrow we'll
+move forward under the assumption he won't reply. either way, waiting the extra time has been beneficial, because we
+gained access to three new models. fable 5.2, carbon, and astra. all of which we can use at significant milestones to
+ensure we have all our bases covered"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Agreed on both counts. The wait closes with no reply, and it paid for itself: Carbon, Astra and Fable 5.2 all arrived inside it. Tomorrow we proceed without him, which the rules already cover.
+
+**What no reply means for the test.** His answer would have picked which method is the historical one. Without it, the specification covers every listed method (498 Part 3 §1), and the selection rule takes the harder route. Every qualified method runs on the 2006 data, and if they disagree by more than the tolerance, T-d1 becomes reported-only (493 Part 3 §4(c)). That's a real possible outcome, not a technicality. It's the honest one, and nothing should be tuned to avoid it.
+
+**If he replies later.** The tightening in 498 Part 3 §2 handles it. A reply read before Stage 3 opens the real shear data can still pick among the listed methods. A reply read after that point is archived and used only as a defect check, because by then a choice could be influenced by what the data showed. It goes to GPT with the specification round, and you approve it then.
+
+**Where each new model fits.** They aren't interchangeable, so here's how I'd place them:
+1. **Carbon** is not a milestone tool. It's the Argon role, doing the everyday implementation from tomorrow, after its read-back.
+2. **Astra** goes on the Codex Inspector's deep pass. The arithmetic slips caught so far, the circular error bound and my window edge, are what a strong maths reviewer catches.
+3. **Fable 5.2** is the specialist for the hardest open questions. GPT left two: how to line up the map's unknown offset with the fitted haloes, and whether galaxy shapes alone can measure the absolute gas value. One caution: Fable is Claude, the same family as me. It adds depth, not independence; the Gemini and GPT checks remain our independence. At $8/$40 per million tokens, it's for milestones only, as you said.
+
+**The three milestones I'd use them on:**
+1. **Specification freeze**, before any data is touched. Chat Inspector review, the Codex deep pass with Astra, and a sealed Fable review of the two hard questions.
+2. **Qualification results**, when the fake-catalogue tests show which methods actually recover the right answer. The Codex deep pass with Astra, because this is where the numbers decide which methods survive.
+3. **The T-d1 verdict**, before anything is published. All of them: the Chat Inspector, the Codex deep pass with Astra, and a sealed Fable review.
+
+**One rule for more reviewers.** More reviewers means more disagreements, and the risk is picking whichever reviewer we like. So each review's questions are fixed before it runs, every reviewer gets the same packet, and disagreements are settled on the record, never by which way the answer moves v2.
+
+**Tomorrow's order.** First, a short push for Carbon's read-back: fences in its own words, a few questions answered from the record. I check it, then the specification push follows. That's two pushes in sequence, not addendums. The read-back has to be confirmed before Carbon touches the specification, since it works on the same disk as the 2006 files. Both are ready when you ask.
+
+Logged as 507.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. AUTHOR REPLY: none received by 2026-11-11. Gregory's decision: proceed on the assumption of no reply. Per 498 Part 3
+   §1 the halo-fit specification covers every listed variant of 493 Part 3 §3. Selection follows 493 Part 3 §4(c):
+   every qualified variant runs on the historical data product; disagreement beyond the cross-method tolerance on either
+   ratio makes T-d1 reported-only. No choice is justified by its effect on v2's verdict.
+2. LATE REPLY: governed by the proposed tightening in 498 Part 3 §2 (selects only if read before Stage 3 opens the
+   observational shear columns or map pixels; otherwise archived verbatim and used only under 492 A4 / 455 (b)-(e)).
+   Status: proposed; to GPT-6 with the specification round; Gregory approves then.
+3. MODEL PLACEMENT (planner recommendation): Carbon holds the Argon role (everyday implementation, after read-back).
+   Astra on the Codex Inspector's deep pass. Fable 5.2 as specialist reviewer (Addendum L) for the two open technical
+   questions from the GPT-6 ruling in 493 Part 3 §1 Q2: the hybrid gauge alignment (A1 p1) and whether a shear-only
+   estimator can measure absolute mean kappa in the plasma aperture (A1 p2). Fable is the Claude family, so it adds
+   depth, not family independence; Gemini (Argon role) and GPT (Inspector posts) remain the independence checks.
+   Fable is used at milestones only ($8/$40 per million input/output tokens).
+4. MILESTONE REVIEW PLAN (proposed): (a) specification freeze, before Stage 2: Chat Inspector, Codex deep pass with
+   Astra, sealed Fable review of the two questions in §3; (b) qualification results on synthetic catalogues, before
+   any historical comparison: Codex deep pass with Astra; (c) the T-d1 verdict, before publication: Chat Inspector,
+   Codex deep pass with Astra, sealed Fable review. For every review: questions fixed before it runs; identical
+   packet to each reviewer; disagreements adjudicated on the record, never by direction of effect on v2.
+5. ORDER FOR 2026-11-12: (i) read-back push to Carbon (fences restated, record questions with file-and-line
+   citations); (ii) planner checks it; (iii) halo-fit specification push. Pushes only on Gregory's request.
+
+==========================================================================================
+[END OF 507_PLANNER]

@@ -1,0 +1,25 @@
+ROUND 1 COMPARISON AND VERDICT (R9.2, R9.3(b), R11.1)
+
+Round 1 sunk by the registered test: FAIL on (i) shape_check, (iv) te.
+
+stamped outcome: kill, option None, other options []
+
+(i) shape_check: FAIL (primary FAIL, rebuild FAIL)  [verdicts agree under R9.2: True]
+(ii) evidence: NOT RUN (primary NOT RUN, rebuild NOT RUN)  [verdicts agree under R9.2: True]
+(iii) td1: INCONCLUSIVE (primary INCONCLUSIVE, rebuild INCONCLUSIVE)  [verdicts agree under R9.2: True]
+(iv) te: FAIL (primary FAIL, rebuild FAIL)  [verdicts agree under R9.2: True]
+(v) tg: PASS (primary PASS, rebuild PASS)  [verdicts agree under R9.2: True]
+(vi) sparc: PASS (primary PASS, rebuild PASS)  [verdicts agree under R9.2: True]
+(vii) a0_crosscheck: NOT RUN (primary NOT RUN, rebuild NOT RUN)  [verdicts agree under R9.2: True]
+
+R9.3(a) items (words differ or NOT COMPUTED before any departure): none
+departures applied: none
+
+NUMBERS OUTSIDE R9.2 TOLERANCE:
+  none
+
+T-d1 kappa-bar ratios (EXPLORATORY: not a test result): {"primary": {"ratio_main": null, "ratio_sub": null, "label": "EXPLORATORY: not a test result"}, "rebuild": {"ratio_main": 0.5575446679642507, "ratio_sub": 0.7500096043139405, "label": "EXPLORATORY: not a test result"}}
+
+R7.4 r-scaled sigma_comb (reported beside, never deciding): {"status": "NOT SUPPLIED: R8.4(c)'s r_pred and r_fit are in the sealed r86 files, not in r9_summary"}
+
+ANOMALIES (0): none

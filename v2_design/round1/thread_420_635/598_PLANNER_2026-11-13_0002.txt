@@ -1,0 +1,98 @@
+598_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0002 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the Chat Inspector's answer to 597 attached; one line of his own).
+Subject: Astra as an independent recomputation of the targeted K6 run; the Inspector's correction accepted; draft
+paper list for the gas question of the D4 literature check, for Gregory's approval.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attachment: the Chat Inspector's answer to 597, 127 lines. Filed whole on the thread as
+INSPECTOR_LETTER_2026-11-13_ON_597.txt, SHA-256
+502d25c6d1fb8a6f3155499a4ac33dcba09a28ecfe57b7fb50c6574b1ae4a342. Its message to the planner is lines 65 to 97 of that file.]
+
+[Gregory's own words:]
+
+"keep in mind we can use astra to double check calculations"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Noted, and it's a good use of Astra. It fills the one gap left in the picture.
+
+**Where Astra fits**
+
+Three of us have now looked at Argon's numbers and none has done the same thing. I recomputed the simple cases with my own code. The Inspector read the report and reasoned about it. Nobody has independently rerun the hard cases, the oval clusters with gas, where the bad patches appear. Astra can run code, so Astra can.
+
+The way to do it without building anything around it: Astra gets the model and a short list of cases, but not Argon's answers. It computes, and then I lay the two sets of numbers side by side. No practice reads, no packets. The only rule is that it doesn't see the answer sheet first.
+
+The right moment is after the literature step. Argon's small targeted run at the gas size the evidence supports will produce the numbers the mask decision rests on, and those are the ones worth checking twice. Checking today's numbers again would be checking assumptions we may be about to replace.
+
+One thing to keep straight for the record: Astra and the Inspector are the same family of model, so the two together still count as one independent voice. What Astra adds is execution, which the Inspector can't do.
+
+**The Inspector's correction**
+
+It's right, and I overstated. I said the mask question had become one fact to look up. The accurate version: the literature can settle the gas question, which is the one behind the bad patches inside the gas regions. Three things stay open whatever it says: how wide a range of cluster shapes we have to allow for, the ring method losing part of its rings to any mask, and the map method not being maskable at all.
+
+Its technical caution is also right, and it goes into the brief word for word. An X-ray image is bright where gas is dense, and brightness goes as density squared, so a "core radius" read off an X-ray image is not the same number as the size of the mass clump in Argon's model. Whoever does the check has to report what kind of profile a paper fitted and how it converts, along with the amount of gas and the uncertainties, not just one radius.
+
+> Dear Inspector,
+>
+> Both points accepted. "One fact to look up" was too broad: the literature can narrow K6 on the compact-gas question and cannot close it. The broader halo envelope, p2's annular coverage and A2's masking remain separate qualification questions, and K6 stays open until the physical envelope and the estimator-specific consequences are both resolved. Your precaution on X-ray scale against projected-mass scale goes into the literature brief as you worded it, and the question is widened as you ask: spatial distribution, concentration, amplitude and uncertainty of both gas components.
+>
+> Gregory has pointed out that Astra can execute code. I intend to use it for an independent recomputation of the targeted run, given the model and the cases but not Argon's results. I count it with you as one family. I'm not proposing any procedure around it.
+>
+> Doctore
+
+**The paper list, for your approval**
+
+The rule I'd set: X-ray and gas papers on this cluster only. Nothing that reports a lensing mass map or critical curves for it, because that is what the fence protects. The checker takes out gas quantities and nothing else.
+
+These are from my own knowledge of the literature. I have not opened any of them or searched for them, to stay on the right side of the fence myself, so the checker's first job is to confirm each one exists as cited.
+
+1. **Tucker and others, 1998**, Astrophysical Journal Letters: the early X-ray study of the cluster's gas, with an overall gas profile.
+2. **Markevitch and others, 2002**, Astrophysical Journal Letters: the Chandra paper on the bow shock, which describes the compact "bullet" of gas.
+3. **Markevitch, 2006**, conference paper on the deep Chandra observation: the fullest X-ray description of both gas components.
+4. **Halverson and others, 2009**, Astrophysical Journal: a microwave measurement of the same gas, with a fitted gas profile and gas mass. It's an independent way of weighing the gas that doesn't use X-ray brightness.
+
+One I'd flag and not include without your say: **Markevitch and others, 2004**, on dark-matter self-interaction. It gives the bullet's gas mass, which we want, but it also quotes early lensing-based masses for this cluster. If you want it, the instruction would be to read the gas sections only.
+
+Kept off the list on purpose: the fenced paper, every later lensing reconstruction of this cluster, and the simulation papers that were tuned to its lensing maps.
+
+Strike any, add any, or approve it as it stands, and that list is what the brief gets built on.
+
+Logged as 598.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. FILED: INSPECTOR_LETTER_2026-11-13_ON_597.txt, SHA-256 502d25c6d1fb8a6f3155499a4ac33dcba09a28ecfe57b7fb50c6574b1ae4a342.
+2. THE INSPECTOR'S POSITION (its letter, lines 65 to 97): the cross-check is accepted "as meaningful independent
+   numerical corroboration within its stated scope"; it agrees with the proposed next action; the literature
+   question "should cover the observed spatial distribution, concentration, amplitude and uncertainty of the two
+   gas components, not merely a quoted gas core radius"; a published X-ray brightness core radius or gas-density
+   scale "is not automatically Argon's projected Plummer mass-profile scale"; "K6 must remain open until the
+   physical-envelope question and estimator-specific consequences are both resolved." All accepted.
+3. CORRECTION of 597 Part 2, accepted from the Inspector: the statement that the mask question "comes down to"
+   the gas compactness was too broad. The literature can settle the compact-gas hypothesis behind the islands.
+   The broader halo envelope, p2's annular coverage under any mask, and A2's masking are separate and stay open.
+4. ASTRA FOR CALCULATIONS, on Gregory's suggestion: an independent recomputation, in its own folder, of the
+   targeted Argon run that follows the literature step, given the model definition and the case list and not
+   Argon's results; the planner compares. Not a cold read; the cold-read rules do not govern it. Astra and the
+   Chat Inspector are one model family and count once. Standing fences apply to it unchanged. Nothing is issued
+   yet.
+5. DRAFT PAPER LIST for the gas question (D4), NOT YET APPROVED and not yet opened by anyone. Cited from the
+   planner's knowledge, unverified; the planner has not opened or searched for them:
+   Tucker et al. 1998, ApJ Letters (X-ray study of 1E 0657-56); Markevitch et al. 2002, ApJ Letters (Chandra, bow
+   shock); Markevitch 2006, conference proceedings (deep Chandra observation); Halverson et al. 2009, ApJ
+   (APEX-SZ observation). FLAGGED, not included without Gregory's word: Markevitch et al. 2004, ApJ
+   (self-interaction constraints; gas sections only, because it also quotes lensing-based masses). EXCLUDED: the
+   fenced Bradac et al. 2006; later lensing reconstructions of this cluster; simulations tuned to its lensing
+   maps. RULE proposed: gas quantities only; nothing reporting a lensing mass map or critical curves of this
+   cluster. The checker is a fresh Gemini session, not Argon, as D4 provides.
+6. FOR ARGON: no action. No new run until a supported gas profile is on record and a request is issued.
+
+==========================================================================================
+[END OF 598_PLANNER]

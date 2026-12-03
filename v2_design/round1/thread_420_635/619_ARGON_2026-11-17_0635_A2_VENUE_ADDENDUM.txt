@@ -1,0 +1,94 @@
+Argon (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+FILE: I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt
+ROLE: Argon (Implementer / Pipeline Author), existing Antigravity instance in workspace D:\v2 Model Discussion
+WORKING FOLDER: D:\v2 Model Discussion\OC_DEV_2026-11-17
+CLOUD VENUE: Modal workspace mv2-dev ONLY (token config C:\Users\User\.mv2_dev_modal.toml via MODAL_CONFIG_PATH)
+DATE: 2026-11-17
+REPLIES TO: 624_PLANNER_2026-11-17_0010.txt (PUSH_ARGON_624_CLOUD_PILOT.txt, lines 54-132 & Part 3 lines 145-163)
+AMENDS (VENUE & EXECUTION MECHANICS ONLY): 619_ARGON_2026-11-17_0415_A_CASES.txt (82,201 B, 418 lines, SHA-256 41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249 — UNEDITED AND UNCHANGED)
+STATUS: Saved and SHA-256 fingerprinted strictly BEFORE any code change to oc_pilot_619.py or creation of the Modal chunked driver.
+==========================================================================================
+
+SECTION 0 · ADOPTED CORRECTIONS (a TO d) TO ARGON'S SHUTDOWN REPORT
+==========================================================================================
+
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 63-65; `INSPECTOR_LETTER_2026-11-17_ON_621_AND_SHUTDOWN.txt` lines 30-57):
+  * **Correction (a) — Withdrawal of `"8 to 15 minutes"`:** Argon withdraws the `"8 to 15 minutes"` forecast from its shutdown report. Our measured local `C-3` benchmark (`256` draws in `197.65 s` across `24` workers) equals `197.65 * 24 / 256 = 18.53` worker-seconds per draw (`~290.8` worker-hours for `56,505` draws, or `~4.54 hours` on `64` workers at that per-worker speed). Only the Modal cloud benchmark (`Section 1(d)` below) decides projected cloud runtime and the thinning tier in force.
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 66-67; `INSPECTOR_LETTER_2026-11-17_ON_621_AND_SHUTDOWN.txt` lines 75, 123):
+  * **Correction (b) — Withdrawal of `"bitwise-identical"` across machines:** Argon withdraws the claim that identical seeds produce bitwise-identical floating-point outputs across different CPUs, OS kernels, SIMD widths, and BLAS/math-library builds. Cross-machine reproducibility between Windows local execution and Linux Modal cloud containers holds to a small numerical tolerance derived from the solver's stopping criteria (`Section 1(e)` below), verified empirically on `32` pre-named draws before any full cloud run begins. (Exact bitwise identity applies only when comparing chunked vs. unchunked runs on the *same* machine and environment, verified in Stage 3.)
+- KNOWN (`624_PLANNER_2026-11-17_0010.txt` lines 68-69; `task-3196.log` line 8):
+  * **Correction (c) — Benchmark log comparison string:** Line 8 of `task-3196.log` printed `ProjectedFull=12.360 h (<= 8.0 h -> thinning_tier=1)`, where `thinning_tier=1` was right (`8.0 < 12.360 <= 20.0`) but the hardcoded string `<= 8.0 h` was wrong. In Stage 2, that log string in `oc_pilot_619.py` will be corrected to print the actual active branch (`<= 8.0 h`, `8.0 h < T_proj <= 20.0 h`, or `> 20.0 h`).
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 70-74; Modal official Volumes guide `https://www.modal.com/docs/guide/volumes`):
+  * **Correction (d) — Checkpoint Writer Architecture Chosen and Why:** Modal's official Volumes documentation warns that default first-generation Volumes (`v1`) should have no more than ~5 concurrent writers/commits (and even Volumes `v2`, while supporting many writers to distinct files, lacks distributed file locking and requires explicit commit/reload coordination). We therefore choose the **Single-Writer Local Driver design**: Modal cloud workers write **nothing** to any Modal Volume; instead, each stateless cloud worker returns its serialized `.npz` chunk payload (`32` draws, `~50 KB`, with SHA-256 digest) over Modal's RPC channel directly to **ONE writer — the local driver process** — which verifies the payload hash and atomically writes `D:\v2 Model Discussion\OC_DEV_2026-11-17\checkpoints\<chunk_id>.npz.tmp` -> `os.replace` -> `<chunk_id>.npz`. This eliminates multi-container Volume commit contention completely while persisting every completed chunk immediately on local disk for automatic resume.
+
+
+==========================================================================================
+SECTION 1 · VENUE ADDENDUM SPECIFICATION (ITEMS 1a TO 1g)
+==========================================================================================
+
+1(a). Reason for Venue Change and Clean Pre-Run State
+-----------------------------------------------------
+- KNOWN (`621_PLANNER_2026-11-17_0007.txt` lines 18-21, 107-111; `624_PLANNER_2026-11-17_0010.txt` lines 90-91; `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` `R10.1` lines 2124-2127; `INSPECTOR_LETTER_2026-11-17_ON_621_AND_SHUTDOWN.txt` lines 13-25):
+  * By Gregory's decision under Rule `R10.1` (heavy computations run on Modal cloud compute; only quick gates run locally), the local 24-worker execution of `oc_pilot_619.py` (`task-3196`) was stopped during Step 5 before its first `5,000`-draw progress milestone printed.
+  * Any individual synthetic draws held in volatile worker/parent RAM during the interrupted Step 5 loop were discarded upon process termination.
+  * Confirmed from filesystem and logs: neither `File B`, `File C`, `File D` (`619_ARGON_2026-11-17_0415_D_RESULTS.csv`), nor `oc_pilot_619_audit.json` ever existed; Step 6 (`precompute_null_bank_stats`, `select_primary_on_split_a`, `evaluate_scenario_rules_and_ops`) never ran; and **zero scenario rates, counts, p-values, rankings, or verdict labels were ever computed, printed, saved, or viewed by anyone**.
+
+1(b). What Remains 100% Unchanged From `File A` (`619_ARGON_2026-11-17_0415_A_CASES.txt`)
+-----------------------------------------------------------------------------------------
+- KNOWN (`619_ARGON_2026-11-17_0415_A_CASES.txt` lines 1-418, SHA-256 `41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249`; `624_PLANNER_2026-11-17_0010.txt` lines 92-93):
+  * `File A` is **not edited** and retains its exact byte length (`82,201 B`) and SHA-256 fingerprint.
+  * Every physical constant, WCS coordinate, `Mode D` galaxy layout equation, lens configuration (`SD0, M1..M5, SD4, SD5, SD6`, and stress fields `S11, S12`), operator (`A2-C1..C5, A1-V1, V3, V4, V6`), Section 6 + `C-4(ii)` repair, combining rule variant (`14` rule rows: `U-9, U-4, P, P-4, J-minP-9, J-minP-4, J-Stouffer-3fam` $\times$ `OFF/ON`), Split A selection rule, 12-scenario inventory (`S01`–`S12`), 5-tuple `SeedSequence` key registry, solver stopping criteria (`||Delta kappa||_inf <= 1e-6`, `L-BFGS-B` tolerances), `File D` CSV schema (`439` rows), and Section 7.2's thinning thresholds (`8.0 hours`, `20.0 hours`) and tier definitions (`Tier 0: 56,505 draws`; `Tier 1: 28,755 draws`; `Tier 2: 17,505 draws`) remain **unchanged**.
+
+1(c). What Changes: Venue, Chunking, Single-Writer Checkpoints, Per-Trial Records, and Pinned Cloud Image
+---------------------------------------------------------------------------------------------------------
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 76-86, 94-96):
+  1. **Cloud venue & workspace guard:** Heavy draw evaluation executes on **Modal** exclusively inside workspace **`mv2-dev`** (`ac-HZ3U8MLyUsGCTqBKFqboNd`), invoked via `C:\cloud\modal_env\Scripts\python.exe` (`Python 3.14.7`, `modal 1.6.3`, used as-is with nothing installed into it; local gates and final Stage 5 reduction use `D:\v2 Model Discussion\OC_DEV_2026-11-17\.venv\Scripts\python.exe`, also as-is). Every Modal CLI/driver command sets `MODAL_CONFIG_PATH=C:\Users\User\.mv2_dev_modal.toml` on the same command line; `token info` is verified to print `Workspace: mv2-dev` before each session; and the driver checks at startup both `MODAL_CONFIG_PATH` and `modal.config` / `token info == mv2-dev`, exiting immediately with non-zero status if anything else is detected. Neither `.mv2_dev_modal.toml` nor `.modal.toml` is ever opened, printed, copied, or moved; nothing is created outside `mv2-dev`; nothing is deleted in `mv2-dev`.
+  2. **Pinned cloud container image:** `modal.Image.debian_slim(python_version="3.14").pip_install("numpy==2.5.5", "scipy==1.18.1")` with `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`. Exact cloud `sys.version`, `numpy.__version__`, `scipy.__version__`, OS/platform string, and local `modal.__version__` are recorded in chunk metadata and `RUN_META`. During image build, the deterministic startup state (`Mode D` layout, clean lens fields, `W_S0` CSR, operator workspace, and `20` `N-LOO` base residual arrays, keyed by `oc_pilot_619.py` SHA-256) is precomputed into `/opt/oc_pilot_cache/setup_bundle.pkl` inside the read-only image layer so containers load it from local container disk in `@modal.enter()`.
+  3. **Independent idempotent chunks & single-writer checkpoints:** Each chunk (`32` draws in standard runs; `4` draws in smoke test `4a`; `5` draws in noiseless `K3` chunk) is a pure deterministic function of its `(tag, offset, items)` specification and is safe to repeat if a preemptible container is interrupted and retried. Only the single local driver writes verified `.npz` checkpoints into `D:\v2 Model Discussion\OC_DEV_2026-11-17\checkpoints\<tier_dir>\`, skipping already-verified `.npz` chunks on resume and logging every resume event.
+  4. **Per-draw and per-trial records retained:**
+     - Each chunk `.npz` retains per-draw `draw_ids`, 5-tuple `seed_tuples` (and auxiliary `aux_seeds` / `base_cols`), all `9` operators' `(P1, B1, P2, B2)`, plus converged solver diagnostics (`n_iter_r2`, `theta_f1`, `theta_f2`, `theta_a2`, `b0_a2`).
+     - In Stage 5 reduction, `D:\v2 Model Discussion\OC_DEV_2026-11-17\619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz` is written containing, for every Split A and Split B scenario trial and every operator and combining rule, the exact `(scenario_id, trial_idx, seed_tuple, P1, B1, R1, P2, B2, R2, p_mc_1, p_mc_2, p_mc_joint_or_omnibus, k3_ok, outcome_code)` arrays so an independent Astra sample recomputation needs no further Argon run.
+
+1(d). Fixed Modal Benchmark Protocol, Runtime Projection Formula, and Cost Gate
+-------------------------------------------------------------------------------
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 97-101, 118-119, 121-122; `File A` Section 7.2 lines 369-385):
+  1. **Benchmark execution:** Run `256` noisy benchmark draws (`File A` benchmark seeds `(20261117, 9, 0, 0, 1..256)` on `M1` `N-LOO`) partitioned into **`8` chunks of `32` draws across `8` separate Modal containers** (`cpu = 1.0` physical core, `memory = 2048` MiB = `2.0 GiB`).
+  2. **Timing separation and `T_proj`:** Each container $c \in \{1,\dots,8\}$ records pure in-worker compute time $t_{\text{compute},c}$ for its `32` draws, while end-to-end benchmark wall-clock $t_{\text{wall,bench}}$ determines container startup + RPC scheduling time $t_{\text{startup}} = \max(0.0,\, t_{\text{wall,bench}} - \max_{c=1..8} t_{\text{compute},c})$. Mean worker-seconds per draw and projected full-run wall-clock time are:
+     $$s_{\text{draw}} = \frac{1}{256}\sum_{c=1}^{8} t_{\text{compute},c}, \qquad T_{\text{proj}} = \frac{1.02 \times 56,505 \times s_{\text{draw}}}{C} + t_{\text{startup}} \;\; [\text{s}], \qquad T_{\text{proj,hours}} = \frac{T_{\text{proj}}}{3600},$$
+     with target concurrency **$C = 64$ containers** (`Section 7.2` of `File A` then selects `Tier 0` if $T_{\text{proj,hours}} \le 8.0$, `Tier 1` if $8.0 < T_{\text{proj,hours}} \le 20.0$, `Tier 2` if $T_{\text{proj,hours}} > 20.0$, with zero discretion). We adopt this exact per-worker formula of `624_PLANNER` line 98 because `8 x 32` measures steady-state `batch_size = 32` `SpMM` cache performance identically to production chunks while separating one-time container cold-start from per-draw compute across independent cloud machines. (If during launch Modal grants fewer than `64` concurrent containers $C_{\text{grant}} < 64$, Stage `4d` files a one-line `A3` recording $C_{\text{grant}}$, recomputes $T_{\text{proj}}$ with $C = C_{\text{grant}}$, and lets Section 7.2 re-select the tier before running.)
+  3. **Projected cost gate (`4b`):** Using Modal's listed standard function rates (`$0.0000131` per physical core-second = `$0.04716`/core-hour, and `$0.00000222` per GiB-second = `$0.007992`/GiB-hour; for `1.0` core + `2.0 GiB`, combined rate `$0.00001754` per container-second = `$0.063144` per container-hour), projected cost for $N_{\text{tier}}$ draws is:
+     $$\text{Cost}_{\text{proj,USD}} = \bigl(N_{\text{tier}}\,s_{\text{draw}} + C\,(t_{\text{startup}} + 30.0)\bigr) \times 0.00001754.$$
+     **Hard cost gate:** If $\text{Cost}_{\text{proj,USD}} > \$50.00$, execution halts before Stage `4e` and reports immediately.
+
+1(e). Fixed 32-Draw Cross-Machine Equivalence Check and Solver-Derived Tolerances
+---------------------------------------------------------------------------------
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 102-104, 120):
+  1. **Exact 32 named draws across 6 distinct bank/pool tags (spanning all 4 noisy generation modes):**
+     - `Tag 1 — BANK_M1_B` (`8` draws, `mode=NLOO_ROT`, `model=M1`, `base=SD1_B col 0`): seed tuples `(20261117, 3, 2, 1, d)` for `d = 1, 2, 3, 4, 5, 6, 7, 8`.
+     - `Tag 2 — BANK_M4_B` (`6` draws, `mode=NLOO_ROT`, `model=M4`, `base=SD9_B col 0`): seed tuples `(20261117, 3, 2, 4, d)` for `d = 1, 2, 3, 4, 5, 6`.
+     - `Tag 3 — OBS_B6` (`6` draws, `mode=FRESH`, `model=SD4` elliptical cored): seed tuples `(20261117, 5, 2, 6, d)` for `d = 1, 2, 3, 4, 5, 6`.
+     - `Tag 4 — OBS_B7` (`4` draws, `mode=FRESH`, `model=SD5` shock + bridge + ICM): seed tuples `(20261117, 5, 2, 7, d)` for `d = 1, 2, 3, 4`.
+     - `Tag 5 — OBS_B8` (`4` draws, `mode=SD6_DILUTION`): noise seeds `(20261117, 5, 2, 8, d)` + dilution seeds `(20261117, 7, 2, 8, d)` for `d = 1, 2, 3, 4`.
+     - `Tag 6 — OBS_B10` (`4` draws, `mode=STRESS_CORR`, `sig_corr=0.016`): noise seeds `(20261117, 5, 2, 10, d)` + correlated-field seeds `(20261117, 6, 2, 10, d)` for `d = 1, 2, 3, 4`.
+  2. **Derivation of cross-machine numerical tolerances from the solver's stopping criteria (`REASONED`):**
+     - **Linear/PDE map operator (`A2-C5`) tolerance $\tau_{\text{eq,lin}} = 1.0 \times 10^{-5}$:** `Step R2`'s fixed-point loop stops when $\|\kappa^{(t)} - \kappa^{(t-1)}\|_\infty \le 10^{-6}$. If `1e-15` cross-platform BLAS/FFT rounding places $\|\Delta\kappa^{(t)}\|_\infty$ just above $10^{-6}$ on one platform and just below $10^{-6}$ on the other, one platform executes one extra contraction step ($|\delta\kappa| \lesssim L_{\text{R2}}\cdot 10^{-6} \approx 3\times 10^{-7}$), and linear ring projection (`||M_C5||_inf ~ 3`) bounds $|\Delta P_{O,i}|, |\Delta B_{O,i}| \le 1.0 \times 10^{-5}$.
+     - **Iterative `L-BFGS-B` operators (`A2-C1..C4'`, `A1-V1, V3, V4, V6`) tolerance $\tau_{\text{eq,opt}} = 2.5 \times 10^{-4}$:** In `A1`, `L-BFGS-B` terminates at relative `ftol = 1e-12` (`gtol = 1e-7`) on $\tilde{\chi}^2_{f1} \approx 4.2 \times 10^4$, so the stopping ball has width $\Delta\tilde{\chi}^2 \approx \texttt{ftol}\cdot\tilde{\chi}^2 \approx 4.2 \times 10^{-8}$. Along the weak-lensing concentration ridge outside $100\,\text{kpc}$ ($\partial^2\tilde{\chi}^2/\partial c_{200,2}^2 \approx 0.3$), $\Delta\tilde{\chi}^2 \approx 4.2\times 10^{-8}$ admits parameter stopping drift $|\Delta\hat{c}_{200,2}^*| \approx \sqrt{2\Delta\tilde{\chi}^2 / 0.3} \approx 5.3 \times 10^{-4}$, which projects via $|\partial\bar{\kappa}_{\text{NFW}}(<100)/\partial c| \approx 0.025\text{--}0.04$ (plus `A2`'s $(r_{c,i}, p_i)$ curved ridge coupled to any $10^{-6}$ `Step R2` map shift) into $|\Delta P_{O,i}|, |\Delta B_{O,i}| \lesssim 10^{-4}$. Setting $\tau_{\text{eq,opt}} = 2.5 \times 10^{-4}$ provides a $2.5\times$ margin above the `L-BFGS-B` stopping ball across all $32 \times 9 \times 4 = 1,152$ outputs while remaining $< 1/200\text{th}$ of C06's $\pm 0.05\text{--}0.06$ error bar and $< 1/19\text{th}$ of `518`'s tightest $\tau_{\kappa,\text{plas},2} = 0.0048$ budget.
+     - **Hard stop rule:** Every one of the `32` draws must satisfy $\max_{i\in\{1,2\}}(|\Delta P_{\text{C5},i}|, |\Delta B_{\text{C5},i}|) \le 1.0 \times 10^{-5}$ on `A2-C5` and $\max_{O \ne \text{C5},\, i\in\{1,2\}}(|\Delta P_{O,i}|, |\Delta B_{O,i}|) \le 2.5 \times 10^{-4}$ on the eight `L-BFGS-B` operators. **If any single output on any of the 32 draws exceeds its tolerance, no full run is launched; Argon stops and reports immediately.**
+
+1(f). Mandatory Pre-Reduction Integrity Checks Before `File D`
+--------------------------------------------------------------
+- KNOWN & REASONED (`624_PLANNER_2026-11-17_0010.txt` lines 105-107; `INSPECTOR_LETTER_2026-11-17_ON_621_AND_SHUTDOWN.txt` lines 71, 122):
+  Before any null-bank LOO rank, p-value, Split A selection, or `File D` row is computed, the Stage 5 reducer loads every chunk checkpoint `.npz` and asserts:
+  1. Embedded `file_a_sha256` equals `41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249`;
+  2. Embedded `file_a2_sha256` equals the exact SHA-256 of this addendum (`619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt`);
+  3. Embedded `core_script_sha256` and `driver_script_sha256` match the exact SHA-256 hashes of `oc_pilot_619.py` and `modal_pilot_driver_619.py`;
+  4. Embedded worker `numpy_version == "2.5.5"`, `scipy_version == "1.18.1"`, and Python `3.14.x` match across all chunks;
+  5. Embedded `seed_tuples` and `(tag, draw_id)` ranges match the deterministic plan of the tier in force (`Section 7.2`) with **every `(tag, draw_id)` pair present `1` time and `1` time only (`0` gaps, `0` duplicates)**, and all `pb` entries are finite (`0` `NaN`/`Inf`).
+  **Any mismatch halts the reducer immediately before `File D` is created.**
+
+1(g). Strict Order of Sight
+---------------------------
+- KNOWN (`624_PLANNER_2026-11-17_0010.txt` lines 108-109): Until `100%` of chunks for the full run are written to disk and pass every check of `Section 1(f)`, **nothing** is computed or inspected from the draws except execution timings/costs (`4b`) and the raw `(P1, B1, P2, B2)` numerical equivalence differences on the `32` named draws (`4c`). Zero p-values, Split A rankings, scenario rates, or verdict labels exist prior to Stage 5 reduction.
+
+==========================================================================================
+[END OF 619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt]

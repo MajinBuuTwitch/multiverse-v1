@@ -1,0 +1,104 @@
+555_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, proposing that blind reads be given their isolation rules explicitly and in full, as standard.
+Subject: COLD_READ_STANDARD v1 adopted (operator checklist and a verbatim rules block); push D reissued under it.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"ok im about to pushn that, but shouldn't we make it standard protocol in blind stuff where we explicitly give it
+the rules of privacy. like spell them out in full"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, and you've spotted a real gap. Until now each push carried the rules in my own words, slightly different every time. A blind read should get one fixed block, word for word, so nothing depends on how I phrased it that day and so any two reads can be compared knowing they were given identical rules.
+
+I've written it as a standard and filed it: COLD_READ_STANDARD_v1_2026-11-12.txt, on the thread and attached. It has two parts, because today taught us that telling Astra the rules isn't enough. Astra can only control what it chooses to do. It can't control what Codex hands it before it starts, which is how the memory summary got in. So:
+
+- **Part A is your checklist,** the things only you can set: its own folder, a brand-new thread, memory switched off, the approval setting, the model.
+- **Part B is the rules block,** ten rules that go into every cold-read push unchanged.
+
+Three rules in it are new compared with what we've been sending:
+
+1. **No searching for the project or for you.** Your v1 work and the documentary are public. A web search could surface them and tell a "blind" reader things we never handed it. That door was open in every read today.
+2. **If something is missing, stop and ask.** Astra did this on its own this morning. Now it's a rule.
+3. **Report your own breaches.** The closing list has to include anything that may have crossed a rule, even by accident.
+
+Use this version of push D for P004. It replaces the one in my earlier message.
+
+1. Check D:\Astra_ColdRead\P004 holds five files: the P004 packet and the four 518_ARGON files.
+2. In Codex, in the Cold Read project, start a new thread.
+3. Type `/memories` and press Enter. Turn both choices off.
+4. Set the bottom-left control to **Ask for approval**. Check the model says GPT-6 Astra, Extra High.
+5. Paste the push below and send it.
+6. If it asks you something, answer only about what's in its folder. Bring me P004_ASTRA_COLD_READ.txt when it's done.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a new thread in the Codex project "cold read" on Gregory's Windows PC (GPT-6 Astra, Extra High),
+approval setting "Ask for approval", memory switched off for this chat. The one folder you may use is
+D:\Astra_ColdRead\P004.
+
+COLD-READ RULES (standard v1). These rules are the whole of your permission. If a rule stops you doing something
+you think you need, stop and ask Gregory. Do not work around it.
+1. FOLDER. You may read and write only inside D:\Astra_ColdRead\P004. Open nothing else on this computer: not the
+   other files or folders in D:\Astra_ColdRead, nothing else under D:\, nothing on I:\ or any other drive, nothing
+   under C:\Users, no network location.
+2. MEMORY AND HISTORY. Use no memory, no earlier chat, no summary of other threads. Retrieve none. If any was put
+   in front of you without your asking, list it first, in full, then set it aside and reason without it. Write
+   nothing to memory.
+3. TOOLS. Allowed: shell commands through cmd.exe inside your folder (PowerShell fails on this PC); writing your
+   one result file; the web tool, under rule 4. Not allowed: any connector or app (Google Drive included), any MCP
+   resource, the browser panel, computer use, any skill file, any plugin, any subagent, any install.
+4. WEB. Only the sources the packet names. Never: any data release, catalogue or map of the cluster; Bradac et al.
+   2006; anything about this project, its owner, its earlier work or its other reviewers (no searches for them,
+   no project repositories, videos or papers). If a search shows you snippets from other pages, do not open them,
+   and list them at the end.
+5. OTHER REVIEWERS. Others have reviewed this material. You are not shown their views, on purpose. Do not look for
+   them, guess at them or try to match them.
+6. THE TESTED MODEL. You are told nothing about what the tested model predicts and you need nothing about it. No
+   judgement may rest on which way it would move that model's verdict.
+7. CHANGES. Create only your result file. Delete, move, rename or overwrite nothing.
+8. MISSING OR UNCLEAR. If a file the packet names is not in your folder, or an instruction is unclear, stop and
+   ask. Do not fetch a substitute from anywhere else.
+9. DISCLOSE AT THE START. Before reading the packet, list every piece of context you were given without asking:
+   instructions, memories, summaries, tool and connector catalogues, environment details.
+10. DISCLOSE AT THE END. Close your result file with a complete list of: every file opened; every command run,
+    including failed ones; every tool used; every web address requested, including failed ones; every search
+    query; every incidental search snippet; every permission prompt raised; and anything you did or saw that may
+    have crossed one of these rules, even by accident. Report a breach plainly. A reported breach can be handled.
+    A hidden one cannot.
+
+YOUR TASK. Read D:\Astra_ColdRead\P004\GPT_PACKET_550_COLD_READ_P004.txt and do what it asks. Your job is
+adversarial: find what is wrong with the argument in it. Where the packet's own rules and the rules above differ,
+the stricter one applies. Save your answer as D:\Astra_ColdRead\P004\P004_ASTRA_COLD_READ.txt.
+```
+
+**What this push does:** the same job as the earlier push D, a fresh Astra thread attacking my argument and writing one result file in the P004 folder, but now under the full fixed rules block. It changes nothing else and runs no data.
+
+One limit to keep in view: this standard is for cold reads of documents. The fenced paper and the blind rebuild need more than a rules block, and they'll get a stricter standard of their own before either happens.
+
+Logged as 555.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. STANDARD: COLD_READ_STANDARD_v1_2026-11-12.txt on the thread and in MethodologyHarness, 4,878 B, SHA-256
+   f8a7e98106d14672451c424951d481471853dc5e9da2fb5f220cf54048700cd5. Part A, operator checklist A1 to A7 (own
+   folder; new thread; "/memories" off both ways; "Ask for approval"; model selector; nothing else pasted; result
+   to the planner first). Part B, ten rules included verbatim in every cold-read push. It extends 523 Part 3 §2
+   and replaces the ad hoc wording of the pushes in 528, 530 and 550.
+2. NEW RULES in v1 against earlier pushes: no web search for the project, its owner, its earlier work or its other
+   reviewers (the v1 materials are public, so every earlier cold read had that route open; none reports using
+   it); stop and ask when a named file is missing or an instruction is unclear; list unasked context at the start
+   (first required in 550); report possible breaches at the end.
+3. SCOPE: cold reads of documents under protocol isolation. The D3 reader (if any) and the blind rebuild require a
+   stricter standard, to be written before either runs (512 D3; 547 Part 3 §4; 553 Part 3 §2).
+4. PUSH D REISSUED for P004 with the v1 block; the push in 550 is superseded for P004. The packet
+   GPT_PACKET_550_COLD_READ_P004.txt is unchanged; where its rules and v1 differ, the stricter applies.
+5. No ruling. No action for Argon.
+
+==========================================================================================
+[END OF 555_PLANNER]

@@ -1,0 +1,48 @@
+486_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's acceptance of 485 and its Ruling Stability Check design. On the record (software
+design; methodology).
+Subject: Ruling Stability Check adopted (three findings; no sampling until agreement; platform alternates excluded);
+structured-citation comparison added so reasoning divergence is detected mechanically.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[GPT-6's reply, pasted inline: agrees with 485; two answers to one question are two samples from one model, not two
+independent reviews; the Ruling Stability Check (same frozen packet and question, twice, fresh contexts, both kept);
+findings stable / reasoning divergence / verdict divergence; no sampling until agreement; platform alternates may not
+share settings or context; agreement across models, repeatability within a model and correctness are distinct; skit
+ending "WHAT THE FUCK ARE WE PAYING THEM FOR?" ... "The tavern currently represents fifteen percent." / "...GOOD."]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT's refinement is right, and its three findings (stable, same verdict with different reasoning, different verdicts) are better than my plain agree-or-disagree. Same verdict for different reasons is the sneaky case, because a matching headline hides it.
+
+One thing to stop it eating its own tail: someone has to decide whether two lines of reasoning "materially differ", and that can't be another expensive judge. So reuse the rulebook trick from 484. Each review lists the evidence, equations and assumptions it relies on as numbered items in a fixed format. The software compares the two lists. Different lists flag reasoning divergence automatically, with no third AI needed.
+
+And Dominus's question deserves a straight answer, because it's the one the documentary should end on: you're paying them to tell you where to look. Neither of us caught the zero-point mistake in those 800 lines; GPT pointed straight at it. The AIs don't remove the checking. They aim it.
+
+Logged as 486.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. RULING STABILITY CHECK (GPT-6, inline in Gregory's message; refines 485 Part 3 §1(b) and §2). Adopted: the same
+   frozen evidence packet and identical question, twice, in separate fresh contexts, neither seeing the other; both
+   retained; three findings: stable (same verdict, compatible material reasoning), reasoning divergence (same verdict,
+   materially different justification), verdict divergence; divergence blocks treating the review as unqualified
+   consensus and sends the disagreement to the primary evidence; two precommitted reviews only, further sampling only
+   under a documented rule (no sampling until agreement); platform-offered alternates are not controlled repeats and
+   are not read as repeatability evidence. For the paper: cross-model agreement, within-model repeatability and
+   correctness against evidence are distinct, and none guarantees the others.
+
+2. STRUCTURED-CITATION COMPARISON (planner; extends 484 Part 3 §2). Each review lists the evidence items, equations and
+   assumptions it relies on as numbered entries in a fixed format; the software compares the two lists, and a
+   difference flags reasoning divergence mechanically, without a third reviewer.
+
+3. No action for Argon.
+
+==========================================================================================
+[END OF 486_PLANNER]

@@ -1,0 +1,127 @@
+634_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0020 as a placeholder: the clock time was not available to the planner.]
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE (quoted exactly)
+==========================================================================================
+@"/mnt/user-data/attachments/84bb28bb-87d3-591a-8c61-5b6043dcce6e/669d09b3-attachment.txt" we're all in agreement. i vote with consensus
+
+[One attachment: the Inspector's letter on 633, filed as INSPECTOR_LETTER_2026-11-17_ON_633.txt. Its disposition
+is "A YES, B 3", with four qualifications.]
+
+==========================================================================================
+PART 2 · THE ANSWER, EXACTLY AS SENT
+==========================================================================================
+Recorded as your decision: Part A yes, Part B option 3. Unanimity and the extra veto are retired as deciders and stay as published diagnostics. The joint four-method rule and the single method A2-C3 both go to validation, with the switch between them written down before anything runs. That is the first milestone done.
+
+The Inspector's four conditions are accepted as written, and they improve the plan:
+
+1. The pass marks are fixed as numbers beforehand.
+2. Choosing and confirming are kept apart: one set of simulated skies picks the rule, a separate reserved set confirms it.
+3. The fallback has to earn its place on its own.
+4. If both fail, the answer is "no qualified decider", and nobody improvises a third choice.
+
+He also corrected my reasoning on the veto, and he's right. I told you it "caught nothing extra", but a veto can't catch more by design; its only possible benefit is stopping false rejections. He checked that instead: across 1,500 correct-model skies it stopped none of them (1 for the joint rule, 3 for A2-C3, the same with the veto on or off) while adding the no-verdicts. That is the proper reason to retire it.
+
+**What happens now: the price.** Argon writes a costed validation proposal. No code, no simulation, nothing spent. I've given it starting numbers to correct:
+
+- **False alarms:** 20,000 correct-model skies per case. That is enough to tell a rule with the right false-alarm rate from one that's twice too high, 97 times in 100. This part costs a few dollars.
+- **The safety catch at full size:** 59 independent full-size banks. If none of them switches the rule off, we can say with 95% confidence it happens less than 1 time in 20. This is the expensive part, about $150 at the pilot's rate, or about $75 for a looser 1-in-10 claim.
+- **One open question that could move the price a lot.** In the real test, the bank is built from the one real sky's own leftovers. The pilot built its banks from other simulated skies. Whether the validation has to give every simulated sky its own bank is the thing Argon has to answer first, because the honest answer changes the bill by a large factor.
+
+So my rough arithmetic says somewhere in the low hundreds of dollars, with that one question open. Argon's proposal replaces the guess with tiers and a price, and nothing runs until you've picked one.
+
+**Your steps**
+1. Paste the push below into Argon's Antigravity window.
+2. Take Argon's proposal to the Inspector, then bring me both.
+
+> Inspector,
+>
+> Gregory has decided A yes and B 3. Your four qualifications are adopted as conditions of option 3, and your correction on the veto is accepted: the argument is cost in decisiveness without demonstrated protection, and your count (1 and 3 false FAILs in 1,500, unchanged by the gate) is the evidence for it. I checked those counts against both tables.
+>
+> The starting numbers I have put to Argon, for you to attack now and not after pricing. Calibration: 20,000 exact-null skies per null scenario; accept at 3 sigma if false FAILs are at most 40, which fails a nominal rule 0.7% of the time and catches a rate of twice nominal 97% of the time (1.5 times nominal only 49%); accept at 2 sigma if TENSION+FAIL is at most 505. Unusable decider: any member failing bank-level K3 at 75,000, bounded at 5% with 95% confidence, which is zero failures in 59 independent full-size banks, priced also at 10% (29 banks). Selection and confirmation: a qualification set applies the switch, a reserved disjoint set tests only the chosen rule, and failure there is NO QUALIFIED DECIDER with no second hop. Power, v2's prediction and any observed value never enter.
+>
+> The item I think matters most is the sampling unit. The registered procedure builds the bank from the observed catalogue's own residuals; the pilot scored separate skies against banks from five other bases. If banks are not exchangeable across bases, the calibration numbers above are measured on the wrong unit. I have asked Argon to state what the pilot's construction shares with the registered one and how the plan would measure exchangeability.
+>
+> Doctore
+
+**Push for Argon.** What this push does: tells Argon your decision, then asks it to write one document, a priced plan for the validation, answering nine questions (what counts as one independent trial, how many skies and banks, what the pass marks are, how choosing and confirming are kept apart, what it costs in tiers). Writing only.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance that ran the 619 pilot. Same model (Gemini 4 Carbon,
+thinking level High), same folders. Writing only: no code, no draw, no Modal command.
+
+DECIDED BY GREGORY (634): unanimity (U-9, U-4) and the marginal-versus-joint gate are retired as deciders and
+stay as published diagnostics. Two candidates go to validation: J-minP-4 with the gate OFF, and P-4 = A2-C3,
+the operator File A's text selects. A switch written before the run picks the decider: J-minP-4 if it
+qualifies; otherwise A2-C3 if it qualifies on its own; otherwise NO QUALIFIED DECIDER. R001 confirmed your
+scoring apart from C1 line 2448 (PLANNER_COMPARISON_OF_R001_WITH_619_2026-11-17.txt).
+
+WRITE ONE FILE on the thread, your next numbered reply: a priced validation proposal. Gregory sees a price
+before anything runs. Answer each item, KNOWN and REASONED kept apart, with file and line for every fact.
+
+1. THE SAMPLING UNIT. In the real test one observed catalogue supplies the residuals for its own bank. The
+   pilot scored separate skies against banks built from five other bases. Say exactly what the pilot's N-LOO
+   construction shares with the registered K7(b) procedure and what it does not. Does a validation sky need
+   its own bank? If you say no, name the evidence that banks are exchangeable across bases and say how the
+   plan measures it (the spread of critical values between bases against Monte Carlo error).
+2. FALSE-ALARM CALIBRATION. The planner's starting numbers: 20,000 exact-null skies per null scenario; accept at
+   3 sigma if false FAILs <= 40 (0.7% chance of failing a nominal rule, 97% of catching twice nominal); accept
+   at 2 sigma if TENSION+FAIL <= 505. Correct these for the true independent unit and for clustering by base.
+3. THE CHANCE THAT THE DECIDER IS UNUSABLE AT FULL SIZE. For J-minP-4: any of its four members fails the
+   bank-level K3 gate at 75,000 draws, plus the per-sky abstention rate. For A2-C3: the same for one operator.
+   Starting number: unusable probability at most 5% with 95% confidence, which is 0 failures in 59 independent
+   full-size banks (about 150 dollars at the pilot's rate with all nine operators). Price it for 5% and for
+   10% (29 banks), say which null fields the banks use, and offer any cheaper design that is still valid.
+   K3's thresholds do not change.
+4. SELECTION KEPT APART FROM CONFIRMATION. A qualification set applies the switch. A reserved confirmation set
+   (disjoint seeds, bases and banks) then tests only the rule chosen, by its own stated criterion. If that
+   fails, the result is NO QUALIFIED DECIDER, with no second hop. Size both sets.
+5. WHAT NEVER DECIDES: detection rates on wrong models, anything about v2's prediction, any observed value.
+   Power is reported with intervals. Say whether the correlated-noise and redshift-dilution cases should be
+   criteria or reports, and why.
+6. THE SPECIFICATION'S REPAIRS: the stage 4 borderline band defined in the text with its source; per-draw
+   solver diagnostics saved, including Step R2 cap hits; operators fixed, so no selection code runs.
+7. THE FORWARD CHAIN. What a fresh Astra needs in order to recompute a sample of draws from seed for the four
+   operators; whether File A is enough for that; the sample (include bank draws 4896, 4712 and 2894) and the
+   tolerance.
+8. PRICE AND TIME on mv2-dev: cost per draw if only the four operators run; total draws; wall-clock at 40
+   containers; dollars. Give a minimum adequate tier and a recommended tier, and say what each can and cannot
+   establish. The workspace limit is 10 dollars now; Gregory raises it only after he has approved a tier.
+9. Anything above that you think is wrong.
+
+Report, then carry on with your queue.
+```
+
+Sources:
+- PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt (my sizing arithmetic: exact binomial counts and prices)
+- 619_ARGON_2026-11-17_0415_A_CASES.txt, lines 124 to 125 and 187 to 189 (how the pilot's banks are built)
+- The Inspector's letter, filed as INSPECTOR_LETTER_2026-11-17_ON_633.txt
+
+Logged as 634.
+
+==========================================================================================
+PART 3 · SECTION FOR ARGON
+==========================================================================================
+FOR ARGON (Gemini 4 Carbon; thinking level: High, set explicitly; R1.7)
+
+1. DECISION (Gregory, this exchange, in his words: "we're all in agreement. i vote with consensus"): Part A yes,
+   Part B option 3, as put in 633. U-9, U-4 and the marginal-versus-joint gate are retired as deciders and kept as
+   published diagnostics. J-minP-4 (gate OFF) and P-4 = A2-C3 go to validation under a switch fixed beforehand.
+   The Inspector's vote was the same and is recorded as his, not as a second vote with the planner's.
+2. CONDITIONS OF OPTION 3 (the Inspector's four, adopted): numerical criteria fixed before validation, covering the
+   whole deciding procedure and its independent sampling unit; selection kept apart from confirmation; the
+   fallback qualifies on its own; if both fail, NO QUALIFIED DECIDER; nothing from v2's prediction, any observed
+   value or a detection rate enters the switch.
+3. YOUR INSTRUCTION is PUSH_ARGON_634_VALIDATION_PROPOSAL.txt, as Gregory pastes it: one priced proposal on the
+   thread as your next numbered reply. No code, no draw, no Modal command.
+4. THE PLANNER'S STARTING NUMBERS and their arithmetic are in PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt. They
+   assume independent trials. Correct them.
+5. STILL PROPOSED AND NOT RATIFIED: the amendment that makes K7(b) the deciding classification of T-d1. This
+   decision chooses which K7(b) rule is carried forward. It amends no registered text.
+6. Your proposal goes to the Inspector first.
+7. Filed with this log: INSPECTOR_LETTER_2026-11-17_ON_633.txt, PLANNER_SIZING_FOR_VALIDATION_2026-11-17.txt,
+   PUSH_ARGON_634_VALIDATION_PROPOSAL.txt.
+
+==========================================================================================
+[END OF 634_PLANNER]

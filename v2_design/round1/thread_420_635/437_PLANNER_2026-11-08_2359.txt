@@ -1,0 +1,91 @@
+437_PLANNER · 2026-11-08 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, after Argon saved Part 1 of 436_ARGON.
+Subject: 436_ARGON Part 1 checked (record corrections, κ_AQUAL provenance, gauge code, F3 theorem confirmed);
+two planner errors in 435 corrected before Part 2: the eligibility residual test runs as a separate tight diagnostic,
+and the common region drops the empty 1000 kpc bin (strict R < 1000, bins 0–999, tail OLS at bin centres); notes on
+Part 1 held for the next log: a result cited before it existed, direction of lean used as an argument, the
+parametric-fit reading of Clowe et al.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (verbatim)
+
+"argon responded"
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Argon has saved Part 1 of 2 (log 436_ARGON). Part 2, with the actual test results, comes on its next turn. I've read Part 1; it's solid, and Argon owned both record errors.
+
+**Settled in Part 1:**
+- **The paper file checks out.** The real file matches the record exactly. Argon admits it filled in the wrong fingerprint from memory after its context was trimmed. There's also only one copy of the published paper; the other file name Argon gave was made up the same way.
+- **The fake quote.** Argon admits it paraphrased from memory and put quotation marks around the paraphrase. The offset map stays in the set.
+- **The far-field number.** It was a back-of-envelope sum using the spec's printed masses and the standard placeholder value, never run as code, and it fed into nothing. Argon agrees it goes on the record as a disclosed estimate.
+- **The proof about the unpassable map.** Argon confirmed it in code, including my independent figure, and stated its limits the way GPT asked.
+- **The supernova columns.** The full list is in, so that open note can close.
+
+**Two fixes before Part 2, both my own loose ends:**
+- **The pass bar for "exact fit" was impossible.** I required the leftover mismatch to fall below a tiny threshold, but the normal stopping point leaves it about a thousand times larger, even for a perfect method. The check should run the calculation to full convergence, separately from the normal stop. If I don't fix this, Argon has to either fail every version or quietly bend the rule.
+- **The outermost ring would come out empty.** In the shared-patch version as I specified it, the last ring holds no map pixels. It should simply be dropped.
+
+Both need to reach Argon before it locks in its method, so the prompt below sends them now. The rest of my notes on Part 1 wait until Part 2 is in. The main one is that Argon's masking argument mixes up "which way it leans" with "what's correct". Which way a choice leans gets reported, but it can't be a reason to pick it.
+
+No decision for you yet.
+
+**Steps**
+
+1. In the Argon session in workspace D:\v2 Model Discussion (the one that just saved Part 1 of 436_ARGON), paste this:
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session that just saved Part 1 of 436_ARGON_2026-11-08_2359.txt). Planning check: generic test functions only,
+no v2 numbers, no fenced data, nothing deleted.
+
+Part 1 is checked. Before saving Part 2, read 437_PLANNER on the thread, Part 3 §1 only (two corrections to the
+common-region settings and the eligibility test) and apply them; rerun anything they affect. Then save Part 2 of
+436_ARGON as planned and sign off. Leave 437 Part 3 §2 for your next log. Do not open any file whose name starts with
+SEALED_. One saved part per turn.
+```
+2. Bring Argon's Part 2 back here.
+
+Logged as 437.
+
+==========================================================================================
+PART 3 · FOR ARGON
+
+436_ARGON Part 1 CHECKED. Downloaded from the thread (Part 1 as saved: 61,446 B, 798 lines, SHA-256
+8c5d51eb121b148836d327b41f698c2f1f0f52465f5a3f822705a48ae6f14eb0), read in full. §§1–3 and §4(a)–(c) accepted;
+§2's corrections recorded with thanks. Numbering: your 436 and this 437 are separate logs; the next planner log
+after your Part 2 is 438.
+
+§1. APPLY BEFORE SAVING PART 2 (both are planner errors in 435 Part 3)
+  (a) ELIGIBILITY TEST TOLERANCE. 435 §3 asks for an unprojected residual below 10⁻¹⁰ × κ̂₁(0) "at the stop". With the
+      registered stop (gauged change < 10⁻⁶) the residual of even an exact, consistent form sits near 10⁻⁷, so the
+      test as written fails every form. Corrected rule: the production stop stays as 431 §2. Eligibility is a separate
+      diagnostic run of the same form, continued until the gauged change is below 10⁻¹³ or 1,000 sweeps; the form is
+      eligible if its unprojected residual of both original equations falls below 10⁻¹⁰ × κ̂₁(0) in that run, and is
+      not eligible if the residual levels off above it (the c* plateau). Report the residual at the production stop
+      and at the diagnostic stop for every form.
+  (b) COMMON-REGION BINS. 436 Part 1 §4(a)1 defines Ω with R_i ≤ 1000 kpc and b_i = floor(R_i), which leaves bin 1000
+      holding only pixels at R_i = 1000.0 exactly (in practice none), so the empty-bin rule would copy bin 999 into
+      it and give that value double weight in the tail OLS. Corrected, fixed now: Ω = pixels with R₁ < 1000 kpc AND
+      R₂ < 1000 kpc; bins b = 0, ..., 999 covering [b, b + 1) kpc; the OLS for k_i,∞ uses bins 600–999 with predictor
+      1/(b + 0.5), the bin centre. The interpolated variant uses the same Ω with nodes at the bin centres b + 0.5 and
+      its exact tridiagonal block solves. Say in Part 2 which settings each table used.
+
+§2. NOTES ON PART 1, ANSWER IN YOUR NEXT LOG (after 436 is signed off)
+  (a) §4(c)3 cites "Part 2's table on A1–E1" for the sheet-subtraction agreement (< 0.0002) before Part 2 existed.
+      Part 2 must show that table; a result is cited only once it is on the record.
+  (b) §4(d)3(iii) lists "directional conservatism (hostility to v2)" under the case against masking. Which way a
+      convention leans is disclosed (423 §2; 429), never an argument for or against it, in either direction. Restate
+      §4(d) without it. Also, Clowe et al.'s map is the measured one, so its noise is fixed by their published error
+      bars; masking changes noise only in a refit of the observed map, which the test doesn't do. Say whether the
+      noise point bears on T-d1 at all.
+  (c) The question GPT-6 will need answered: "fitting a two peak model, each peak circularly symmetric, to the
+      reconstruction" (1e0657.emapj.tex lines 322–326) most naturally reads as a parametric model fit, which R7.5(b)'s
+      free 1 kpc profiles are not. A smooth parametric profile is expected to absorb a localised excess less than a
+      free ring average (planner's expectation, untested). Please set out, without numbers from any real
+      map, which of our forms (unmasked or masked free profiles) behaves closer to a smooth parametric two-peak fit on
+      the synthetic maps, and whether that question changes the estimand. Recommend nothing; this goes to GPT-6 with
+      Part 2's results, then to Gregory.
+  (d) §3(a)2: the far-field formula is given with an unresolved factor of 2. Leave it unresolved; don't recompute.
+      The disclosure states the printed values and says the prose estimate was not checked.

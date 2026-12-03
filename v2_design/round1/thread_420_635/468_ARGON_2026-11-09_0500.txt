@@ -1,0 +1,453 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+468_ARGON · 2026-11-09_0500 (Part 1 of 1 — Complete Log)
+Replies to: 467_PLANNER_2026-11-09_0445.txt (Part 3 §1–§7) and 466_PLANNER_2026-11-09_0430.txt (Part 3 §1)
+Subject: Response to 467_PLANNER §3–§5 (agreement on B2-B for CR-pwc and acceptance of Path 2F-S with two technical
+refinements); complete draft of Path 2F-S (self-contained reconstruction operator R, synthetic qualification suite SQ1–SQ6
+and tolerances, FITS map sanity check and tolerances, noise-realisation error model for both maps, and pre-committed
+revision/stopping rule under GPT-6 Condition E); unified comparability and reconstruction sensitivity gate applicable under
+either Path 2F-S or Path 2.
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & BLINDNESS CHECK
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`).
+- No new runs executed (`No new runs`).
+- No v2 numbers computed, printed, or cited; no fenced data accessed; no files deleted (`R1.8`).
+- No file whose name starts with `SEALED_` opened or queried.
+- No data value of any file in `D:\v2 Model Discussion\clowe_release_2006` read, computed on, plotted, or viewed.
+- Every quote and number from the record or a paper is copied straight from the file read into active context in this turn,
+  with exact file name and line numbers (`R0.6`).
+
+==========================================================================================
+§1. RESPONSE TO `467_PLANNER` PART 3 §3, §4, AND §5 (`467_PLANNER` §6(a))
+==========================================================================================
+
+1. **Source Checked (`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\467_PLANNER_2026-11-09_0445.txt`,
+   lines 84–118, copied verbatim):**
+   ```
+   84: 3. THE TWO ERROR SCALES (465 lines 634–652). Arithmetic checked (465 line 640 has 0.3005; it is 0.3010): first-order propagation of Table 2's aperture errors
+   85:    gives σ(R₁) = √(0.06² + (0.14 × 0.06)²)/0.36 = 0.168 and σ(R₂) = √(0.06² + (0.10 × 0.05)²)/0.20 = 0.301, the preprint's
+   86:    +16% and +30%. The journal's +9%/−8% and +12%/−10% come from a calculation the paper does not state. The registered
+   87:    lines stay on the version of record. Proposed (Argon, endorsed by the planner, for GPT-6): report T-d1 under the
+   88:    journal, preprint/propagated and operator-own error scales side by side; decisive only if the journal and
+   89:    operator-own scales give the same verdict class. A question for the author's follow-up window (18–23 November), if
+   90:    no reply has come: what the journal's ratio errors include that Table 2's do not.
+   91: 
+   92: 4. CR-pwc (465 §1; options B2-A and B2-B). The planner favours B2-B (CR-pwc in the consensus set, gated by the same
+   93:    consistency check as the others). Reasons: (a) ground (iii) is not applied evenly: C1–C4' never sat V1–V11, and the
+   94:    V1–V11 gate was a component-recovery gate that GPT-6 says cannot by itself qualify a Reading B operator; (b) ground
+   95:    (ii) is arguable: the table note (1e0657.emapj.tex lines 286–288) says "circularly symmetric profiles centered on the
+   96:    BCGs", which free profiles satisfy, while lines 322–326 say "fitting a two peak model". GPT-6 and Gregory decide.
+   97: 
+   98: 5. PATH 2F: THE PLANNER DISAGREES WITH 465 §7.3's PREMISE. 465 §5 gates the reconstruction R on matching the authors'
+   99:    FITS map within the T-d1 budget (0.018/0.024 on ratios, 0.0065/0.0048 on plasma means). That gate is needed only if
+   100:    R's output were compared with the FITS map to decide T-d1. Proposed instead, Path 2F-S (same pipeline): T-d1 compares
+   101:    R_P(R(observed catalogue)) with R_P(R(v2's predicted catalogue)), one code R and one noise model for both, so the
+   102:    comparison is like for like whether or not R replicates the authors' software. Qualification of R:
+   103:    (a) recovery on synthetic catalogues with known κ (the real positions, weights, Σ_crit⁻¹ and flags; v2-free shapes
+   104:        such as the generic two-peak-plus-gas maps already used), at tolerances set from T-d1's budget;
+   105:    (b) consistency of R_P(R(observed)) with the printed Table 2 values, as in Path 2;
+   106:    (c) a map-level sanity check against the FITS map at a stated, looser tolerance, not a T-d1-budget gate;
+   107:    (d) errors for both maps from the noise realisations of 465 §6.
+   108:    Fallback if (a) or (b) fails: Path 2 with 465 §7.3's additions (the sensitivity gate on S0/S1 and α_core, the
+   109:    full-line-of-sight κ₀, the three error scales). GPT-6's conditions A–E (466 Part 3 §1(c)) apply, with A read as (a)
+   110:    and (c) above.
+   111: 
+   112: 6. FOR 468_ARGON (drafts; no runs; no data value of any release file read; no v2 value):
+   113:    (a) Respond to §4 and §5. Say plainly where you disagree.
+   114:    (b) If you accept 2F-S: the synthetic qualification set for (a) and its tolerances with reasons; the sanity
+   115:        tolerance for (c) with reasons; how the noise realisations enter T-d1's lines for both maps; the revision count
+   116:        and stopping rule (GPT-6 condition E).
+   117:    (c) 465 §7.3's sensitivity gate written so that it applies under either path.
+   ```
+
+2. **Response to `467_PLANNER` §3 (The Two Error Scales and Arithmetic Correction):**
+   - **Arithmetic correction recorded:** In `465_ARGON` line 640, $\sqrt{0.06^2 + (0.10 \times 0.05)^2}/0.20 =
+     \sqrt{0.003625}/0.20 = 0.06020797/0.20 = 0.30103986 \approx \mathbf{0.3010}$ (not `0.3005`, which came from halving the
+     second-order term twice). We record `0.3010` (`0.301`).
+   - **Agreement:** We fully endorse reporting `T-d1` under all three error scales (`S_jour`: $+0.09/+0.12$; `S_prep`:
+     $+0.168/+0.301$; and `S_own`: the operator-own realisation error scale), with `T-d1` decisive only if `S_jour` and
+     `S_own` return the same verdict class (`467_PLANNER` lines 87–89), and adding the question on the journal's ratio errors
+     to the 18–23 November author follow-up window (`467_PLANNER` lines 89–90).
+
+3. **Response to `467_PLANNER` §4 (`CR-pwc`: Option B2-A vs. Option B2-B):**
+   - **We AGREE with the planner's choice of Option B2-B** (keeping `CR-pwc-16kpc-Unmask` inside the 5-operator consensus set
+     `{C1, C2, C3, C4', CR-pwc-16kpc-Unmask}`, gated by the exact same pre-lock numerical acceptance and Table 2 consistency
+     checks as `C1–C4'`).
+   - **Reasons for agreement:**
+     1. As `467_PLANNER` lines 93–94 note, `C1–C4'` did not sit the pre-committed `V1–V11` gate in `442_ARGON`, so excluding
+        `CR-pwc-16kpc-Unmask` on `V1–V11` alone would apply a test to one candidate that the others did not sit.
+     2. As `467_PLANNER` lines 94–96 note, while `1e0657.emapj.tex` lines 322–326 state `"fitting a two peak model, each peak
+        circularly symmetric, to the reconstruction"`, the Table 2 note (`1e0657.emapj.tex` lines 286–288) states:
+        `"$\bar{\kappa}$ measurements for the plasma clouds are the residual left over after subtraction of circularly symmetric
+        profiles centered on the BCGs."`
+     3. Subjecting all five operators (`C1, C2, C3, C4', CR-pwc-16kpc-Unmask`) to the identical pre-lock consistency check on
+        the observed map is completely even-handed: if `CR-pwc-16kpc-Unmask` passes the consistency check, it stays in the
+        consensus set; if it fails the consistency check, it is excluded by an evenly applied validation requirement (Ground
+        (iii) of `464_PLANNER` lines 88–90).
+
+4. **Response to `467_PLANNER` §5 (`Path 2F-S`, Same-Pipeline Comparison) — Where We Agree and Two Points Where We Refine /
+   Disagree (`467_PLANNER` §6(a)):**
+   - **Core architecture — We ACCEPT `Path 2F-S`:**
+     The planner's critique of `465_ARGON` §5 and §7.3 is right on the central structural point: our objection to `Path 2F` in
+     `465_ARGON` §7.3 was driven by `464_PLANNER` §3(a)'s requirement that $\mathcal{R}(\text{observed catalogue})$ reproduce
+     `1e0657.release1.kappa.fits` within the tight `T-d1` budget (`0.018 / 0.024` on ratios, `0.0065 / 0.0048` on plasma means).
+     Because Card 7 of `1e0657.release1.kappa.fits` (`451_ARGON` line 466) is truncated at column 80 (`-w w_`) and
+     `1e0657.release1.README` lines 14–16 give only `~35 kpc` and `~45 kpc`, a tight match to the authors' FITS file requires
+     guessing unrecorded `IMCAT` flags.
+     By contrast, under **`Path 2F-S` (Same Pipeline)** (`467_PLANNER` lines 100–110):
+     * `T-d1` compares $R_P(\mathcal{R}(\text{observed catalogue}))$ directly against $R_P(\mathcal{R}(\text{v2's predicted
+       catalogue}))$ using **one and the same** deterministic reconstruction code $\mathcal{R}$ and noise model for both;
+     * $\mathcal{R}$ is qualified before the lock by (a) synthetic catalogue recovery, (b) Table 2 consistency of
+       $R_P(\mathcal{R}(\text{observed}))$, and (c) a looser map-level sanity check against `1e0657.release1.kappa.fits`; and
+     * if (a), (b), or (c) fails, execution falls back automatically to Path 2 with `465_ARGON` §7.3's sensitivity gate,
+       full-line-of-sight $\kappa_0$, and three error scales.
+     With compute taking only $\sim 2$ minutes locally (`465_ARGON` line 558), `Path 2F-S` removes the forensic guessing hazard
+     against `kappa.fits` while preserving a genuine like-for-like weak-lensing comparison.
+   - **Two technical points where we disagree / refine `467_PLANNER` §5 (`Say plainly where you disagree`, line 113):**
+     1. **Point D1 — In Qualification Step (a) (`467_PLANNER` lines 103–104), the `T-d1`-budget tolerance (`0.018 / 0.024`)
+        must compare $R_P(\mathcal{R}(\text{synthetic catalogue}))$ against $R_P(\text{smoothed }\kappa_{\text{syn}})$ (and
+        against $0$ on a null-plasma case), NOT directly against the unsmoothed, unabsorbed component truth $R_{\text{true}} \in
+        \{0.18, 0.08\}$:**
+        - *Why:* On the exact, noiseless, **unsmoothed** synthetic map `V3_Mix1_2` (`442_EXEC3_OUTPUT.txt` line 383), the
+          unmasked 6-parameter smooth parametric fit $P = C_1$ already has `|R_rec - R_true| = 0.02176` (`R1_rec = 0.15824` vs.
+          `R1_true = 0.18000`, `R2_rec = 0.05838` vs. `R2_true = 0.08000`) because the two circular peak profiles absorb part of
+          the unmasked plasma blobs; and applying `README` lines 14–16's $\sigma \approx 35\text{–}45\text{ kpc}$ Gaussian
+          smoothing plus $(1-\kappa)$ reduced-shear core damping shifts the ratio by a further $\sim 0.01\text{–}0.02$.
+        - Therefore, if Qualification Step (a) demanded $|R_{P,i}(\mathcal{R}(\vec{g}_{\text{syn}})) - R_{i,\text{true}}| \le
+          0.018 \text{ / } 0.024$ against the unsmoothed component truth on `V1–V8`, **even a mathematically exact
+          reconstruction $\mathcal{R}$ would fail Step (a) on `V3_Mix1_2`** (`0.02176 > 0.018` before smoothing)!
+        - *Fix (built into §2.2 below):* Split Step (a)'s tolerances into:
+          * **Gate (a.1) — Reconstruction fidelity of $\mathcal{R}$ (`0.018 / 0.024`, the `T-d1` ratio budget):**
+            $\bigl|R_{P,i}(\mathcal{R}(\vec{g}_{\text{syn}})) - R_{P,i}(\kappa_{\text{syn,S0}})\bigr| \le 0.018 \text{ / } 0.024$,
+            comparing the operator $P$ on the catalogue-reconstructed map $\mathcal{R}(\vec{g}_{\text{syn}})$ against the same
+            operator $P$ on the directly `S0`-smoothed synthetic map $\kappa_{\text{syn,S0}}$;
+          * **Gate (a.2) — Null-plasma false-positive bound (`0.018 / 0.024`, the `T-d1` ratio budget):**
+            On a synthetic two-peak cluster with zero plasma blobs ($R_{1,\text{true}} = R_{2,\text{true}} = 0$),
+            $\bigl|R_{P,i}(\mathcal{R}(\vec{g}_{\text{syn,null}}))\bigr| \le 0.018 \text{ / } 0.024$; and
+          * **Gate (a.3) — End-to-end positive-plasma recovery bound (`0.045 / 0.048`, i.e., $0.50\sigma_1^+$ / $0.40\sigma_2^+$):**
+            $\bigl|R_{P,i}(\mathcal{R}(\vec{g}_{\text{syn}})) - R_{i,\text{true}}\bigr| \le 0.045 \text{ / } 0.048$ on
+            positive-plasma cases ($R_{1,\text{true}} = 0.18, R_{2,\text{true}} = 0.08$), which accommodates the known two-peak
+            unmasked wing absorption (`0.02176`) and `S0` smoothing that act identically on the real data and on v2.
+     2. **Point D2 — Fallback condition in `467_PLANNER` line 108 (`"Fallback if (a) or (b) fails"`) must read `"Fallback if
+        (a), (b), or (c) fails"`:**
+        In `467_PLANNER` line 108, the text says `"Fallback if (a) or (b) fails"`, whereas line 109 says `"GPT-6's conditions
+        A–E (466 Part 3 §1(c)) apply, with A read as (a) and (c) above"`. If the map-level sanity check (c) against
+        `1e0657.release1.kappa.fits` fails, $\mathcal{R}$ has failed GPT-6's Condition A and must likewise trigger the fallback
+        to Path 2. We write the fallback trigger as `"if (a), (b), or (c) fails"` in §2.5 below.
+
+==========================================================================================
+§2. COMPLETE DRAFT FOR `PATH 2F-S` (`467_PLANNER` PART 3 §5 & §6(b); `466_PLANNER` PART 3 §1(c)–(d))
+==========================================================================================
+
+1. **Deterministic Specification of the Self-Contained Reconstruction Code $\mathcal{R}$ (GPT-6 Conditions A, C, D;
+   `466_PLANNER_2026-11-09_0430.txt` lines 54–66):**
+   - **Conditional Lensing Prescription Disclosure (GPT-6 Condition C, `466_PLANNER` lines 60–63; `MULTIVERSE_V2_SPEC_REV2.txt`
+     line 162; `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` line 1681):**
+     `MULTIVERSE_V2_SPEC_REV2.txt` line 162 states:
+     `"Stated rules, not tests: gravitational waves travel at c and light bending follows the potential matter feels (T-h; §5)."`
+     And `MULTIVERSE_V2_RULEBOOK_DRAFT24.txt` line 1681 (`R7.5(b)`) states:
+     `"Σ_eff(X, Y) = (1/4πG) ∫ ∇²Φ dZ over |Z| ≤ L_box and κ = Σ_eff/Σ_crit"`.
+     Accordingly, `T-d1` is explicitly described in the rulebook and paper as **conditional on v2's stated light-bending rule**
+     that photons are deflected by the same 3D AQUAL potential $\Phi$ that governs non-relativistic matter.
+   - **Input to $\mathcal{R}$:**
+     A galaxy shear catalogue $\mathcal{C} = \{(\alpha_m, \delta_m, g_{1,m}, g_{2,m}, w_m, \Sigma_{\text{crit},m}^{-1})\}_{m=1}^{N_{\text{gal}}}$
+     with $N_{\text{gal}} = 2,839$ rows matching the schema of `1e0657.release1.shear.dat` (`1e0657.release1.README` lines 26–35).
+   - **Step R1 — Coordinate Mapping from $(\alpha_m, \delta_m)$ to the $590 \times 586$ Parent Grid and $110 \times 110$ Cutout
+     (`1e0657.release1.kappa.fits` Cards 7, 10–19, 22–24; `451_ARGON_2026-11-09_0310.txt` lines 466–484):**
+     * The $110 \times 110$ released cutout has FITS `TAN` WCS (`Cards 10–19, 23–24`):
+       `CRVAL1 = 104.87485` deg, `CRVAL2 = -56.098728` deg, `CDELT1 = -9.866108e-4` deg, `CDELT2 = +9.866108e-4` deg
+       ($3.551799''/\text{pix} = 15.674088\text{ kpc/pix}$ at $4.413\text{ kpc/arcsec}$), `CRPIX1 = -87.5`, `CRPIX2 = -101.5`.
+     * By `Card 22` (`HISTORY = makesubimage 288 270 110 110`) and `Card 7` (`HISTORY = makeshearimage_sm -N 590 586 -X 32 ...`),
+       subimage 1-indexed pixel $(i_{\text{sub}}, j_{\text{sub}}) \in \{1, \dots, 110\}^2$ is pixel
+       $(I, J) = (i_{\text{sub}} + 288, j_{\text{sub}} + 270) \in \{289, \dots, 398\} \times \{271, \dots, 380\}$ of the
+       $590 \times 586$ parent grid (so the parent grid's `TAN` reference pixel is `CRPIX1_parent = -87.5 + 288 = +200.5`,
+       `CRPIX2_parent = -101.5 + 270 = +168.5`).
+     * Each galaxy's J2000 $(\alpha_m, \delta_m)$ (with $\alpha_{\text{deg},m} = 15\,\alpha_m$, `README` line 28) is projected via
+       the standard FITS gnomonic (`TAN`) projection around `(CRVAL1, CRVAL2)` to continuous parent-grid pixel coordinates
+       $(I_m, J_m)$ and physical tangent-plane coordinates $(x_m, y_m)$ in kpc.
+   - **Step R2 — Per-Galaxy Redshift Scaling (`gamma_scale`, `1e0657.release1.README` lines 12–13, 17–19, 30):**
+     * From `1e0657.release1.README` lines 12–13 (`"Multiply the kappa values by 7e11 to get the surface density in solar masses
+       per pixel area"`), the reference $z=1$ critical surface mass density is:
+       $$\Sigma_{\text{crit,ref}} = \frac{7 \times 10^{11}\,M_\odot}{(15.674088\text{ kpc})^2} = 2.84927 \times 10^9\,M_\odot\,\text{kpc}^{-2}, \qquad
+         \Sigma_{\text{crit,ref}}^{-1} = 3.50967 \times 10^{-10}\,\text{kpc}^2\,M_\odot^{-1}.$$
+     * In the primary run (`Z_scaled`), to match Card 7's `-e gamma_scale` and `README` lines 17–19 (`"The scaling of the
+       reduced shear to a mean z=1 background galaxy"`), each galaxy's reduced shear $(g_{1,m}, g_{2,m})$ is scaled to the
+       reference $z=1$ plane by the ratio $f_{z,m} = \Sigma_{\text{crit,ref}}^{-1} / \max(\Sigma_{\text{crit},m}^{-1},\,
+       0.1\,\Sigma_{\text{crit,ref}}^{-1})$:
+       $$\tilde{g}_{1,m} = f_{z,m}\,g_{1,m}, \qquad \tilde{g}_{2,m} = f_{z,m}\,g_{2,m}, \qquad \tilde{w}_m = w_m$$
+       *(with $f_{z,m} \equiv 1$ and inverse-variance weight $\tilde{w}_m = f_{z,m}^{-2} w_m$ included in the Axis 2 sensitivity
+       bracket of §3 below).*
+   - **Step R3 — Variable-Smoothing Reduced-Shear Gridding on $590 \times 586$ (`makeshearimage_sm`, `README` lines 14–16):**
+     * At each parent pixel center $p_{IJ} = (x_I, y_J)$ ($I \in \{1, \dots, 590\}$, $J \in \{1, \dots, 586\}$), evaluate the
+       smoothing width $\sigma_{\text{S0}}(p_{IJ}) \in [35.0, 70.0]\text{ kpc}$ from `458_ARGON` lines 366–376 (`35 kpc` around
+       the subcluster BCG, `45 kpc` around the main BCG, transitioning smoothly with $R_{\text{ACS}} = 450.0\text{ kpc}$ and
+       $\Delta_{\text{tr}} = 100.0\text{ kpc}$ to $\sigma_{\text{out}} = 70.0\text{ kpc}$ outside the ACS pointings).
+     * Compute the kernel-weighted reduced shear on the $590 \times 586$ grid:
+       $$\bar{g}_a(I, J) = \frac{\sum_{m=1}^{N_{\text{gal}}} \tilde{w}_m\,\tilde{g}_{a,m}\exp\!\left(-\frac{\|p_{IJ} - p_m\|^2}{2\,\sigma_{\text{S0}}(p_{IJ})^2}\right)}{\sum_{m=1}^{N_{\text{gal}}} \tilde{w}_m\exp\!\left(-\frac{\|p_{IJ} - p_m\|^2}{2\,\sigma_{\text{S0}}(p_{IJ})^2}\right) + 10^{-30}}, \qquad a \in \{1, 2\},$$
+       with smooth weak-field saturation $|\bar{g}(I,J)| \le g_{\max} = 0.85$ via $\bar{g} \mapsto \bar{g}\,\min(1, g_{\max}/|\bar{g}|)$
+       so that $1 - \bar{g}_1^2 - \bar{g}_2^2 \ge 0.2775 > 0$ at every pixel.
+   - **Step R4 — Finite-Field Nonlinear Kaiser (1995) Inversion on $590 \times 586$ (`massmap_vn`, `1e0657.emapj.tex` lines 199–206):**
+     * Using 2nd-order central finite differences on the $590 \times 586$ grid (with Neumann zero-normal-derivative boundary
+       stencils at the outer edges, equivalent to even reflection padding to $1180 \times 1172$), evaluate $\bar{g}_{1,1} =
+       \partial_x \bar{g}_1$, $\bar{g}_{1,2} = \partial_y \bar{g}_1$, $\bar{g}_{2,1} = \partial_x \bar{g}_2$, $\bar{g}_{2,2} =
+       \partial_y \bar{g}_2$ (where $+x$ is East / $-I$ or pixel $+I$ consistently matched to the standard lensing frame
+        verified in Step (a) on `SQ1–SQ6`).
+     * Form the right-hand-side vector $\vec{u} = (u_1, u_2)$ of `1e0657.emapj.tex` lines 199–201:
+       $$\begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \frac{1}{1 - \bar{g}_1^2 - \bar{g}_2^2}\begin{pmatrix} 1 + \bar{g}_1 & \bar{g}_2 \\ \bar{g}_2 & 1 - \bar{g}_1 \end{pmatrix}\begin{pmatrix} \bar{g}_{1,1} + \bar{g}_{2,2} \\ \bar{g}_{2,1} - \bar{g}_{1,2} \end{pmatrix},$$
+       and solve the 2D Neumann Poisson equation $\nabla^2 \ell(I, J) = \partial_1 u_1 + \partial_2 u_2$ for
+       $\ell(I, J) \equiv \ln(1 - \kappa(I, J))$ via 2D discrete cosine transform (`scipy.fft.dctn` / `idctn`, type II), which
+       imposes exact zero-normal-flux boundary conditions on the finite $590 \times 586$ field without periodic wrap-around.
+   - **Step R5 — Mass-Sheet Zero Point at $r = 4\text{ Mpc}$ and Cutout Extraction (`README` lines 20–24, Card 22; GPT-6
+     Condition D, `466_PLANNER` lines 64–66):**
+     * Compute the mean $\bar{\ell}_{4\text{Mpc}}$ of $\ell(I, J)$ over all parent-grid pixels in the annulus
+       $r \in [3900, 4100]\text{ kpc}$ around the BCG midpoint (`1e0657.release1.README` line 22: `"we used kappa = 0 at r = 4 Mpc"`).
+     * Convert to convergence with $\kappa = 0$ at $r = 4\text{ Mpc}$:
+       $$\kappa_{\text{parent}}(I, J) = 1 - \exp\bigl(\ell(I, J) - \bar{\ell}_{4\text{Mpc}}\bigr),$$
+       and extract the $110 \times 110$ central cutout $\kappa_{\text{sub}}(i_{\text{sub}}, j_{\text{sub}}) =
+       \kappa_{\text{parent}}(i_{\text{sub}} + 288, j_{\text{sub}} + 270)$ (`Card 22: makesubimage 288 270 110 110`).
+
+2. **Qualification Step (a) — Synthetic Qualification Set `SQ1–SQ6` and Tolerances with Reasons (`467_PLANNER` §5(a) & §6(b)):**
+   - **Blindness Rule for Step (a):**
+     Step (a) reads **only** the non-shear metadata columns of `1e0657.release1.shear.dat` — Columns 1–2 (`ra, dec`), Column 5
+     (`relative weight`), Column 6 (`sigma_crit^-1`), and Columns 9–13 (`5 number mask`) — and **never** reads Columns 3–4
+     (the observed reduced shears $g_1, g_2$) or any pixel of `1e0657.release1.kappa.fits`.
+   - **The 6 Synthetic Qualification Catalogues (`SQ1–SQ6`):**
+     Built directly from the generic cored power-law peak profiles $g(R; A, r_c, p) = A(1 + (R/r_c)^2)^{-p/2}$ and Gaussian
+     plasma blobs of `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` (`lines 8–25`), centered at the four `R7.5(b)` positions on the
+     $590 \times 586$ parent domain (with exact 2D shear $\vec{\gamma}_{\text{syn}}(x,y)$ computed via 2D FFT / analytic radial
+     integral of $\kappa_{\text{syn}}$ and evaluated at the $2,839$ real galaxy positions with each galaxy's catalogued
+     $\Sigma_{\text{crit},m}^{-1}$ and weight $w_m$):
+     * **`SQ1_NullPlasma` (Null-plasma false-positive test):** `V3_Mix1_2` BCG peaks (`main g(R; 0.40, 50, 1); sub g(R; 0.22, 70, 2)`,
+       `R75B_VALIDATION_SUITE_V1-V11_REVEALED.txt` line 17) with **zero plasma blobs** ($R_{1,\text{true}} = 0.00$,
+       $R_{2,\text{true}} = 0.00$).
+     * **`SQ2_Shallow1p5`:** `V1` peaks (`main g(R; 0.40, 80, 1.5); sub g(R; 0.22, 60, 1.5)`, line 15) + $\sigma = 70\text{ kpc}$
+       Gaussian plasma blobs with $R_{1,\text{true}} = 0.18$, $R_{2,\text{true}} = 0.08$.
+     * **`SQ3_Steep3p0`:** `V2` peaks (`main g(R; 0.40, 120, 3); sub g(R; 0.22, 90, 3)`, line 16) + $\sigma = 70\text{ kpc}$
+       plasma blobs with $R_{1,\text{true}} = 0.18$, $R_{2,\text{true}} = 0.08$.
+     * **`SQ4_Mix1_2`:** `V3` peaks (`main g(R; 0.40, 50, 1); sub g(R; 0.22, 70, 2)`, line 17) + $\sigma = 70\text{ kpc}$
+       plasma blobs with $R_{1,\text{true}} = 0.18$, $R_{2,\text{true}} = 0.08$.
+     * **`SQ5_BroadOverlap`:** `V4` peaks (`main g(R; 0.40, 250, 1); sub g(R; 0.22, 200, 1)`, line 18) + $\sigma = 70\text{ kpc}$
+       plasma blobs with $R_{1,\text{true}} = 0.18$, $R_{2,\text{true}} = 0.08$.
+     * **`SQ6_DispPlasma`:** `V6` (`V3` peaks + $\sigma = 90\text{ kpc}$ plasma blobs displaced $40\text{ kpc}$ in $+Y$ and $-X$,
+       lines 21–22) with $R_{1,\text{true}} = 0.18$, $R_{2,\text{true}} = 0.08$.
+   - **Pre-Frozen Qualification Tolerances for Step (a) and Their Reasons:**
+     For each synthetic case `SQk` ($k \in \{1, \dots, 6\}$), let $\kappa_{\text{SQk}}^{\text{rec}} = \mathcal{R}(\mathcal{C}_{\text{SQk}})$
+     be the $110 \times 110$ map reconstructed from the synthetic shear catalogue, and let $\kappa_{\text{SQk}}^{\text{S0}}$ be the
+     $110 \times 110$ map obtained by applying the continuous `S0` smoothing and $r = 4\text{ Mpc}$ mass-sheet transform
+     directly to the known convergence field $\kappa_{\text{syn}}$. Qualification Step (a) passes if and only if all four of the
+     following gates hold:
+     1. **Gate (a.1) — Reconstruction fidelity of $\mathcal{R}$ against $\kappa_{\text{SQk}}^{\text{S0}}$ across `SQ1–SQ6`
+        (set from `T-d1`'s $0.20\sigma_i^+$ ratio budget, `0.018` main and `0.024` subcluster; `457_PLANNER` lines 206–207):**
+        $$\max_{k \in \{1,\dots,6\}} \bigl|R_{P,1}(\kappa_{\text{SQk}}^{\text{rec}}) - R_{P,1}(\kappa_{\text{SQk}}^{\text{S0}})\bigr| \le \mathbf{0.018}, \qquad
+          \max_{k \in \{1,\dots,6\}} \bigl|R_{P,2}(\kappa_{\text{SQk}}^{\text{rec}}) - R_{P,2}(\kappa_{\text{SQk}}^{\text{S0}})\bigr| \le \mathbf{0.024}.$$
+        *Reason:* Directly tests whether reconstructing $\kappa$ from the discrete $2,839$ catalogued galaxy positions, weights,
+        and $\Sigma_{\text{crit},m}^{-1}$ via $\mathcal{R}$ reproduces the smoothed convergence field within `T-d1`'s $0.20\sigma_i^+$
+        operator budget.
+     2. **Gate (a.2) — Null-plasma false-positive bound on `SQ1_NullPlasma` ($R_{\text{true}} = 0$, set from `T-d1`'s
+        $0.20\sigma_i^+$ ratio budget):**
+        $$\bigl|R_{P,1}(\kappa_{\text{SQ1}}^{\text{rec}})\bigr| \le \mathbf{0.018}, \qquad
+          \bigl|R_{P,2}(\kappa_{\text{SQ1}}^{\text{rec}})\bigr| \le \mathbf{0.024}.$$
+        *Reason:* Proves that irregular spatial sampling of the $2,839$ galaxies and two-peak wing subtraction do not create a
+        false plasma signal above the $0.20\sigma_i^+$ budget when no gas mass is present.
+     3. **Gate (a.3) — End-to-end positive-plasma recovery on `SQ2–SQ6` against unsmoothed component truth
+        ($R_{1,\text{true}} = 0.18, R_{2,\text{true}} = 0.08$):**
+        $$\max_{k \in \{2,\dots,6\}} \bigl|R_{P,1}(\kappa_{\text{SQk}}^{\text{rec}}) - R_{1,\text{true}}\bigr| \le \mathbf{0.045} \;\;(0.50\,\sigma_1^+), \qquad
+          \max_{k \in \{2,\dots,6\}} \bigl|R_{P,2}(\kappa_{\text{SQk}}^{\text{rec}}) - R_{2,\text{true}}\bigr| \le \mathbf{0.048} \;\;(0.40\,\sigma_2^+).$$
+        *Reason:* Accounts for the known unmasked two-peak plasma absorption (`0.02176` on unsmoothed `V3_Mix1_2`,
+        `442_EXEC3_OUTPUT.txt` line 383) plus `S0` Gaussian smoothing and $(1-\kappa)$ core damping, while bounding the total
+        end-to-end attenuation below half of a 1-sigma error bar.
+     4. **Gate (a.4) — Synthetic noise-estimator calibration (GPT-6 Condition B, `466_PLANNER` line 58):**
+        On `SQ4_Mix1_2` with $N_{\text{cov}} = 100$ independent draws of Gaussian galaxy shape noise ($\sigma_g = 0.25$ per
+        reduced-shear component, scaled by $w_m^{-1/2}$ normalized to unit median weight), the ratio of the residual-rotation
+        error estimator $\sigma_{P,\text{v2},i}$ (evaluated on draw 1) to the true Monte Carlo standard deviation across all
+        $100$ draws lies in $[\mathbf{0.75},\, \mathbf{1.25}]$ for both $i \in \{1, 2\}$.
+        *Reason:* Verifies GPT-6 Condition B that our noise procedure accurately recovers the true sampling dispersion of
+        $R_{P,i}(\mathcal{R}(\mathcal{C}))$ on synthetic catalogues where the truth is known.
+
+3. **Qualification Step (c) — Map-Level Sanity Check Against `1e0657.release1.kappa.fits`, with Reasons (`467_PLANNER` §5(c) &
+   §6(b)):**
+   - **Role of Step (c):**
+     While Step (b) (`467_PLANNER` line 105) checks that $P(\kappa_{\text{obs}}^{\text{rec}})$ matches the printed Table 2
+     values within the widened consistency intervals (`Draft (i)` or `Draft (ii)` of `463_ARGON` §4), Step (c) checks directly
+     that our reconstructed $110 \times 110$ map $\kappa_{\text{obs}}^{\text{rec}} = \mathcal{R}(\text{shear.dat})$ and the
+     released $110 \times 110$ FITS map $\kappa_{\text{obs}}^{\text{FITS}}$ (`1e0657.release1.kappa.fits`) represent the same
+     physical convergence field on the same sky coordinates, at a looser tolerance that allows for differences between our `S0`
+     smoothing kernel and the truncated Card 7 flags of `makeshearimage_sm`.
+   - **Pre-Frozen Sanity Tolerances for Step (c) and Their Reasons:**
+     1. **Spatial correlation over $\Omega_{1000}$:**
+        $$r_{\Omega_{1000}}\bigl(\kappa_{\text{obs}}^{\text{rec}},\, \kappa_{\text{obs}}^{\text{FITS}}\bigr) \ge \mathbf{0.85}.$$
+        *Reason:* Rules out any shear-component sign flip ($g_1 \leftrightarrow -g_1$ or $g_2 \leftrightarrow -g_2$), axis
+        transposition, or WCS coordinate shift (which drop $r$ below $0.50$), while accommodating the difference between
+        analytic `S0` Gaussian smoothing and adaptive nearest-neighbor smoothing in the outer field.
+     2. **Pixel-wise RMS difference over $\Omega_{1000}$:**
+        $$\text{RMS}_{\Omega_{1000}}\bigl(\kappa_{\text{obs}}^{\text{rec}} - \kappa_{\text{obs}}^{\text{FITS}}\bigr) \le \mathbf{0.050} \quad (\approx 1.0\,\sigma_{\text{Table 2}}).$$
+        *Reason:* Bounds the root-mean-square pixel discrepancy across the fitting region by the published $1\sigma$ Table 2
+        aperture uncertainty (`0.05–0.06`, `1e0657.emapj.tex` lines 279–282).
+     3. **Aperture-mean and ratio sanity bounds ($1.0\,\sigma_{\text{pub}}$ observational scale):**
+        $$\bigl|\bar{\kappa}_a(\kappa_{\text{obs}}^{\text{rec}}) - \bar{\kappa}_a(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.060} \quad (\text{all } 4 \text{ Table 2 apertures}),$$
+        $$\bigl|R_{P,1}(\kappa_{\text{obs}}^{\text{rec}}) - R_{P,1}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.090} \;\;(1.0\,\sigma_{1,\text{jour}}^+), \qquad
+          \bigl|R_{P,2}(\kappa_{\text{obs}}^{\text{rec}}) - R_{P,2}(\kappa_{\text{obs}}^{\text{FITS}})\bigr| \le \mathbf{0.120} \;\;(1.0\,\sigma_{2,\text{jour}}^+).$$
+        *Reason:* Under `Path 2F-S`, `T-d1` compares $\kappa_{\text{obs}}^{\text{rec}}$ with $\kappa_{\text{v2}}^{\text{rec}}$
+        (not with $\kappa_{\text{obs}}^{\text{FITS}}$), so $\kappa_{\text{obs}}^{\text{rec}}$ and $\kappa_{\text{obs}}^{\text{FITS}}$
+        need only agree within $1.0\,\sigma_{\text{pub}}$ on all four apertures and both ratios to confirm that no gross
+        reconstruction divergence exists.
+
+4. **How the Noise Realisations Enter `T-d1`'s Lines for Both Maps (`467_PLANNER` §5(d) & §6(b)):**
+   - **Generating the Two Sets of $N_{\text{real}} = 200$ Realisations (`465_ARGON` §4.3 lines 404–427):**
+     1. **For the observed map ($\kappa_{\text{obs}}^{\text{rec}}$):**
+        Generate $N_{\text{real}} = 200$ multinomial weight-bootstrap catalogues $\mathcal{C}_{\text{obs}}^{(b)}$ ($b = 1, \dots, 200$,
+        seed `20261106 + b`, `1e0657.emapj.tex` lines 249–252) with resampled weights $w_m^{(b)} = k_m^{(b)} w_m$, reconstruct
+        $\kappa_{\text{obs}}^{(b)} = \mathcal{R}(\mathcal{C}_{\text{obs}}^{(b)})$, and evaluate $R_{P,i}(\kappa_{\text{obs}}^{(b)})$.
+        Compute the observed bootstrap 1-sigma upper dispersion:
+        $$\sigma_{P,\text{obs},i}^+ = \max\!\Bigl(\text{SD}_{b=1}^{200}\bigl[R_{P,i}(\kappa_{\text{obs}}^{(b)})\bigr],\;
+          Q_{84.13}\bigl[R_{P,i}(\kappa_{\text{obs}}^{(b)})\bigr] - R_{P,i}(\kappa_{\text{obs}}^{\text{rec}})\Bigr).$$
+     2. **For v2's predicted map ($\kappa_{\text{v2}}^{\text{rec}}$):**
+        Subtract the smoothed observed reduced shear $\bar{g}_{\text{obs}}(x_m, y_m)$ from the catalogued $(g_{1,m}, g_{2,m})$
+        to form each galaxy's residual shape noise $\vec{\epsilon}_m^{\,\text{res}} = \vec{g}_{\text{obs},m} -
+        \bar{g}_{\text{obs}}(x_m, y_m)$. In each realisation $b \in \{1, \dots, 200\}$ (seed `20262106 + b`), rotate each
+        galaxy's residual by $\phi_m^{(b)} \sim \text{Uniform}[0, 2\pi)$ to obtain $\vec{\eta}_m^{(b)}$, add it to v2's
+        noiseless reduced shear $\vec{g}_{\text{v2},m}^{\,\text{clean}}$, reconstruct
+        $\kappa_{\text{v2}}^{(b)} = \mathcal{R}(\vec{g}_{\text{v2}}^{\,\text{clean}} + \vec{\eta}^{(b)})$, and evaluate
+        $R_{P,i}(\kappa_{\text{v2}}^{(b)})$. Compute:
+        * the noise-rectified ensemble median $\bar{R}_{P,i}^{\text{v2,noisy}} = \text{median}_{b=1}^{200}\bigl[R_{P,i}(\kappa_{\text{v2}}^{(b)})\bigr]$
+          beside the noiseless point estimate $R_{P,i}^{\text{v2}} = R_{P,i}(\mathcal{R}(\vec{g}_{\text{v2}}^{\,\text{clean}}))$; and
+        * the v2 predictive lower-tail 1-sigma dispersion:
+          $$\sigma_{P,\text{v2},i} = \max\!\Bigl(\text{SD}_{b=1}^{200}\bigl[R_{P,i}(\kappa_{\text{v2}}^{(b)})\bigr],\;
+            \bar{R}_{P,i}^{\text{v2,noisy}} - Q_{15.87}\bigl[R_{P,i}(\kappa_{\text{v2}}^{(b)})\bigr]\Bigr).$$
+   - **How Both Maps' Realisations Enter `T-d1`'s Lines (Without Double-Counting Shape Noise):**
+     * **Central values compared:** $R_{P,i}^{\text{v2}} = R_{P,i}(\mathcal{R}(\vec{g}_{\text{v2}}^{\,\text{clean}}))$ is
+       scored against the observed baseline $R_{P,i}^{\text{obs}} = R_{P,i}(\kappa_{\text{obs}}^{\text{rec}})$, while the
+       noisy-catalogue median $\bar{R}_{P,i}^{\text{v2,noisy}}$ (which includes any nonlinear Kaiser 1995 noise rectification
+       on the v2 map) is checked in Axis 2 of the sensitivity gate (§3 below) so that a noise-rectification shift cannot flip
+       the verdict.
+     * **Single-realisation operator-own error scale (`S_own`):** Because the real sky contains a single realisation of
+       background galaxy shape noise (`465_ARGON` lines 495–500), $\sigma_{P,\text{obs},i}^+$ (noise varied around the observed
+       field) and $\sigma_{P,\text{v2},i}$ (the same galaxy noise varied around v2's field) are combined by taking their
+       protective envelope rather than adding in quadrature:
+       $$\sigma_{\text{own},i}^+ = \max\bigl(\sigma_{P,\text{obs},i}^+,\, \sigma_{P,\text{v2},i}\bigr), \qquad i \in \{1, 2\}.$$
+     * **`T-d1` decision lines under each of the three error scales $S \in \{\text{jour}, \text{own}, \text{prep}\}$
+       (`467_PLANNER` §3 lines 87–89):**
+       With $\sigma_{\text{jour}}^+ = (0.09, 0.12)$, $\sigma_{\text{own}}^+ = (\sigma_{\text{own},1}^+, \sigma_{\text{own},2}^+)$,
+       and $\sigma_{\text{prep}}^+ = (0.168, 0.301)$:
+       $$\text{PASS}_{S,i} = R_{P,i}^{\text{obs}} + 2\,\sigma_{S,i}^+, \qquad
+         \text{FAIL}_{S,i} = R_{P,i}^{\text{obs}} + 3\,\sigma_{S,i}^+, \qquad i \in \{1, 2\},$$
+       with `T-d1` decisive only if `S_jour` and `S_own` produce the same verdict class (`PASS`, `TENSION`, or `FAIL`).
+
+5. **Revision Count and Pre-Committed Stopping Rule (GPT-6 Condition E; `466_PLANNER` lines 67–69, `467_PLANNER` §6(b) lines
+   115–116):**
+   - **Before any observed reduced-shear value (Columns 3–4 of `1e0657.release1.shear.dat`) or any pixel of
+     `1e0657.release1.kappa.fits` is read (Synthetic Qualification Stage, Step (a)):**
+     At most **one (`1`) logged revision** ($N_{\text{rev,syn}} \le 1$) to the reconstruction code $\mathcal{R}$ is permitted if
+     the initial frozen build $\mathcal{R}_0$ fails Gate (a.1), (a.2), (a.3), or (a.4) on the synthetic suite `SQ1–SQ6`. If the
+     revised build $\mathcal{R}_1$ still fails any gate of Step (a), `Path 2F-S` stops immediately and falls back automatically
+     to **Path 2**.
+   - **Once any observed reduced-shear value $(g_{1,m}, g_{2,m})$ or any pixel of `1e0657.release1.kappa.fits` is read (Observed
+     Qualification Stage, Steps (b) and (c)):**
+     **Zero (`0`) revisions** ($N_{\text{rev,obs}} = 0$) to $\mathcal{R}$, $P$, or any tolerance are permitted. Steps (b) and (c)
+     are a strict one-shot test on the real catalogue:
+     1. If $\mathcal{R}(\text{shear.dat})$ passes both Step (b) (Table 2 consistency) and Step (c) (FITS sanity check),
+        `Path 2F-S` is locked as the primary `T-d1` pipeline.
+     2. If $\mathcal{R}(\text{shear.dat})$ fails either Step (b) or Step (c), `Path 2F-S` stops immediately with zero further
+        attempts and falls back automatically to **Path 2** (evaluating $P$ directly on `1e0657.release1.kappa.fits`, subject
+        to Path 2's Gate 2b Table 2 consistency check and §3's sensitivity gate below).
+     3. Under GPT-6 Condition E (`466_PLANNER` lines 67–69), if Path 2 is reached via fallback and its sensitivity gate (§3)
+        shows that reconstruction/comparability approximations can flip the verdict class, `T-d1` is **reported-only**
+        (never decisive).
+
+6. **Note on GPT-6's Direct Catalogue-Level Shear Comparison Diagnostic (`466_PLANNER` Part 3 §1(d), lines 70–72):**
+   - Alongside `Path 2F-S` (or Path 2), we also record as a non-deciding diagnostic (`466_PLANNER` lines 71–72) the direct
+     reduced-shear comparison on `1e0657.release1.shear.dat`:
+     $$\chi^2_{\text{shear,v2}} = \sum_{m=1}^{2,839} w_m\,\bigl\|\vec{g}_{\text{obs},m} - \vec{g}_{\text{v2},m}^{\,\text{clean}}\bigr\|^2
+       \quad\text{vs.}\quad
+       \chi^2_{\text{shear,null}} = \sum_{m=1}^{2,839} w_m\,\bigl\|\vec{g}_{\text{obs},m}\bigr\|^2,$$
+     together with the weighted mean tangential reduced shear $\bar{g}_T$ in annular bins `[100, 300] kpc` around the two BCG
+     centres and the two plasma centres. This requires no map reconstruction at all and is reported beside `T-d1` as a
+     diagnostic check.
+
+==========================================================================================
+§3. UNIFIED COMPARABILITY AND RECONSTRUCTION SENSITIVITY GATE APPLICABLE UNDER EITHER PATH
+    (`PATH 2F-S` OR `PATH 2`; `467_PLANNER` PART 3 §6(c))
+==========================================================================================
+
+To ensure that the sensitivity gate drafted in `465_ARGON` §7.3 (`lines 616–651`) applies seamlessly whether `T-d1` executes
+under **`Path 2F-S` (Same-Pipeline Catalogue Reconstruction)** or under **`Path 2` (Direct Map-to-Map Comparison on
+`1e0657.release1.kappa.fits`)**, we define the following unified **Five-Axis Decisiveness & Sensitivity Gate**:
+
+1. **The Baseline Configuration ($\mathcal{M}_0$):**
+   - **Primary two-peak operator:** $P = C_1$ (`Smooth-Param-Unmask-b0zero`).
+   - **Primary spatial smoothing (`S0`):** $(\sigma_{\text{main}}, \sigma_{\text{sub}}, \sigma_{\text{out}}) =
+     (45.0, 35.0, 70.0)\text{ kpc}$, $R_{\text{ACS}} = 450.0\text{ kpc}$, $\Delta_{\text{tr}} = 100.0\text{ kpc}$
+     (`458_ARGON` lines 366–376).
+   - **Primary core / redshift-scaling convention:**
+     * Under **`Path 2F-S`:** `gamma_scale` $z=1$ scaling applied to both catalogues (§2.1 Step R2) and noiseless v2 point
+       estimate $R_{P,i}^{\text{v2,clean}}$.
+     * Under **`Path 2`:** unattenuated $\kappa_{\text{v2,comp}}$ ($\alpha_{\text{core}} = 0.00$, registered by
+       `MULTIVERSE_V2_SPEC_REV2.txt` lines 626–628).
+   - **Primary mass-sheet convention (`LOS_full`):** $\kappa_0 \equiv \kappa_{\text{v2}}(R = 4000\text{ kpc})$ evaluated from
+     the full line-of-sight projection $Z \in (-\infty, +\infty)$ of `R3.5(c)`'s analytic spherical AQUAL outer potential
+     $\Phi_{\text{pm}}(r)$, with $\kappa = 0$ at $r = 4\text{ Mpc}$ (`1e0657.release1.README` lines 20–24).
+   - **Primary error scale (`S_jour`):** Journal version of record $\sigma_{\text{jour}}^+ = (0.09, 0.12)$
+     (`Clowe-etal-2006.pdf` p. L111; `467_PLANNER` lines 85–87).
+
+2. **The Five Pre-Registered Sensitivity Axes Evaluated Beside $\mathcal{M}_0$:**
+   - **Axis 1 — Spatial Smoothing Brackets (`S_low` and `S_high`; `458_ARGON` lines 377–383):**
+     * `S_low`: uniform Gaussian $\sigma \equiv 35.0\text{ kpc}$.
+     * `S_high`: spatially varying $(\sigma_{\text{main}}, \sigma_{\text{sub}}, \sigma_{\text{out}}) = (55.0, 45.0, 90.0)\text{ kpc}$
+       with $R_{\text{ACS}} = 400.0\text{ kpc}$.
+     * *(Under `Path 2F-S`, `S_low` and `S_high` replace `S0` in Step R3 of $\mathcal{R}$ for both the observed and v2
+       catalogues; under `Path 2`, they replace `S0` in the convolution of $\kappa_{\text{v2,sheet}}$.)*
+   - **Axis 2 — Core-Underestimation / Reduced-Shear Scaling Brackets (`1e0657.release1.README` lines 17–19;
+     `1e0657.emapj.tex` lines 206–210):**
+     * **Under `Path 2F-S`:**
+       (i) `Z_unscaled`: $f_{z,m} \equiv 1$ in Step R2 of $\mathcal{R}$ on both catalogues (using per-galaxy $\Sigma_{\text{crit},m}^{-1}$
+           without the $z=1$ scaling of `README` lines 17–19; GPT-6 Condition C, `466_PLANNER` lines 62–63); and
+       (ii) `Noisy_median`: scoring the noise-rectified median $\bar{R}_{P,i}^{\text{v2,noisy}} = \text{median}_{b=1}^{200}
+            R_{P,i}(\kappa_{\text{v2}}^{(b)})$ in place of $R_{P,i}^{\text{v2,clean}}$.
+     * **Under `Path 2`:**
+       Applying the nonlinear core-attenuation bracket
+       $$\kappa_{\text{v2,att}}(x, y) = \kappa_{\text{v2,comp}}(x, y)\!\left(1 - \alpha_{\text{core}}\frac{\kappa_{\text{v2,comp}}(x, y)}{0.36}\right)$$
+       for $\alpha_{\text{core}} \in \{\mathbf{0.03},\, \mathbf{0.05},\, \mathbf{0.10}\}$, which brackets both the `README`
+       lines 17–19 `"by a few percent"` $z=1$ scaling bias ($3\%\text{–}5\%$) and the `1e0657.emapj.tex` lines 206–210
+       reduced-shear core underestimation ($10\%$).
+   - **Axis 3 — Mass-Sheet $\kappa_0(4\text{ Mpc})$ Convention Brackets (`458_ARGON` lines 311–329; `462_PLANNER` line 98):**
+     * `LOS_box`: evaluating $\kappa_0(R = 4000\text{ kpc})$ over the finite slab $|Z| \le L_{\text{box}}$ instead of
+       $|Z| < \infty$; and
+     * `README_adj`: applying `1e0657.release1.README` line 24's adjustment $\kappa_{\text{true}} = 0.992\,\kappa_{\text{obs}} +
+       0.008$ to the observed map and comparing against v2 with $\kappa_0 = 0$.
+   - **Axis 4 — Error-Scale Agreement (`S_jour` vs. `S_own`, with `S_prep` reported beside; `467_PLANNER` §3 lines 87–89):**
+     * **Under `Path 2F-S`:** $\sigma_{\text{own},i}^+ = \max(\sigma_{P,\text{obs},i}^+, \sigma_{P,\text{v2},i})$ from the 200
+       catalogue bootstrap and residual-rotation realisations (§2.4).
+     * **Under `Path 2`:** $\sigma_{\text{own},i}^+ = \sigma_{P,\text{map},i}^+$ from $N_{\text{real}} = 200$ stationary Gaussian
+       random-field realisations generated on the $110 \times 110$ cutout with the empirical 2D power spectrum of the unmasked
+       residual map $r(\vec{x}) = \kappa_{\text{obs}}^{\text{FITS}}(\vec{x}) - \hat{\kappa}_1(R_1) - \hat{\kappa}_2(R_2)$ on
+       $\Omega_{1000,\text{mask}}$ (seed `20263106 + b`).
+     * *(The preprint / Table-2-propagated scale `S_prep` with $\sigma_{\text{prep}}^+ = (0.168, 0.301)$ is reported beside
+       `S_jour` and `S_own` under both paths.)*
+   - **Axis 5 — Consensus Operator Set (`B2-B`: `{C1, C2, C3, C4', CR-pwc-16kpc-Unmask}`; `467_PLANNER` §4 lines 92–96):**
+     * Every operator $O \in \{C_1, C_2, C_3, C_4', \text{CR-pwc-16kpc-Unmask}\}$ that passes the pre-lock numerical acceptance
+       and Table 2 consistency check on the observed map ($\kappa_{\text{obs}}^{\text{rec}}$ under `Path 2F-S`, or
+       $\kappa_{\text{obs}}^{\text{FITS}}$ under `Path 2`), each scored against its own observed baseline $R_{O,i}^{\text{obs}}$.
+
+3. **Unified Decisiveness Rule (`457_PLANNER` §4(b) lines 190–192; `464_PLANNER` §3(d) lines 115–116; `466_PLANNER` Condition E
+   lines 67–69; `467_PLANNER` §3 lines 88–89 & §5 lines 108–110):**
+   - Let $V(\mathcal{M}_0) \in \{\text{PASS}, \text{TENSION}, \text{FAIL}\}$ be the headline `T-d1` $\bar{\kappa}$-ratio
+     verdict class under the baseline configuration $\mathcal{M}_0$.
+   - The $\bar{\kappa}$-ratio verdict $V(\mathcal{M}_0)$ is **DECISIVE** if and only if **all three** of the following
+     invariance conditions hold:
+     1. **Operator Consensus Invariance (Axis 5):** Every eligible operator $O \in \{C_1, C_2, C_3, C_4', \text{CR-pwc-16kpc-Unmask}\}$
+        that passed the pre-lock consistency check returns the identical verdict class $V(\mathcal{M}_0)$;
+     2. **Error-Scale Invariance (Axis 4):** Scoring $\mathcal{M}_0$ with the operator-own error scale `S_own` returns the
+        identical verdict class $V(\mathcal{M}_0)$ as the journal version-of-record error scale `S_jour`; and
+     3. **Comparability & Reconstruction Sensitivity Invariance (Axes 1, 2, 3):** Every one-at-a-time sensitivity variant across
+        Axis 1 (`S_low`, `S_high`), Axis 2 (`Z_unscaled`, `Noisy_median` under `Path 2F-S`; $\alpha_{\text{core}} \in \{0.03,
+        0.05, 0.10\}$ under `Path 2`), and Axis 3 (`LOS_box`, `README_adj`) returns the identical verdict class $V(\mathcal{M}_0)$.
+   - **Consequence if any of (1), (2), or (3) fails:**
+     All ratios, aperture means, error bars, and verdict classes across $\mathcal{M}_0$ and all five axes (plus Path 1's fixed
+     `0.32/0.41` and `0.34/0.46` thresholds and `S_prep`) are reported side by side in the Round 1 report, and the
+     $\bar{\kappa}$-ratio sub-test of `T-d1` is stamped **REPORTED-ONLY (non-decisive)**, so that a verdict that depends on an
+     unrecorded reconstruction detail, operator variant, or error-bar convention can neither sink nor validate v2.
+
+==========================================================================================
+SIGN-OFF — 468_ARGON_2026-11-09_0500.txt (Part 1 of 1 Complete)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

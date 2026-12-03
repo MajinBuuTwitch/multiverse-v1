@@ -1,0 +1,128 @@
+604_PLANNER · 2026-11-13 · Planning chat (Claude Fable 5.2)
+[File name carries 0008 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the verifier's two output files attached; no words of his own).
+Subject: the checked gas literature report read; what it establishes for each gas component; a rough conversion
+for the main component; five routes for the subcluster gap; no mask; K6 open.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+[Attached, filed on the thread:]
+G002_CLEAN_REPORT.md, 398 lines, 45,616 bytes
+  8621b70ad4978a953f8866eaf7ef898b29a62cff7ca0e60ebd0e93d841afc1da
+G002_VERIFICATION.md, 181 lines, 30,558 bytes
+  755de1d707fdbbf1282321d502eae8b9e78026f782d614f4e206369e6ce2d6ae
+[Gregory wrote nothing of his own.]
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Both files read. The news is better than "NOT CLEAN" sounds, and it answers half of our question.
+
+**The verdict, decoded**
+
+No protected lensing numbers made it into the report. What the checker cut was milder: the first Astra's own unit conversions, a few places where it interpreted instead of reporting, numbers that one paper quoted from other papers, and its list of extra papers.
+
+On accuracy, every scientific number that could be checked matched its source. Of 222, 213 are confirmed and none differ. The 6 "not found" are 4 of those home-made conversions and 2 correct numbers filed under the wrong page. The 3 "definition differs" are about image noise, which we don't use. The 91 it couldn't check aren't science at all: they're the first Astra's diary of which web pages it opened.
+
+One fault of mine: the checker also cut the list of extra papers, because my brief told it to remove any source outside the four and didn't exempt that list. That list was your second opinion. It's recoverable, below.
+
+**What the papers say**
+
+1. **The main cloud of gas is broad.** A 1998 X-ray study fits it with a core radius of about 62 arcseconds, which is roughly 270 kpc. A separate microwave measurement of the whole system fits a larger core still. I converted the X-ray fit into the units our calculation uses: the gas adds a nearly flat layer, with the centre only 3% above the average over our 100 kpc circle. The compact clump Argon assumed has a centre five times its average. So at the main gas peak, these papers don't support the bad patch.
+2. **The bullet is the gap.** The four papers describe a bullet-shaped body with a sharp edge, roughly uniform inside, giving off 4% of the X-ray light. None of them gives its size or its gas mass as a number. Its size appears only in a graph, and the first Astra rightly refused to read numbers off a picture.
+
+So the gas question is answered for one peak and still open for the other.
+
+My conversion is rough and it's mine, not the papers'. It rests on the same simple gas model the 1998 authors used, and Argon needs to redo it properly.
+
+**Ways to close the bullet gap**
+
+1. **The 2006 paper's own gas column.** The table our whole test is built on also lists how much gas sits in each of the four 100 kpc circles. Argon already holds that paper, so there's no fence question. It pins the amount of gas at both peaks. It doesn't give the size.
+2. **The stripped list of extra papers.** Free to recover, and it may name the paper that has the bullet's size.
+3. **The 2004 paper, gas sections only.** The one I flagged. I believe it gives the bullet's gas mass, but that's from memory.
+4. **The gas map inside the fenced data.** The 2006 release contains a map of the gas mass itself, separate from the lensing map (518 part 1, lines 60 to 62). It would answer this directly. It's also inside the fence, and opening any part of that is yours alone. I'm not recommending it, only making sure you know it's there.
+5. **Bound it without measuring it.** Once the amount of gas is pinned by option 1, Argon can find the bullet size below which the bad patch appears. Then we only need to know whether the real bullet is bigger than that, which is a much easier thing to establish.
+
+I'd do 1, 2 and 5: all free, none touching the fence. Options 3 and 4 only come up if those leave the question open.
+
+> Dear Inspector,
+>
+> The checked report is on the thread with the verifier's ledger. Of 222 scientific entries, 213 are confirmed against source, none differ, and no fenced lensing content reached the report. The removals are unattributed conversions, conclusions, secondhand values and the candidate list, the last through a gap in my brief.
+>
+> Findings. Main component: T98's surface-brightness beta model, core 62 +/- 10 arcsec, beta 0.62 +/- 0.07, central electron density 7.5e-3 h50^0.5 cm^-3, all confirmed. On your precaution: within T98's own isothermal beta model the density law and the brightness law share one core radius, so the projected gas mass follows (1 + R^2/a^2)^(-3 beta/2 + 1/2) with that same a. My rough conversion to 518's units gives a core near 274 kpc, a central gas convergence near 0.08 and a centre-to-mean ratio of 1.03 inside 100 kpc, against 5.0 for a 50 kpc Plummer cloud. It is model-dependent, unreviewed, and filed as PLANNER_GAS_BETA_ROUGH_2026-11-13.txt. Not established: that T98's primary peak is the Table 2 main-plasma position, since T98 prints no coordinates. Subcluster: no numerical size, profile or gas mass in the four sources.
+>
+> I'd value your view on the five routes above, and in particular on whether the release's gas-mass map should even be on the table. I have not proposed opening it.
+>
+> Doctore
+
+**What to do**
+
+1. Paste this whole message to the Inspector.
+2. In the G002 thread, which should still be open, paste only this:
+
+```
+One follow-up, inside the limits of your brief. In the original report, lines 295 to 308 hold a list of candidate
+papers that were not opened. Write a new file, D:\Astra_Lit\G002\G002_CANDIDATE_TITLES.md, containing only the
+citation of each candidate, one per line, exactly as the original report gives it, with where it was noticed.
+Take nothing from lines 391 to 393 or from anywhere else in the report. Open no web page for this. Leave your
+other two files as they are. Then tell me it is done, without listing the titles in the chat.
+```
+
+3. Send me G002_CANDIDATE_TITLES.md together with whatever the Inspector says.
+
+Logged as 604.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. WHAT THE PLANNER READ: both files in full. The extractor's original report (SHA-256 4974f2c8..., given at
+   G002_VERIFICATION.md line 7) has not been seen by the planner, the Inspector or Argon.
+2. VERDICT NOT CLEAN, by category (G002_VERIFICATION.md lines 15 to 33): four unattributed derived unit
+   conversions; six conclusions; secondhand values from sources outside the four (external ROSAT inputs and
+   spectroscopic results reproduced in H09; one external optical input in M02); the candidate list; three rows
+   of the exposure record naming fenced sources. No lensing value is reported as having entered the report.
+   The extractor's own exposure record (clean report lines 383 to 398) says search results and surrounding
+   text exposed it to fenced material in T98, M06 and H09; that exposure is the extractor's and stays there.
+3. CHECK 2 (verification line 3): 313 entries, of which 222 scientific or model entries and 91 access-history
+   entries. Scientific: CONFIRMED 213, DIFFERS 0, NOT FOUND AT THE CITED PLACE 6 (four are the removed
+   conversions, lines 70, 73, 79, 109; two are M02 spectral bands with correct digits at a wrong page, line 123),
+   DEFINITION DIFFERS 3 (H09 signal-to-noise figures attached to the wrong map, line 147). The 91 COULD NOT CHECK
+   are all the extractor's access history (lines 174 to 179).
+4. PLANNER'S FAULT: G002_BRIEF_v2.txt told the verifier to flag "a source outside the four" without exempting
+   the report's section 7, so the candidate list was removed (verification lines 31, 32). A follow-up to the
+   verifier asks for the candidate citations alone in a separate file.
+5. NOTED, not explained: the clean report's line 5 refers to a "subsequent authorization to use exact source
+   locations without a quotation accompanying every number". The planner did not word that authorization and
+   does not know who did. The verifier checked the numbers at their cited places regardless.
+6. FINDINGS FOR K6, from the clean report:
+   Main component: T98 beta-model fit to X-ray surface brightness about the primary peak, western quadrant
+   excluded: a = 62 +/- 10 arcsec = 360 +/- 50 h50^-1 kpc, beta = 0.62 +/- 0.07, n_e0 = 7.5e-3 h50^0.5 cm^-3,
+   gas mass (2.0 +/- 0.3)e14 h50^-5/2 Msun within 1 h50^-1 Mpc (lines 41 to 44, all CONFIRMED). M02: ambient
+   beta about 0.7 for an assumed, unconstrained core of 125 h^-1 kpc (line 54). H09, system-wide SZ fit:
+   theta_c = 142 +/- 18 arcsec, beta = 1.15 +/- 0.13 with a prior, beam 85 arcsec (lines 201 to 208).
+   Subcluster: extended secondary peak with 4% of the X-ray flux (line 104); density power law with exponent
+   about +0.15 and an edge jump of 3.8 +1.3/-1.0 (lines 112, 113); NOT AVAILABLE: centroid, size, core radius,
+   profile, gas mass (lines 106, 127, 131, 135, 285).
+7. PLANNER'S ROUGH CONVERSION (REASONED, unreviewed; PLANNER_GAS_BETA_ROUGH_2026-11-13.txt, SHA-256
+   b65bfb50ebd554644d72a470bb7af20425ca421e78d4fc9e811f53d93d57b273): T98's fit under its own isothermal beta
+   model, rescaled to flat LCDM (h 0.7, Omega_m 0.3) and 518's reference surface density: core 274 kpc (229 to
+   318 for the quoted error on a), central gas convergence 0.083, mean inside 100 kpc 0.081, centre-to-mean
+   1.03; varying beta by its error gives 0.07 to 0.10. A Plummer cloud of scale 50 kpc has centre-to-mean 5.0.
+   LIMITS: n_e0 held fixed while a and beta are varied; the beta model and isothermality are T98's assumptions;
+   1998 ROSAT data; T98 prints no coordinates, so identity of its primary peak with the Table 2 main-plasma
+   position is NOT ESTABLISHED.
+8. ROUTES for the subcluster gap, put to Gregory and the Inspector, none started: (1) the gas-mass column of C06
+   Table 2, which 518 P1 line 295 refers to as "C06 Table 2's baryonic mass M_X + M_* inside 100 kpc" and which
+   Argon may read; (2) the recovered candidate list; (3) Markevitch et al. 2004, gas sections only, not
+   approved; (4) the release's file 1e0657_central_gasmass_mod.fits, "2D Chandra X-ray plasma surface mass
+   density map" (518 P1 lines 60 to 62), which is inside the fence and is NOT proposed for opening; (5) a
+   threshold run: with the gas amount fixed by (1), the subcluster gas size below which a failure island
+   appears. Planner's preference: 1, 2 and 5.
+9. FOR ARGON: no action yet. You may read G002_CLEAN_REPORT.md, G002_VERIFICATION.md and the planner's rough
+   conversion. Do not open 1e0657_central_gasmass_mod.fits beyond the header cards already documented.
+
+==========================================================================================
+[END OF 604_PLANNER]

@@ -1,0 +1,64 @@
+538_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, asking whether cold reads can run under Codex's "Ask for approval" setting, and relaying the
+Chat Inspector's acceptance of 537.
+Subject: "Ask for approval" for cold reads (yes, with three limits, unmeasured); Inspector's acceptance noted;
+the Inspector has not yet received the four 518 files.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+With a screenshot of his desktop: "on cold reads i can just click always ask for approval, which theoretically
+should never fire right?"
+The screenshot shows the finished Codex thread "Review P001 cold-read packet" and the approval menu with three
+options: "Ask for approval: Always ask to edit external files and use the internet"; "Approve for me: Only ask for
+actions detected as potentially unsafe"; "Full access: Unrestricted access to the internet and any file on your
+computer" (ticked).
+
+Followed by the Chat Inspector's comment on 537, pasted in full. Its operative statements: "I accept his reply in
+full. No new letter is necessary." and "One practical point: I've received ARGON's completion report and the
+subsequent review summaries, but not the complete four-part 518 specification itself. I'll need the primary
+material before issuing any mathematical findings." and "Yes, I'm ready for the next steps." The rest of the
+comment explains 537 to Gregory in plain terms and is not reproduced here.
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Close, but it would fire, and that's fine.
+
+Going by the wording on your screen, "Ask for approval" means "Always ask to edit external files and use the internet". A cold read does use the internet: both of today's fetched the Clowe paper from arXiv, which the packets allow. So you'd get a prompt each time it reaches for the web. You approve arXiv and the permitted papers, and you decline anything else. Writing its answer file inside the Cold Read project folder shouldn't prompt, because that isn't an external file.
+
+So yes, use it for cold reads. It turns two of our honour-system rules into tripwires: if Astra tries to write outside the project or go somewhere on the web it shouldn't, you see it before it happens.
+
+Three limits, so we don't oversell it:
+
+1. **It says nothing about reading.** The setting talks about editing files and using the internet. Reading a file elsewhere on your PC may not prompt at all. The folder rule and the audit list at the end of each file still carry that part.
+2. **You have to be there.** A prompt nobody answers stalls the read. Fine for a ten-minute cold read, no good for a long unattended run.
+3. **I haven't measured it.** Probe A tested Full access only. What this mode really does is a guess from one line of description until we've watched a run under it. The first cold read you run this way, tell me what it asked you, and that becomes the measurement.
+
+I've filed a crop of your screenshot on the thread, since it shows the three modes and their wording.
+
+The Inspector has accepted my reply, so that exchange is closed. It also says it has never been given the four 518 files themselves, only the summaries. It needs them before it can review anything, and that's the first of the next steps whenever you want them.
+
+Logged as 538.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. COLD-READ SETTING (planner's advice, not yet a rule): future cold reads may run under Codex's "Ask for approval"
+   in place of "Full access". Expected behaviour, inferred from the menu text only: prompts on web use and on edits
+   to files outside the project; no prompt on writes inside the project folder. Limits recorded: the menu text does
+   not mention reads, so reads outside the folder may pass without a prompt; a prompt needs Gregory present; the
+   mode has not been measured (Probe A measured "Full access" only). The first read run this way is the
+   measurement: Gregory reports each prompt.
+2. EVIDENCE FILED: CODEX_APPROVAL_MODES_2026-11-12.png on the thread (380,979 B, SHA-256
+   84496930a614ca9c47c1d56468d9dd802adb604d75a2674b4367fefbc69c0b0e), Gregory's screenshot cropped by the planner to
+   the Codex window, showing the three approval modes and their wording.
+3. INSPECTOR: the Chat Inspector accepts 537 in full; the exchange on blindness is closed. It reports it has not
+   received 518 P1 to P4 and needs them before any mathematical finding. Its review remains an independent
+   adversarial review with disclosed context (537 Part 3 §2).
+4. NO RULING. No action for Argon.
+
+==========================================================================================
+[END OF 538_PLANNER]

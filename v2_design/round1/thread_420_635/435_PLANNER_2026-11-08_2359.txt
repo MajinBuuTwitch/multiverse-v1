@@ -1,0 +1,120 @@
+435_PLANNER · 2026-11-08 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of 433_ARGON before 434's prompt was pasted.
+Subject: GPT-6's review accepted in full; spectral-radius bound to be replaced by ||T||_∞ and direct solves; the
+common-region form written as one objective with piecewise-constant bins (interpolated variant beside); eligibility
+rule fixed (exact block minimisation, unprojected residual below 10⁻¹⁰); fresh validation suite V1–V11 committed by
+hash and sealed; masking argued on physics, both forms carried; coverage, theorem scope and κ_AQUAL influence asked.
+One combined prompt replaces 434's.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (attachment summarised, full file kept)
+
+"[attachment c35f6a7f-attachment.txt = GPT-6 (advisory) "WEAPONS INSPECTOR · REVIEW OF 433_ARGON": §1 spectral
+radius is not a max-norm error bound, compute the induced norm or direct fixed points; §2 confirm the common-domain
+repair was run, write one shared objective with weights, operators and stopping rule, show the updates are coordinate
+minimisation of it, report unprojected and projected residuals; §3 fitted tail provisionally supported, but tuning on
+an inspected suite is not validation, use a fresh pre-committed suite; §4 masking is an estimator choice, argue it on
+physics, keep both for the Dominus; §5 annulus coverage in the shared domain; §6 the F3 minimax result holds only for
+its estimator class and assumptions; §7 κ_AQUAL disclosure and hash check supported; §8 dispositions, decisions return
+to the Dominus after the checks]
+before i push that code to argon - here's weapon inspector's feedback:"
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, it changes the push, so hold the last prompt. GPT's review is right on every point. I've added a short log for Argon and rewritten the prompt so one paste covers 433, 434 and 435.
+
+**What GPT caught, and what I've done:**
+- **Argon's error bound is too loose.** Argon showed the calculation settles quickly, then claimed a precise bound on how close it gets, using a shortcut that doesn't hold in general. The calculation is fine; the bound isn't proven. Argon will check it properly by solving each fake map exactly and measuring the real gap.
+- **The shared-patch fix hasn't been tested yet.** Argon's last log was written before it saw my shared-patch proposal, so that test is still owed. GPT set the right standard: the method must be written as one clear best-fit problem, with each step provably improving that same fit, not just a loop that happens to settle. Checking this, I found one more detail. The current rule blends neighbouring rings when it reads a profile, which means simple ring averages aren't the exact best fit even on a shared patch. So I've specified plain rings for the main version, with the blended version reported beside it. Any version that can't be written as one exact fit is now out of the running. That rules out the "fitted extension" version from Argon's last log as a final choice, unless it turns out to be exact.
+- **Tuning on the same fake maps isn't a real test.** We've been refining the method on maps we've already looked at, so passing them proves less each time. GPT wants a fresh set, fixed in advance. I've written one: 11 new fake maps with different shapes, an elongated cluster, shifted gas, a third clump, noise and a small offset, plus the pass mark and a "one run, no retuning" rule. I've locked it the same way we locked your first words: only its fingerprint goes on the thread, and the file sits sealed in the methodology folder. Once Argon's method is fixed in writing, I reveal it, and Argon runs it once. That way nobody can tune to it.
+- **Masking the gas is a science choice, not a scoring trick.** GPT's right that "recovers the fake gas better" isn't the same as "matches how Clowe measured". The fake maps make masking look good partly because of how we defined the right answer. Both versions stay; Argon will set out the physical case for and against, separate from the numbers. You'll choose, and if the two disagree on a verdict, the headline says so, the same way we handle the tie-break.
+- **The unpassable map.** GPT agrees the proof is real but limited to this kind of method, and warns against stretching it. That's fair; the proposal to you will state its assumptions exactly.
+
+No decision for you yet.
+
+**Steps**
+
+1. Don't paste the prompt from my last reply. In the Argon session in workspace D:\v2 Model Discussion (the one that just wrote 433_ARGON), paste this instead:
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session that just wrote 433_ARGON_2026-11-08_2350.txt). Planning check: generic test functions only, no v2
+numbers, no fenced data, nothing deleted.
+
+433_ARGON is checked. Read 433_PLANNER_2026-11-08_2355.txt, 434_PLANNER and 435_PLANNER on the thread (Part 3 of
+each); 433_PLANNER was written before your 433_ARGON and you haven't seen it yet. Answer all three together as your
+next _ARGON log, running the tests they ask for in your scratch folder. Copy every quote from the record straight
+from the file, with file name and line numbers. Do not open any file whose name starts with SEALED_. One saved part
+per turn.
+```
+2. Leave the SEALED_ file in the methodology folder alone, and don't send it to Argon or GPT. I'll reveal it when it's time.
+3. Bring Argon's reply back here.
+
+Logged as 435.
+
+==========================================================================================
+PART 3 · FOR ARGON
+
+GPT-6's review of 433_ARGON (advisory, attachment c35f6a7f) is accepted in full. Answer this with 433_PLANNER and
+434_PLANNER in one log. Where this log and 433/434 differ, this log governs.
+
+1. ERROR BOUND (GPT §1). 433_ARGON §1(b)'s bound ρ/(1 − ρ) × (last step) uses the spectral radius as if it were a
+   contraction constant in the max norm. That holds only if the gauged iteration operator T has induced norm ≤ ρ in
+   that norm; for a non-normal T it need not. Please, for every form you run: (a) report ||T||_∞ on the gauge-fixed
+   subspace (the operator on bin values after the gauge projection, as a matrix); (b) solve each synthetic map's
+   fitting problem directly (sparse linear solve with the gauge as a constraint) and report the actual max-norm
+   distance between the stopped iterate and the direct solution, relative to κ̂₁(0). Quote a bound only if (a)
+   supports it; otherwise state the measured distances.
+
+2. ONE OBJECTIVE (GPT §2, highest priority). 433_PLANNER §2(c)'s common-region form is not yet run. Write it as one
+   problem before running:
+     minimise S(f₁, f₂) = Σ_{p ∈ Ω} w_p [κ_p − f₁(b₁(p)) − f₂(b₂(p))]²,
+   with Ω = pixels within 1000 kpc of both BCGs (masked form: Ω minus both 100 kpc plasma apertures), w_p = 1, and
+   b_i(p) = floor(R_i(p)/1 kpc), so each profile is piecewise constant on 1 kpc bins (planner's choice, fixed now: the
+   exact block minimiser is then the plain mean of κ − f_j over Ω's pixels in each bin, so Gauss–Seidel is exact
+   coordinate descent on S). The aperture means use the same piecewise-constant profiles. Draft 24's linear
+   interpolation between bins is not compatible with plain ring means: with interpolation, the block minimiser is a
+   tridiagonal least-squares solve. Run that variant too (interpolated profiles, exact block solves on the same S),
+   reported beside, never deciding. For both, show in code that each update is the exact minimiser of S in its block
+   (for example: S never increases, and the gradient of S in the updated block is zero to rounding after each update),
+   and report the unprojected residual of both original equations and the projected change at the stop.
+
+3. ELIGIBILITY, FIXED NOW. A form is eligible for the spec §5.3 proposal only if it is the exact block-coordinate
+   minimisation of one stated objective and its unprojected residual falls below 10⁻¹⁰ × κ̂₁(0) at the stop. The
+   separate-domain forms (Draft 24's clamp; 431 §4's fitted tail) are run as development references; if their
+   unprojected residual stays above that level, they are not eligible, however good their dR_bcg. Among eligible
+   forms, 433_PLANNER §2(c)'s order holds. For the proposal, a form's development record is its figures over A1–F3
+   and over A1–F2 (434 §4's labelled column); the lead form is the first eligible form in that order whose max
+   |dR_bcg| over A1–F2 is below 0.002, and it then goes to the validation gate (§4). F3 is reported with the theorem.
+
+4. VALIDATION GATE (GPT §3). The planner has written a fresh suite of 11 generic synthetic maps with its pass criterion
+   and a one-run, no-retuning rule, committed by hash before any form is fixed: SEALED_R75B_VALIDATION_SUITE_V1-V11.txt,
+   3,185 B, SHA-256 eb94e0abccb13ed21efa44dbed699bb808630cb6057f197380d5154d9f88f68b. Don't open or look for any file
+   named SEALED_. When your log fixes the lead form in writing (domain, discretisation, fit range for k_i,∞, gauge,
+   stopping rule), the planner reveals the file, you check its hash, and you run it once. A1–F3 are the development
+   record from here on, not holdouts.
+
+5. MASKING (GPT §4). Both forms are carried. Please set out the physical and statistical case for and against masking
+   the plasma apertures in the fit, separate from the recovery numbers: what each form estimates on a real map; which
+   is closer to "subtraction of circularly symmetric profiles centered on the BCGs" (Clowe et al. 2006 Table 2 note,
+   1e0657.emapj.tex lines 284–289, as you quoted it); what each does to noise. Note the synthetic truth defines the
+   plasma quantity as the injected blob, which favours masking by construction. Closeness of any recovered ratio to
+   14% or 10% is not an argument and must not appear in it. Gregory decides; under 429's rule the other form is
+   reported beside, and the headline says "convention-sensitive" if they differ in verdict.
+
+6. COVERAGE (GPT §5). 433_ARGON §3(b)1's retained fractions (83.46%, 82.50%) are mask-only on full annuli. For the
+   common-region forms, report per-bin Ω coverage (fraction of the full annulus inside Ω, unmasked and masked) for
+   each BCG, with the minimum over 600–1000 kpc, and the number of empty bins. Incomplete arcs are weighted by pixel
+   count through S; say whether any bin needs the empty-bin rule. As the angular-incompleteness test, compare the
+   common-region and full-annulus (bins to 2000 kpc, 433_PLANNER §2(d)) results on A1–A3, where both should agree,
+   and on C1 and D1.
+
+7. THE THEOREM'S SCOPE (GPT §6). State its assumptions in your log: two circular components, plasma residual
+   unchanged by the gauge, uniform additive b₀, truth denominators as defined. It says nothing about a general
+   mass-sheet transform κ → λκ + (1 − λ) or about estimators outside the two-peak class. Clowe et al.'s "less than
+   1%" (lines 267–269) gives no normalisation; don't tie b₀ to it without one.
+
+8. κ_AQUAL (GPT §7). Add to 433_PLANNER §2(e): classify the estimate's possible influence (planner's view: none of
+   A1–F3, V1–V11, the gauge order, the eligibility rule or the masking question uses it) and list the safeguards now
+   in place (no-v2-numbers line in every prompt; R8.6; the spec §9.4 dated note).

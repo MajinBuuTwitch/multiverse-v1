@@ -1,0 +1,112 @@
+490_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's full-file audit of 474_ARGON.
+Subject: GPT-6 withholds Stage 1 approval; findings checked and accepted; blind comparison with the planner's sealed
+488 review tallied (four shared, one planner-only, four GPT-6-only); symmetric-consequence rule restated; revision
+request V1–V6 for 491_ARGON.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[attachment a9f8925e-attachment.txt (21,962 B, SHA-256 9a0d56cdaa3a4749f970953b340c35131c24857cc5c7cb5c745bd055fd2bbb5d)
+= GPT-6 full-file audit of 474_ARGON: manifest verified for all four files (142,450 B, 1,478 lines); blockers:
+WeakSub_Cal's impossible 3σ window, the K6 mask at θ_E/2 rather than θ_E, the joint two-cluster ranking inconsistency,
+R4-z described as exact; cross-part problems: R4-z weights and the annulus coverage rule; K1–K19 disposition table;
+six correction areas; STAGE 1 NOT APPROVED FOR FREEZE]"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+GPT has now read all four files and confirmed every fingerprint. Stage 1 isn't approved yet, and I agree with all of its findings. I checked the two that involve new maths, and both hold.
+
+**How the blind comparison came out:**
+1. **Found by both of us (four):** the safety zone around the cluster cores is sized by the wrong rule; one calibration test can never pass; the simulation counts are too small to check the rare fail line; and the 4 Mpc zero point has been moved away from where Clowe put it.
+2. **Found only by me (one):** a second test, which checks how often the code catches a wrong model, is too small to tell a good result from luck.
+3. **Found only by GPT (four):** the combined two-cluster score ranks the simulations one way and the real result another; the new redshift formula is called exact but isn't (about 1.7% off in GPT's example); a weighting choice isn't carried through consistently; and the check that galaxies cover the 4 Mpc ring can pass with no galaxies on the ring itself.
+
+GPT caught more than I did, and nobody caught everything. It's the same lesson as last round, now with an actual tally.
+
+**One thing I'm adding to the fix list.** If the rare fail line turns out to be too expensive to check properly, the answer can't be to trust only the pass line. Then a pass could count but a fail couldn't. We agreed early on that any weakness makes the test report-only in every direction, so either both lines get checked or neither result counts.
+
+**Steps**
+1. In the Argon session in workspace D:\v2 Model Discussion (the one that wrote 474), paste this. It asks Argon to fix only the affected sections, in saved parts; drafts only, nothing runs, no data read.
+```
+Go ahead, it's from me.
+WHO RUNS THIS: the existing Argon session in workspace D:\v2 Model Discussion (Antigravity, Gemini 4 Argon, High;
+the session that wrote 474_ARGON_2026-11-09_1005_P1–P4). Interpreter C:\Python314\python.exe. Planning check: generic
+test functions only, no v2 numbers, no fenced data, nothing deleted, nothing overwritten. No runs. Never open any file
+whose name starts with SEALED_. Read no data value or pixel of any file in D:\v2 Model Discussion\clowe_release_2006;
+headers and documentation only.
+
+GPT-6 has audited 474 in full and withheld Stage 1 approval. Read 490_PLANNER Part 3 on the thread and revise only the
+sections it lists, V1–V6, as replacement sections numbered by item; 474's other sections stand and nothing earlier is
+altered. Answer as 491_ARGON, in as many parts as you need, saving each before you start the next, with "Part n of N"
+in its header and size, lines and SHA-256 reported on each save. Copy every number and quote from the record straight
+from the file, with file name and line numbers; after any memory compaction, reread the file before using a number.
+Say plainly where you disagree. Keep going until the last part is saved unless you're stopped.
+```
+2. If Argon stops between parts, type: `continue with the next part of 491`
+3. Bring back Argon's report.
+
+Logged as 490.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. GPT-6'S FULL-FILE AUDIT OF 474 (attachment a9f8925e, 21,962 B, SHA-256
+   9a0d56cdaa3a4749f970953b340c35131c24857cc5c7cb5c745bd055fd2bbb5d). All four files verified by GPT-6 against the
+   GPT_PACKET_488 manifest (sizes, lines, SHA-256). Stage 1 NOT APPROVED FOR FREEZE. Item dispositions: resolved K1, K4,
+   K7, K8, K9, K11, K17, K18, K19; resolved in specification K10, K14, K15; partly resolved K2, K5, K12, K13, K16; not
+   resolved K3, K6. Earlier findings: B1 partly; B2 not; B3 resolved at specification level; M1, M2 resolved; M3 partly;
+   footprint confirmed, replacement unjustified; Neumann specified, untested. No evidence of outcome-dependent tuning.
+   Planner's checks, run: the WeakSub_Cal 3σ window and the SIS parity boundary (488 Part 3 §3(a)–(b)); GPT-6's R4-z
+   example (b = (0.5, 1.0), κ = 0.5, γ = 0.1, b²-weighted gridding) gives 0.203292 against the exact 0.2; the ratio
+   versus contrast ordering example (P1 lines 239–244 claim the two orderings are equivalent; they are not). All hold.
+
+2. RECONCILIATION OF THE TWO INDEPENDENT REVIEWS (planner's sealed review, 488 Part 3 §3, recorded 15:16 UTC; GPT-6's
+   audit made without seeing it).
+   Found by both: K6 mask criterion (θ_E/2 against θ_E; GPT-6 first from Argon's summary, 489 Part 3 §2) and the
+   dependent fresh-agent interface; WeakSub_Cal's impossible 3σ window; K5(i) oracle and coverage Monte Carlo too small
+   at 3σ; K12's grid-centred annulus departing from the README convention.
+   Planner only: K5(ii) power test (N_alt = 200) noisier than its 0.05 tolerance; WeakSub_Cal's 2σ window passing with
+   probability 0.662 for a calibrated statistic.
+   GPT-6 only: K2 joint-rank inconsistency (ratio ordering for the observed value, contrast ordering for draws); R4-z
+   described as exact but a two-moment approximation; R4-z's weights not conditioned on the selected weight convention;
+   K12's sector coverage counted over 3,700–4,300 kpc rather than the 3,900–4,100 kpc annulus.
+   For the methodology notes: one case, no rates; independent full-file readers again found partly different defects.
+
+3. REVISION REQUEST FOR 491_ARGON (replacement sections only; 474's other sections stand).
+   V1  CALIBRATION SIZING (K3, K5; GPT-6 item 1; planner 488 §3(b)–(d)). Replace WeakSub_Cal's acceptance windows with
+       tests whose achievable outcomes and own uncertainty are stated and sized from need at both 2σ and 3σ. Size the
+       K5(i) oracle and per-catalogue Monte Carlo for the precision claimed at 3σ (state the quantile uncertainty), and
+       justify the 3σ allowance. Size K5(ii) so the uncertainty of the rejection-rate difference, with the two arms
+       paired on the same synthetic catalogues, is well inside its tolerance. Give the Stage 2 compute estimate for each.
+       If validating the 3σ line proves infeasible, say so: the consequence is reported-only in every direction (470
+       Part 3 §2(d)), never a path where a PASS can be decisive while a FAIL cannot.
+   V2  CORE MASK (K6; GPT-6 3A). Distinguish the κ = 1 radius, the tangential critical curve (θ_E for an SIS, where
+       det A = 0) and the region where the weak-lensing catalogue model is qualified. Set the radii from independent
+       published strong-lensing evidence for 1E0657-56 where available, with file and line, and a stated margin; the
+       SIS estimate is a cross-check only. Test the mask synthetically, including nonspherical cores, report the power it
+       removes, and update every dependent constraint, including P4 §16.3's fresh-agent interface.
+   V3  JOINT STATISTIC (K2; GPT-6 3B). One ordering for observed and simulated values: rank each draw by its own ratio
+       when its denominator is positive (the ordering that defines the observed marginal p), or define a contrast-based
+       joint statistic whose ordering is the same for both. State how draws with B ≤ 0 or 0 < B ≤ 0.020 enter (K3).
+       Remove the "or equivalently" at P1 lines 240–241.
+   V4  REDSHIFT TREATMENT AND WEIGHTS (K13; GPT-6 3C, 4A). Label R4-z as an approximation; validate it against an exact
+       per-galaxy forward model over stated κ, redshift and weight ranges against the registered budget, with a
+       per-galaxy nonlinear treatment if it exceeds it. The weight convention selected in Stage 2 is used everywhere,
+       R4-z included.
+   V5  REFERENCE ANNULUS (K12; GPT-6 4B; planner 488 §3(e)). Count coverage within the actual 3,900–4,100 kpc annulus
+       per sector, with a stated minimum. Do not present the grid-centred annulus as historically equivalent. Set out the
+       cluster-centred annulus as a declared partial annulus (closest to the README's "around the cluster") beside the
+       grid-centred full annulus, each with synthetic bias tests, choose the primary by a criterion stated now, and carry
+       the other in Axis 3, whose verdict-flip rule already makes T-d1 reported-only.
+   V6  DEPENDENTS. Update the holdout interface, the qualification evaluator and Stages 1–4 for V1–V5; all earlier
+       documents preserved.
+
+4. NEXT. 491_ARGON goes to GPT-6 as a full-file review of the replacement sections with a manifest; the planner again
+   records its own review before GPT-6's ruling.
+
+==========================================================================================
+[END OF 490_PLANNER]

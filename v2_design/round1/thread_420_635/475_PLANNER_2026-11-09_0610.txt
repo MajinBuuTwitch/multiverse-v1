@@ -1,0 +1,114 @@
+475_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying GPT-6's review of the 471_ARGON summary before GPT_PACKET_473 was sent.
+Subject: GPT-6's eight amendments checked (Monte Carlo arithmetic holds; six accepted; two largely met in the full 471);
+consolidated amendment list C1–C9 with the planner's 473 corrections; GPT_PACKET_473 unsent and replaced by
+GPT_PACKET_475; noisy-ensemble sizing added; 474 stays reserved for Argon's revision.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"[attachment 26213095-attachment.txt = GPT-6 advisory (Weapons Inspector), preliminary review of 471_ARGON based on
+Argon's summary: Monte Carlo precision (20,000 draws give 19.23% relative standard error, 37.7% at 95%; about 71,000 for
+20% at 95%); the reduced-shear clamp is not the physical relation near critical convergence; the null, statistic and
+sampling to be defined exactly, without double-counting noise, on the joint two-ratio distribution; holdout integrity;
+bias versus dispersion; preprint errors labelled apart from propagated ones; L1/L2 kept, with unit tests of the
+potential-to-shear chain; validity before robustness. Status: not yet freeze-ready]
+
+before i send anything to weaposn inspector. first you should take a look at his response to argon's last message,
+which i shared separately. it's comprehensive as fuck. this should guide a different packet presumably"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+You're right, it changes the packet. Don't send GPT_PACKET_473; GPT_PACKET_475 replaces it. GPT reviewed only Argon's summary, not the full file, so two of its worries are already handled in 471. Most of its eight points stand, though, and several go further than mine. The new packet merges its eight with my ten, shows which are already done, and asks only what's still open.
+
+**Where GPT goes further than me, and I agree:**
+1. **More simulations.** I checked its arithmetic. 20,000 runs pin down the fail line to about 19% as a typical error, but only to 38% if you want 95% confidence. My proposal: 75,000 if the computer can manage it. Otherwise start at 20,000 and add more in fixed steps only when the result lands close to the line, with that rule written down first.
+2. **The safety limit near the cluster cores is a physics change.** I'd only asked for it to be counted. GPT is right that it alters the prediction exactly where light bends hardest. My proposal: leave out galaxies very close to each cluster centre in every catalogue alike, decided before any data is read, and use the proper formula for any extreme case left over.
+3. **Test the light-bending maths on cases with known answers** before trusting it on v2.
+4. **Keep lean and scatter separate.** Each pass mark has to say whether it checks the code for leaning one way or for how much it wobbles. I found one more problem here: the noisy check runs only 500 simulations, too few to see a lean as small as the pass mark. It needs a few thousand.
+5. **Label the error bars exactly.** The preprint printed +0.16 and +0.30. The 0.168 and 0.301 are our own calculation, so they get their own label.
+6. **Passing the tests comes first.** Agreement across all the variations can't rescue a method that failed its tests.
+
+**Where 471 already does what GPT asks:**
+1. It already tests the right thing: one real measurement against many simulated v2 measurements, each with its own noise, with the two clusters kept together. It just needs writing out as one formal definition.
+2. The sealed maps are already in the right order: the one allowed fix happens before they're opened, and none after.
+
+**Still open for GPT:** my two changes to how the test is judged, the rule for galaxies near the cores, the simulation count, and whether Argon designing the sealed shapes itself is independent enough.
+
+**Steps**
+1. Attach 471_ARGON_2026-11-09_0535.txt (sent last time) and GPT_PACKET_475.txt (sent with this message) to GPT and send:
+```
+Doctore to the Weapons Inspector. You reviewed Argon's summary; the full 471 is attached (80,537 B). GPT_PACKET_475.txt
+answers your eight amendments: six accepted, two already met in the full file (with line numbers), all merged with my
+own ten corrections, plus seven questions. Please rule on the open items and say where I'm wrong.
+```
+2. Bring back GPT's answer.
+
+Logged as 475.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. GPT-6'S REVIEW OF 471 (attachment 26213095; based on Argon's summary, not the full file, as GPT-6 states). Eight
+   amendments. Planner's arithmetic check of amendment 1, run: at N = 20,000 and p = Φ(−3), relative standard error
+   0.1923 and 95% margin 0.377; 20% at 95% needs N ≈ 71,050. Holds. Amendments 1, 2 and 5–8 accepted. Amendment 3 is
+   largely met by 471 §5.1 (lines 537–560: one observed reconstruction; the v2 clean prediction plus rotated observed
+   residual noise, so noise enters once) and §5.3 (lines 613–620: paired realisations keep the main–subcluster
+   correlation); it still needs one formal definition. Amendment 4 is met by the order in 471 lines 757–758 and 762–769
+   (the one revision before the holdout, none after); a code hash before the holdout run is added below.
+   GPT_PACKET_473 (473 Part 3) was not sent; it is replaced by GPT_PACKET_475, which carries this Part and the questions.
+
+2. CONSOLIDATED AMENDMENT LIST FOR 474_ARGON (GPT-6's eight and the planner's ten from 473 Part 3 §4; to be confirmed by
+   GPT-6 on the open items in §3 before the revision request).
+   C1  NULL AND STATISTIC (GPT-6 3). One formal definition: the observation; the null H0 (v2's AQUAL potential under the
+       lensing completion L1–L2, the catalogue's positions, weights, Σ_crit⁻¹ and selection, and the noise model); the
+       random variables; the sampling procedure; the discrepancy statistic for each ratio and jointly. Noise added once,
+       to the v2 prediction only. The noise model is chosen by the coverage test (C4), not by its effect: leave-one-out
+       residuals or full-shape rotation (473 4(a)).
+   C2  MONTE CARLO PRECISION (GPT-6 1). State the objective as the width of the 95% band on the 3σ quantile. In z units
+       (planner's run): N = 20,000 gives [−3.141, −2.901]; 75,000 gives [−3.065, −2.945]; 100,000 gives [−3.056, −2.952].
+       Proposed: 75,000 if the Stage 2 benchmark allows; otherwise a sequential rule written before Stage 4: 20,000
+       first, extended in blocks of 20,000 up to 100,000 only while the observed value lies inside the band, with the
+       borderline rule applied at the final N. The joint two-ratio statistic is calibrated from the paired draws.
+   C3  NEAR-CRITICAL REGIME (GPT-6 2; replaces the first clamp in 473 4(h)). The unconditional max(1 − κ_m, 0.05) is
+       withdrawn. Proposed, for GPT-6: a geometric mask fixed before Stage 2 (galaxies within a stated angular radius of
+       each BCG, the radius taken from a cited strong-lensing extent), applied identically to the observed, synthetic and
+       v2 catalogues; Stage 2 reports how many catalogue galaxies it removes (positions only). For any remaining galaxy
+       with κ_m ≥ 1 or |g_m| ≥ 1 under a forward model, the exact negative-parity ellipticity mapping (Seitz & Schneider
+       1997) is used, and the count is reported. Synthetic near-critical cores test R's behaviour there.
+   C4  BIAS, DISPERSION AND COVERAGE (GPT-6 5; 473 4(b)). Each gate says what it bounds: Q1, Q2, Q2′ and Q3 on noiseless
+       catalogues bound R's sampling bias; the noisy-ensemble check bounds bias under noise; the coverage test checks
+       dispersion (the residual-rotation distribution from one noisy synthetic catalogue against the true sampling
+       distribution, at 2σ and 3σ, over several base catalogues). Sizing of the noisy-ensemble check (471 lines 509–512,
+       500 draws): the median's standard error is about 1.2533 σ_R/√N, which at σ_R of the propagated scale
+       (0.168, 0.301) gives 0.0094 and 0.0169, half of τ or more; a standard error ≤ τ/4 needs about 2,200 and 4,000
+       draws (planner's run; illustration from published values). Size from that need, on every pair if cost allows.
+   C5  HOLDOUT INTEGRITY (GPT-6 4; 473 4(g)). R, the operators and the qualification scripts are hashed on the thread
+       after the development revision and before the holdout run. The holdout evaluation is run by Gregory with one
+       command, or by a fresh process, never in Argon's session; output is the gate metrics only. At least five draws per
+       family; a null map in every family. A holdout failure ends the attempt; holdout results never feed a revision.
+   C6  ERROR-SCALE PROVENANCE (GPT-6 6). Four labels: S_jour (+0.09/−0.08, +0.12/−0.10, journal p. L111); S_prep
+       (+0.16/−0.14, +0.30/−0.10, 1e0657.emapj.tex lines 264–265); S_prop (0.1683, 0.3010, first-order propagation of
+       Table 2, planner's and Argon's calculation); S_cal (simulated). 471 lines 634–636 merge S_prep and S_prop.
+   C7  PHYSICS UNIT TESTS (GPT-6 7). The chain Φ → ψ → (κ, γ₁, γ₂) → g tested against analytic spherical cases (closed
+       forms) and deliberately nonspherical synthetic potentials; source-redshift scaling; finite-field boundaries; the
+       4 Mpc condition stated as a boundary convention, not a recovery of the mass sheet. Φ_ref(Z) defined (473 4(i)).
+   C8  VALIDITY BEFORE ROBUSTNESS (GPT-6 8). Validity qualification (physics tests, reconstruction, synthetic recovery,
+       coverage) is evaluated first; the robustness axes are evaluated only after it passes and can never override a
+       validity failure.
+   C9  CARRIED FROM 473 PART 3 §4: (c) the cross-morphology gate Q2′; (d) development pairs at the registered line gaps;
+       (e) the pole-free tail fraction; (f) Gate 3a applied to the operator on the FITS map; (h) the remaining clamps
+       (|ḡ| ≤ 0.85 in R3, the f_z floor in R2) frozen, with hit counts reported; (j) Stage 3's 200 bootstrap draws as a
+       reported dispersion only.
+
+3. OPEN FOR GPT-6 (GPT_PACKET_475): the pole-free tail fraction (C9(e)); Gate 3a's scope (C9(f)); the near-critical rule
+   (C3); 75,000 against the sequential rule (C2); the spread gate Q2′ (C9(c)); whether holdout families declared by
+   Argon, with only the draws hidden, are independent enough.
+
+4. NUMBERING. 474 stays reserved for Argon's revision (473 Part 3 §5). No action for Argon now.
+
+==========================================================================================
+[END OF 475_PLANNER]

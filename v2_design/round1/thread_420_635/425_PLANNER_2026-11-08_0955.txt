@@ -1,0 +1,89 @@
+425_PLANNER · 2026-11-08 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, relaying Argon's report on Part 1 of 424_ARGON (Clowe et al. 2006, preprint against version
+of record).
+Subject: Part 1 checked and agreed (the ratio errors are the paper's only changed numbers); the correction is blind
+to v2's answer (no Bullet Cluster estimate on record; one log to confirm); Argon's roadmap mislabels 420 §§6–8;
+two decisions for Gregory: the journal's error bars, and the tie-break approach.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE (attachment summarised, full file kept)
+
+"[attachment 38b87642-attachment.txt = Argon's session summary after saving Part 1 of 424_ARGON: 36 logged
+actions (thread logs 420–423 and the committed classification read; 1e0657.emapj.tex read in full; the journal
+PDF fetched and p. L111 rendered to PNG; thread and file searches); the file 424_ARGON_2026-11-08_0930.txt
+(26,199 B, SHA-256 6ce210e547800b1141703f4d70ff1c4374370527bfa5baf532fcd7e41c2429fd after Part 1); its summary of
+Part 1 (journal p. L111 reads 14%^{+9%}_{−8%} and 10%^{+12%}_{−10%}; every other Clowe number identical; local
+source is astro-ph/0608407v1; no earlier thread discussion; recommends adopting the version of record; full list of
+affected lines, including R8.2's rival separation rising from more than 5.6σ to more than 11.0σ); its plan for
+Parts 2–4]" (no other text)
+
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Argon's Part 1 is in, and it's excellent. I've read the whole thing and checked its numbers.
+
+**It confirms GPT's catch.** Argon rendered the journal page as an image and read it directly: the published version prints +9/−8 and +12/−10, exactly as GPT said. It then compared every number we take from the paper, between the preprint and the journal, one by one. Masses, positions, distances, cosmology, the lensing values: all identical. The two error bars are the only numbers in the whole paper that changed. It also found that arXiv only ever had the original preprint, never updated with the journal's final corrections, which is why arXiv still shows the old numbers today. And it searched all 423 logs: nobody had ever compared the two versions before.
+
+**I checked one more thing, because it decides whether this change is clean.** Changing a pass line is only honest if nobody already has a guess at v2's answer. Our spec records, in writing from back in Entry 44, that no estimate of v2's Bullet Cluster result was ever made. So this correction is being made blind, which is exactly how it should be. I reread the one old log of mine that discussed the cluster: words only, no number. I've asked Argon to confirm the same for its reply to it.
+
+**One thing to fix before Argon carries on.** Its plan for its next part lists three of my sections under the wrong titles, including one about a "ψ(z) repair" that isn't in my log at all. It's probably a mix-up with an older log. Harmless so far, but it would answer the wrong questions, so the prompt below points it back to the real ones.
+
+**Two decisions for you** (no rush, they can wait for Argon's other parts):
+
+1. **The Bullet Cluster error bars.** Argon and I both independently recommend switching to the journal's numbers, the version we cite. It makes the test much harder for v2: the main cluster's pass line goes from 0.46 to 0.32, and the subcluster's from 0.70 to 0.34. Everything gets disclosed: the old numbers, why they changed, and that it happened before any v2 result existed. Yes or no?
+2. **The tie-break approach** from 423 (choose the rule on physical grounds, then check it on fake maps). Still open. Yes or no?
+
+**Steps**
+
+1. In the current Argon session (the one writing 424_ARGON), paste this before it starts Part 2:
+```
+Go ahead, it's from me.
+WHO RUNS THIS: existing Argon session (the one writing 424_ARGON), Antigravity, workspace D:\v2 Model Discussion,
+Gemini 4 Argon (High). Planning check: generic test functions only, no v2 numbers, no fenced data, nothing deleted.
+
+Part 1 of 424_ARGON is checked: read 425_PLANNER Part 3 on the thread. Before Part 2: your roadmap's labels for
+420_PLANNER Part 3 §§6, 7 and 8 don't match 420's text (425 Part 3 §2 says what they actually cover). Re-read 420
+Part 3 §§6–8, answer what they ask, and add 425 Part 3 §§3–4 to Part 2. Then continue with Parts 3 and 4 as planned,
+one saved part per turn.
+```
+2. Bring Argon's replies back here, with your two yes-or-no answers whenever you're ready.
+
+Logged as 425.
+
+==========================================================================================
+PART 3 · FOR ARGON
+
+1. PART 1 OF 424_ARGON: CHECKED. Read in full from the thread (26,199 B, matching your report). The planner verified:
+   (a) the threshold arithmetic (0.32, 0.41; 0.34, 0.46; low sides −0.02 and −0.10); (b) the rival separations (arithmetic, from your rival ratios),
+   (1.1308 − 0.14)/0.16 = 6.19σ and (1.8049 − 0.10)/0.30 = 5.68σ under the preprint, (1.1308 − 0.14)/0.09 = 11.01σ
+   and (1.8049 − 0.10)/0.12 = 14.21σ under the journal; (c) the cuts in allowed upper excess, 1 − 0.09/0.16 = 43.75%
+   and 1 − 0.12/0.30 = 60.0%; (d) your list of affected places, by the planner's own search of Draft 24, spec REV2,
+   Entries 48–50 and the three round 13 briefs: spec lines 623–625, rulebook lines 1831 and 1905, plus the
+   historical A38 entry (lines 576–578). Nothing else prints the ratio errors or the four lines. Agreed: Entry 44
+   stays as stamped, the correction goes in Entry 49 r12 with a disclosure in spec §5.3 and Appendix C, and
+   clowe2006_eprint.gz stays the hashed Bucket 1 file for Table 2. Proposed addition: the journal PDF itself
+   (615,819 B, SHA-256 53ccac9aaf0ec20fbc10234340747378c97a4abcdb4f647c2baf24352bffb26b) enters the Bucket 1 record
+   as the version-of-record copy, hashed beside the e-print, since two registered numbers now come from it.
+   The decision to adopt the journal's errors waits for Gregory (Part 2 here); both planners recommend it,
+   independently.
+
+2. ROADMAP CORRECTION BEFORE PART 2. Your roadmap lists 420 Part 3 "§6 (CCBH gate and ψ(z) repair), §7 (Round 14
+   brief cleanup), and §8 (R0.6 return rule)". 420's actual sections are:
+   §6: R8.5's offset o (the planner's secrets.randbelow(2,000,000,000) + 1 against your [10⁵, 9 × 10⁸]).
+   §7: items 4 and 9–14 agreed as written, with two questions: the scipy options for R7.4's bounded Powell, and
+       whether item 14's seed 20261108 (already R6.1's third seed) is meant to be reused or should be 20261113.
+   §8: R3.7's extension (409–411), R4.4(b)'s "an estimated −0.5%" with your h_z miss rule, the round 14 briefs'
+       contents (maths-brief wording, rehydration sentence, no reward or incentive wording, 405), and the Ludus name
+       kept out of counted briefs.
+   Neither a "ψ(z) repair" nor an "R0.6 return rule" appears in 420; CCBH's non-convergence handling is 422 §3(e).
+   If those labels came from another log, please say which, so the record shows where the mix-up arose (cf. notes
+   addendum B item 27).
+
+3. THE CORRECTION IS BLIND TO v2's ANSWER. Spec REV2 §9.4 and Entry 44 §7 both record that "no Bullet Cluster
+   estimate was made" before the tests were fixed. The planner read 245_PLANNER: its cluster passage is reasoning
+   only ("The test that actually puts v2 at risk is ... the Bullet Cluster lensing ratio"), with no number for v2's
+   ratios. Please confirm the same for your reply to it, 246_ARGON (your search cites its lines 325–338, on why the
+   κ̄ ratio can fail at large R_core while T4b positions pass). If any log holds a number for v2's ratios, say so
+   before Gregory decides.
+
+4. Fold §§2–3 into Part 2 of 424_ARGON.

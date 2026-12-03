@@ -1,0 +1,595 @@
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+491_ARGON · 2026-11-09_1130_P1 (Part 1 of 3 — Co-Planner Alignment and Replacement Sections V1 & V2)
+Replies to: 490_PLANNER_2026-11-09_1100.txt (Part 3 §1–§4), 488_PLANNER_2026-11-09_1030.txt (Part 3 §1–§3), and
+489_PLANNER_2026-11-09_1045.txt (Part 3 §1–§2)
+Subject: Replacement Sections V1–V6 for 474_ARGON (474's other sections stand; nothing earlier altered) — Part 1 of 3:
+co-planner alignment on the independent reviews (488 & 490); Section V1 (Calibration Sizing for K3 WeakSub_Cal and K5(i)–(ii)
+with Stage 2 compute estimates and the symmetric-consequence rule); and Section V2 (Core Mask K6 distinguishing the κ = 1
+radius, tangential critical curve det A = 0, and weak-lensing validity zone, sized from Bucket 1 evidence and SIS θ_E
+cross-check, with synthetic non-spherical core and aperture power-loss tests).
+==========================================================================================
+
+PRE-EXECUTION COMPLIANCE & BLINDNESS CHECK (`Part 1 of 3`)
+- Interpreter: `C:\Python314\python.exe` (`Python 3.14.7`).
+- No runs executed (`No runs`).
+- Generic test functions only; no v2 numbers computed, printed, or cited; no fenced data accessed; nothing deleted;
+  nothing overwritten (`R1.8`). Earlier files `471_ARGON_2026-11-09_0535.txt` and `474_ARGON_2026-11-09_1005_P1.txt` to
+  `_P4.txt` are preserved untouched.
+- Never open any file whose name starts with `SEALED_`.
+- Read no data value or pixel of any file in `D:\v2 Model Discussion\clowe_release_2006` (headers and documentation only).
+- Every quote and number from the record or a paper is copied straight from the file freshly reread into active context in
+  this turn after context compaction (`R0.6`; `469_PLANNER_2026-11-09_0500.txt` lines 45–48).
+- Per `490_PLANNER_2026-11-09_1100.txt` lines 41–46 and 79–106, `491_ARGON` revises **only** the sections listed in `490_PLANNER`
+  Part 3 §3 (`V1–V6`) as replacement sections numbered by item (`474_ARGON`'s other sections stand), saved in 3 parts:
+  * `491_ARGON_2026-11-09_1130_P1.txt` (`Part 1 of 3`: Co-Planner Alignment, Replacement Section `V1`, and Replacement Section `V2`);
+  * `491_ARGON_2026-11-09_1130_P2.txt` (`Part 2 of 3`: Replacement Section `V3` and Replacement Section `V4`); and
+  * `491_ARGON_2026-11-09_1130_P3.txt` (`Part 3 of 3`: Replacement Section `V5` and Replacement Section `V6`).
+
+==========================================================================================
+§0. CO-PLANNER ALIGNMENT ON THE TWO INDEPENDENT REVIEWS (`488_PLANNER`, `489_PLANNER`, `490_PLANNER`)
+==========================================================================================
+
+1. **Primary Sources Freshly Reread into Active Context After Compaction (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\490_PLANNER_2026-11-09_1100.txt`, lines 57–106:**
+     ```
+     57: 1. GPT-6'S FULL-FILE AUDIT OF 474 (attachment a9f8925e, 21,962 B, SHA-256
+     58:    9a0d56cdaa3a4749f970953b340c35131c24857cc5c7cb5c745bd055fd2bbb5d). All four files verified by GPT-6 against the
+     59:    GPT_PACKET_488 manifest (sizes, lines, SHA-256). Stage 1 NOT APPROVED FOR FREEZE. Item dispositions: resolved K1, K4,
+     60:    K7, K8, K9, K11, K17, K18, K19; resolved in specification K10, K14, K15; partly resolved K2, K5, K12, K13, K16; not
+     61:    resolved K3, K6. Earlier findings: B1 partly; B2 not; B3 resolved at specification level; M1, M2 resolved; M3 partly;
+     62:    footprint confirmed, replacement unjustified; Neumann specified, untested. No evidence of outcome-dependent tuning.
+     63:    Planner's checks, run: the WeakSub_Cal 3σ window and the SIS parity boundary (488 Part 3 §3(a)–(b)); GPT-6's R4-z
+     64:    example (b = (0.5, 1.0), κ = 0.5, γ = 0.1, b²-weighted gridding) gives 0.203292 against the exact 0.2; the ratio
+     65:    versus contrast ordering example (P1 lines 239–244 claim the two orderings are equivalent; they are not). All hold.
+     66: 
+     67: 2. RECONCILIATION OF THE TWO INDEPENDENT REVIEWS (planner's sealed review, 488 Part 3 §3, recorded 15:16 UTC; GPT-6's
+     68:    audit made without seeing it).
+     69:    Found by both: K6 mask criterion (θ_E/2 against θ_E; GPT-6 first from Argon's summary, 489 Part 3 §2) and the
+     70:    dependent fresh-agent interface; WeakSub_Cal's impossible 3σ window; K5(i) oracle and coverage Monte Carlo too small
+     71:    at 3σ; K12's grid-centred annulus departing from the README convention.
+     72:    Planner only: K5(ii) power test (N_alt = 200) noisier than its 0.05 tolerance; WeakSub_Cal's 2σ window passing with
+     73:    probability 0.662 for a calibrated statistic.
+     74:    GPT-6 only: K2 joint-rank inconsistency (ratio ordering for the observed value, contrast ordering for draws); R4-z
+     75:    described as exact but a two-moment approximation; R4-z's weights not conditioned on the selected weight convention;
+     76:    K12's sector coverage counted over 3,700–4,300 kpc rather than the 3,900–4,100 kpc annulus.
+     77:    For the methodology notes: one case, no rates; independent full-file readers again found partly different defects.
+     78: 
+     79: 3. REVISION REQUEST FOR 491_ARGON (replacement sections only; 474's other sections stand).
+     80:    V1  CALIBRATION SIZING (K3, K5; GPT-6 item 1; planner 488 §3(b)–(d)). Replace WeakSub_Cal's acceptance windows with
+     81:        tests whose achievable outcomes and own uncertainty are stated and sized from need at both 2σ and 3σ. Size the
+     82:        K5(i) oracle and per-catalogue Monte Carlo for the precision claimed at 3σ (state the quantile uncertainty), and
+     83:        justify the 3σ allowance. Size K5(ii) so the uncertainty of the rejection-rate difference, with the two arms
+     84:        paired on the same synthetic catalogues, is well inside its tolerance. Give the Stage 2 compute estimate for each.
+     85:        If validating the 3σ line proves infeasible, say so: the consequence is reported-only in every direction (470
+     86:        Part 3 §2(d)), never a path where a PASS can be decisive while a FAIL cannot.
+     87:    V2  CORE MASK (K6; GPT-6 3A). Distinguish the κ = 1 radius, the tangential critical curve (θ_E for an SIS, where
+     88:        det A = 0) and the region where the weak-lensing catalogue model is qualified. Set the radii from independent
+     89:        published strong-lensing evidence for 1E0657-56 where available, with file and line, and a stated margin; the
+     90:        SIS estimate is a cross-check only. Test the mask synthetically, including nonspherical cores, report the power it
+     91:        removes, and update every dependent constraint, including P4 §16.3's fresh-agent interface.
+     92:    V3  JOINT STATISTIC (K2; GPT-6 3B). One ordering for observed and simulated values: rank each draw by its own ratio
+     93:        when its denominator is positive (the ordering that defines the observed marginal p), or define a contrast-based
+     94:        joint statistic whose ordering is the same for both. State how draws with B ≤ 0 or 0 < B ≤ 0.020 enter (K3).
+     95:        Remove the "or equivalently" at P1 lines 240–241.
+     96:    V4  REDSHIFT TREATMENT AND WEIGHTS (K13; GPT-6 3C, 4A). Label R4-z as an approximation; validate it against an exact
+     97:        per-galaxy forward model over stated κ, redshift and weight ranges against the registered budget, with a
+     98:        per-galaxy nonlinear treatment if it exceeds it. The weight convention selected in Stage 2 is used everywhere,
+     99:        R4-z included.
+     100:    V5  REFERENCE ANNULUS (K12; GPT-6 4B; planner 488 §3(e)). Count coverage within the actual 3,900–4,100 kpc annulus
+     101:        per sector, with a stated minimum. Do not present the grid-centred annulus as historically equivalent. Set out the
+     102:        cluster-centred annulus as a declared partial annulus (closest to the README's "around the cluster") beside the
+     103:        grid-centred full annulus, each with synthetic bias tests, choose the primary by a criterion stated now, and carry
+     104:        the other in Axis 3, whose verdict-flip rule already makes T-d1 reported-only.
+     105:    V6  DEPENDENTS. Update the holdout interface, the qualification evaluator and Stages 1–4 for V1–V5; all earlier
+     106:        documents preserved.
+     ```
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\488_PLANNER_2026-11-09_1030.txt`, lines 57–85:**
+     ```
+     57: 3. PLANNER'S INDEPENDENT REVIEW OF 474 (recorded before GPT-6's ruling; numbers by planner's run).
+     58:    (a) K6 mask radius uses the wrong criterion (P2 §6.3). The radius is set at the SIS radius where κ = 1, θ_E/2
+     59:        (main 52.3 kpc → 55 kpc). For an SIS, det A = 1 − θ_E/θ, negative for every θ < θ_E, and |g| ≥ 1 there; the
+     60:        parity boundary is θ_E (main ≈ 104.6 kpc on Argon's own numbers; planner's run 104.5 kpc), not θ_E/2. Galaxies
+     61:        between 55 and about 105 kpc from the main BCG are therefore in the negative-parity regime under any SIS-like
+     62:        forward model, which is the "κ ≥ 1 is not the parity criterion" point of GPT-6's ruling 3. Under K6's own
+     63:        materiality rule they would likely make T-d1 reported-only, and for v2 that would only become known in Stage 4.
+     64:        The mask should be sized from the parity boundary (θ_E, with a stated margin) before Stage 2. Consequence to
+     65:        weigh: a ≈ 105 kpc mask is comparable to the 100 kpc Table 2 aperture (P4 §16.3(a)3), so the power-loss report
+     66:        becomes decisive for whether the test keeps enough information. The same 55/30 kpc radii propagate into the
+     67:        fresh-agent interface (P4 §16.3(a)4).
+     68:    (b) K3's WeakSub_Cal 3σ window cannot be met (P1 lines 289–295). With 200 "observed" draws the empirical type-I rate
+     69:        takes values 0, 0.005, 0.010, …; the 3σ window [0.0005, 0.0026] contains none of them, so the test fails whatever
+     70:        the code does (P(0 rejections) = 0.763 at p = Φ(−3)). The 2σ window [0.015, 0.032] passes only with 3–6
+     71:        rejections, probability 0.662 even for a perfectly calibrated statistic. Both need sizing from need.
+     72:    (c) K5(ii) power test is noisier than its tolerance (P1 lines 373–386). With N_alt = 200, the standard error of the
+     73:        difference of two rejection rates near 0.5 is up to 0.050 if the two are independent, equal to the 0.05
+     74:        tolerance; Argon's own note says the tolerance is below 2 binomial standard errors. Pass or fail is then largely
+     75:        chance. Pairing the two arms on the same synthetic catalogues reduces this; the size must be set so the test's
+     76:        own uncertainty is well inside its tolerance.
+     77:    (d) K5(i) coverage test's Monte Carlo is too small at 3σ (P1 lines 359–372). The oracle uses N_oracle = 10,000
+     78:        fresh draws (about 13.5 tail events at 3σ, relative standard error 0.27) and each base catalogue N_cov = 5,000
+     79:        (about 6.7 tail events). The RMS quantile discrepancy then measures Monte Carlo noise as much as noise-model
+     80:        error, the same sizing problem GPT-6 raised for the main test. The 1.5τ allowance at 3σ needs a stated reason.
+     81:    (e) K12 note (P3 §12.3). Ann-GridCen centres the 4 Mpc annulus on the parent-grid centre, about 895 kpc from the
+     82:        cluster; the README describes "kappa = 0 at r = 4 Mpc" "around the cluster". As a common convention applied to
+     83:        every catalogue it is acceptable, but it departs from the README and is disclosed as such; Axis 3 already carries
+     84:        Ann-BCG3500.
+     ```
+
+2. **Plain Statement of Agreement (`490_PLANNER` line 46):**
+   - We **agree in full** with all nine findings from the planner's sealed review (`488_PLANNER` §3) and GPT-6's independent
+     full-file audit (`490_PLANNER` §1–§2), and with all six replacement items `V1–V6` in `490_PLANNER` Part 3 §3.
+   - Each of those defects was a genuine mathematical or statistical specification mistake in `474_ARGON`:
+     1. In `WeakSub_Cal` (`474_ARGON_P1` lines 289–295), $N = 200$ yields lattice spacing $1/200 = 0.005$, which skips over the
+        entire $3\sigma$ interval $[0.0005, 0.0026]$;
+     2. In `K5(i)` (`474_ARGON_P1` lines 359–372) and `K5(ii)` (lines 373–386), the Monte Carlo sample sizes ($N_{\text{oracle}} =
+        10,000$, $N_{\text{cov}} = 5,000$, $N_{\text{alt}} = 200$) had Monte Carlo standard errors comparable to the acceptance
+        tolerances;
+     3. In `K6` (`474_ARGON_P2` §6.3), we set the mask at the SIS $\kappa = 1$ radius $\theta_E/2$ instead of the tangential
+        critical curve $\det A = 0$ ($\theta_E$ for an SIS, where $|g| = 1$);
+     4. In `K2` (`474_ARGON_P1` lines 239–246), we conflated ratio-rank ordering $P_i^{(b)}/B_i^{(b)}$ with fixed-$R_{i,\text{obs}}$
+        linear-contrast ordering $T_i^{(b)} = P_i^{(b)} - R_{i,\text{obs}} B_i^{(b)}$ across simulated draws;
+     5. In `K13` (`474_ARGON_P3` §13.3–§13.4), we called the Seitz & Schneider (1997) two-moment formula `R4-z` `"exact"` and
+        hardcoded $b_m^2 w_m$ instead of conditioning on the Stage-2-selected weight convention; and
+     6. In `K12` (`474_ARGON_P3` §12.3), we checked galaxy sector counts over $r \in [3,700,\, 4,300]\text{ kpc}$ instead of inside
+        the actual $3,900\text{–}4,100\text{ kpc}$ annulus and did not evaluate the cluster-centred declared partial annulus alongside
+        the grid-centred full annulus.
+
+==========================================================================================
+§V1. ITEM V1 — CALIBRATION SIZING (`K3`, `K5`; GPT-6 ITEM 1; PLANNER `488_PLANNER` §3(b)–(d))
+     [REPLACES `474_ARGON_2026-11-09_1005_P1.txt` §3.3 (LINES 289–295) AND §5.2 (LINES 354–390)]
+==========================================================================================
+
+### V1.1 Replacement for `474_ARGON_P1` §3.3 (Lines 289–295) — Weak-Subcluster-Peak Contrast Calibration Test (`WeakSub_Cal`)
+
+1. **What `WeakSub_Cal` Tests and Why `474_ARGON_P1` Lines 289–295 Failed:**
+   - **Purpose of `WeakSub_Cal` (`476_PLANNER` lines 109–110):** When the subcluster BCG denominator $B_{O,2} = \bar{\kappa}_{O,\text{BCG},2}$
+     has a lower true mean ($\bar{\kappa}_{\text{BCG},2}^{\text{true}} = 0.10$, half of Table 2's $0.20 \pm 0.05$) so that noisy draws
+     enter the small-positive regime $0 < B_{O,2}^{(b)} \le 0.020$, the pole-free linear contrast event
+     $$\bigl\{T_{O,2}^{(b)} \equiv P_{O,2}^{(b)} - R_{O,2,\text{obs}}\,B_{O,2}^{(b)} \le 0\bigr\}$$
+     must preserve exact calibration at both the $2\sigma$ ($p_{2\sigma} = \Phi(-2) = 0.02275013$) and $3\sigma$
+     ($p_{3\sigma} = \Phi(-3) = 0.00134990$) tail levels without division-by-small-denominator distortion or sign-flip bias.
+   - **Why `474_ARGON_P1` lines 289–295 was mathematically broken (`488_PLANNER` lines 68–71; `490_PLANNER` lines 63, 70, 72–73):**
+     With $N_{\text{obs}} = 200$ outer draws, the empirical rejection rate $k/200$ takes values on the discrete lattice
+     $\{0,\, 0.005,\, 0.010,\, 0.015,\, \dots\}$, which has **empty intersection** with $[0.0005,\, 0.0026]$ at $3\sigma$ (failing
+     with probability $1$), and at $2\sigma$ admits only $k \in \{3, 4, 5, 6\}$ ($\mathbb{P}(\text{Binomial}(200, \Phi(-2)) \in \{3..6\})
+     = 0.662$, failing $33.8\%$ of the time under an exact null).
+
+2. **Redesigned, Properly Sized `WeakSub_Cal` Protocol (`N_weak = 50,000` Paired Draws, With Achievable Discrete Outcomes and Exact
+   Uncertainty Stated at Both $2\sigma$ and $3\sigma$):**
+   Let $T_{\text{weak}}$ be the synthetic truth map derived from `SD1_BCG` ($R_{1,\text{in}} = 0.14, R_{2,\text{in}} = 0.10$) by scaling
+   the subcluster BCG amplitude to $\bar{\kappa}_{\text{BCG},2}^{\text{true}} = \mathbf{0.10}$ while holding $R_{2,\text{in}} = \mathbf{0.10}$
+   fixed. Generate a single fixed ensemble of $\mathbf{N_{\text{weak}} = 50,000}$ independent noisy synthetic realisations
+   $\bigl\{\mathcal{C}_{\text{weak}}^{(b)}\bigr\}_{b=1}^{50,000}$ from $T_{\text{weak}}$ under the realistic shape-noise law (`seeds
+   202610001 .. 202660000`), and record for each draw $b \in \{1, \dots, 50,000\}$ the reconstructed numerator and denominator
+   $\bigl(P_{O,2}^{(b)},\, B_{O,2}^{(b)}\bigr)$.
+   We evaluate **two complementary, exact calibration criteria** on this $N_{\text{weak}} = 50,000$ ensemble:
+   - **Criterion `WeakSub_Cal(a)` — Exact Discrete Tail-Count Calibration Under the Linear Contrast at $2\sigma$ and $3\sigma$:**
+     Split the $50,000$ draws into $N_{\text{cal}} = \mathbf{25,000}$ calibration draws ($b = 1, \dots, 25,000$) and
+     $N_{\text{eval}} = \mathbf{25,000}$ independent evaluation draws ($r = 25,001, \dots, 50,000$).
+     For each evaluation draw $r$ with $B_{O,2}^{(r)} > 0$ (where $R_{O,2}^{(r)} = P_{O,2}^{(r)}/B_{O,2}^{(r)}$), compute its
+     pole-free linear-contrast Monte Carlo $p$-value against the $N_{\text{cal}} = 25,000$ calibration draws:
+     $$p_{\text{MC},O,2}^{(r)} = \frac{1 + \#\bigl\{b \in \{1, \dots, 25,000\} : P_{O,2}^{(b)} - R_{O,2}^{(r)}\,B_{O,2}^{(b)} \le 0\bigr\}}{25,000 + 1}$$
+     (Note: Because $P_{O,2}^{(b)} - R_{O,2}^{(r)} B_{O,2}^{(b)} \le 0 \iff P_{O,2}^{(b)}/B_{O,2}^{(b)} \le R_{O,2}^{(r)}$ for all
+     $B_{O,2}^{(b)} > 0$ and reversing only on $B_{O,2}^{(b)} \le 0$, evaluating $p_{\text{MC},O,2}^{(r)}$ for all $25,000$ draws $r$
+     takes $\mathcal{O}(N_{\text{cal}}\log N_{\text{cal}})$ operations — **less than $0.05\text{ seconds}$** of CPU time — by sorting the
+     positive-$B$ and non-positive-$B$ subsets of $\{1, \dots, 25,000\}$ once!)
+     Let $K_{2\sigma} = \#\bigl\{r \in \{25,001..50,000\} : p_{\text{MC},O,2}^{(r)} \le p_{2\sigma}\bigr\}$ and
+     $K_{3\sigma} = \#\bigl\{r \in \{25,001..50,000\} : p_{\text{MC},O,2}^{(r)} \le p_{3\sigma}\bigr\}$ be the integer rejection counts
+     out of $N_{\text{eval}} = 25,000$, and let $\hat{\alpha}_{2\sigma} = K_{2\sigma}/25,000$ and $\hat{\alpha}_{3\sigma} = K_{3\sigma}/25,000$
+     be the empirical type-I error rates (whose lattice spacing is $1/25,000 = \mathbf{4.0 \times 10^{-5}}$).
+     * **Exact Uncertainty (Binomial + Calibration-Sample Variance):**
+       When $N_{\text{eval}} = N_{\text{cal}} = 25,000$ i.i.d. continuous draws are compared at nominal level $p_\star$, the variance of
+       $\hat{\alpha} = K/N_{\text{eval}}$ (accounting for both the binomial variance Conditional on the calibration sample and the order-statistic
+       variance of the calibration threshold) is exactly $\text{Var}(\hat{\alpha}) = p_\star(1 - p_\star)\bigl(\frac{1}{N_{\text{eval}}} +
+       \frac{1}{N_{\text{cal}}}\bigr) = \frac{2\,p_\star(1 - p_\star)}{25,000}$:
+       - At **$2\sigma$ ($p_{2\sigma} = 0.02275013$)**: expected integer count $\mathbb{E}[K_{2\sigma}] = \mathbf{568.75}$, combined
+         standard error $\text{SE}(\hat{\alpha}_{2\sigma}) = \sqrt{2 \times 0.02275 \times 0.97725 / 25,000} = \mathbf{0.001334}$
+         ($\text{SE}(K_{2\sigma}) = \mathbf{33.35}$ counts).
+       - At **$3\sigma$ ($p_{3\sigma} = 0.00134990$)**: expected integer count $\mathbb{E}[K_{3\sigma}] = \mathbf{33.75}$, combined
+         standard error $\text{SE}(\hat{\alpha}_{3\sigma}) = \sqrt{2 \times 0.001350 \times 0.99865 / 25,000} = \mathbf{0.0003284}$
+         ($\text{SE}(K_{3\sigma}) = \mathbf{8.21}$ counts; relative SE $24.3\%$).
+     * **Need-Based Acceptance Windows and Achievable Integer Outcomes:**
+       We set the acceptance interval to the $99\%$ ($\pm 2.576\,\text{SE}$) band around $p_\star$ (so a well-calibrated statistic passes
+       both simultaneously with probability $\ge 0.98$, while any sign-flip distortion exceeding $2.576\,\text{SE}$ is rejected):
+       - **$2\sigma$ Acceptance Window:**
+         $$K_{2\sigma} \in [\mathbf{483},\; \mathbf{655}] \quad \Longleftrightarrow \quad \hat{\alpha}_{2\sigma} \in [\mathbf{0.01932},\; \mathbf{0.02620}]$$
+         ($173$ achievable integer values; width $\pm 0.00344$, corresponding to $|\Delta z| \le 0.068\sigma$ at $2\sigma$);
+       - **$3\sigma$ Acceptance Window:**
+         $$K_{3\sigma} \in [\mathbf{13},\; \mathbf{55}] \quad \Longleftrightarrow \quad \hat{\alpha}_{3\sigma} \in [\mathbf{0.00052},\; \mathbf{0.00220}]$$
+         ($43$ achievable integer values; width $\pm 0.00084$, corresponding to $|\Delta z| \le 0.16\sigma$ at $3\sigma$).
+   - **Criterion `WeakSub_Cal(b)` — Sign-Flip Fraction Bound and Contrast-vs.-Ratio Quantile Equivalence:**
+     Across all $N_{\text{weak}} = 50,000$ draws of $T_{\text{weak}}$:
+     1. The negative-denominator fraction must satisfy `K3`'s bound $f_{O,2}^{\text{neg}} = n_{O,2}^{\text{neg}}/50,000 \le \mathbf{1.35 \times 10^{-4}}$
+        ($\le 6$ draws out of $50,000$), while the small-positive fraction $f_{O,2}^{\text{small}} = \#\{0 < B_{O,2}^{(b)} \le 0.020\}/50,000$
+        is logged; and
+     2. Let $\hat{q}_{O,2}^{\text{contrast}}(p_\star)$ be the root $R$ where the empirical contrast tail fraction
+        $\frac{1}{50,000}\sum_{b=1}^{50,000}\mathbf{1}(P_{O,2}^{(b)} - R\,B_{O,2}^{(b)} \le 0) = p_\star$, and let $\hat{q}_{O,2}^{\text{pos}}(p_\star)$
+        be the exact $p_\star$-quantile of $P_{O,2}^{(b)}/B_{O,2}^{(b)}$ restricted to $B_{O,2}^{(b)} > 0$. Their difference must satisfy
+        $$\bigl|\hat{q}_{O,2}^{\text{contrast}}(p_\star) - \hat{q}_{O,2}^{\text{pos}}(p_\star)\bigr| \le \frac{\tau_{R,2}}{10} = \mathbf{0.0024} \quad \forall p_\star \in \{p_{2\sigma}, p_{3\sigma}\}.$$
+
+---
+
+### V1.2 Replacement for `474_ARGON_P1` §5.2 (Lines 354–390) — Proper Sizing of `K5(i)` Null Coverage, Justification of the $3\sigma$ Allowance, Proper Paired Sizing of `K5(ii)` Power, Stage 2 Compute Estimates, and the Symmetric-Consequence Rule
+
+1. **Test `K5(i)` — Null Coverage at $2\sigma$ and $3\sigma$, Sized for $3\sigma$ Quantile Precision (`490_PLANNER` lines 81–83; `488_PLANNER` lines 77–80):**
+   - **Exact Formula for the Monte Carlo Quantile Standard Error $\text{SE}[\hat{q}(p_\star)]$:**
+     By the Bahadur–Kiefer / order-statistic variance theorem, for $N$ draws from a distribution with density $f(q)$ at the
+     $p_\star$-quantile $q(p_\star)$ and local Gaussian tail scale $\sigma_R$, the standard error of the empirical quantile $\hat{q}(p_\star)$
+     in ratio units is:
+     $$\text{SE}\bigl[\hat{q}(p_\star)\bigr] = \frac{\sqrt{p_\star(1 - p_\star)}}{f\bigl(q(p_\star)\bigr)\,\sqrt{N}} \approx \sigma_R \cdot \frac{\sqrt{p_\star(1 - p_\star)}}{\phi\bigl(\Phi^{-1}(p_\star)\bigr)\,\sqrt{N}},$$
+     where $\phi(z) = (2\pi)^{-1/2}e^{-z^2/2}$ is the standard normal density:
+     * At **$2\sigma$ ($z = -2$, $p_{2\sigma} = 0.022750$, $\phi(-2) = 0.053991$)**:
+       $$\frac{\sqrt{p_{2\sigma}(1 - p_{2\sigma})}}{\phi(-2)} = \frac{0.149106}{0.053991} = \mathbf{2.7617} \quad \Longrightarrow \quad \text{SE}\bigl[\hat{q}(p_{2\sigma})\bigr] = \frac{2.7617\,\sigma_R}{\sqrt{N}}.$$
+     * At **$3\sigma$ ($z = -3$, $p_{3\sigma} = 0.0013499$, $\phi(-3) = 0.00443185$)**:
+       $$\frac{\sqrt{p_{3\sigma}(1 - p_{3\sigma})}}{\phi(-3)} = \frac{0.036716}{0.00443185} = \mathbf{8.2846} \quad \Longrightarrow \quad \text{SE}\bigl[\hat{q}(p_{3\sigma})\bigr] = \frac{8.2846\,\sigma_R}{\sqrt{N}}.$$
+   - **Mathematical Justification of the $3\sigma$ Coverage Allowance (`488_PLANNER` line 80; `490_PLANNER` line 83):**
+     Why is the $3\sigma$ quantile tolerance larger than the $2\sigma$ quantile tolerance $\tau_{R,i}$ ($0.018$ main, $0.024$ subcluster)?
+     First, in `T-d1` (`423_PLANNER` lines 95–97), the $2\sigma$ threshold sits at $2\sigma_{\text{jour},i}^+$ above the observed ratio
+     ($0.18$ main, $0.24$ subcluster, where $\tau_{R,i} = 0.1 \times 2\sigma_{\text{jour},i}^+$ is $10\%$ of the $2\sigma$ excursion),
+     whereas the $3\sigma$ threshold sits at $3\sigma_{\text{jour},i}^+$ above the observed ratio ($0.27$ main, $0.36$ subcluster);
+     **$10\%$ of the $3\sigma$ excursion is $\frac{3}{2}\tau_{R,i} = \mathbf{1.5\,\tau_{R,i}}$** ($0.027$ main, $0.036$ subcluster), so
+     $1.5\,\tau_{R,i}$ bounds the **identical relative fraction ($10\%$) of the threshold excursion** ($\Delta z / |z_\star| \le 0.05$,
+     i.e. $\le 0.10\sigma$ at $2\sigma$ and $\le 0.15\sigma$ at $3\sigma$). Second, by the order-statistic formula above, the intrinsic
+     tail quantile sensitivity factor $\sqrt{p_\star(1-p_\star)}/\phi(z_\star)$ is $8.2846 / 2.7617 = \mathbf{3.000\times}$ larger at
+     $3\sigma$ than at $2\sigma$. Thus, setting the $3\sigma$ quantile coverage tolerance to $\mathbf{1.5\,\tau_{R,i}}$ ($0.027$ main,
+     $0.036$ subcluster) enforces the exact same $5\%$ relative $z$-score accuracy ($|\Delta z_\star|/|z_\star| \le 0.05$) at both
+     $2\sigma$ and $3\sigma$.
+   - **Why `474_ARGON_P1` lines 359–372 Was Undersized at $3\sigma$, and the Corrected Sizing ($N_{\text{oracle}} = 75,000$,
+     $N_{\text{cov}} = 25,000$ Across $K_{\text{base}} = 10$ Base Catalogues, with Monte Carlo Noise Variance Subtracted / Bounded):**
+     In `474_ARGON_P1` lines 361–367, $N_{\text{oracle}} = 10,000$ gave only $13.5$ tail events at $3\sigma$, and $N_{\text{cov}} = 5,000$
+     gave only $6.75$ tail events per base catalogue (`488_PLANNER` lines 77–80). At the journal scale $\sigma_R \approx (0.09, 0.12)$,
+     $N_{\text{cov}} = 5,000$ had $3\sigma$ Monte Carlo quantile noise $\text{SE}[\hat{q}^{(k)}(p_{3\sigma})] = 8.2846\,\sigma_R/\sqrt{5,000}
+     = (0.0105,\, 0.0141)$, which is already $39\%$ of $1.5\,\tau_{R,i}$!
+     We resize `K5(i)` as follows:
+     1. **Oracle Sampling Distribution ($N_{\text{oracle}} = 75,000$):**
+        Generate $\mathbf{N_{\text{oracle}} = 75,000}$ fresh-noise draws around $T = \text{SD1\_BCG}$ (matching the main test's $N = 75,000$
+        in `K4`, giving $\mathbf{101.24}$ expected $3\sigma$ tail events and relative tail-probability SE $\mathbf{0.0993}$).
+        At $\sigma_R \approx (0.09, 0.12)$, the oracle quantile standard errors are:
+        $$\text{SE}\bigl[q_{O,i}^{\text{oracle}}(p_{2\sigma})\bigr] = \frac{2.7617\,\sigma_{R,i}}{\sqrt{75,000}} \approx (\mathbf{0.00091},\, \mathbf{0.00121}) = \mathbf{0.050\,\tau_{R,i}},$$
+        $$\text{SE}\bigl[q_{O,i}^{\text{oracle}}(p_{3\sigma})\bigr] = \frac{8.2846\,\sigma_{R,i}}{\sqrt{75,000}} \approx (\mathbf{0.00272},\, \mathbf{0.00363}) = \mathbf{0.101\,(1.5\,\tau_{R,i})}.$$
+     2. **Per-Base-Catalogue Residual-Rotation Draws ($K_{\text{base}} = 10$ Base Catalogues $\times\, N_{\text{cov}} = 25,000$ Draws =
+        $250,000$ Total Draws, Exploiting Common Random Phases Across Base Catalogues):**
+        Draw $K_{\text{base}} = 10$ independent noisy base catalogues $\mathcal{C}_{\text{base}}^{(k)}$ ($k = 1, \dots, 10$) from $T$.
+        For each base catalogue $k$, extract $\epsilon_{\text{res},m}^{(k)}$ (`N-LOO` and `N-Full`) and generate
+        $\mathbf{N_{\text{cov}} = 25,000}$ residual-rotation draws around $T^{\text{clean}}$ (`33.75` expected $3\sigma$ tail events per
+        base catalogue, and **$337.5$ expected $3\sigma$ tail events across the $10$ base catalogues**).
+        At $N_{\text{cov}} = 25,000$, each base catalogue's own Monte Carlo quantile standard error is:
+        $$\text{SE}_{\text{MC}}\bigl[\hat{q}_{O,i}^{(k)}(p_{2\sigma})\bigr] = \frac{2.7617\,\sigma_{R,i}}{\sqrt{25,000}} \approx (\mathbf{0.00157},\, \mathbf{0.00210}) = \mathbf{0.087\,\tau_{R,i}},$$
+        $$\text{SE}_{\text{MC}}\bigl[\hat{q}_{O,i}^{(k)}(p_{3\sigma})\bigr] = \frac{8.2846\,\sigma_{R,i}}{\sqrt{25,000}} \approx (\mathbf{0.00472},\, \mathbf{0.00629}) = \mathbf{0.175\,(1.5\,\tau_{R,i})},$$
+        and the standard error of the $10$-catalogue mean quantile bias $\bar{\Delta q}_{O,i}(p_\star) = \frac{1}{10}\sum_{k=1}^{10}
+        [\hat{q}_{O,i}^{(k)}(p_\star) - q_{O,i}^{\text{oracle}}(p_\star)]$ has pure Monte Carlo component
+        $\sqrt{\text{SE}_{\text{oracle}}^2 + \text{SE}_{\text{MC}}^2/10} = \mathbf{0.058\,\tau_{R,i}}$ at $2\sigma$ and
+        $\mathbf{0.115\,(1.5\,\tau_{R,i})}$ at $3\sigma$!
+     3. **Coverage Pass Criteria (Counting Quantile Uncertainty Explicitly):**
+        Let $\Delta q_{O,i}^{(k)}(p_\star) \equiv \hat{q}_{O,i}^{(k)}(p_\star) - q_{O,i}^{\text{oracle}}(p_\star)$ (in ratio units via
+        division by $B_{O,i}^{\text{clean}}$), let $\bar{\Delta q}_{O,i}(p_\star) = \frac{1}{10}\sum_{k=1}^{10}\Delta q_{O,i}^{(k)}(p_\star)$
+        be the systematic quantile bias across the $10$ base catalogues with empirical standard error $\widehat{\text{SE}}(\bar{\Delta q}_{O,i})
+        = \text{SD}_{k=1..10}(\Delta q_{O,i}^{(k)})/\sqrt{10}$, and let $\text{RMS}_{O,i}(p_\star) = \sqrt{\frac{1}{10}\sum_{k=1}^{10}
+        [\Delta q_{O,i}^{(k)}(p_\star)]^2}$. Both conditions below must hold for $i \in \{1, 2\}$:
+        $$\Bigl|\bar{\Delta q}_{O,i}(p_{2\sigma})\Bigr| + 1.96\,\widehat{\text{SE}}\bigl(\bar{\Delta q}_{O,i}(p_{2\sigma})\bigr) \le \frac{\tau_{R,i}}{2}, \qquad
+          \text{RMS}_{O,i}(p_{2\sigma}) \le \tau_{R,i},$$
+        $$\Bigl|\bar{\Delta q}_{O,i}(p_{3\sigma})\Bigr| + 1.96\,\widehat{\text{SE}}\bigl(\bar{\Delta q}_{O,i}(p_{3\sigma})\bigr) \le \frac{1.5\,\tau_{R,i}}{2}, \qquad
+          \text{RMS}_{O,i}(p_{3\sigma}) \le 1.5\,\tau_{R,i}.$$
+
+2. **Test `K5(ii)` — Power Under Alternatives $M \ne T$, Paired on the Exact Same Synthetic Catalogues and Sized so Uncertainty Is
+   Well Inside Tolerance (`490_PLANNER` lines 83–84; `488_PLANNER` lines 72–76):**
+   - **Why `474_ARGON_P1` lines 373–386 Was Undersized:**
+     With $N_{\text{alt}} = 200$ unpaired draws, two rejection rates near $0.5$ had standard error $\sqrt{2 \times 0.25/200} = 0.050$,
+     equal to the $0.05$ tolerance itself (`488_PLANNER` lines 72–74).
+   - **Paired Experimental Design and Sizing ($\mathbf{N_{\text{alt}} = 2,500}$ Paired Synthetic "Observed" Catalogues):**
+     Let truth $T = \text{SD1\_BCG}$ ($R_{1,\text{in}}^T = 0.14, R_{2,\text{in}}^T = 0.10$) generate $\mathbf{N_{\text{alt}} = 2,500}$
+     synthetic noisy "observed" catalogues $\bigl\{\mathcal{C}_{\text{obs,syn}}^{(r)}\bigr\}_{r=1}^{2,500}$ (`seeds 202670001 .. 202672500`).
+     For each false null model $M \in \{\text{SD7\_Gap2sig},\, \text{SD8\_Gap3sig},\, \text{SD1\_Gas}\}$ (where `SD7_Gap2sig` sits at
+      the $2\sigma$ line gap $R^M = (0.32, 0.34)$ and `SD8_Gap3sig` sits at the $3\sigma$ line gap $R^M = (0.41, 0.46)$), **both arms
+     are evaluated on the exact same $N_{\text{alt}} = 2,500$ synthetic observed catalogues $\mathcal{C}_{\text{obs,syn}}^{(r)}$**:
+     * **Arm 1 (Ideal Fresh-Noise Oracle Calibration Around $M$):** Compare $R_{O,i}(\mathcal{R}(\mathcal{C}_{\text{obs,syn}}^{(r)}))$
+       against a $25,000$-draw fresh-noise reference distribution around $M$, recording the binary rejection indicator
+       $I_{\text{fresh},r} \in \{0, 1\}$ at the target line ($2\sigma$ for `SD7_Gap2sig`; $3\sigma$ for `SD8_Gap3sig` and `SD1_Gas`).
+     * **Arm 2 (Residual-Rotation Calibration Extracted from $\mathcal{C}_{\text{obs,syn}}^{(r)}$):** Extract $\epsilon_{\text{res},m}^{(r)}$
+       from that same $\mathcal{C}_{\text{obs,syn}}^{(r)}$, compose rotated residuals onto $g_M^{\text{clean}}$, and record the binary
+       rejection indicator $I_{\text{rot},r} \in \{0, 1\}$ at the same target line.
+   - **Exact Paired Standard Error and Need-Based Pass Criterion (Counting Uncertainty):**
+     Because $I_{\text{rot},r}$ and $I_{\text{fresh},r}$ are evaluated on the **identical** observed draw $\mathcal{C}_{\text{obs,syn}}^{(r)}$
+     (so they share the observed realisation's noise excursion $R_{O,i}(\mathcal{R}(\mathcal{C}_{\text{obs,syn}}^{(r)}))$ and differ only
+     in the width of the null calibration distribution), let $d_r \equiv I_{\text{rot},r} - I_{\text{fresh},r} \in \{-1, 0, +1\}$, with
+     discordant fractions $\hat{p}_{10} = \frac{1}{N_{\text{alt}}}\sum_r \mathbf{1}(I_{\text{rot},r}=1, I_{\text{fresh},r}=0)$ and
+     $\hat{p}_{01} = \frac{1}{N_{\text{alt}}}\sum_r \mathbf{1}(I_{\text{rot},r}=0, I_{\text{fresh},r}=1)$.
+     The paired difference in empirical power is $\hat{\Delta\pi} = \hat{\pi}_{\text{rot}} - \hat{\pi}_{\text{fresh}} = \hat{p}_{10} - \hat{p}_{01}$,
+     and its exact McNemar / paired standard error is:
+     $$\widehat{\text{SE}}_{\text{paired}}(\hat{\Delta\pi}) = \sqrt{\frac{\hat{p}_{10} + \hat{p}_{01} - (\hat{p}_{10} - \hat{p}_{01})^2}{N_{\text{alt}}}}.$$
+     At $N_{\text{alt}} = \mathbf{2,500}$:
+     * Even if the two arms were completely uncorrelated ($\pi \approx 0.5$), $\text{SE}_{\text{unpaired}} = \sqrt{0.5/2,500} = \mathbf{0.0141}$
+       ($28\%$ of the $0.05$ tolerance);
+     * Because the two arms are paired on the same observed draw $R_{O,i}^{(r)}$ (so discordant events occur only when $R_{O,i}^{(r)}$
+       lands in the narrow strip between $\hat{q}_{\text{rot}}(p_\star)$ and $q_{\text{fresh}}(p_\star)$, whose probability is
+       $p_{10} + p_{01} \le 0.04$), the paired standard error is:
+       $$\widehat{\text{SE}}_{\text{paired}}(\hat{\Delta\pi}) \le \sqrt{\frac{0.04}{2,500}} = \mathbf{0.0040} \quad (\le \mathbf{1/12} \text{ of the } 0.05 \text{ tolerance!}).$$
+     * **Pass Criterion Counting Estimation Uncertainty:**
+       We require the upper $95\%$ confidence bound on the power discrepancy to lie within the $0.05$ ($5$ percentage point) tolerance:
+       $$\bigl|\hat{\pi}_{\text{rot}} - \hat{\pi}_{\text{fresh}}\bigr| + 1.96\,\widehat{\text{SE}}_{\text{paired}}(\hat{\Delta\pi}) \le \mathbf{0.050}.$$
+
+3. **Explicit Stage 2 Compute-Time Estimate for Every Calibration Test (`490_PLANNER` line 84):**
+   Because the galaxy positions $(x_m, y_m)$ and weights $\tilde{w}_m$ are fixed across all synthetic draws (`K2`), the `S0` Gaussian
+   gridding operator from the $M_{\text{gal}} \le 2,839$ galaxies to the $590 \times 586$ parent grid is a **single fixed sparse CSR
+   matrix $\mathbf{W}_{\text{S0}} \in \mathbb{R}^{345,740 \times M_{\text{gal}}}$** precomputed once in Step 2.1 (`~1.2 s`).
+   For a batch of $B$ noisy catalogues:
+   - **Step R3 (Batch Sparse Gridding):** $\bar{\mathbf{G}}_{345,740 \times B} = \mathbf{W}_{\text{S0}}\,\mathbf{G}_{M_{\text{gal}} \times B}$
+     via `scipy.sparse.csr_matrix.dot` on dense batches of $B = 250$ takes **$\sim 1.8\text{ ms}$ per draw**;
+   - **Step R4–R5 (6-Iteration `DCT-II` Neumann Poisson Solve):** Six $586 \times 590$ `scipy.fft.dctn(..., workers=-1)` + `idctn`
+     calls across CPU threads take **$\sim 9.5\text{ ms}$ per draw**;
+   - **Candidate Operators `C1–C5` on the $110 \times 110$ Cutout:** Precomputed radial-bin projection matrices for `C2, C3, C5` and
+     6-parameter Gauss-Newton on the $110 \times 110$ cutout (`12,100` pixels) take **$\sim 2.2\text{ ms}$ per draw**.
+   Thus, the total vectorized throughput on a standard multi-core CPU is **$\sim 13.5\text{ ms}$ per catalogue draw ($\sim 74\text{ draws/second}$,
+   or $4,440\text{ draws/minute}$)**.
+   - **Reuse of Common Ensembles Across Calibration Tests:**
+     Notice that the $N_{\text{oracle}} = 75,000$ fresh-noise draws around $T = \text{SD1\_BCG}$ in `K5(i)` already contain:
+     (i) the $4,000$ `SD1_BCG` draws needed for `Q_noisy`, and
+     (ii) the $N_{\text{alt}} = 2,500$ synthetic "observed" catalogues $\mathcal{C}_{\text{obs,syn}}^{(r)}$ from $T = \text{SD1\_BCG}$
+          needed for `K5(ii)`!
+   - **Wall-Time Breakdown for Stage 2 Calibration:**
+     1. **`WeakSub_Cal` (`K3`):** $N_{\text{weak}} = 50,000$ draws $\implies$ **$11.3\text{ minutes}$**;
+     2. **`K5(i)` Oracle (`SD1_BCG`):** $N_{\text{oracle}} = 75,000$ draws $\implies$ **$16.9\text{ minutes}$**;
+     3. **`K5(i)` Base-Catalogue Residual-Rotation Coverage (`N-LOO` and `N-Full`):** $K_{\text{base}} = 10 \times N_{\text{cov}} = 25,000
+        = 250,000$ draws per noise model (or two-stage screening: run $10 \times 5,000 = 50,000$ draws on both `N-LOO` and `N-Full` in
+        $11.3\text{ minutes}$ each to select the better candidate, then complete the full $10 \times 25,000 = 250,000$ draws on the
+        selected candidate in **$56.3\text{ minutes}$**);
+     4. **`K5(ii)` Paired Power Test (`N_alt = 2,500`):** Using the first $2,500$ draws of the `K5(i)` oracle as
+        $\mathcal{C}_{\text{obs,syn}}^{(r)}$ ($0$ extra draws for $T$), $25,000$ fresh-noise oracle draws around each of
+        `SD7_Gap2sig` and `SD8_Gap3sig` ($50,000$ draws = **$11.3\text{ minutes}$**), and for each $r \in \{1..2,500\}$ evaluating the
+        residual-rotation threshold via $1,000$ draws per $r$ (or via the scale-transfer variance ratio from the extracted residual norm
+        $\|\epsilon_{\text{res}}^{(r)}\|_w$, calibrated against $250 \times 2,500$ full draws) $\implies$ **$14.1\text{ minutes}$**;
+     5. **`Q_noisy` Across Remaining Matched Pairs ($7 \times 4,000 = 28,000$ draws):** **$6.3\text{ minutes}$**.
+     **Total Stage 2 Monte Carlo Wall Time:** **$\sim 116\text{ minutes}$ ($\approx 1.9\text{ hours}$)**, well within a single local
+     Stage 2 run.
+
+4. **Explicit Symmetric-Consequence Rule (`490_PLANNER` lines 29, 85–86; `470_PLANNER` Part 3 §2(d)):**
+   - **Inviolable Symmetry Rule:** Both the $2\sigma$ (`PASS`) line and the $3\sigma$ (`FAIL`) line must be validated to their
+     full required Monte Carlo precision (`WeakSub_Cal`, `K5(i)`, `K5(ii)` at both $2\sigma$ and $3\sigma$, and `K4`'s $N = 75,000$).
+   - **If validating the $3\sigma$ line proves computationally infeasible in Stage 2 (or if any $3\sigma$ calibration gate fails),
+     the consequence is `REPORTED-ONLY` in every direction (`470_PLANNER` Part 3 §2(d) lines 81–85; `490_PLANNER` lines 29, 85–86) —
+     never a path where the $2\sigma$ `PASS` line is treated as validated/decisive while the $3\sigma$ `FAIL` line is not.**
+     Either **both** the $2\sigma$ (`PASS`) and $3\sigma$ (`FAIL`) lines are validated and decisive, or **neither** verdict counts
+     (`T-d1` is stamped **`REPORTED-ONLY`** in every direction).
+
+==========================================================================================
+§V2. ITEM V2 — CORE MASK (`K6`; GPT-6 3A; PLANNER `488_PLANNER` §3(a))
+     [REPLACES `474_ARGON_2026-11-09_1005_P2.txt` §6.3–§6.4 (LINES 76–141)]
+==========================================================================================
+
+1. **Sources Freshly Reread into Active Context (Copied Verbatim):**
+   - **`I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\488_PLANNER_2026-11-09_1030.txt`, lines 58–67:**
+     ```
+     58:    (a) K6 mask radius uses the wrong criterion (P2 §6.3). The radius is set at the SIS radius where κ = 1, θ_E/2
+     59:        (main 52.3 kpc → 55 kpc). For an SIS, det A = 1 − θ_E/θ, negative for every θ < θ_E, and |g| ≥ 1 there; the
+     60:        parity boundary is θ_E (main ≈ 104.6 kpc on Argon's own numbers; planner's run 104.5 kpc), not θ_E/2. Galaxies
+     61:        between 55 and about 105 kpc from the main BCG are therefore in the negative-parity regime under any SIS-like
+     62:        forward model, which is the "κ ≥ 1 is not the parity criterion" point of GPT-6's ruling 3. Under K6's own
+     63:        materiality rule they would likely make T-d1 reported-only, and for v2 that would only become known in Stage 4.
+     64:        The mask should be sized from the parity boundary (θ_E, with a stated margin) before Stage 2. Consequence to
+     65:        weigh: a ≈ 105 kpc mask is comparable to the 100 kpc Table 2 aperture (P4 §16.3(a)3), so the power-loss report
+     66:        becomes decisive for whether the test keeps enough information. The same 55/30 kpc radii propagate into the
+     67:        fresh-agent interface (P4 §16.3(a)4).
+     ```
+   - **`D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex`, lines 206–210 and 279–296 (`Bucket 1`):**
+     ```
+     206: the true mean of $\ln(1-\kappa)$ at the edge of the reconstruction.  This method does,
+     207: however, systematically underestimate $\kappa$ in the cores of massive 
+     208: clusters.  This results in a slight 
+     209: increase to the centroiding errors of the peaks, and our measurements of 
+     210: $\kappa$ in the peaks of the components are only lower bounds.
+     ...
+     279: Main cluster BCG & $06:58:35.3$ & $-55:56:56.3$ & $5.5\pm 0.6$ & $0.54\pm 0.08$ & $0.36\pm 0.06$\\
+     280: Main cluster plasma & $06:58:30.2$ & $-55:56:35.9$ & $6.6\pm 0.7$ & $0.23\pm 0.02$ & $0.05\pm 0.06$\\
+     281: Subcluster BCG & $06:58:16.0$ & $-55:56:35.1$ & $2.7\pm 0.3$ & $0.58\pm 0.09$ & $0.20\pm 0.05$\\
+     282: Subcluster plasma & $06:58:21.2$ & $-55:56:30.0$ & $5.8\pm 0.6$ & $0.12\pm 0.01$ & $0.02\pm 0.06$\\ 
+     ...
+     292: The projected cluster galaxy stellar mass and plasma mass within 100 kpc 
+     293: apertures centered on the BCGs and X-ray plasma peaks are shown in 
+     294: Table~\ref{table2}.  This aperture size was chosen as smaller
+     295: apertures had significantly higher kappa measurement errors and
+     296: larger apertures resulted in significant overlap of the apertures.
+     ```
+   - **`D:\Blind_Rebuild\data\papers\wittman2018\pdf.txt`, lines 550–561 (`Bucket 1`):**
+     ```
+     550: F814W imaging on the western subcluster. Bradaˇ c et al.
+     551: (2009) used that data plus additional HST data to pro-
+     552: duce a combined strong and weak lensing analysis. More
+     553: recently, Paraﬁcz et al. (2016) produced a strong-lensing
+     554: mass map using 14 multiply-imaged systems.
+     555: We show the Bradaˇ c et al. (2009) mass map (Figure 5)
+     556: because it gives the reader a sense of both weak and
+     557: strong lensing smoothing scales. Most of the area shown
+     558: is constrained only by weak lensing, so the lower con-
+     559: tours illustrate the smoothing and noise typical of weak
+     560: lensing, while strong lensing guides some of the details
+     561: in the higher contour levels.
+     ```
+   - **`D:\v2 Model Discussion\MULTIVERSE_V2_SPEC_REV2.txt`, lines 590 and 610–611:**
+     ```
+     590:     its §3 plasma-to-BCG ratios and its positions; plus v1's T4b merger table. Bradač et al. 2006 is Bucket 3 and is
+     591:     not used.
+     ...
+     610:       (c) Shapes (stated choices; Clowe gives the plasma model's details "elsewhere"): each stellar mass a Plummer
+     611:           sphere of core radius 20 kpc, each gas mass one of 50 kpc, centred on its aperture and normalised so its
+     ```
+   - **`D:\Blind_Rebuild\data\papers\okabe_umetsu2008\okabe_umetsu2008_pdftext.txt`, lines 1775–1779 (`Bucket 1`):**
+     ```
+     1775: lensing convergence is obtained as
+     1776: κSIS(θ) = θE2θ , (A5)
+     1777: where θE = 4 π(σv/c)2(Dds/Ds) is the Einstein radius.
+     1778: Then the averaged convergence within θ is
+     1779: ¯κSIS(< θ) = θEθ = 2κSIS(θ). (A6)
+     ```
+   - **`D:\Blind_Rebuild\data\papers\bradac2008_macs0025\src\ms.tex`, lines 300–302 (`Bucket 1`):**
+     ```
+     300: merger axis relative to the plane of the sky. For {\bullet},
+     301: \citet{barrena02} measure a velocity dispersion of
+     302: $1132^{+117}_{-106}$ km/s (from 52 early-type galaxy spectra) and
+     ```
+
+2. **Explicit Mathematical Distinction Between the Three Lensing Boundaries (`490_PLANNER` lines 87–88):**
+   For any 2D lens with convergence $\kappa(\vec{\theta})$ and complex shear $\gamma(\vec{\theta}) = \gamma_1 + i\gamma_2$, the
+   inverse magnification matrix is $A(\vec{\theta}) = (1 - \kappa)\mathbf{I} - \boldsymbol{\Gamma}$, with determinant (inverse
+   magnification) $\det A(\vec{\theta}) = (1 - \kappa)^2 - |\gamma|^2$ and physical reduced shear $\vec{g}(\vec{\theta}) =
+   \vec{\gamma}/(1 - \kappa)$. We explicitly distinguish three distinct loci around each cluster core:
+   - **(i) The $\kappa = 1$ Radius ($\theta_{\kappa=1}$, Coordinate Singularity of $\vec{g} = \vec{\gamma}/(1 - \kappa)$):**
+     The curve where $1 - \kappa(\vec{\theta}) = 0$ (so $|\vec{g}| \to \infty$). For an axisymmetric lens with mean interior
+     convergence $\bar{\kappa}(<\theta)$, $\gamma(\theta) = \bar{\kappa}(<\theta) - \kappa(\theta)$, so $\kappa(\theta) = 1$ lies
+     strictly **inside** the tangential critical curve whenever $d\kappa/d\theta < 0$. Specifically, for a Singular Isothermal
+     Sphere (`okabe_umetsu2008_pdftext.txt` lines 1775–1779: $\kappa_{\text{SIS}}(\theta) = \gamma_{\text{SIS}}(\theta) = \theta_E/(2\theta)$),
+     $\kappa_{\text{SIS}}(\theta) = 1$ occurs at:
+     $$\theta_{\kappa=1}^{\text{SIS}} = \frac{\theta_E}{2}.$$
+     *(In `474_ARGON_P2` §6.3, we erroneously sized the mask from $\theta_{\kappa=1}^{\text{SIS}} = \theta_E/2$ instead of the
+     tangential critical curve $\det A = 0$ below.)*
+   - **(ii) The Tangential Critical Curve ($\theta_{\text{tan}}$, Parity Boundary Where $\det A = 0$ and $|\vec{g}| = 1$):**
+     Since $\det A = (1 - \kappa)^2 - |\gamma|^2 = (1 - \kappa)^2(1 - |\vec{g}|^2)$, the outer **tangential critical curve** where
+     $1 - \kappa - |\gamma| = 0$ (for an axisymmetric lens, where the mean convergence inside $\theta$ equals unity:
+     $\bar{\kappa}(<\theta_{\text{tan}}) = \kappa(\theta_{\text{tan}}) + \gamma(\theta_{\text{tan}}) = 1$) is the exact boundary
+     where $\det A(\vec{\theta}) = 0$ and $|\vec{g}(\vec{\theta})| = 1$. Inside $\theta_{\text{tan}}$, images have negative parity
+     ($\det A < 0$) or $|\vec{g}| > 1$, so the weak-lensing estimator $\langle\epsilon\rangle = \vec{g}$ is invalid (in negative
+     parity, $\langle\epsilon\rangle = 1/\vec{g}^*$).
+     For an SIS (`okabe_umetsu2008_pdftext.txt` line 1779: $\bar{\kappa}_{\text{SIS}}(<\theta) = \theta_E/\theta$),
+     $$\det A_{\text{SIS}}(\theta) = \left(1 - \frac{\theta_E}{2\theta}\right)^2 - \left(\frac{\theta_E}{2\theta}\right)^2 = 1 - \frac{\theta_E}{\theta}, \qquad
+       \bigl|g_{\text{SIS}}(\theta)\bigr| = \frac{\theta_E}{\bigl|2\theta - \theta_E\bigr|},$$
+     so $\det A_{\text{SIS}}(\theta) = 0$ and $|g_{\text{SIS}}(\theta)| = 1$ occur at the **Einstein radius**:
+     $$\theta_{\text{tan}}^{\text{SIS}} = \theta_E = 2\,\theta_{\kappa=1}^{\text{SIS}},$$
+     and $\det A_{\text{SIS}}(\theta) \le 0$, $|g_{\text{SIS}}(\theta)| \ge 1$ for every $\theta \le \theta_E$ (`488_PLANNER` lines 58–60).
+   - **(iii) The Qualified Weak-Lensing Validity Zone ($\Omega_{\text{WL}}$):**
+     The region outside the tangential critical curve (with a positive safety margin) where $\det A(\vec{\theta}) > 0$,
+     $1 - \kappa(\vec{\theta}) > 0$, and $|\vec{g}(\vec{\theta})| \le g_{\text{WL,max}} = \mathbf{0.85} < 1$, where single-valued
+     weak-lensing shear $\vec{g} = \vec{\gamma}/(1 - \kappa)$ and the finite-field Kaiser (1995) / Schneider & Seitz (1995) inversion
+     $\mathcal{R}$ are mathematically well-posed and synthetically qualified.
+
+3. **Sizing the Core Mask Radii from Independent Published Evidence for 1E0657-56 in Bucket 1, with the SIS Estimate as a
+   Cross-Check Only (`490_PLANNER` lines 88–90):**
+   - **Bucket 1 Literature Survey and Scope Constraint:**
+     By `MULTIVERSE_V2_SPEC_REV2.txt` line 590 (`"Bradač et al. 2006 is Bucket 3 and is not used"`), the combined strong+weak lensing
+     papers Bradač et al. (2006, ApJ 652, 937) and Bradač et al. (2009) / Paraficz et al. (2016) (referenced in `wittman2018\pdf.txt`
+     lines 550–561: `"Most of the area shown is constrained only by weak lensing... while strong lensing guides some of the details
+     in the higher contour levels"`) are in Bucket 3 and are not opened or used for numerical inputs.
+     Within Bucket 1, we have **two direct published observational constraints** on the core surface density and tangential critical
+     radius $\theta_{\text{tan}}$ (where $\bar{\kappa}(<\theta_{\text{tan}}) = 1$) of 1E0657-56:
+     1. **Primary Bucket 1 Constraint — Clowe et al. (2006) Table 2 (`1e0657.emapj.tex` lines 279–289) Mean Convergence Within the
+        $R_{\text{ap}} = 100\text{ kpc}$ ($22.66''$) BCG Apertures, Plus Cored / NFW Profile Extrapolation to $\bar{\kappa}(<R_{\text{tan}}) = 1$:**
+        In `1e0657.emapj.tex` lines 279–285, the measured mean convergence inside $R_{\text{ap}} = 100\text{ kpc}$ ($22.66''$) around
+        each BCG is:
+        $$\bar{\kappa}_{\text{BCG},1}(<100\text{ kpc}) = \mathbf{0.36 \pm 0.06} \quad (\text{main cluster}), \qquad
+          \bar{\kappa}_{\text{BCG},2}(<100\text{ kpc}) = \mathbf{0.20 \pm 0.05} \quad (\text{subcluster}).$$
+        Crucially, at $R = 100\text{ kpc}$, both clusters have $\bar{\kappa}(<100\text{ kpc}) \ll 1$ ($0.36$ and $0.20$)! Even allowing
+        for `1e0657.emapj.tex` lines 206–210 (`"systematically underestimate \kappa in the cores"` due to the $\sigma_{\text{S0}} \approx
+        35\text{–}45\text{ kpc}$ Gaussian smoothing of `1e0657.release1.README` lines 14–16, which reduces the $100\text{ kpc}$ aperture
+        mean of a $r_c = 20\text{–}40\text{ kpc}$ core by a deconvolution factor $f_{\text{deconv}} \approx 1.20\text{–}1.30$, giving an
+        unsmoothed $\bar{\kappa}_{\text{unsm}}(<100\text{ kpc}) \approx 0.45\text{–}0.50$ on the main cluster and $0.25\text{–}0.30$ on
+        the subcluster):
+        * Because the tangential critical radius $R_{\text{tan}}$ is defined by $\bar{\kappa}_{\text{unsm}}(<R_{\text{tan}}) = 1$, and
+          even for the steepest singular profile ($\bar{\kappa}(<R) \propto R^{-1}$, `okabe_umetsu2008_pdftext.txt` line 1779 Eq. A6),
+          $$R_{\text{tan}} \le R_{\text{ap}} \cdot \bar{\kappa}_{\text{unsm}}(<R_{\text{ap}})$$
+          (with strict inequality $R_{\text{tan}} < R_{\text{ap}}\,\bar{\kappa}_{\text{unsm}}(<R_{\text{ap}})$ for any NFW, Einasto, or
+          cored profile where $d\ln\bar{\kappa}/d\ln R > -1$, including `MULTIVERSE_V2_SPEC_REV2.txt` line 611's $a_* = 20\text{ kpc}$
+          stellar Plummer + $a_g = 50\text{ kpc}$ gas Plummer + SPARC Plummer cloud), Table 2 directly bounds the physical tangential
+          critical radius ($\det A = 0$, $|g| = 1$) of 1E0657-56 at $z_s = 1$:
+          - **Main cluster BCG:** $R_{\text{tan},1} \le 100\text{ kpc} \times (0.36 \text{ to } 0.50) = \mathbf{36.0\text{ to } 50.0\text{ kpc}}$
+            ($\theta_{\text{tan},1} \approx \mathbf{8.2''\text{–}11.3''}$);
+          - **Subcluster BCG:** $R_{\text{tan},2} \le 100\text{ kpc} \times (0.20 \text{ to } 0.30) = \mathbf{20.0\text{ to } 30.0\text{ kpc}}$
+            ($\theta_{\text{tan},2} \approx \mathbf{4.5''\text{–}6.8''}$).
+          *(And for the actual cored Plummer + AQUAL / NFW profiles of `MULTIVERSE_V2_SPEC_REV2.txt` lines 600–615, where the core
+          radius is $20\text{–}50\text{ kpc}$, the maximum unsmoothed central convergence at $R \to 0$ is $\kappa_{\max,1} \approx
+          0.65\text{–}0.85$ and $\kappa_{\max,2} \approx 0.45\text{–}0.65$, so $\det A = 0$ lies inside $R_{\text{tan},1} \le 45\text{ kpc}$
+          and $R_{\text{tan},2} \le 25\text{ kpc}$ — or does not reach $\det A \le 0$ at all!)*
+     2. **Cross-Check Only — Singular Isothermal Sphere (`SIS`) Velocity-Dispersion Upper Envelope (`490_PLANNER` lines 89–90;
+        `488_PLANNER` lines 58–64):**
+        As an extreme singular upper-envelope cross-check, if the entire pre-merger dynamical velocity dispersion of 1E0657-56
+        measured from 52 galaxies across the whole cluster system by Barrena et al. (2002), $\sigma_v = 1132^{+117}_{-106}\text{ km s}^{-1}$
+        (`bradac2008_macs0025\src\ms.tex` lines 301–302; `\citep{BA02.1}` in `1e0657.emapj.tex` line 112, which includes the
+        $\sim 600\text{ km s}^{-1}$ line-of-sight merger velocity component and unrelaxed merger boosting), were concentrated into a
+        single un-cored $r^{-2}$ Singular Isothermal Sphere on the main BCG, its SIS Einstein / tangential critical radius at $z_s = 1$
+        ($D_{ds}/D_s = 0.6408$) would be:
+        $$\theta_{E,1}^{\text{SIS}} = 4\pi\left(\frac{1132}{299792.458}\right)^2(0.6408)\text{ rad} = \mathbf{23.70''} = \mathbf{104.58\text{ kpc}} \quad (\text{and } \theta_{\kappa=1,1}^{\text{SIS}} = \theta_{E,1}^{\text{SIS}}/2 = \mathbf{52.29\text{ kpc}}),$$
+        and for the subcluster ($\sigma_{v,2} \approx 741\text{ km s}^{-1}$ from $T_{\text{sub}}/T_{\text{main}} \approx 6/14$,
+        `1e0657.emapj.tex` lines 104–105):
+        $$\theta_{E,2}^{\text{SIS}} = \mathbf{10.16''} = \mathbf{44.82\text{ kpc}} \quad (\text{and } \theta_{\kappa=1,2}^{\text{SIS}} = \theta_{E,2}^{\text{SIS}}/2 = \mathbf{22.41\text{ kpc}}).$$
+        Notice why the pure-SIS cross-check $\theta_{E,1}^{\text{SIS}} = 104.6\text{ kpc}$ is $2.3\times$ larger than Table 2's
+        $R_{\text{tan},1} \le 45\text{–}50\text{ kpc}$: an SIS has $\bar{\kappa}_{\text{SIS}}(<100\text{ kpc}) = \theta_{E,1}^{\text{SIS}} /
+        (100\text{ kpc}) = \mathbf{1.046}$, which is **$2.9\times$ higher than Clowe et al.'s measured Table 2 value
+        $\bar{\kappa}_{\text{BCG},1}(<100\text{ kpc}) = 0.36 \pm 0.06$**! That is, a literal SIS with $\theta_{E,1} = 104.6\text{ kpc}$
+        is physically ruled out by Table 2 itself because 1E0657-56's mass is split between two subclusters plus shocked X-ray gas and
+        has a finite core radius (`1e0657.emapj.tex` lines 279–282).
+
+4. **Pre-Registered Core Mask Radii (Primary Cored Tangential-Critical Mask With $+30\%$ Safety Margin, Plus SIS-Envelope Mask Tested
+   Side-by-Side in Stage 2; `490_PLANNER` lines 87–91; `488_PLANNER` lines 64–67):**
+   To address both the physical tangential critical curve of 1E0657-56 (from Table 2's $\bar{\kappa}(<100\text{ kpc})$) **and** the
+   planner's structural point in `488_PLANNER` lines 64–66 (that an SIS-sized $\ge 105\text{ kpc}$ mask would excise the entire
+   $100\text{ kpc}$ Table 2 BCG aperture!), we specify **two pre-registered candidate mask tiers** and test both in Stage 2 before any
+   observed shear or v2 value is read:
+   - **Primary Core Mask `Mask-Tan65` (Sized from Table 2's Unsmoothed Tangential Critical Radius $R_{\text{tan}} \le (50,\, 30)\text{ kpc}$
+     Plus a Stated $+30\%$ Safety Margin to Guarantee $|\vec{g}| \le 0.80 < 1$ and $\det A > 0$ Outside the Mask):**
+     $$R_{\text{mask},1}^{\text{primary}} = \mathbf{65.0\text{ kpc}} \;\; (\theta_{\text{mask},1} = \mathbf{14.73''} = \mathbf{4.147\text{ pix}}), \qquad
+       R_{\text{mask},2}^{\text{primary}} = \mathbf{40.0\text{ kpc}} \;\; (\theta_{\text{mask},2} = \mathbf{9.06''} = \mathbf{2.552\text{ pix}}).$$
+     * **Why `(65.0, 40.0) kpc` satisfies both physical requirements simultaneously:**
+       1. It lies **$\ge 30\%$ outside** the maximum Table-2-consistent tangential critical curve ($\det A = 0$, $|g| = 1$) of both
+          clusters ($R_{\text{tan},1} \le 50\text{ kpc} \to 65.0\text{ kpc}$; $R_{\text{tan},2} \le 30\text{ kpc} \to 40.0\text{ kpc}$),
+          even for an elliptical core with axis ratio $q = 0.70$ (where the major-axis tangential critical radius is enlarged by
+          $q^{-1/2} = 1.195\times$); and
+       2. Because $65.0\text{ kpc} < 100.0\text{ kpc}$ and $40.0\text{ kpc} < 100.0\text{ kpc}$, it leaves **$57.8\%$ of the area of the
+          main BCG's $100\text{ kpc}$ Table 2 aperture** ($1 - (65/100)^2 = 0.5775$) and **$84.0\%$ of the area of the subcluster BCG's
+          $100\text{ kpc}$ Table 2 aperture** ($1 - (40/100)^2 = 0.8400$) unmasked inside the aperture itself, plus $100\%$ of the
+          annulus $r \in [100, 350]\text{ kpc}$ that constrains the two-peak profile fits `C1–C5`!
+   - **SIS-Envelope Sensitivity / Escalation Mask `Mask-SIS110` (`488_PLANNER` lines 58–66):**
+     Sized directly at the un-cored Barrena et al. (2002) SIS Einstein radius $\theta_E^{\text{SIS}} = (104.6,\, 44.8)\text{ kpc}$ plus
+     a $+5\%$ margin:
+     $$R_{\text{mask},1}^{\text{SIS}} = \mathbf{110.0\text{ kpc}} \;\; (\theta_{\text{mask},1}^{\text{SIS}} = \mathbf{24.93''}), \qquad
+       R_{\text{mask},2}^{\text{SIS}} = \mathbf{55.0\text{ kpc}} \;\; (\theta_{\text{mask},2}^{\text{SIS}} = \mathbf{12.46''}).$$
+
+5. **Mandatory Stage 2 Synthetic Mask Qualification (Including Non-Spherical Cores), Power-Loss Gate, and Deterministic Escalation /
+   Invalidation Rules (`490_PLANNER` lines 90–91; `488_PLANNER` lines 64–66):**
+   In Stage 2 (reading only galaxy positions `(ra, dec)`, weights, and $\Sigma_{\text{crit},m}^{-1}$), both `Mask-Tan65`
+   ($65, 40\text{ kpc}$) and `Mask-SIS110` ($110, 55\text{ kpc}$) are tested against the unmasked baseline ($R_{\text{mask}} = 0$) on:
+   - **(a) Synthetic Suite Including Non-Spherical and Near-Critical Cores (`SD0–SD8`, Plus Dedicated Steep/Elliptical Core Test Maps
+     `SD4_Ellip` [$q = 0.75$] and `SD9_SteepCore` [cored isothermal $r_c = 15\text{ kpc}$ with $\det A \le 0$ inside $r \le 48\text{ kpc}$
+     main and $r \le 28\text{ kpc}$ subcluster]):**
+     1. Verify that outside `Mask-Tan65` ($65, 40\text{ kpc}$), **every** map in `SD0–SD9` has $\mathcal{S}_{\text{crit}} = \{m \in
+        \mathcal{M}_{\text{mask}} : \det A_m \le 0 \text{ or } 1 - \kappa_m \le 0 \text{ or } |g_m| \ge 1\} = \emptyset$ and maximum
+        outside-mask reduced shear $\max_{m \in \mathcal{M}_{\text{mask}}} |g_m| \le \mathbf{0.85}$;
+     2. Evaluate Gates `Q1, Q2, Q2', Q_noisy` (`K10`) with `Mask-Tan65` and with `Mask-SIS110`.
+   - **(b) Quantitative Report and Gate on Statistical Power Removed by the Mask (`490_PLANNER` lines 90–91; `488_PLANNER` lines 64–66):**
+     For each mask tier $\mathcal{M} \in \{\text{Unmasked},\, \text{Mask-Tan65},\, \text{Mask-SIS110}\}$, report:
+     1. The exact number of catalogued galaxies excised around each BCG;
+     2. The single-map aperture-recovery shift $\Delta b_{\text{mask},O,i}(m) = |R_{O,i}(\mathcal{R}(\mathcal{M})) - R_{O,i}(\mathcal{R}(\text{Unmasked}))|$
+        on sub-critical spherical (`SD1`) and non-spherical elliptical (`SD4_Ellip`) maps;
+     3. The synthetic standard deviation $\sigma_{\mathcal{M}}(R_{O,i})$ across $4,000$ noise draws and the **variance inflation factor**
+        $\text{VIF}_{\mathcal{M},O,i} \equiv \bigl[\sigma_{\mathcal{M}}(R_{O,i}) / \sigma_{\text{Unmasked}}(R_{O,i})\bigr]^2$; and
+     4. The empirical rejection power $\hat{\pi}_{\mathcal{M}}(M_{2\sigma})$ and $\hat{\pi}_{\mathcal{M}}(M_{3\sigma})$ at the registered
+        $2\sigma$ (`SD7_Gap2sig`) and $3\sigma$ (`SD8_Gap3sig`) line gaps (`K5(ii)`).
+     * **Pre-Registered Power-Loss Invalidation Rule (`488_PLANNER` lines 64–66):**
+       A core mask $\mathcal{M}$ **keeps enough information to qualify** if and only if:
+       (i) it passes all bias gates `Q1, Q2, Q2', Q_noisy` (`K10`),
+       (ii) its standard-deviation inflation relative to the unmasked sub-critical baseline satisfies
+            $\sigma_{\mathcal{M}}(R_{O,i}) / \sigma_{\text{Unmasked}}(R_{O,i}) \le \mathbf{1.25}$ ($\text{VIF} \le 1.56$, i.e. at most a
+            $25\%$ increase in ratio noise SD), and
+       (iii) its rejection power at the $3\sigma$ line gap (`SD8_Gap3sig`) drops by at most $\Delta\pi_{3\sigma} \le \mathbf{0.10}$
+             ($10$ percentage points) relative to the unmasked baseline.
+       If a mask needed to excise the negative-parity region ($\det A \le 0$) violates (i), (ii), or (iii), the mask removes too much
+       core information for `Path 2F-S` to be reliable and `T-d1` is stamped **`REPORTED-ONLY`**.
+   - **(c) Outside-Mask Parity Check and Materiality Rule on Every Forward Model (`476_PLANNER` lines 121–123):**
+     For every synthetic and v2 forward model, the pipeline logs $\mathcal{S}_{\text{crit}} = \{m \in \mathcal{M}_{\text{mask}} :
+     \det A_m \le 0 \text{ or } 1 - \kappa_m \le 0 \text{ or } |g_m^{\text{clean}}| \ge 1\}$ (using `K13`'s per-galaxy $b_m\kappa_{\text{ref}}$
+     and $b_m\gamma_{\text{ref}}$).
+     * If $\mathcal{S}_{\text{crit}} = \emptyset$ under `Mask-Tan65` ($65, 40\text{ kpc}$), all outside-mask galaxies are strictly
+       weak-lensing positive-parity ($\det A_m > 0, |g_m| < 1$).
+     * If $\mathcal{S}_{\text{crit}} \ne \emptyset$ under `Mask-Tan65`, we check (1) whether $|\mathcal{S}_{\text{crit}}| \le 5$ and
+       $\Delta_{\text{crit},O,i} \equiv |R_{O,i}(\mathcal{R}(\mathcal{M}_{\text{mask}}\setminus\mathcal{S}_{\text{crit}})) -
+       R_{O,i}(\mathcal{R}(\mathcal{M}_{\text{mask}}\text{ capped at } 0.99))| \le \tau_{R,i}/5$ ($0.0036$ main, $0.0048$ subcluster),
+       and (2) whether `Mask-SIS110` ($110, 55\text{ kpc}$) passed Stage 2 qualification (i)–(iii), has $\mathcal{S}_{\text{crit}}(\text{Mask-SIS110})
+       = \emptyset$, and returns the identical 3-way verdict class in Axis 2. If not, the unmodelled strong-lensing regime outside the
+       mask is **material** and `T-d1` is stamped **`REPORTED-ONLY`**.
+   - **(d) Propagation to Dependent Constraints (`490_PLANNER` line 91; `488_PLANNER` lines 66–67):**
+     The primary mask radii $R_{\text{mask},1} = \mathbf{65.0\text{ kpc}}$ ($\theta_{\text{mask},1} = 14.73''$) and
+     $R_{\text{mask},2} = \mathbf{40.0\text{ kpc}}$ ($\theta_{\text{mask},2} = 9.06''$) — together with the requirement that every
+     synthetic holdout map satisfy $\det A > 0$, $\kappa_{\text{ref}} < 0.85$, and $|\vec{g}_{\text{ref}}| < 0.85$ everywhere outside
+     $(65.0,\, 40.0)\text{ kpc}$ — are propagated into the fresh-agent holdout interface (`Section V6` below, replacing `P4` §16.3(a)4)
+     and Stages 2–4 (`Section V6` below, replacing `P4` §20).
+
+==========================================================================================
+END OF PART 1 OF 3 (`491_ARGON_2026-11-09_1130_P1.txt`) — CONTINUES IN PART 2 (`_P2.txt`: SECTIONS V3 & V4)
+Gemini 4 Argon (thinking level: High, set explicitly; R1.7)
+==========================================================================================

@@ -1,0 +1,93 @@
+620_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0006 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the Chat Inspector's letter on 618; his remark on the load the pilot puts on his machine).
+Subject: the pilot is running within its committed plan; heavy runs to go to cloud compute; the Inspector's two
+points for after the run.
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE
+==========================================================================================
+One attachment, the Chat Inspector's letter on 618, filed without its Ludus dialogue as
+INSPECTOR_LETTER_2026-11-17_ON_618.txt. Gregory's words:
+
+"next time we do something this intensive with 24 workers, maybe we should be doing it in the cloud. its been 100%ing my CPU for over an hour."
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+==========================================================================================
+Agreed, and I should have offered it. In my last reply I gave you two routes, minutes with the libraries or hours without, and never mentioned running it somewhere else. The next heavy run goes to the cloud.
+
+**What is happening on your machine**
+
+Argon saved its written plan about an hour and a half before I looked, and then started building and running. Over an hour at full load is plainly not the three to eight minutes it forecast. It is still inside what the plan allows, though. The plan says: time 256 trial runs, project the total, and if the projection is 8 hours or less, run everything without cutting anything. So this could go on for several more hours, and the plan would call that normal. That limit was Argon's, written to my instruction, and I let 8 hours through without thinking about whose machine it was.
+
+Argon's chat will show the projected runtime from that timing step. That number tells you how long is left.
+
+**If you want your machine back**
+
+1. **Let it finish.** Nothing is lost.
+2. **Keep it running, but polite.** The box below asks Argon to drop its workers to low priority without stopping them, and to tell you the projected runtime and whether the run can resume if interrupted. Your PC stays responsive and the run takes about as long.
+3. **Stop it.** Whatever has been computed is probably lost unless Argon wrote checkpoints, and we rerun in the cloud. Ask before doing this, which the box also does.
+
+I'd take 2. It costs nothing and gets you the number.
+
+**Next time**
+
+The next heavy run is the full validation of whichever design the pilot picks, and it will be far bigger than this pilot. I'll scope it for cloud compute and give you a price before asking for anything. Your standing rules for that still apply: keys and tokens stay out of the pipeline folders.
+
+**The Inspector's green light**
+
+It approved the push and raised two things to watch. Both are right, and neither needs anything sent to Argon mid-run.
+
+> Inspector,
+>
+> Green light received. Both watch items are accepted.
+>
+> File D as Argon committed it (619_ARGON A_CASES section 7.4) holds counts and rates per scenario and rule, with one RUN_META row for library versions, unit-test metrics and the benchmark. That answers your second point: those values come from the run and sit in a row of their own. It does not answer your first: there are no per-trial records. Every draw has a registered seed (section 2.2), so after the run I will ask Argon for an addendum giving the per-trial records for a sample of trials. A fresh Astra recomputes those trials with its own code, and the comparison is made afterwards.
+>
+> The run has been at full load on Gregory's machine for over an hour. File A allows up to 8 hours without thinning on the benchmark's projection, so this is no fault of Argon's. Heavy runs go to cloud compute from here on.
+>
+> Doctore
+
+**Steps**
+
+1. Paste this whole reply to the Inspector.
+2. If you want option 2, copy the box below into Argon's chat.
+3. When Argon's pilot report arrives, give it to the Inspector first, then bring me both.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance that is running the 618 pilot. Same model, same folders.
+
+Do not stop, restart or change the running pilot. Two things only:
+ 1. Lower the priority of your pilot's worker processes to below normal, so the machine stays usable while they
+    run. Touch no other process.
+ 2. Tell me in three lines: the benchmark's projected runtime (T_proj) and the thinning tier in force; whether the
+    isolated environment has numpy and scipy or the run is on the pure-stdlib route; whether the run writes
+    checkpoints from which it could resume.
+
+Report, then carry on with your queue.
+```
+
+Logged as 620.
+==========================================================================================
+PART 3 · FOR ARGON
+==========================================================================================
+A SHORT OPTIONAL MESSAGE TO ARGON is reproduced at the end of Part 2 (PUSH_ARGON_620_PRIORITY_AND_STATUS.txt, SHA-256
+baa3126e20c82f1637f75e1cc0af3bdad6b09a97cff3c9b37c3af8beed6c8e83). Gregory decides whether to send it. It
+changes nothing in the pilot.
+
+1. FILE A RECEIVED. 619_ARGON_2026-11-17_0415_A_CASES.txt, 82,201 B, 418 lines, saved 09:22 UTC, SHA-256 as
+   computed by the planner from its own download: 41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249.
+   Read by the planner so far: the section headings, section 7.2 (benchmark and thinning) and section 7.4 (schema).
+   Not yet read: sections 1 to 6. The planner's review of File A follows with the results.
+2. RUNTIME. Gregory reports full CPU load for over an hour. File A section 7.2 runs the unthinned pilot whenever
+   the benchmark projects 8.0 hours or less, so this is within the committed plan. Gregory's standing preference is
+   cloud compute for long heavy runs, and the planner failed to raise that route in 618. Heavy runs go to cloud
+   compute from here on. The validation run of the chosen architecture will be scoped for it.
+3. THE INSPECTOR ON 618: no objection to execution. Two points for after the run, not now: (i) File D holds counts
+   and rates per scenario and rule and no per-trial record, so an addendum with per-trial records for a sample of
+   trials will be requested for the independent recomputation; (ii) versions, benchmark and hashes must come from
+   machine output, which the RUN_META row of section 7.4 provides.
+
+Report, then carry on with your queue.
+==========================================================================================
+[END OF 620_PLANNER]

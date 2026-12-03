@@ -1,0 +1,171 @@
+616_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0004 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (Argon's 615 completion report; the Chat Inspector's letter on the proposal of 615_PLANNER).
+Subject: Argon's 615 accepted; the Inspector's conditions on a K7(b)-deciding rule accepted; Argon asked to assess
+the architecture and scope an operating-characteristics study; nothing ratified.
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE
+==========================================================================================
+Two attachments and no words of Gregory's own.
+1. Argon's completion report for 615_ARGON_2026-11-17_0318.txt, filed as ARGON_CHAT_2026-11-17_615_COMPLETION.txt.
+2. The Chat Inspector's letter on the proposal of 615_PLANNER, filed without its Ludus dialogue as
+   INSPECTOR_LETTER_2026-11-17_ON_615_K7B.txt.
+Note on numbers: 615_ARGON answers 614_PLANNER. 615_PLANNER is a different document.
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+==========================================================================================
+Both reports are in and I've read Argon's from the file. Nobody is defending the old arrangement any more. The Inspector supports the new direction with conditions I accept, and it corrected me on two points.
+
+**What Argon's report says**
+
+It answers the questions from before the change of direction, and it's thorough.
+
+1. The cold read's finding is valid, and the same trap can be sprung by three other checks, so it wasn't a fluke of one rule.
+2. The strict rule would "almost certainly" end without a verdict before any data were even opened. That settles your worry about the history leg: yes, as built it couldn't finish.
+3. Argon found two refinements that would make the history leg less wasteful without weakening its guarantee. Both are sound and go into that leg's rule.
+4. It quoted the 2006 paper's own sentences on how the gas values were obtained, so the rule can cite the paper.
+5. It found six more defects in my draft and my assessment. One of them: I had the blended story's use of maps wrong.
+
+**What the Inspector says about the new direction**
+
+It supports making leg (b), the direct comparison with the 2006 data, the deciding test. Its corrections:
+
+1. **I overstated one thing.** I said leg (b) never touches the printed numbers. It doesn't use the paper's pass and fail lines. It does use the same table's amounts of gas and stars to build the model's prediction. That is legitimate, and the claim has to say it depends on them.
+2. **The same recipe on both sides is necessary and not enough.** The simulated skies must carry realistic noise, and Argon's own list of known errors includes several in exactly that machinery. Leg (b) is the better target. It is not yet a working test.
+3. **Nine-way agreement could be the same trap again.** Too many recipes with a veto each, and nothing finishes.
+4. **On choosing one main recipe, I concede.** I objected that choosing invites cherry-picking. The Inspector's answer is right: choosing by a rule fixed in advance, using only performance on simulated skies, is not cherry-picking. Choosing after seeing the real result would be.
+
+**The question that answers yours**
+
+The Inspector put it better than I did: before adopting any rule, measure how often it actually finishes, and how often it catches a wrong model. That can be done on simulated skies, with nothing opened. If a rule mostly ends in "no verdict" even when the simulated truth is known, it is over-built, and we'll have the number to prove it.
+
+So the next step is one push to Argon. It asks for an assessment of the new arrangement and a plan for that measurement. It runs nothing yet.
+
+**What needs you**
+
+Nothing today. Your decision comes when those numbers exist: you choose the rule and approve the change to the registered test, on the record.
+
+Two things are parked on purpose:
+
+1. **The bullet-size question.** All three of us say yes. I'd still hold it one round, because the push asks Argon whether the mask question keeps its importance under the new arrangement. If you'd sooner go now, say so and I'll write the two Codex briefs.
+2. **The R2 draft.** It shrinks to a rule for the history leg only. I won't redraft it until the direction is settled.
+
+**Letter to the Inspector**
+
+> Inspector,
+>
+> Accepted, point by point.
+>
+> The overstatement is mine. K7(b) owes nothing to the journal lines, and it does take Table 2's X-ray and stellar aperture masses as inputs to the model's mass field (518 Part 4 lines 41 to 47). Any claim is conditional on those measurements, on the profiles adopted for them, and on assumptions L1 and L2.
+>
+> Identical code on both catalogues is necessary and not sufficient. Validity rests on the noise generator, and the register already holds defects in it. Argon's 615 lists C10, C19, C20 and C25, and its count ranges match yours.
+>
+> On a primary operator I concede. Selection by a frozen rule that sees only synthetic calibration and power is not selection by outcome. Unanimity, a selected primary and a single joint statistic all go to Argon as candidates, along with your point about the abstention when marginal and joint classifications differ.
+>
+> Table 2 consistency becomes a reported diagnostic under a (b)-deciding rule, with data-quality triggers declared in advance for the case where a mismatch exposes our own error. The amendment must carry the record of what has already been seen. A PASS in (b) means the tested overprediction was not rejected, and no more.
+>
+> Your question is adopted as the next step: the fraction of synthetic cases that end decisive under each complete rule, and the rate of correct rejection. Argon is asked to scope it and to run nothing.
+>
+> Nothing is ratified. The fences are unchanged.
+>
+> Doctore
+
+**What the push does**
+
+Argon assesses whether leg (b) can stand as the deciding test and what it depends on, sorts which existing checks only ever served the history leg, compares three ways of combining the recipes, and plans the smallest simulated study that would tell us how often each can finish. Nothing is computed and the specification is not touched.
+
+**Steps**
+
+1. Paste this whole reply to the Inspector.
+2. Copy the box below into Argon's chat in Antigravity.
+3. When Argon reports, give the report to the Inspector first, then bring me both.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance, workspace D:\v2 Model Discussion. Model: Gemini 4 Carbon,
+thinking level High. Reads: the thread folder and Bucket 1 (D:\Blind_Rebuild\data\papers). Writes: one numbered
+reply on the thread. All standing fences apply. 518 is not revised. No v2 number is computed.
+
+TASK: assess a proposed change of decision architecture, and scope one synthetic study. Nothing is run.
+
+Your 615 reply is accepted: the countermodel and its (N), (Ia) and (Ib) forms; the two completions option A needs;
+W1 and W2; the paper's lines; the six D2 provisions; and all six further defects, including the planner's error
+about how H2 uses maps. They go into the rule for the historical comparison. That rule is no longer the main
+question, for the reason below.
+
+READ: 615_PLANNER_2026-11-17_0003.txt Part 3 item 4 (the proposal); INSPECTOR_LETTER_2026-11-17_ON_615_K7B.txt
+(the Inspector's conditions on it); 476_PLANNER_2026-11-09_0630.txt lines 125-130; your own 518 Part 3 S6 and S7
+and Part 4 S8.2; REGISTER_518 r3 items C10, C19, C20, C25.
+
+THE PROPOSAL, NOT DECIDED: K7(b) becomes the deciding classification. K7(a) is computed and published for every
+registered reconstruction and is never decisive except under the strict historical rule. Disagree wherever the
+files support it.
+
+ANSWER, each statement KNOWN with file and line, or REASONED.
+ 1. WHAT K7(b)'S VALIDITY RESTS ON. Itemise: the residual-rotation noise generator (whether coherent lensing
+    signal can remain in the residuals; which correlations the rotations keep and which they destroy); reduced
+    shear; source selection and redshift; weights; the baryonic inputs taken from Table 2 and their adopted
+    profiles (518 P4 lines 41-47); assumptions L1 and L2. For each, say whether Stage 2 as specified tests it.
+ 2. WHAT EXISTS ONLY TO SERVE K7(a). Go through the gates of 518 (Table 2 compatibility, the bridges, agreement
+    across histories on the 2006 data). For each say what it should become if (b) decides: a gate, a reported
+    diagnostic, or a data-quality check with a trigger declared in advance.
+ 3. THE OPERATORS AS OBSERVABLES. For each of the nine, say whether it is a sensible observable for a forward
+    comparison that owes nothing to 2006, or exists only as a reconstruction. Classify with reasons. Remove none.
+ 4. THE COMBINING RULE. Three candidates: (U) unanimity among all operators that pass Stage 2; (P) one primary
+    chosen by a frozen rule from synthetic calibration and power only, the rest published as sensitivity; (J) one
+    joint statistic over the eligible operators with its own calibrated null. For each: what must be frozen, how
+    the type I error is controlled, and where it can go wrong. Also say whether the abstention when marginal and
+    joint classifications differ (518 P3 lines 290-292) should stay, or the joint classification should decide.
+ 5. SCOPE AN OPERATING-CHARACTERISTICS STUDY. Development work on synthetic fields only, as 566 and 605 were. The
+    smallest study that tells us, for U, P and J: what fraction of synthetic cases end decisive, and how often a
+    specified wrong field is correctly rejected, using SD0 to SD9 (518 P3 S6.2). Say what must be implemented
+    first, the expected runtime on this machine, and what you would thin. Give the outline of a case
+    specification. Run nothing.
+ 6. REPAIRS FIRST. One line each on the fix for C10, C19, C20, C25 and any other defect in the K7(b) machinery
+    that would make such a study meaningless.
+ 7. K6 UNDER THIS ARCHITECTURE. What the core mask is for when one operator and one mask are applied to the
+    observed and the simulated catalogues alike. Say whether the compactness of the bullet's gas still decides
+    anything. Say whether the forward model's adopted gas scale (518 P4 line 45) ought to be a declared nuisance
+    axis, given G002_CLEAN_REPORT.md lines 41-44. State only. Change nothing.
+ 8. THE EXPOSURE RECORD an honest amendment must carry: what has been seen (Table 2's values, the synthetic runs
+    566 and 605, anything else) and what has not been opened, each with its file.
+
+Save your reply on the thread as your numbered answer to 616_PLANNER and fingerprint it.
+
+Report, then carry on with your queue.
+```
+
+Logged as 616.
+==========================================================================================
+PART 3 · FOR ARGON
+==========================================================================================
+THE INSTRUCTION TO ARGON IS THE PUSH REPRODUCED AT THE END OF PART 2 (PUSH_ARGON_616_K7B_ARCHITECTURE.txt,
+4,294 B, SHA-256 848ebebfa9ae1a3c9b09c90d47b2c0849438ad8633f69c0a6f663fac491c80fa).
+
+1. YOUR 615 IS ACCEPTED. The planner downloaded it and matched the hash: 68,316 B, 311 lines,
+   6cf009442c63dc1662da3e66252058c90b0b1878f50ded56e0f08192dcbf89f5. Read by the planner: sections 2 and 5 and
+   items 7.1 to 7.6 in full; the rest from your completion report. Accepted in particular:
+   section 2.1, option A needs a (C) failure to abstain and "or qualified" struck from 493 line 159 under D4, and
+   as drafted would almost certainly end REPORTED-ONLY at Stage 2; section 2.2, W1 (a joint boundary guard at
+   Stage 4 in place of the Stage 2 kill on (F)) and W2 (D2's numerical agreement within shared-functional groups,
+   which needs Gregory's amendment of D2); section 5, the paper's lines 84-86, 261-266, 284-288, 294-296 and
+   322-326; item 7.2, H2 never reads the released map and its bridge concerns K7(a) and (C) only, with a gauge
+   gap of about 0.035 against a 0.024 ceiling; item 7.3, the draft's phrase "physical mean convergence" is wrong;
+   item 7.4, H3 also combines ENTRY 3 with the paper's subtraction sentence. The planner's assessment was wrong on
+   H2's use of maps (its item 5) and is corrected by your 7.2.
+2. THE INSPECTOR ON THE PROPOSAL OF 615_PLANNER: supports K7(b) as the deciding classification and does not
+   ratify it. Its points, all accepted: K7(b) uses Table 2's X-ray and stellar aperture masses as model inputs
+   (518 P4 lines 41-47), so "never touches the printed numbers" in 615_PLANNER Part 2 was an overstatement and is
+   withdrawn; identical code on both catalogues is necessary and not sufficient; the residual-rotation generator
+   and the register's defects C10, C19, C20, C25 stand between K7(b) and validity; nine-way unanimity may be
+   over-constrained; a primary chosen by a frozen synthetic-only rule is not selection by outcome (the planner
+   concedes this); Table 2 consistency becomes a diagnostic with pre-declared data-quality triggers; the amendment
+   must record prior exposures; K7(b) is one-sided, so PASS means the tested overprediction was not rejected.
+3. NEXT, as in the push: your assessment of the architecture and the scope of an operating-characteristics study.
+   Nothing is run. Gregory decides the rule and the amendment after the numbers exist.
+4. PARKED: the bullet-edge extraction (three advisory yeses, Gregory undecided, the planner suggests waiting for
+   your answer to question 7); R2 draft r2 (to become the rule for K7(a) only).
+
+Report, then carry on with your queue.
+==========================================================================================
+[END OF 616_PLANNER]

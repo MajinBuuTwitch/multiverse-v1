@@ -1,0 +1,45 @@
+{
+  "step": "R4.4(b)",
+  "attempt": 2,
+  "execution_venue": "modal",
+  "modal_workspace": "mv2-primary",
+  "modal_app_name": "mv2-primary-r44-a2",
+  "modal_app_id": "ap-hBFmqfsKlwbq3VaRNlnBKn",
+  "modal_volume": "mv2-primary-r44-a2",
+  "timestamp_utc": "2026-11-30T10:52:29.890159+00:00",
+  "total_wall_seconds": 35.08886910000001,
+  "r44b_kuzmin": {
+    "r_M_kpc": 3.4081182019734353,
+    "a_K_kpc": 0.6816236403946871,
+    "L_box_kpc": 300.0,
+    "logged_h_z_over_a_K": 0.02,
+    "tolerance": 0.01,
+    "attempts": [
+      {
+        "h_z_over_a_K": 0.02,
+        "h_z_kpc": 0.013632472807893743,
+        "grid_shape": [
+          81,
+          81,
+          85
+        ],
+        "dz0_kpc": 0.0023588745419312177,
+        "midplane_max_rel_err": 0.0069134710431503,
+        "midplane_worst_R_over_rM": 0.5,
+        "offplane_max_vec_rel_err": 0.00210448065021418,
+        "offplane_max_mag_rel_err": 0.0020520604283984197,
+        "solver_info": {
+          "nl_iters": 10,
+          "total_lin_iters": 96,
+          "rel_res": 7.142745344495192e-10,
+          "converged": true
+        },
+        "wall_seconds": 27.276514371,
+        "pass": true
+      }
+    ],
+    "wall_seconds": 27.277088231999997,
+    "pass": true
+  },
+  "pass": true
+}

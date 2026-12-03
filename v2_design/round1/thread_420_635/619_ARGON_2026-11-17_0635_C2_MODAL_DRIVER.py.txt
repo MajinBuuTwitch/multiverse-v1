@@ -1,0 +1,1452 @@
+#!/usr/bin/env python3
+r"""
+modal_pilot_driver_619.py
+Chunked, Single-Writer Checkpointed Local & Modal Cloud Driver for the 619_ARGON OC Pilot.
+Implements 619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt (File A2) on top of
+619_ARGON_2026-11-17_0415_A_CASES.txt (File A) and oc_pilot_619.py (imported, never rewritten).
+
+Design (Correction d):
+- Single-writer local driver: cloud containers write NO Modal Volume files; each worker returns
+  its verified compressed .npz byte payload + metadata over RPC to this single local driver,
+  which verifies hashes/metadata and atomically writes checkpoints to local disk.
+- Workspace guard: refuses to touch Modal unless MODAL_CONFIG_PATH points to
+  C:\Users\User\.mv2_dev_modal.toml and `modal token info` confirms `Workspace: mv2-dev`.
+"""
+
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
+import io
+import csv
+import sys
+import json
+import math
+import time
+import types
+import ctypes
+import pickle
+import socket
+import hashlib
+import zipfile
+import platform
+import argparse
+import functools
+import subprocess
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+print = functools.partial(print, flush=True)
+
+# ==========================================================================================
+# SECTION 1: LOCKED FILE PATHS, EXPECTED HASHES, AND MODAL PRICING CONSTANTS
+# ==========================================================================================
+
+WORK_DIR = r"D:\v2 Model Discussion\OC_DEV_2026-11-17"
+THREAD_DIR = r"I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION"
+
+FILE_A_PATH = os.path.join(THREAD_DIR, "619_ARGON_2026-11-17_0415_A_CASES.txt")
+FILE_A2_PATH = os.path.join(THREAD_DIR, "619_ARGON_2026-11-17_0635_A2_VENUE_ADDENDUM.txt")
+CORE_SCRIPT_PATH = os.path.join(WORK_DIR, "oc_pilot_619.py")
+DRIVER_SCRIPT_PATH = os.path.abspath(__file__)
+
+EXPECTED_FILE_A_SHA256 = "41b680bfb82db2b81122846018d5dfcad9b04033a6fcc16b933f12ddced04249"
+EXPECTED_FILE_A2_SHA256 = "c4f93857cbab1424715e2ba4f4d74f63cb9cc6183679cb776c200797e7851a5f"
+EXPECTED_CORE_SHA256 = "99c23d994103e9b9c1d290d4d578ec0e4a833040c61600729a803974ff57dfba"
+
+REQUIRED_MODAL_CONFIG_PATH = r"C:\Users\User\.mv2_dev_modal.toml"
+REQUIRED_MODAL_WORKSPACE = "mv2-dev"
+
+# Listed Modal standard function rates (File A2 Section 1(d)):
+MODAL_CPU_CORES = 1.0
+MODAL_MEM_MIB = 2048
+MODAL_MEM_GIB = MODAL_MEM_MIB / 1024.0
+MODAL_RATE_PER_CORE_SEC = 0.0000131
+MODAL_RATE_PER_GIB_SEC = 0.00000222
+MODAL_CONTAINER_RATE_PER_SEC = (
+    MODAL_CPU_CORES * MODAL_RATE_PER_CORE_SEC + MODAL_MEM_GIB * MODAL_RATE_PER_GIB_SEC
+)  # $0.00001754 / container-sec = $0.063144 / container-hour
+
+# Equivalence tolerances derived from solver stopping criteria (File A2 Section 1(e)):
+EQ_TOL_LINEAR_C5 = 1.0e-5
+EQ_TOL_NONLINEAR_OPT = 2.5e-4
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(1024 * 1024)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def import_core_module(script_dir=None):
+    """Import oc_pilot_619 safely on both Windows and POSIX Linux without altering oc_pilot_619.py."""
+    if os.name != "nt" and "ctypes.wintypes" not in sys.modules:
+        sys.modules["ctypes.wintypes"] = types.SimpleNamespace(DWORD=ctypes.c_uint32)
+    target_dir = script_dir or WORK_DIR
+    if target_dir not in sys.path:
+        sys.path.insert(0, target_dir)
+    import oc_pilot_619 as core
+    return core
+
+
+def get_linux_or_win_peak_rss_mb(core_mod=None):
+    if os.name == "nt" and core_mod is not None:
+        return core_mod.get_pid_peak_rss_mb(os.getpid())
+    try:
+        with open("/proc/self/status", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("VmHWM:"):
+                    kb = float(line.split()[1])
+                    return kb / 1024.0
+    except Exception:
+        pass
+    return 0.0
+
+
+def set_below_normal_priority_win():
+    if os.name == "nt":
+        BELOW_NORMAL_PRIORITY_CLASS = 0x00004000
+        h_proc = ctypes.windll.kernel32.GetCurrentProcess()
+        ctypes.windll.kernel32.SetPriorityClass(h_proc, BELOW_NORMAL_PRIORITY_CLASS)
+
+
+# ==========================================================================================
+# SECTION 2: DETERMINISTIC CHUNK SPECIFICATIONS (SMOKE, BENCHMARK, EQUIV-32, FULL TIER 0/1/2)
+# ==========================================================================================
+
+
+def make_canonical_item(purpose_id, split_id, bank_id, draw_id, base_col=-1, aux_purpose=0, model_key=""):
+    seed = [20261117, int(purpose_id), int(split_id), int(bank_id), int(draw_id)]
+    aux = [20261117, int(aux_purpose), int(split_id), int(bank_id), int(draw_id)] if aux_purpose > 0 else [0, 0, 0, 0, 0]
+    it = {
+        "draw_id": int(draw_id),
+        "seed": tuple(seed[1:]),  # 4-tuple passed to core.make_rng(purpose, split, bank, draw)
+        "seed5": seed,
+        "aux_seed5": aux,
+        "base_col": int(base_col),
+    }
+    if aux_purpose == 7:
+        it["seed_dil"] = tuple(aux[1:])
+    elif aux_purpose == 6:
+        it["seed_corr"] = tuple(aux[1:])
+    if model_key:
+        it["model"] = model_key
+    return it
+
+
+def build_smoke4_chunks():
+    """Stage 4a (amended per 625 Item 2): 3 small chunks of 2 draws each (6 draws total) to prove live kill & restart."""
+    chunks = []
+    for c in range(3):
+        off = c * 2
+        items = [make_canonical_item(9, 0, 0, off + j + 1, base_col=(off + j) % 5) for j in range(2)]
+        chunks.append({
+            "chunk_id": f"SMOKE_{off:05d}_002",
+            "tag": "SMOKE",
+            "offset": off,
+            "mode": "NLOO_ROT",
+            "model": "M1",
+            "base_group": "SD1_A",
+            "items": items,
+        })
+    return chunks
+
+
+def build_bench256_chunks():
+    """Stage 4b (Item 1d): 256 draws as 8 chunks of 32 draws across 8 containers."""
+    chunks = []
+    for c in range(8):
+        off = c * 32
+        items = [make_canonical_item(9, 0, 0, off + j + 1, base_col=(off + j) % 5) for j in range(32)]
+        chunks.append({
+            "chunk_id": f"BENCH256_{off:05d}_032",
+            "tag": "BENCH256",
+            "offset": off,
+            "mode": "NLOO_ROT",
+            "model": "M1",
+            "base_group": "SD1_A",
+            "items": items,
+        })
+    return chunks
+
+
+def build_equiv32_chunks():
+    """
+    Item 1e: Exact 32 named draws across 6 distinct bank/pool tags spanning all 4 noisy modes.
+    """
+    return [
+        {
+            "chunk_id": "EQ_BANK_M1_B_00000_008",
+            "tag": "BANK_M1_B",
+            "offset": 0,
+            "mode": "NLOO_ROT",
+            "model": "M1",
+            "base_group": "SD1_B",
+            "items": [make_canonical_item(3, 2, 1, d, base_col=0) for d in range(1, 9)],
+        },
+        {
+            "chunk_id": "EQ_BANK_M4_B_00000_006",
+            "tag": "BANK_M4_B",
+            "offset": 0,
+            "mode": "NLOO_ROT",
+            "model": "M4",
+            "base_group": "SD9_B",
+            "items": [make_canonical_item(3, 2, 4, d, base_col=0) for d in range(1, 7)],
+        },
+        {
+            "chunk_id": "EQ_OBS_B6_00000_006",
+            "tag": "OBS_B6",
+            "offset": 0,
+            "mode": "FRESH",
+            "model": "SD4",
+            "items": [make_canonical_item(5, 2, 6, d) for d in range(1, 7)],
+        },
+        {
+            "chunk_id": "EQ_OBS_B7_00000_004",
+            "tag": "OBS_B7",
+            "offset": 0,
+            "mode": "FRESH",
+            "model": "SD5",
+            "items": [make_canonical_item(5, 2, 7, d) for d in range(1, 5)],
+        },
+        {
+            "chunk_id": "EQ_OBS_B8_00000_004",
+            "tag": "OBS_B8",
+            "offset": 0,
+            "mode": "SD6_DILUTION",
+            "items": [make_canonical_item(5, 2, 8, d, aux_purpose=7) for d in range(1, 5)],
+        },
+        {
+            "chunk_id": "EQ_OBS_B10_00000_004",
+            "tag": "OBS_B10",
+            "offset": 0,
+            "mode": "STRESS_CORR",
+            "sig_corr": 0.016,
+            "items": [make_canonical_item(5, 2, 10, d, aux_purpose=6) for d in range(1, 5)],
+        },
+    ]
+
+
+def get_tier_counts(thinning_tier):
+    if thinning_tier == 0:
+        return {"n_bank_split": 5000, "n_train_main": 500, "n_train_off": 250, "r_rep": 500}
+    elif thinning_tier == 1:
+        return {"n_bank_split": 2500, "n_train_main": 250, "n_train_off": 125, "r_rep": 300}
+    elif thinning_tier == 2:
+        return {"n_bank_split": 1500, "n_train_main": 200, "n_train_off": 50, "r_rep": 200}
+    raise ValueError(f"Invalid thinning_tier={thinning_tier}")
+
+
+def build_full_pilot_chunks(thinning_tier, chunk_size=32):
+    """Build exact deterministic chunk manifest for the full pilot at thinning_tier in {0, 1, 2}."""
+    tc = get_tier_counts(thinning_tier)
+    n_bk = tc["n_bank_split"]
+    n_tm = tc["n_train_main"]
+    n_to = tc["n_train_off"]
+    r_rep = tc["r_rep"]
+
+    chunks = []
+
+    def add_pool(tag, mode, total_n, item_builder, extra=None):
+        extra = extra or {}
+        for s in range(0, total_n, chunk_size):
+            e = min(total_n, s + chunk_size)
+            cnt = e - s
+            ch = {
+                "chunk_id": f"{tag}_{s:05d}_{cnt:03d}",
+                "tag": tag,
+                "offset": s,
+                "mode": mode,
+                "items": [item_builder(i) for i in range(s, e)],
+            }
+            ch.update(extra)
+            chunks.append(ch)
+
+    # 0. Five noiseless reference fields M1..M5 for K3
+    clean_models = ["M1", "M2", "M3", "M4", "M5"]
+    chunks.append({
+        "chunk_id": "CLEAN_M1_M5_00000_005",
+        "tag": "CLEAN_M1_M5",
+        "offset": 0,
+        "mode": "NOISELESS",
+        "items": [
+            {
+                "draw_id": idx + 1,
+                "seed": (0, 0, idx + 1, 0),
+                "seed5": [20261117, 0, 0, idx + 1, 0],
+                "aux_seed5": [0, 0, 0, 0, 0],
+                "base_col": -1,
+                "model": m_name,
+            }
+            for idx, m_name in enumerate(clean_models)
+        ],
+    })
+
+    # 1. Shared N-LOO Null Banks M1..M5 x (Split A, Split B)
+    per_base = n_bk // 5
+    for m_idx, m_name in enumerate(clean_models, start=1):
+        bg_root = "SD1" if m_name in ("M1", "M2", "M3") else "SD9"
+        for sp_id, sp_lbl in [(1, "A"), (2, "B")]:
+            tag = f"BANK_{m_name}_{sp_lbl}"
+            add_pool(
+                tag, "NLOO_ROT", n_bk,
+                lambda i, sp=sp_id, mid=m_idx, pb=per_base: make_canonical_item(
+                    3, sp, mid, i + 1, base_col=min(4, i // pb)
+                ),
+                {"model": m_name, "base_group": f"{bg_root}_{sp_lbl}"},
+            )
+
+    # 2. Split A outer training skies
+    for pid, t_key, mod_name, cnt in [
+        (1, "TRAINA_SD1", "M1", n_tm),
+        (2, "TRAINA_SD9", "M5", n_tm),
+        (3, "TRAINA_SD4", "SD4", n_to),
+        (4, "TRAINA_SD5", "SD5", n_to),
+    ]:
+        add_pool(
+            t_key, "FRESH", cnt,
+            lambda i, p=pid: make_canonical_item(4, 1, p, i + 1),
+            {"model": mod_name},
+        )
+
+    # 3. Split B outer evaluation pools ObsPool_B1..B10
+    pbo = max(1, r_rep // 5)
+    add_pool(
+        "OBS_B1", "NLOO_ROT", r_rep,
+        lambda i, pb=pbo: make_canonical_item(5, 2, 1, i + 1, base_col=min(4, i // pb)),
+        {"model": "M1", "base_group": "SD1_B"},
+    )
+    add_pool(
+        "OBS_B2", "NLOO_ROT", r_rep,
+        lambda i, pb=pbo: make_canonical_item(5, 2, 2, i + 1, base_col=min(4, i // pb)),
+        {"model": "M5", "base_group": "SD9_B"},
+    )
+    for pid, mod_name in [(3, "M1"), (4, "SD0"), (5, "M5"), (6, "SD4"), (7, "SD5")]:
+        add_pool(
+            f"OBS_B{pid}", "FRESH", r_rep,
+            lambda i, p=pid: make_canonical_item(5, 2, p, i + 1),
+            {"model": mod_name},
+        )
+    add_pool(
+        "OBS_B8", "SD6_DILUTION", r_rep,
+        lambda i: make_canonical_item(5, 2, 8, i + 1, aux_purpose=7),
+    )
+    for pid, sig_c in [(9, 0.008), (10, 0.016)]:
+        add_pool(
+            f"OBS_B{pid}", "STRESS_CORR", r_rep,
+            lambda i, p=pid: make_canonical_item(5, 2, p, i + 1, aux_purpose=6),
+            {"sig_corr": sig_c},
+        )
+
+    return chunks
+
+
+# ==========================================================================================
+# SECTION 3: WORKER STATE BUILDER & CHUNK SERIALIZATION (USED IDENTICALLY LOCAL & CLOUD)
+# ==========================================================================================
+
+
+def build_startup_bundle(script_dir=None):
+    """Build deterministic startup state and pass UT0-UT5 using oc_pilot_619's exact functions."""
+    core = import_core_module(script_dir)
+    cat = core.build_mode_d_catalogue()
+    models, fine_info = core.build_all_lens_models(cat)
+    ws0_csr = core.build_ws0_csr(cat)
+    ws = core.build_operator_workspace(cat)
+    plan0 = core.build_seed_registry_and_plan(thinning_tier=0)
+    ut_metrics = core.run_all_unit_tests(cat, models, fine_info, ws, plan0["all_seeds"])
+
+    eps_loo_dict = {}
+    for bg_id, bg_key, mod_key in [(1, "SD1_A", "M1"), (1, "SD1_B", "M1"), (2, "SD9_A", "M5"), (2, "SD9_B", "M5")]:
+        sp_id = 1 if bg_key.endswith("_A") else 2
+        d_range = range(1, 6) if sp_id == 1 else range(6, 11)
+        g_base_mat = core.np.empty((cat["M_rec"], 5), dtype=core.np.complex128)
+        gc = models[mod_key]["g_clean"]
+        for col, d_id in enumerate(d_range):
+            rng_b = core.make_rng(2, sp_id, bg_id, d_id)
+            eta_b = core._draw_fresh_eta(rng_b, cat["sig_scaled"])
+            g_base_mat[:, col] = (gc + eta_b) / (1.0 + core.np.conj(gc) * eta_b)
+        eps_loo_dict[bg_key] = core.np.ascontiguousarray(core.extract_nloo_residuals(cat, g_base_mat))
+
+    g_clean_worker = {k: core.np.ascontiguousarray(models[k]["g_clean"]) for k in models}
+    g_clean_worker["M1_raw"] = (
+        core.np.ascontiguousarray(models["M1"]["k_ref"]),
+        core.np.ascontiguousarray(models["M1"]["g1_ref"]),
+        core.np.ascontiguousarray(models["M1"]["g2_ref"]),
+    )
+
+    core_path = os.path.join(script_dir or WORK_DIR, "oc_pilot_619.py")
+    return {
+        "core_sha256": sha256_file(core_path),
+        "cat": cat,
+        "ws": ws,
+        "ws0_csr": ws0_csr,
+        "g_clean": g_clean_worker,
+        "eps_loo": eps_loo_dict,
+        "ut_metrics": ut_metrics,
+    }
+
+
+def install_bundle_into_worker_state(core, bundle):
+    """Populate core._WORKER_STATE in heap RAM (avoiding Docker 64 MB /dev/shm limits on Linux)."""
+    np = core.np
+    n_pad = 1024
+    kx = 2.0 * math.pi * np.fft.fftfreq(n_pad, d=core.H_PIX)[None, :]
+    ky = 2.0 * math.pi * np.fft.fftfreq(n_pad, d=core.H_PIX)[:, None]
+    k2 = kx * kx + ky * ky
+    s_filt = np.where(k2 > 0.0, np.exp(-0.25 * (300.0 ** 2) * k2), 0.0)
+    s_norm = s_filt / math.sqrt(float(np.mean(s_filt * s_filt)))
+    k2_safe = np.where(k2 > 0.0, k2, 1.0)
+    ks_m1 = np.where(k2 > 0.0, (kx * kx - ky * ky) / k2_safe, 0.0)
+    ks_m2 = np.where(k2 > 0.0, (2.0 * kx * ky) / k2_safe, 0.0)
+
+    core._WORKER_STATE["ws0"] = bundle["ws0_csr"]
+    core._WORKER_STATE["cat"] = bundle["cat"]
+    core._WORKER_STATE["ws"] = bundle["ws"]
+    core._WORKER_STATE["g_clean"] = bundle["g_clean"]
+    core._WORKER_STATE["eps_loo"] = bundle["eps_loo"]
+    core._WORKER_STATE["corr_spec"] = (n_pad, s_norm, ks_m1, ks_m2)
+    core._WORKER_STATE["pid"] = os.getpid()
+
+
+def execute_chunk_and_pack(core, chunk_spec, provenance, enter_sec=0.0, container_id="local"):
+    """
+    Execute one chunk via core._worker_run_batch (exact unmodified per-draw function)
+    and return (meta_dict, npz_bytes).
+    """
+    np = core.np
+    scipy = core.scipy
+    t_start_ep = time.time()
+    t0 = time.perf_counter()
+    tag, offset, pb, wpid = core._worker_run_batch(chunk_spec)
+    compute_sec = time.perf_counter() - t0
+    t_end_ep = time.time()
+
+    if not bool(np.all(np.isfinite(pb))):
+        raise RuntimeError(f"Non-finite PB entry in chunk {chunk_spec['chunk_id']}")
+
+    items = chunk_spec["items"]
+    draw_ids = np.array([it["draw_id"] for it in items], dtype=np.int32)
+    seed_tuples = np.array([it["seed5"] for it in items], dtype=np.int64)
+    aux_seeds = np.array([it["aux_seed5"] for it in items], dtype=np.int64)
+    base_cols = np.array([it["base_col"] for it in items], dtype=np.int32)
+
+    buf = io.BytesIO()
+    np.savez_compressed(
+        buf,
+        pb=pb,
+        draw_ids=draw_ids,
+        seed_tuples=seed_tuples,
+        aux_seeds=aux_seeds,
+        base_cols=base_cols,
+    )
+    npz_bytes = buf.getvalue()
+    npz_sha = hashlib.sha256(npz_bytes).hexdigest()
+
+    meta = {
+        "chunk_id": chunk_spec["chunk_id"],
+        "tag": tag,
+        "offset": int(offset),
+        "count": int(len(items)),
+        "mode": chunk_spec["mode"],
+        "draw_id_min": int(draw_ids[0]),
+        "draw_id_max": int(draw_ids[-1]),
+        "draw_ids": [int(x) for x in draw_ids.tolist()],
+        "seed_first": seed_tuples[0].tolist(),
+        "seed_last": seed_tuples[-1].tolist(),
+        "seed_tuples": seed_tuples.tolist(),
+        "file_a_sha256": provenance["file_a_sha256"],
+        "file_a2_sha256": provenance["file_a2_sha256"],
+        "core_script_sha256": provenance["core_script_sha256"],
+        "driver_script_sha256": provenance["driver_script_sha256"],
+        "python_version": sys.version.split()[0],
+        "numpy_version": np.__version__,
+        "scipy_version": scipy.__version__,
+        "platform": platform.platform(),
+        "container_id": str(container_id),
+        "worker_pid": int(wpid),
+        "enter_sec": float(enter_sec),
+        "compute_sec": float(compute_sec),
+        "start_epoch": float(t_start_ep),
+        "end_epoch": float(t_end_ep),
+        "peak_rss_mb": float(get_linux_or_win_peak_rss_mb(core)),
+        "npz_sha256": npz_sha,
+    }
+    return meta, npz_bytes
+
+
+# ==========================================================================================
+# SECTION 4: SINGLE-WRITER CHECKPOINT PERSISTENCE & VERIFICATION (PURE STDLIB SAFE)
+# ==========================================================================================
+
+
+def verify_checkpoint_pair(ckpt_dir, chunk_spec, provenance):
+    """
+    Pure-stdlib check (works in both modal_env and .venv) verifying whether a valid, uncorrupted
+    checkpoint (.npz + .meta.json) matching hashes, pinned versions, and seeds already exists.
+    """
+    cid = chunk_spec["chunk_id"]
+    npz_path = os.path.join(ckpt_dir, f"{cid}.npz")
+    meta_path = os.path.join(ckpt_dir, f"{cid}.meta.json")
+    if not (os.path.isfile(npz_path) and os.path.isfile(meta_path)):
+        return False
+    try:
+        with open(meta_path, "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        if meta.get("chunk_id") != cid or meta.get("tag") != chunk_spec["tag"]:
+            return False
+        if meta.get("offset") != chunk_spec["offset"] or meta.get("count") != len(chunk_spec["items"]):
+            return False
+        for k in ("file_a_sha256", "file_a2_sha256", "core_script_sha256", "driver_script_sha256"):
+            if meta.get(k) != provenance[k]:
+                return False
+        if meta.get("numpy_version") != "2.5.5" or meta.get("scipy_version") != "1.18.1":
+            return False
+        exp_seeds = [it["seed5"] for it in chunk_spec["items"]]
+        if meta.get("seed_tuples") != exp_seeds:
+            return False
+        with open(npz_path, "rb") as fb:
+            raw = fb.read()
+        if hashlib.sha256(raw).hexdigest() != meta.get("npz_sha256"):
+            return False
+        with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+            if zf.testzip() is not None:
+                return False
+            names = set(zf.namelist())
+            if not {"pb.npy", "draw_ids.npy", "seed_tuples.npy"}.issubset(names):
+                return False
+        return True
+    except Exception:
+        return False
+
+
+def single_writer_save_chunk(ckpt_dir, meta, npz_bytes, provenance):
+    """Single-writer atomic checkpoint commit on the driver after full hash & archive validation."""
+    os.makedirs(ckpt_dir, exist_ok=True)
+    if hashlib.sha256(npz_bytes).hexdigest() != meta["npz_sha256"]:
+        raise RuntimeError(f"Corrupted npz_bytes transfer for {meta['chunk_id']}")
+    for k in ("file_a_sha256", "file_a2_sha256", "core_script_sha256", "driver_script_sha256"):
+        if meta.get(k) != provenance[k]:
+            raise RuntimeError(f"Provenance mismatch on {k} in chunk {meta['chunk_id']}: {meta.get(k)} != {provenance[k]}")
+    if meta.get("numpy_version") != "2.5.5" or meta.get("scipy_version") != "1.18.1":
+        raise RuntimeError(f"Pinned library mismatch in chunk {meta['chunk_id']}: numpy={meta.get('numpy_version')} scipy={meta.get('scipy_version')}")
+    with zipfile.ZipFile(io.BytesIO(npz_bytes), "r") as zf:
+        if zf.testzip() is not None:
+            raise RuntimeError(f"Corrupted zip structure in {meta['chunk_id']}")
+
+    cid = meta["chunk_id"]
+    npz_tmp = os.path.join(ckpt_dir, f"{cid}.npz.tmp")
+    npz_dst = os.path.join(ckpt_dir, f"{cid}.npz")
+    meta_tmp = os.path.join(ckpt_dir, f"{cid}.meta.json.tmp")
+    meta_dst = os.path.join(ckpt_dir, f"{cid}.meta.json")
+
+    with open(npz_tmp, "wb") as fb:
+        fb.write(npz_bytes)
+    with open(meta_tmp, "w", encoding="utf-8") as fm:
+        json.dump(meta, fm, indent=2)
+    os.replace(npz_tmp, npz_dst)
+    os.replace(meta_tmp, meta_dst)
+
+
+def current_provenance():
+    fa = sha256_file(FILE_A_PATH)
+    fa2 = sha256_file(FILE_A2_PATH)
+    fc = sha256_file(CORE_SCRIPT_PATH)
+    fd = sha256_file(DRIVER_SCRIPT_PATH)
+    if fa != EXPECTED_FILE_A_SHA256:
+        raise RuntimeError(f"File A SHA-256 mismatch: {fa}")
+    if fa2 != EXPECTED_FILE_A2_SHA256:
+        raise RuntimeError(f"File A2 SHA-256 mismatch: {fa2}")
+    if fc != EXPECTED_CORE_SHA256:
+        raise RuntimeError(f"Core script oc_pilot_619.py SHA-256 mismatch: {fc}")
+    return {
+        "file_a_sha256": fa,
+        "file_a2_sha256": fa2,
+        "core_script_sha256": fc,
+        "driver_script_sha256": fd,
+    }
+
+
+# ==========================================================================================
+# SECTION 5: MODAL CLOUD APP DEFINITION (IMPORTED ONLY WHEN `modal` IS INSTALLED)
+# ==========================================================================================
+
+try:
+    import modal
+    import modal.config
+    _HAS_MODAL = True
+except ImportError:
+    modal = None
+    _HAS_MODAL = False
+
+
+if _HAS_MODAL:
+    _BUILD_CACHE_CMD = (
+        "python3 -c \""
+        "import os, sys, pickle; "
+        "sys.path.insert(0, '/app'); "
+        "import modal_pilot_driver_619 as drv; "
+        "os.makedirs('/opt/oc_pilot_cache', exist_ok=True); "
+        "b = drv.build_startup_bundle('/app'); "
+        "open('/opt/oc_pilot_cache/setup_bundle.pkl', 'wb').write(pickle.dumps(b, protocol=5)); "
+        "print('IMAGE CACHE BUILT: core_sha256=', b['core_sha256'], 'UT=', b['ut_metrics'])"
+        "\""
+    )
+
+    pilot_image = (
+        modal.Image.debian_slim(python_version="3.14")
+        .env({
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+        })
+        .pip_install("numpy==2.5.5", "scipy==1.18.1")
+        .add_local_file(CORE_SCRIPT_PATH, "/app/oc_pilot_619.py", copy=True)
+        .add_local_file(DRIVER_SCRIPT_PATH, "/app/modal_pilot_driver_619.py", copy=True)
+        .run_commands(_BUILD_CACHE_CMD)
+    )
+
+    app = modal.App("mv2-dev-oc-pilot-619")
+
+    @app.cls(
+        image=pilot_image,
+        cpu=MODAL_CPU_CORES,
+        memory=MODAL_MEM_MIB,
+        max_containers=64,
+        scaledown_window=30,
+        timeout=2400,
+        retries=modal.Retries(max_retries=2, initial_delay=2.0),
+    )
+    class ModalPilotWorker:
+        @modal.enter()
+        def setup(self):
+            t0 = time.perf_counter()
+            self.core = import_core_module("/app")
+            with open("/opt/oc_pilot_cache/setup_bundle.pkl", "rb") as f:
+                bundle = pickle.load(f)
+            install_bundle_into_worker_state(self.core, bundle)
+            self.core_sha256 = bundle["core_sha256"]
+            self.ut_metrics = bundle["ut_metrics"]
+            self.enter_sec = time.perf_counter() - t0
+            self.container_id = os.environ.get("MODAL_TASK_ID", socket.gethostname())
+
+        @modal.method()
+        def run_chunk(self, payload):
+            chunk_spec = payload["chunk"]
+            provenance = payload["provenance"]
+            if self.core_sha256 != provenance["core_script_sha256"]:
+                raise RuntimeError(
+                    f"Container cached core_sha256 {self.core_sha256} != {provenance['core_script_sha256']}"
+                )
+            return execute_chunk_and_pack(
+                self.core,
+                chunk_spec,
+                provenance,
+                enter_sec=self.enter_sec,
+                container_id=self.container_id,
+            )
+
+        @modal.method()
+        def probe_slot(self, idx):
+            t0 = time.time()
+            time.sleep(3.5)
+            t1 = time.time()
+            return {
+                "idx": int(idx),
+                "container_id": self.container_id,
+                "start_epoch": t0,
+                "end_epoch": t1,
+                "enter_sec": self.enter_sec,
+                "python_version": sys.version.split()[0],
+                "numpy_version": self.core.np.__version__,
+                "scipy_version": self.core.scipy.__version__,
+                "platform": platform.platform(),
+                "ut_metrics": self.ut_metrics,
+            }
+
+
+    def enforce_modal_workspace_guard():
+        cfg_env = os.environ.get("MODAL_CONFIG_PATH", "")
+        if os.path.normcase(os.path.abspath(cfg_env)) != os.path.normcase(os.path.abspath(REQUIRED_MODAL_CONFIG_PATH)):
+            print(f"[FATAL GUARD] MODAL_CONFIG_PATH='{cfg_env}' != '{REQUIRED_MODAL_CONFIG_PATH}'. Exiting.")
+            sys.exit(2)
+        prof = getattr(modal.config, "_profile", None)
+        proc = subprocess.run(
+            [sys.executable, "-m", "modal", "token", "info"],
+            capture_output=True, text=True, env=os.environ.copy(),
+        )
+        out_txt = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        if proc.returncode != 0 or f"Workspace: {REQUIRED_MODAL_WORKSPACE}" not in out_txt:
+            print(f"[FATAL GUARD] modal token info did not confirm Workspace: {REQUIRED_MODAL_WORKSPACE}! Output:\n{out_txt}")
+            sys.exit(2)
+        print(f"[MODAL GUARD OK] profile={prof} | confirmed Workspace: {REQUIRED_MODAL_WORKSPACE} | modal={modal.__version__}")
+
+
+    def run_chunks_on_modal(chunks, ckpt_dir, provenance, stage_label, max_workers_override=None):
+        os.makedirs(ckpt_dir, exist_ok=True)
+        kept = [ch["chunk_id"] for ch in chunks if verify_checkpoint_pair(ckpt_dir, ch, provenance)]
+        pending = [ch for ch in chunks if not verify_checkpoint_pair(ckpt_dir, ch, provenance)]
+        n_total = len(chunks)
+        n_cached = len(kept)
+        resumed = n_cached > 0
+        if resumed:
+            kept_preview = kept if len(kept) <= 8 else (kept[:4] + ["..."] + kept[-2:])
+            miss_preview = [c["chunk_id"] for c in pending]
+            if len(miss_preview) > 8:
+                miss_preview = miss_preview[:4] + ["..."] + miss_preview[-2:]
+            print(
+                f"[{stage_label} RESUME] Kept {n_cached}/{n_total} verified chunks on disk (kept={kept_preview}); "
+                f"sending ONLY {len(pending)} missing chunks (missing={miss_preview})."
+            )
+        else:
+            print(f"[{stage_label} START] Dispatching {len(pending)}/{n_total} chunks to Modal ({REQUIRED_MODAL_WORKSPACE}, attached non-detached mode)...")
+
+        metas_new = []
+        if not pending:
+            return metas_new, resumed, 0.0
+
+        cls_obj = ModalPilotWorker.with_options(max_containers=max_workers_override) if max_workers_override else ModalPilotWorker
+        worker = cls_obj()
+        payloads = [{"chunk": ch, "provenance": provenance} for ch in pending]
+        t0 = time.perf_counter()
+        done_now = 0
+        try:
+            for meta, npz_bytes in worker.run_chunk.map(payloads, order_outputs=False):
+                single_writer_save_chunk(ckpt_dir, meta, npz_bytes, provenance)
+                metas_new.append(meta)
+                done_now += 1
+                el = time.perf_counter() - t0
+                if n_total <= 20 or done_now % 10 == 0 or done_now == len(pending):
+                    print(
+                        f"  [{stage_label} CHUNK SAVED] {n_cached + done_now}/{n_total} on disk "
+                        f"(+{done_now} this session in {el:.1f}s, chunk={meta['chunk_id']} container={meta['container_id']})"
+                    )
+        except Exception as exc:
+            el = time.perf_counter() - t0
+            n_safe = sum(1 for ch in chunks if verify_checkpoint_pair(ckpt_dir, ch, provenance))
+            print(
+                f"[{stage_label} HALTED/INTERRUPTED after {el:.1f}s] {type(exc).__name__}: {exc} | "
+                f"{n_safe}/{n_total} verified checkpoints safely preserved on disk."
+            )
+            raise
+        wall_sec = time.perf_counter() - t0
+        return metas_new, resumed, wall_sec
+
+
+    @app.local_entrypoint()
+    def modal_main(action: str = "smoke", tier: int = 0, c_containers: int = 64):
+        enforce_modal_workspace_guard()
+        prov = current_provenance()
+        meta_dir = os.path.join(WORK_DIR, "modal_telemetry")
+        os.makedirs(meta_dir, exist_ok=True)
+
+        if action == "smoke":
+            ckpt_dir = os.path.join(WORK_DIR, "checkpoints", "modal_smoke")
+            chunks = build_smoke4_chunks()
+            # Use max_containers=1 on smoke so chunk 1 finishes & lands on disk ~35s BEFORE chunks 2 & 3 finish,
+            # allowing clean external kill of the local driver right after chunk 1 lands!
+            metas, resumed, wall_s = run_chunks_on_modal(chunks, ckpt_dir, prov, "STAGE_4A_SMOKE", max_workers_override=1)
+            out = {
+                "action": "smoke",
+                "modal_client_version": modal.__version__,
+                "modal_client_python": sys.executable,
+                "wall_sec": wall_s,
+                "resumed": resumed,
+                "chunks_verified": sum(1 for ch in chunks if verify_checkpoint_pair(ckpt_dir, ch, prov)),
+                "total_smoke_chunks": len(chunks),
+                "metas": metas,
+            }
+            out_p = os.path.join(meta_dir, "stage4a_smoke.json")
+            with open(out_p, "w", encoding="utf-8") as f:
+                json.dump(out, f, indent=2)
+            print(f"[STAGE 4A SMOKE COMPLETE] Verified {out['chunks_verified']}/{len(chunks)} chunks in {wall_s:.2f}s (resumed={resumed}) -> {out_p}")
+
+        elif action == "bench":
+            ckpt_dir = os.path.join(WORK_DIR, "checkpoints", "modal_bench256")
+            chunks = build_bench256_chunks()
+            metas, resumed, wall_s = run_chunks_on_modal(chunks, ckpt_dir, prov, "STAGE_4B_BENCH256", max_workers_override=8)
+            # Load all 8 benchmark chunk metas from disk so even if resumed all 8 are included
+            all_b_metas = []
+            for ch in chunks:
+                with open(os.path.join(ckpt_dir, f"{ch['chunk_id']}.meta.json"), "r", encoding="utf-8") as fm:
+                    all_b_metas.append(json.load(fm))
+            sum_compute = sum(float(m["compute_sec"]) for m in all_b_metas)
+            max_compute = max(float(m["compute_sec"]) for m in all_b_metas)
+            s_draw = sum_compute / 256.0
+            t_startup = max(0.0, wall_s - max_compute)
+            c_ref = int(c_containers)
+            t_proj_sec = (1.02 * 56505.0 * s_draw) / float(c_ref) + t_startup
+            t_proj_hours = t_proj_sec / 3600.0
+            if t_proj_hours <= 8.0:
+                sel_tier = 0
+                n_tier_draws = 56505
+            elif t_proj_hours <= 20.0:
+                sel_tier = 1
+                n_tier_draws = 28755
+            else:
+                sel_tier = 2
+                n_tier_draws = 17505
+            cost_proj_usd = (n_tier_draws * s_draw + c_ref * (t_startup + 30.0)) * MODAL_CONTAINER_RATE_PER_SEC
+            unique_containers = sorted({m["container_id"] for m in all_b_metas})
+
+            bench_summary = {
+                "action": "bench",
+                "n_bench_draws": 256,
+                "n_chunks": 8,
+                "n_unique_containers": len(unique_containers),
+                "unique_containers": unique_containers,
+                "wall_sec": wall_s,
+                "sum_worker_compute_sec": sum_compute,
+                "max_worker_compute_sec": max_compute,
+                "s_draw_worker_sec": s_draw,
+                "startup_sec": t_startup,
+                "c_target": c_ref,
+                "t_proj_sec": t_proj_sec,
+                "t_proj_hours": t_proj_hours,
+                "selected_tier": sel_tier,
+                "n_tier_draws": n_tier_draws,
+                "cost_proj_usd": cost_proj_usd,
+                "rate_per_container_sec_usd": MODAL_CONTAINER_RATE_PER_SEC,
+                "max_worker_peak_rss_mb": max(float(m["peak_rss_mb"]) for m in all_b_metas),
+                "cloud_python": all_b_metas[0]["python_version"],
+                "cloud_numpy": all_b_metas[0]["numpy_version"],
+                "cloud_scipy": all_b_metas[0]["scipy_version"],
+                "cloud_platform": all_b_metas[0]["platform"],
+                "modal_client_version": modal.__version__,
+            }
+            out_p = os.path.join(meta_dir, "stage4b_benchmark.json")
+            with open(out_p, "w", encoding="utf-8") as f:
+                json.dump(bench_summary, f, indent=2)
+            print(
+                f"[STAGE 4B BENCHMARK COMPLETE] s_draw={s_draw:.4f}s | startup={t_startup:.2f}s | "
+                f"containers_used={len(unique_containers)} | T_proj(C={c_ref})={t_proj_hours:.4f}h -> "
+                f"tier={sel_tier} ({n_tier_draws:,} draws) | Cost_proj=${cost_proj_usd:.2f}"
+            )
+
+        elif action == "equiv":
+            ckpt_dir = os.path.join(WORK_DIR, "checkpoints", "modal_equiv32")
+            chunks = build_equiv32_chunks()
+            metas, resumed, wall_s = run_chunks_on_modal(chunks, ckpt_dir, prov, "STAGE_4C_EQUIV32")
+            out_p = os.path.join(meta_dir, "stage4c_modal_equiv_run.json")
+            with open(out_p, "w", encoding="utf-8") as f:
+                json.dump({"wall_sec": wall_s, "resumed": resumed, "metas": metas}, f, indent=2)
+            print(f"[STAGE 4C MODAL EQUIV CHUNKS SAVED] {len(chunks)} chunks in {wall_s:.2f}s -> {ckpt_dir}")
+
+        elif action == "probe64":
+            worker = ModalPilotWorker()
+            t0 = time.perf_counter()
+            results = list(worker.probe_slot.map(list(range(64)), order_outputs=False))
+            wall_s = time.perf_counter() - t0
+            unique_c = sorted({r["container_id"] for r in results})
+            # Compute peak simultaneous overlap across intervals [start_epoch, end_epoch]
+            events = []
+            for r in results:
+                events.append((float(r["start_epoch"]), +1))
+                events.append((float(r["end_epoch"]), -1))
+            events.sort(key=lambda x: (x[0], -x[1]))
+            cur = peak_sim = 0
+            for _, delta in events:
+                cur += delta
+                if cur > peak_sim:
+                    peak_sim = cur
+            probe_out = {
+                "requested": 64,
+                "unique_containers_spawned": len(unique_c),
+                "peak_simultaneous_active": peak_sim,
+                "wall_sec": wall_s,
+                "cloud_python": results[0]["python_version"],
+                "cloud_numpy": results[0]["numpy_version"],
+                "cloud_scipy": results[0]["scipy_version"],
+                "cloud_platform": results[0]["platform"],
+                "ut_metrics": results[0]["ut_metrics"],
+            }
+            out_p = os.path.join(meta_dir, "stage4d_probe64.json")
+            with open(out_p, "w", encoding="utf-8") as f:
+                json.dump(probe_out, f, indent=2)
+            print(
+                f"[STAGE 4D PROBE64] unique_containers={len(unique_c)} | "
+                f"peak_simultaneous={peak_sim} | wall={wall_s:.2f}s"
+            )
+
+        elif action == "full":
+            ckpt_dir = os.path.join(WORK_DIR, "checkpoints", f"modal_full_tier{tier}")
+            chunks = build_full_pilot_chunks(thinning_tier=int(tier), chunk_size=32)
+            sessions_log_path = os.path.join(meta_dir, f"stage4e_full_tier{tier}_sessions.jsonl")
+            t_sess0 = time.time()
+            metas_new, resumed, wall_s = run_chunks_on_modal(chunks, ckpt_dir, prov, f"STAGE_4E_FULL_T{tier}")
+            n_verified = sum(1 for ch in chunks if verify_checkpoint_pair(ckpt_dir, ch, prov))
+            sess_rec = {
+                "timestamp_epoch": t_sess0,
+                "tier": int(tier),
+                "resumed": bool(resumed),
+                "new_chunks_saved": len(metas_new),
+                "total_chunks_verified": n_verified,
+                "total_chunks_expected": len(chunks),
+                "session_wall_sec": wall_s,
+                "session_worker_compute_sec": sum(float(m["compute_sec"]) for m in metas_new),
+            }
+            with open(sessions_log_path, "a", encoding="utf-8") as fs:
+                fs.write(json.dumps(sess_rec) + "\n")
+            print(
+                f"[STAGE 4E SESSION DONE] verified={n_verified}/{len(chunks)} chunks | "
+                f"resumed={resumed} | wall={wall_s:.2f}s"
+            )
+            if n_verified != len(chunks):
+                sys.exit(3)
+        else:
+            raise ValueError(f"Unknown action={action}")
+
+
+# ==========================================================================================
+# SECTION 6: STAGE 3 QUICK LOCAL GATES, STAGE 4C EQUIV CHECK, AND STAGE 5 REDUCER (.venv)
+# ==========================================================================================
+
+_LOCAL_WORKER_CORE = None
+_LOCAL_PROVENANCE = None
+
+
+def _init_local_chunk_worker(bundle, provenance):
+    global _LOCAL_WORKER_CORE, _LOCAL_PROVENANCE
+    set_below_normal_priority_win()
+    core = import_core_module(WORK_DIR)
+    install_bundle_into_worker_state(core, bundle)
+    _LOCAL_WORKER_CORE = core
+    _LOCAL_PROVENANCE = provenance
+
+
+def _run_local_chunk_worker(chunk_spec):
+    return execute_chunk_and_pack(
+        _LOCAL_WORKER_CORE, chunk_spec, _LOCAL_PROVENANCE, enter_sec=0.0, container_id=f"local_pid_{os.getpid()}"
+    )
+
+
+def run_stage3_local_gates(max_workers=8):
+    """
+    Stage 3 Quick Local Gates (<= 8 workers at below-normal priority):
+    1. UT0-UT5 pass;
+    2. Chunked driver in local mode reproduces all 32 equivalence draws identically (0.0 diff)
+       against unchunked in-process execution on this machine;
+    3. Resume test: remove 1 chunk file, rerun chunked local driver, confirm only 1 chunk recomputes
+       and reassembled arrays are bitwise identical;
+    4. Save local 32-draw reference outputs for Stage 4c comparison against Modal.
+    """
+    set_below_normal_priority_win()
+    max_w = min(8, int(max_workers))
+    prov = current_provenance()
+    core = import_core_module(WORK_DIR)
+    np = core.np
+
+    t0 = time.perf_counter()
+    print(f"[STAGE 3 LOCAL GATES] Building startup bundle & running UT0-UT5 (max_workers={max_w}, below-normal priority)...")
+    bundle = build_startup_bundle(WORK_DIR)
+    print(f"[STAGE 3] UT0-UT5 PASSED: {json.dumps(bundle['ut_metrics'])}")
+
+    # 1. Unchunked in-process evaluation of the 32 equivalence draws
+    install_bundle_into_worker_state(core, bundle)
+    eq_chunks = build_equiv32_chunks()
+    pb_unchunked_list = []
+    for ch in eq_chunks:
+        _, _, pb_u, _ = core._worker_run_batch(ch)
+        pb_unchunked_list.append(pb_u)
+    pb_unchunked = np.concatenate(pb_unchunked_list, axis=0)  # (32, 9, 4)
+
+    # 2. Chunked driver evaluation across <= 8 below-normal-priority workers
+    ckpt_local = os.path.join(WORK_DIR, "checkpoints", "local_equiv32")
+    os.makedirs(ckpt_local, exist_ok=True)
+    # Clear any old test files inside checkpoints/local_equiv32 if rerun
+    for fn in os.listdir(ckpt_local):
+        os.remove(os.path.join(ckpt_local, fn))
+
+    with ProcessPoolExecutor(
+        max_workers=max_w,
+        initializer=_init_local_chunk_worker,
+        initargs=(bundle, prov),
+    ) as pool:
+        futs = [pool.submit(_run_local_chunk_worker, ch) for ch in eq_chunks]
+        for fut in as_completed(futs):
+            meta, npz_bytes = fut.result()
+            single_writer_save_chunk(ckpt_local, meta, npz_bytes, prov)
+
+    def load_assembled_equiv(folder):
+        parts = []
+        for ch in eq_chunks:
+            assert verify_checkpoint_pair(folder, ch, prov), f"Failed checkpoint verify for {ch['chunk_id']}"
+            with np.load(os.path.join(folder, f"{ch['chunk_id']}.npz")) as z:
+                parts.append(z["pb"])
+        return np.concatenate(parts, axis=0)
+
+    pb_chunked = load_assembled_equiv(ckpt_local)
+    max_diff_chunk_vs_unchunk = float(np.max(np.abs(pb_chunked - pb_unchunked)))
+    exact_match = bool(np.array_equal(pb_chunked, pb_unchunked))
+    assert exact_match and max_diff_chunk_vs_unchunk == 0.0, (
+        f"Local chunked vs unchunked mismatch: max_diff={max_diff_chunk_vs_unchunk}"
+    )
+    print(f"[STAGE 3] Chunked vs Unchunked 32-draw check PASSED: exact_bitwise_equal={exact_match}, max_diff={max_diff_chunk_vs_unchunk:.3e}")
+
+    # 3. Resume test: remove 1 chunk (EQ_OBS_B6_00000_006), rerun pending-only filter, verify 1 recomputed & identical!
+    removed_cid = "EQ_OBS_B6_00000_006"
+    os.remove(os.path.join(ckpt_local, f"{removed_cid}.npz"))
+    os.remove(os.path.join(ckpt_local, f"{removed_cid}.meta.json"))
+    pending_resume = [ch for ch in eq_chunks if not verify_checkpoint_pair(ckpt_local, ch, prov)]
+    assert len(pending_resume) == 1 and pending_resume[0]["chunk_id"] == removed_cid, "Resume filter failed!"
+
+    with ProcessPoolExecutor(
+        max_workers=max_w,
+        initializer=_init_local_chunk_worker,
+        initargs=(bundle, prov),
+    ) as pool:
+        for meta, npz_bytes in pool.map(_run_local_chunk_worker, pending_resume):
+            single_writer_save_chunk(ckpt_local, meta, npz_bytes, prov)
+
+    pb_resumed = load_assembled_equiv(ckpt_local)
+    resume_exact = bool(np.array_equal(pb_resumed, pb_unchunked))
+    assert resume_exact, "Resume test array mismatch!"
+    print(f"[STAGE 3] Resume test PASSED: 5/6 chunks skipped, 1 chunk ({removed_cid}) recomputed, exact_bitwise_equal={resume_exact}")
+
+    # 4. Save 32-draw local reference for Stage 4c comparison against Modal
+    ref_npz = os.path.join(WORK_DIR, "local_equiv32_reference.npz")
+    np.savez_compressed(ref_npz, pb=pb_unchunked)
+    gate_wall = time.perf_counter() - t0
+    report = {
+        "ut_metrics": bundle["ut_metrics"],
+        "local_python": sys.version.split()[0],
+        "local_numpy": np.__version__,
+        "local_scipy": core.scipy.__version__,
+        "local_platform": platform.platform(),
+        "max_workers": max_w,
+        "priority": "BELOW_NORMAL_PRIORITY_CLASS",
+        "chunked_vs_unchunked_exact": exact_match,
+        "chunked_vs_unchunked_max_abs_diff": max_diff_chunk_vs_unchunk,
+        "resume_skipped_chunks": 5,
+        "resume_recomputed_chunks": 1,
+        "resume_removed_chunk_id": removed_cid,
+        "resume_exact": resume_exact,
+        "local_gates_wall_sec": gate_wall,
+        "ref_npz_path": ref_npz,
+        "ref_npz_sha256": sha256_file(ref_npz),
+    }
+    os.makedirs(os.path.join(WORK_DIR, "modal_telemetry"), exist_ok=True)
+    rep_path = os.path.join(WORK_DIR, "modal_telemetry", "stage3_local_gates.json")
+    with open(rep_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
+    print(f"[STAGE 3 ALL GATES PASSED in {gate_wall:.2f}s] Saved {ref_npz} and {rep_path}")
+
+
+def run_stage4c_compare_equiv():
+    """Compare local 32-draw reference against Modal 32-draw checkpoints under Item 1e tolerances."""
+    prov = current_provenance()
+    core = import_core_module(WORK_DIR)
+    np = core.np
+
+    ref_npz = os.path.join(WORK_DIR, "local_equiv32_reference.npz")
+    with np.load(ref_npz) as zr:
+        pb_local = zr["pb"]  # (32, 9, 4)
+
+    ckpt_modal = os.path.join(WORK_DIR, "checkpoints", "modal_equiv32")
+    eq_chunks = build_equiv32_chunks()
+    parts = []
+    tags_per_draw = []
+    seeds_per_draw = []
+    for ch in eq_chunks:
+        if not verify_checkpoint_pair(ckpt_modal, ch, prov):
+            raise RuntimeError(f"Modal equivalence chunk {ch['chunk_id']} failed checkpoint verification!")
+        with np.load(os.path.join(ckpt_modal, f"{ch['chunk_id']}.npz")) as zm:
+            parts.append(zm["pb"])
+        for it in ch["items"]:
+            tags_per_draw.append(ch["tag"])
+            seeds_per_draw.append(it["seed5"])
+    pb_modal = np.concatenate(parts, axis=0)
+
+    diff = np.abs(pb_modal - pb_local)  # (32, 9, 4)
+    c5_idx = core.OP_IDX["A2-C5"]
+    opt_indices = [i for i in range(9) if i != c5_idx]
+
+    max_diff_c5 = float(np.max(diff[:, c5_idx, :]))
+    max_diff_opt = float(np.max(diff[:, opt_indices, :]))
+    per_op_max = {core.OP_NAMES[i]: float(np.max(diff[:, i, :])) for i in range(9)}
+
+    passed_c5 = max_diff_c5 <= EQ_TOL_LINEAR_C5
+    passed_opt = max_diff_opt <= EQ_TOL_NONLINEAR_OPT
+    passed_all = bool(passed_c5 and passed_opt)
+
+    res = {
+        "n_draws": 32,
+        "n_tags": len(set(tags_per_draw)),
+        "tol_linear_c5": EQ_TOL_LINEAR_C5,
+        "tol_nonlinear_opt": EQ_TOL_NONLINEAR_OPT,
+        "max_abs_diff_c5": max_diff_c5,
+        "max_abs_diff_nonlinear_opt": max_diff_opt,
+        "max_abs_diff_overall": float(np.max(diff)),
+        "per_operator_max_abs_diff": per_op_max,
+        "passed_c5": passed_c5,
+        "passed_nonlinear_opt": passed_opt,
+        "passed_all": passed_all,
+    }
+    out_p = os.path.join(WORK_DIR, "modal_telemetry", "stage4c_equiv_comparison.json")
+    with open(out_p, "w", encoding="utf-8") as f:
+        json.dump(res, f, indent=2)
+    print(f"[STAGE 4C EQUIV COMPARISON] passed_all={passed_all} | max_C5={max_diff_c5:.3e} (<= {EQ_TOL_LINEAR_C5:.1e}) | max_opt={max_diff_opt:.3e} (<= {EQ_TOL_NONLINEAR_OPT:.1e})")
+    print(f"  Per-operator max |diff|: {json.dumps(per_op_max)}")
+    if not passed_all:
+        raise RuntimeError("Stage 4c cross-machine equivalence tolerance exceeded — halting before full run!")
+
+
+def run_stage5_reduce(
+    tier,
+    out_csv,
+    out_audit,
+    out_per_trial,
+):
+    """
+    Stage 5 Reducer (Item 1f & Section 5):
+    1. Strictly verify every chunk's File A, File A2, core script, and driver script SHA-256,
+       pinned NumPy 2.5.5 / SciPy 1.18.1 versions, seed ranges, and exact 1-to-1 bijection
+       of all (tag, draw_id) pairs for the tier in force (0 gaps, 0 duplicates).
+    2. Assemble buffers, run Step 6 LOO ranking, Split A selection, and Split B evaluation.
+    3. Write File D (CSV), audit JSON, and full per-trial records .npz archive.
+    """
+    t0 = time.perf_counter()
+    prov = current_provenance()
+    core = import_core_module(WORK_DIR)
+    np = core.np
+
+    ckpt_dir = os.path.join(WORK_DIR, "checkpoints", f"modal_full_tier{tier}")
+    expected_chunks = build_full_pilot_chunks(thinning_tier=int(tier), chunk_size=32)
+    tc = get_tier_counts(int(tier))
+    n_bk = tc["n_bank_split"]
+    n_tm = tc["n_train_main"]
+    n_to = tc["n_train_off"]
+    r_rep = tc["r_rep"]
+    expected_total_draws = 5 + 10 * n_bk + 2 * n_tm + 2 * n_to + 10 * r_rep
+
+    # Ensure no unexpected stray chunk files exist in ckpt_dir
+    expected_cids = {ch["chunk_id"] for ch in expected_chunks}
+    disk_npz_cids = {fn[:-4] for fn in os.listdir(ckpt_dir) if fn.endswith(".npz")}
+    if disk_npz_cids != expected_cids:
+        missing = sorted(expected_cids - disk_npz_cids)[:10]
+        extra = sorted(disk_npz_cids - expected_cids)[:10]
+        raise RuntimeError(f"Chunk set mismatch in {ckpt_dir}: missing={missing}, extra={extra}")
+
+    # Allocate reassembly buffers & seed ledgers
+    tag_sizes = {"CLEAN_M1_M5": 5}
+    for m in ["M1", "M2", "M3", "M4", "M5"]:
+        tag_sizes[f"BANK_{m}_A"] = n_bk
+        tag_sizes[f"BANK_{m}_B"] = n_bk
+    tag_sizes["TRAINA_SD1"] = n_tm
+    tag_sizes["TRAINA_SD9"] = n_tm
+    tag_sizes["TRAINA_SD4"] = n_to
+    tag_sizes["TRAINA_SD5"] = n_to
+    for p in range(1, 11):
+        tag_sizes[f"OBS_B{p}"] = r_rep
+
+    buffers = {t: np.empty((sz, 9, 4), dtype=np.float64) for t, sz in tag_sizes.items()}
+    seeds_ledger = {t: np.empty((sz, 5), dtype=np.int64) for t, sz in tag_sizes.items()}
+    seen_pairs = set()
+    total_worker_compute_sec = 0.0
+    max_worker_rss_mb = 0.0
+    cloud_versions = set()
+    unique_full_containers = set()
+
+    for ch in expected_chunks:
+        if not verify_checkpoint_pair(ckpt_dir, ch, prov):
+            raise RuntimeError(f"1f Reducer check FAILED on chunk {ch['chunk_id']}")
+        cid = ch["chunk_id"]
+        with open(os.path.join(ckpt_dir, f"{cid}.meta.json"), "r", encoding="utf-8") as fm:
+            meta = json.load(fm)
+        with np.load(os.path.join(ckpt_dir, f"{cid}.npz")) as zn:
+            pb = zn["pb"]
+            draw_ids = zn["draw_ids"]
+            seed_tuples = zn["seed_tuples"]
+
+        if not bool(np.all(np.isfinite(pb))):
+            raise RuntimeError(f"Non-finite PB value in {cid}")
+        if pb.shape != (len(ch["items"]), 9, 4):
+            raise RuntimeError(f"Bad PB shape {pb.shape} in {cid}")
+
+        tag = ch["tag"]
+        off = ch["offset"]
+        cnt = len(ch["items"])
+        for j in range(cnt):
+            did = int(draw_ids[j])
+            exp_did = ch["items"][j]["draw_id"]
+            if did != exp_did or seed_tuples[j].tolist() != ch["items"][j]["seed5"]:
+                raise RuntimeError(f"Draw ID / seed mismatch in {cid} index {j}")
+            pair = (tag, did)
+            if pair in seen_pairs:
+                raise RuntimeError(f"Duplicate (tag, draw_id) detected: {pair}")
+            seen_pairs.add(pair)
+
+        buffers[tag][off:off + cnt] = pb
+        seeds_ledger[tag][off:off + cnt] = seed_tuples
+        total_worker_compute_sec += float(meta["compute_sec"])
+        max_worker_rss_mb = max(max_worker_rss_mb, float(meta["peak_rss_mb"]))
+        cloud_versions.add((meta["python_version"], meta["numpy_version"], meta["scipy_version"], meta["platform"]))
+        unique_full_containers.add(meta["container_id"])
+
+    if len(seen_pairs) != expected_total_draws:
+        raise RuntimeError(f"Expected {expected_total_draws} unique (tag, draw_id) pairs, got {len(seen_pairs)}")
+    if len(cloud_versions) != 1:
+        raise RuntimeError(f"Inconsistent cloud library versions across chunks: {cloud_versions}")
+    cloud_py, cloud_np, cloud_sp, cloud_plat = next(iter(cloud_versions))
+
+    print(
+        f"[STAGE 5 REDUCER 1f CHECKS PASSED] {len(expected_chunks)} chunks, "
+        f"{len(seen_pairs):,} unique (tag, draw_id) pairs verified, 0 gaps, 0 duplicates."
+    )
+
+    # Load telemetry from Stage 3, 4a, 4b, 4c, 4d, 4e
+    tel_dir = os.path.join(WORK_DIR, "modal_telemetry")
+    with open(os.path.join(tel_dir, "stage3_local_gates.json"), "r", encoding="utf-8") as f:
+        t_s3 = json.load(f)
+    with open(os.path.join(tel_dir, "stage4a_smoke.json"), "r", encoding="utf-8") as f:
+        t_s4a = json.load(f)
+    with open(os.path.join(tel_dir, "stage4b_benchmark.json"), "r", encoding="utf-8") as f:
+        t_s4b = json.load(f)
+    with open(os.path.join(tel_dir, "stage4c_equiv_comparison.json"), "r", encoding="utf-8") as f:
+        t_s4c = json.load(f)
+    with open(os.path.join(tel_dir, "stage4d_probe64.json"), "r", encoding="utf-8") as f:
+        t_s4d = json.load(f)
+
+    sessions = []
+    sess_file = os.path.join(tel_dir, f"stage4e_full_tier{tier}_sessions.jsonl")
+    with open(sess_file, "r", encoding="utf-8") as fs:
+        for line in fs:
+            if line.strip():
+                sessions.append(json.loads(line))
+
+    full_wall_sec = sum(float(s["session_wall_sec"]) for s in sessions)
+    n_resumes = sum(1 for s in sessions if s["resumed"])
+
+    # Compute actual billed container-seconds across smoke + bench + equiv + probe + full (including enter_sec)
+    actual_full_cost_usd = (
+        total_worker_compute_sec + len(unique_full_containers) * float(t_s4b["startup_sec"])
+    ) * MODAL_CONTAINER_RATE_PER_SEC
+    total_all_stages_cost_usd = (
+        actual_full_cost_usd
+        + float(t_s4b["sum_worker_compute_sec"]) * MODAL_CONTAINER_RATE_PER_SEC
+        + 64.0 * 3.5 * MODAL_CONTAINER_RATE_PER_SEC
+        + 36.0 * float(t_s4b["s_draw_worker_sec"]) * MODAL_CONTAINER_RATE_PER_SEC
+    )
+
+    # Exact Step 6 reduction using oc_pilot_619's unmodified statistical functions
+    pb_clean_map = {m: buffers["CLEAN_M1_M5"][idx] for idx, m in enumerate(["M1", "M2", "M3", "M4", "M5"])}
+    split_a_banks = {m: core.precompute_null_bank_stats(buffers[f"BANK_{m}_A"], pb_clean_map[m]) for m in ["M1", "M2", "M3", "M4", "M5"]}
+    split_b_banks = {m: core.precompute_null_bank_stats(buffers[f"BANK_{m}_B"], pb_clean_map[m]) for m in ["M1", "M2", "M3", "M4", "M5"]}
+
+    split_a_obs = {
+        "SD1": buffers["TRAINA_SD1"],
+        "SD9": buffers["TRAINA_SD9"],
+        "SD4": buffers["TRAINA_SD4"],
+        "SD5": buffers["TRAINA_SD5"],
+    }
+    winner_p9, winner_p4, split_a_rows = core.select_primary_on_split_a(split_a_banks, split_a_obs)
+    print(f"[STAGE 5 REDUCER] Split A Primary Selected: P = {winner_p9} | P-4 = {winner_p4}")
+
+    scenarios_b = [
+        ("S01_TRUE_NULL_NFW", "TRUE_NULL", "M1_NLOO", "M1", "OBS_B1"),
+        ("S02_TRUE_NULL_WING", "TRUE_NULL", "M5_NLOO", "M5", "OBS_B2"),
+        ("S03_FRESH_NULL_NFW", "FRESH_VS_NLOO_NULL", "SD1_FRESH", "M1", "OBS_B3"),
+        ("S04_WRONG_2SIG_NFW", "WRONG_MODEL_2SIG", "SD1_FRESH", "M2", "OBS_B3"),
+        ("S05_WRONG_3SIG_NFW", "WRONG_MODEL_3SIG", "SD1_FRESH", "M3", "OBS_B3"),
+        ("S06_WRONG_3SIG_ZERO_GAS", "WRONG_MODEL_3SIG", "SD0_FRESH", "M3", "OBS_B4"),
+        ("S07_WRONG_3SIG_WING", "WRONG_MODEL_3SIG", "SD9_FRESH", "M4", "OBS_B5"),
+        ("S08_WRONG_3SIG_ELLIP_CORED", "WRONG_MODEL_3SIG_OFFMODEL", "SD4_FRESH", "M3", "OBS_B6"),
+        ("S09_WRONG_3SIG_SHOCK_ICM", "WRONG_MODEL_3SIG_OFFMODEL", "SD5_FRESH", "M3", "OBS_B7"),
+        ("S10_DILUTION_Z_MISMATCH", "NULL_MISMATCH_Z_DILUTION", "SD6_DILUTION", "M1", "OBS_B8"),
+        ("S11_STRESS_CORR_008", "STRESS_CORR_NOISE", "SD1_CORR_008", "M1", "OBS_B9"),
+        ("S12_STRESS_CORR_016", "STRESS_CORR_NOISE", "SD1_CORR_016", "M1", "OBS_B10"),
+    ]
+
+    all_csv_rows = []
+    per_trial_npz_dict = {}
+
+    # Save raw bank PB + seeds into per-trial archive as well
+    for tag_k in buffers:
+        per_trial_npz_dict[f"raw_pb_{tag_k}"] = buffers[tag_k]
+        per_trial_npz_dict[f"raw_seeds_{tag_k}"] = seeds_ledger[tag_k]
+
+    for sc_id, sc_kind, t_id, m_id, obs_tag in scenarios_b:
+        pb_o = buffers[obs_tag]
+        b_st = split_b_banks[m_id]
+        all_csv_rows.extend(
+            core.evaluate_scenario_rules_and_ops(sc_id, sc_kind, t_id, m_id, pb_o, b_st, winner_p9, winner_p4)
+        )
+        # Also store per-trial p_marg, p_joint, k3_ok, and outcomes for every scenario (Item 1c)
+        pm, pj, k3 = core.score_observed_skies_against_bank(pb_o, b_st)
+        # Outcome codes per operator (OFF and ON): 0=PASS, 1=TENSION, 2=FAIL, -1=ABSTAIN_MJ, -2=ABSTAIN_K3
+        out_off = np.where(~k3, -2, np.where(pj <= core.P_3SIG, 2, np.where(pj <= core.P_2SIG, 1, 0))).astype(np.int8)
+        cm_min = np.minimum(pm[:, :, 0], pm[:, :, 1])
+        c_m = np.where(cm_min <= core.P_3SIG, 2, np.where(cm_min <= core.P_2SIG, 1, 0)).astype(np.int8)
+        out_on = np.where(~k3, -2, np.where(out_off == c_m, out_off, -1)).astype(np.int8)
+
+        per_trial_npz_dict[f"{sc_id}_seeds"] = seeds_ledger[obs_tag]
+        per_trial_npz_dict[f"{sc_id}_pb"] = pb_o
+        per_trial_npz_dict[f"{sc_id}_p_marg"] = pm
+        per_trial_npz_dict[f"{sc_id}_p_joint"] = pj
+        per_trial_npz_dict[f"{sc_id}_k3_ok"] = k3
+        per_trial_npz_dict[f"{sc_id}_op_outcome_off"] = out_off
+        per_trial_npz_dict[f"{sc_id}_op_outcome_on"] = out_on
+
+    all_csv_rows.extend(split_a_rows)
+
+    np.savez_compressed(out_per_trial, **per_trial_npz_dict)
+    per_trial_sha = sha256_file(out_per_trial)
+    per_trial_bytes = os.path.getsize(out_per_trial)
+
+    ut_m = t_s3["ut_metrics"]
+    reduce_sec = time.perf_counter() - t0
+    c_granted = int(t_s4d["unique_containers_spawned"])
+
+    meta_payload = {
+        "venue": "Modal",
+        "modal_workspace": REQUIRED_MODAL_WORKSPACE,
+        "modal_client_version": t_s4b["modal_client_version"],
+        "modal_client_python": t_s4a["modal_client_python"],
+        "local_venv_python": sys.version.split()[0],
+        "local_venv_numpy": np.__version__,
+        "local_venv_scipy": core.scipy.__version__,
+        "python_version": cloud_py,
+        "numpy_version": cloud_np,
+        "scipy_version": cloud_sp,
+        "cloud_platform": cloud_plat,
+        "workers": c_granted,
+        "containers_requested": 64,
+        "containers_granted_probe64": c_granted,
+        "peak_simultaneous_probe64": int(t_s4d["peak_simultaneous_active"]),
+        "containers_unique_full_run": len(unique_full_containers),
+        "batch_size": 32,
+        "m_total_gal": 22885,
+        "m_rec_gal": 20924,
+        "ws0_nnz": 30855684,
+        "ut0_max_jump": f"{ut_m['ut0_max_jump']:.3e}",
+        "ut0_max_deriv_rel": f"{ut_m['ut0_max_deriv_rel']:.3e}",
+        "ut1_max_err": f"{ut_m['ut1_max_err']:.3e}",
+        "ut2_max_err": f"{ut_m['ut2_max_err']:.3e}",
+        "ut3_div_err": f"{ut_m['ut3_div_err']:.3e}",
+        "ut3_align_err": f"{ut_m['ut3_align_err']:.3e}",
+        "ut3_cutout_rms": f"{ut_m['ut3_cutout_rms']:.6f}",
+        "ut4_passed": int(ut_m["ut4_passed"]),
+        "ut5_seed_collisions": int(ut_m["ut5_seed_collisions"]),
+        "ut5_c06_var_err": f"{ut_m['ut5_c06_var_err']:.3e}",
+        "stage3_chunk_vs_unchunk_max_diff": f"{t_s3['chunked_vs_unchunked_max_abs_diff']:.3e}",
+        "stage3_resume_exact": bool(t_s3["resume_exact"]),
+        "stage4a_smoke_wall_sec": f"{t_s4a['wall_sec']:.2f}",
+        "bench_n_draws": int(t_s4b["n_bench_draws"]),
+        "bench_n_containers": int(t_s4b["n_unique_containers"]),
+        "bench_wall_sec": f"{t_s4b['wall_sec']:.4f}",
+        "bench_s_draw_worker_sec": f"{t_s4b['s_draw_worker_sec']:.4f}",
+        "bench_startup_sec": f"{t_s4b['startup_sec']:.4f}",
+        "bench_draws_per_sec": f"{(float(c_granted) / float(t_s4b['s_draw_worker_sec'])):.4f}",
+        "bench_peak_rss_mb": f"{t_s4b['max_worker_peak_rss_mb']:.2f}",
+        "projected_full_hours": f"{t_s4b['t_proj_hours']:.4f}",
+        "projected_cost_usd": f"{t_s4b['cost_proj_usd']:.2f}",
+        "equiv32_passed": bool(t_s4c["passed_all"]),
+        "equiv32_max_diff_c5": f"{t_s4c['max_abs_diff_c5']:.3e}",
+        "equiv32_max_diff_opt": f"{t_s4c['max_abs_diff_nonlinear_opt']:.3e}",
+        "equiv32_tol_c5": f"{t_s4c['tol_linear_c5']:.1e}",
+        "equiv32_tol_opt": f"{t_s4c['tol_nonlinear_opt']:.1e}",
+        "equiv32_per_op_max_diff": t_s4c["per_operator_max_abs_diff"],
+        "thinning_tier": int(tier),
+        "n_bank_split": n_bk,
+        "r_rep": r_rep,
+        "n_scenarios_split_b": len(scenarios_b),
+        "total_chunks": len(expected_chunks),
+        "total_operator_draws": expected_total_draws,
+        "total_catalogues_generated": expected_total_draws + 20,
+        "pilot_draws_wall_sec": f"{full_wall_sec:.2f}",
+        "pilot_total_worker_sec": f"{total_worker_compute_sec:.2f}",
+        "total_script_wall_sec": f"{(full_wall_sec + reduce_sec):.2f}",
+        "n_sessions": len(sessions),
+        "n_resumes": n_resumes,
+        "final_peak_rss_mb": f"{max_worker_rss_mb:.2f}",
+        "actual_full_run_cost_usd": f"{actual_full_cost_usd:.2f}",
+        "actual_all_stages_cost_usd": f"{total_all_stages_cost_usd:.2f}",
+        "winner_P": winner_p9,
+        "winner_P4": winner_p4,
+        "file_a_sha256": prov["file_a_sha256"],
+        "file_a2_sha256": prov["file_a2_sha256"],
+        "core_script_sha256": prov["core_script_sha256"],
+        "driver_script_sha256": prov["driver_script_sha256"],
+        "per_trial_records_path": out_per_trial,
+        "per_trial_records_bytes": per_trial_bytes,
+        "per_trial_records_sha256": per_trial_sha,
+    }
+
+    all_csv_rows.append(
+        core.format_result_row(
+            "RUN_META", "META", "META_RUN", "META", "NONE", "NONE",
+            "META", winner_p9, "NONE", 1, n_bk, 1, 0, 0, 0, 0, 0, 0, 0,
+            meta_key="RUN_SUMMARY_JSON", meta_val=json.dumps(meta_payload, separators=(",", ":")),
+        )
+    )
+
+    fieldnames = [
+        "row_type", "split_name", "scenario_id", "scenario_kind", "truth_id", "null_id",
+        "rule_id", "selected_op", "marg_joint_gate", "n_trials", "n_bank",
+        "k_pass", "k_tension", "k_fail", "k_no_verdict",
+        "k_abstain_disagree", "k_abstain_mj", "k_abstain_k3", "k_stage4_borderline",
+        "rate_pass", "ci_lo_pass", "ci_hi_pass",
+        "rate_not_fail", "ci_lo_not_fail", "ci_hi_not_fail",
+        "rate_fail", "ci_lo_fail", "ci_hi_fail",
+        "rate_tf_2sig", "ci_lo_tf_2sig", "ci_hi_tf_2sig",
+        "rate_tension", "ci_lo_tension", "ci_hi_tension",
+        "rate_no_verdict", "ci_lo_no_verdict", "ci_hi_no_verdict",
+        "meta_key", "meta_val",
+    ]
+    with open(out_csv, "w", newline="", encoding="utf-8") as f_csv:
+        writer = csv.DictWriter(f_csv, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(all_csv_rows)
+
+    with open(out_audit, "w", encoding="utf-8") as f_js:
+        json.dump(meta_payload, f_js, indent=2)
+
+    print(
+        f"[STAGE 5 REDUCTION COMPLETE] Wrote {len(all_csv_rows)} rows to {out_csv} | "
+        f"Per-trial records ({per_trial_bytes:,} B, sha256={per_trial_sha[:16]}...) -> {out_per_trial}"
+    )
+
+
+def cli_main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--subcmd", required=True, choices=["local-gates", "compare-equiv", "reduce"])
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--tier", type=int, default=0)
+    parser.add_argument(
+        "--out-csv",
+        default=os.path.join(THREAD_DIR, "619_ARGON_2026-11-17_0635_D_RESULTS.csv"),
+    )
+    parser.add_argument(
+        "--out-audit",
+        default=os.path.join(WORK_DIR, "oc_pilot_619_audit.json"),
+    )
+    parser.add_argument(
+        "--out-per-trial",
+        default=os.path.join(WORK_DIR, "619_ARGON_2026-11-17_0635_PER_TRIAL_RECORDS.npz"),
+    )
+    args = parser.parse_args()
+
+    if args.subcmd == "local-gates":
+        run_stage3_local_gates(max_workers=args.workers)
+    elif args.subcmd == "compare-equiv":
+        run_stage4c_compare_equiv()
+    elif args.subcmd == "reduce":
+        run_stage5_reduce(
+            tier=args.tier,
+            out_csv=args.out_csv,
+            out_audit=args.out_audit,
+            out_per_trial=args.out_per_trial,
+        )
+
+
+if __name__ == "__main__":
+    cli_main()

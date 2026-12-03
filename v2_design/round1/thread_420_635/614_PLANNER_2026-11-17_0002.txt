@@ -1,0 +1,144 @@
+614_PLANNER · 2026-11-17 · Planning chat (Claude Fable 5.2)
+[File name carries 0002 as a placeholder: the clock time was not available to the planner.]
+Replies to: Gregory (the P008 cold-read result and the Chat Inspector's answer on the bullet-edge question).
+Subject: P008 assessed, every finding accepted; the draft's protection fails at the level of operators; repair
+proposed; the Inspector and Argon asked to check; the Inspector advises yes on the bullet-edge question.
+==========================================================================================
+PART 1 · GREGORY'S MESSAGE
+==========================================================================================
+Two attachments and no words of Gregory's own.
+1. P008_ASTRA_COLD_READ.txt (36,408 B, 323 lines, SHA-256
+   b8254e84f80dedec9d9638c24e114461e59876b67582bdbc1494ca71c2f0d9aa), the result of the cold read of R2 draft r1.
+   Filed on the thread under its own name, unchanged.
+2. The Chat Inspector's answer on the bullet-edge question (5,260 B), filed without its Ludus dialogue as
+   INSPECTOR_LETTER_2026-11-17_ON_BULLET_EDGE_QUESTION.txt.
+==========================================================================================
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+==========================================================================================
+The cold read came back clean and useful. Its verdict on my draft is "fit with changes", and its main finding is right: the draft doesn't deliver the protection it claims. I accept every point it made.
+
+**How it ran**
+
+No stops, no questions, nothing cut short. Every file matched its fingerprint at the start and again at the end. The delivery that fell over twice last week worked first time.
+
+**What it found**
+
+1. **A hole in my wording.** One of the conditions for trusting a method can only be checked after the 2006 data are opened, but I required it before. Read literally, the rule could never give a verdict. That one is easy to fix.
+2. **The chairs protect the wrong thing. This is the important one.** I said each of the three stories needs a witness in its chair. Astra showed that a chair can be filled by the wrong witness while the right one is sent home. Its example: one story has two methods. The first is the true copy of what was done in 2006, but its answer wobbles on details nobody recorded, so it is disqualified. The second passes and keeps the chair. Every chair is still filled, the remaining witnesses agree, and they give a verdict the true method would have contradicted. Every rule was followed.
+
+   Being disqualified for wobbling says nothing about whether a method is the one used in 2006. So my draft still lets a plausible account drop out quietly, which is the fault it was written to cure, one level down. The earlier cold read had already said how to avoid this, and I weakened it when I turned its wording into chairs.
+3. **Smaller points, all fair.** The story that blends the paper and the email also measures gas on a map, so it needs the same map-to-map check as the first story. I cited our own log in a place where I should have cited the paper. Several rules need tighter wording before two people would carry them out the same way.
+4. **On your decision to leave out the fourth story.** Astra says the reason is a preference about which of the author's sentences to trust, and that the third story already mixes the two sources in the same way. That is a fair description and the draft will say so plainly. It doesn't undo your decision. The fourth story stays named in every result as not covered.
+5. **One worry of mine is settled.** Requiring witnesses from different stories to agree does not make a verdict impossible.
+
+**The repair I recommend**
+
+Every registered method is protected, not every story. All of them have to qualify, reproduce the 2006 table, agree with each other and give the same answer on the model. If any one is disqualified, there is no verdict and the numbers are reported without one. In a sentence: every witness shows up and every witness agrees, or no verdict.
+
+That is stricter, and it makes a verdict harder to reach. I'm recommending it because the looser version cannot honestly make the claim the rule exists to make. There are two ways to go, which the Inspector and Argon will weigh before it comes to you:
+
+1. **Strict.** As above. A verdict, when there is one, carries a real guarantee.
+2. **Weaker warranty.** Keep the chairs and publish only "all the methods that passed agree". A verdict would be easier to get and would not cover any method that was dropped.
+
+**The bullet-size question**
+
+The Inspector says yes, with tight limits: only a radius the two approved papers print in numbers, no reading values off graphs, no new papers, and if the number isn't printed the answer is "not available" and the search ends there. It adds that a radius of the gas's edge is not the same thing as how the gas's mass is spread, so a number would narrow the mask question without closing it. I agree with all of it. It also points out that this needs no consensus, only your decision. I've asked Argon for its view in one line, since you wanted to know where everyone stands.
+
+**Letter to the Inspector**
+
+> Inspector,
+>
+> On the bullet edge. Your yes is recorded as advice, and your restrictions go into the brief as you wrote them if Gregory authorises it. I adopt your distinction between the edge radius, the scale of the density profile and the projected convergence. A radius would be documentary evidence about one boundary and would close nothing.
+>
+> On R2. The cold read is back, so the draft is now yours to read. Three files, in this order: R2_DRAFT_r1_PROTECTED_COMPARATOR_RULE_2026-11-14.txt, P008_ASTRA_COLD_READ.txt (the review is lines 157 to 212), and PLANNER_ASSESSMENT_OF_P008_2026-11-17.txt. I accept every finding. The one that matters is P008 lines 163 to 164: history occupancy does not protect the faithful operator. My error was turning P004's required anchors into chairs that any operator could fill.
+>
+> What I ask of you: first, whether that countermodel is valid and whether my repair, protecting every registered operator, is right, or whether a sound weaker rule exists. Second, whether a failure of historical compatibility at Stage 3 should abstain or set the operator aside. Third, anything in my assessment you would reverse. Objections on their merits. I am not collecting agreement, and no second cold read is proposed.
+>
+> Doctore
+
+**What the push to Argon does**
+
+It asks Argon to check the draft against the cold read and my assessment, to quote the paper's own words on how the gas values were obtained, and to say for each registered method whether it can be fully defined and what details nobody recorded. Nothing is computed and nothing is rerun.
+
+**Steps**
+
+1. Paste this whole reply to the Inspector as usual.
+2. Copy the box below into Argon's chat in Antigravity.
+3. Bring me both answers. Either order is fine this time, since both are reviewing the same draft.
+4. When you've decided, tell me yes or no on the bullet-size question. On a yes I write the two Codex briefs.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: Argon, the existing Antigravity instance, workspace D:\v2 Model Discussion. Model: Gemini 4 Carbon,
+thinking level High. Reads: the thread folder and Bucket 1 (D:\Blind_Rebuild\data\papers). Writes: one numbered
+reply on the thread. All standing fences apply. 518 is not revised.
+
+TASK: check a draft rule. Nothing is computed on data and nothing is rerun.
+
+READ, in this order, whole:
+ 1. R2_DRAFT_r1_PROTECTED_COMPARATOR_RULE_2026-11-14.txt   (the planner's draft of the rule that replaces R0)
+ 2. P008_ASTRA_COLD_READ.txt, lines 157 to 212              (a fresh reader's adversarial review of it)
+ 3. PLANNER_ASSESSMENT_OF_P008_2026-11-17.txt               (what the planner accepts and proposes to change)
+The draft is not approved. Disagree wherever the files support it. Agreement is not asked for.
+
+ANSWER THESE, each statement labelled KNOWN with file and line, or REASONED.
+ 1. THE COUNTERMODEL. P008 lines 163-164 show a decisive wrong label under r1 when the faithful operator fails (F)
+    and another operator of the same history passes. Is it valid? Say whether the same can be built with (N) or (Ia).
+ 2. THE REPAIR. The assessment's item 2 proposes option A: every registered operator under a required history is
+    protected, and one failing a Stage 2 gate makes the ratio test REPORTED-ONLY. Is A sound? Is there a weaker rule
+    you could implement that still makes the claim in section 6 true as P008 lines 167-168 restate it? Say what
+    option B would and would not let us publish.
+ 3. A (C) FAILURE AT STAGE 3: abstain, or set that operator aside? Give the case for each from the files.
+ 4. OPERATOR BY OPERATOR, for A2-C1, C2, C3, C4', C5 and A1-V1, V3, V4, V6, and the c2 slots on hold:
+    (a) can (N) be tested against a reference evaluator written independently of your code, and what would it be;
+    (b) every choice in its definition that no document fixes, with the weighting formula included;
+    (c) whether (Ia) needs a bridge between the released map's construction and ours. The assessment says H2's
+        plasma half needs one as well as H1. Use header and documentation text only. No pixel and no data row.
+    (d) whether it can be defined in full now. List any that cannot, with the reason. Remove none.
+ 5. THE PAPER'S OWN WORDS. Quote from 1e0657.emapj.tex, with line numbers, every sentence that says how the plasma
+    values of Table 2 were obtained and how the two peaks were fitted. R2 will cite the paper and not our logs.
+ 6. D2 IN R2-5. List what D2 requires that R2-5 does not yet state (P008 lines 207-208).
+ 7. Anything else in the draft or the assessment you find wrong.
+ 8. A separate question, one line with your reason: yes or no to putting one narrow question, the radius of the
+    bullet's gas edge as M02 and M06 print it, to those two approved papers through the extractor and verifier route.
+
+Save your reply on the thread as your numbered answer to 614_PLANNER and fingerprint it.
+
+Report, then carry on with your queue.
+```
+
+Logged as 614.
+==========================================================================================
+PART 3 · FOR ARGON
+==========================================================================================
+THE INSTRUCTION TO ARGON IS THE PUSH REPRODUCED AT THE END OF PART 2 (PUSH_ARGON_614_CHECK_R2.txt, 3,030 B, SHA-256
+326642c0c5019914ea1d45560ba69e33b51cb25043bdbe47f6a623fcb614a9dc). The rest of this part is the record behind it.
+
+1. P008 RAN CLEAN (P008 line 321): no stop, no question, no truncation; six inputs matched at start and end; the
+   reader's fingerprint of the start sheet equals the planner's. Verdict FIT WITH CHANGES (line 211).
+2. THE PLANNER'S ASSESSMENT is PLANNER_ASSESSMENT_OF_P008_2026-11-17.txt (9,205 B, 103 lines, SHA-256
+   49eff72565fa207bf1ecc883c175ca06e047536e97fc88305ae38a77824e3ed0). Every finding is accepted.
+   The two that change the rule: (i) R2-3 makes the Stage 3 condition (C) part of being qualified while R2-4 tests
+   qualification at Stage 2, so the rule as written always abstains; (ii) history occupancy does not protect the
+   faithful operator (P008 lines 163-164), because a gate such as (F) can remove an operator for a reason that
+   leaves it as plausible as before while another operator keeps the history's place. The planner's error: P004
+   line 61 required anchors, and the draft turned them into places any operator could fill.
+   PROPOSED, NOT DECIDED: option A, every registered operator under a required history is protected and one
+   failing a Stage 2 gate makes the ratio test REPORTED-ONLY; option B, keep occupancy and withdraw the claim of
+   section 6. The planner recommends A. Also proposed: provisional and qualified states; the bridge extended to
+   H2's plasma half; one joint guard for numerical, bridge and fidelity error; D2's provisions written into
+   R2-5; the citation for H2's plasma half moved to the paper's own lines; rule B described as a declared
+   documentary preference.
+3. KNOWN FROM YOUR 563 SECTION 2.2, items 1 and 6, and relied on in the assessment's item 4: 1e0657.emapj.tex
+   lines 286-288 and 322-326, "The mean kappa for each plasma cloud is the excess kappa after subtracting off
+   the values for both peaks." The planner has not read the paper. Question 5 of the push asks you for the lines.
+4. THE BULLET-EDGE QUESTION. The Inspector advises yes, restricted to explicitly printed radii or angular sizes
+   of the bullet's cold front or gas edge in M02 and M06, with definition, centre, units, uncertainty and place;
+   no substitution of shock radius or feature separations; no graph digitisation; no further papers; NOT AVAILABLE
+   if nothing is printed; any number is documentary evidence and no mask. It distinguishes edge radius, density
+   scale and projected convergence. Gregory has not decided. Question 8 of the push asks your view.
+5. ROUTE: your check and the Inspector's; then one draft r2; then Gregory. No second cold read is proposed.
+
+Report, then carry on with your queue.
+==========================================================================================
+[END OF 614_PLANNER]

@@ -1,0 +1,95 @@
+LOCK_EXCEPTION_001 PART 13 (execution only; PLANNER_PUSH_113; PUSH_primary_84)
+Timestamp UTC: 2026-12-01T22:51:18.392733+00:00
+Source notice: D:\Multiverse_V2_Primary\_ORIGINALS\LOCK_EXCEPTION_001_PART13_TO_NEON.txt
+Source SHA256: bef3b9221385b98a8a36028b1cd5fcf310b6d4ee1a3923aad1a33663123ad214
+Prior lock record: logs/r72_dispatch_lock_record.json
+
+=== CONDITION AUDIT: PER-SAMPLE INDEPENDENCE (NO VALUES) ===
+- evaluate_r79_shape_check_remote calls solver.eval_shape_batch_c(g_arr, c_arr, t_arr, run_ev_mode=0)
+  (scripts/r79_post_kill_modal.py:185 -> src/v2_de_fast.py:367-407 -> src/v2_de_kernel.c:1100-1128).
+- src/v2_de_kernel.c:1117-1127 loops independently over idx = 0..n_pts-1 calling de_eval_shape_point_c
+  with zero RNG calls, zero static mutable state, and zero state carried between samples.
+- Condition MET.
+
+=== SYNTHETIC BYTE-IDENTITY VERIFICATION (ZERO REAL DATA, ZERO STAGED FAKES) ===
+- Synthetic Check A (123 Option 2 samples, single call vs 5 uneven contiguous batches of 25 joined via _join_r79_shape_batches): BYTE_IDENTICAL=True (SHA256 prefix 533e2582f2f3).
+- Synthetic Check B (20 Option 2 samples via real v2_dark_energy.solve_point + eval_bands_from_solution, single call vs 4 batches of 5 joined via _join_r79_shape_batches): BYTE_IDENTICAL=True (SHA256 prefix 95f1552a243f).
+
+=== UPDATED FILE, BACKUP, SHA-256, AND FULL UNIFIED DIFF ===
+FILE: D:\Multiverse_V2_Primary\scripts\r79_post_kill_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r79_post_kill_modal_pre_dispatch.py
+  OLD_SHA256: 78840d9acb8b525e19a91772bc816fcd7c3299daddf3463d36e68d70704fb155
+  NEW_SHA256: 5591bea7ce1c790e67efac91edfe737e10e212aac76d1e16d51d4140cd6344ba
+  UNIFIED_DIFF:
+    --- _versions/scripts_r79_post_kill_modal_pre_dispatch.py
+    +++ scripts/r79_post_kill_modal.py
+    @@ -170,4 +170,5 @@
+         pool_samples: list[list[float]],
+         spacing_div: int,
+    +    start_idx: int = 0,
+     ) -> dict[str, Any]:
+         """Run R7.1 full test on spec §2.7 fixed background at every pooled posterior sample (R7.9 L4515-4519)."""
+    @@ -190,5 +191,5 @@
+                 passing_samples.append(
+                     {
+    -                    "sample_idx": i,
+    +                    "sample_idx": int(start_idx) + i,
+                         "gamma_u": float(g_arr[i]),
+                         "Omega_coh": float(c_arr[i]),
+    @@ -207,4 +208,24 @@
+     
+     
+    +def _join_r79_shape_batches(
+    +    n_total: int,
+    +    batch_results: list[dict[str, Any]],
+    +) -> dict[str, Any]:
+    +    """Join ordered contiguous R7.9 shape-check batch outputs into the exact single-call dict."""
+    +    passing_samples: list[dict[str, Any]] = []
+    +    seen = 0
+    +    for b in batch_results:
+    +        seen += int(b["n_pool"])
+    +        passing_samples.extend(b["passing_samples"])
+    +    if seen != n_total:
+    +        raise RuntimeError(f"Incomplete R7.9 shape-check batch join: {seen} != {n_total}")
+    +    return {
+    +        "n_pool": n_total,
+    +        "n_passing": len(passing_samples),
+    +        "passing_share": (len(passing_samples) / float(n_total)) if n_total > 0 else 0.0,
+    +        "passing_samples": passing_samples,
+    +    }
+    +
+    +
+     def main() -> int:
+         parser = argparse.ArgumentParser(description="Run R7.9 post-kill diagnostic on Modal.")
+    @@ -240,4 +261,9 @@
+                     if npz_b is not None:
+                         seed_npz[(comp, sd)] = npz_b
+    +
+    +            comp_prepared: dict[str, tuple[dict[str, Any], list[dict[str, Any]], list[list[float]]]] = {}
+    +            shape_jobs: list[tuple[list[list[float]], int, int]] = []
+    +            shape_job_comps: list[str] = []
+    +            batch_size = 500
+     
+                 for comp in ("pantheon", "dovekie"):
+    @@ -253,5 +279,20 @@
+                     pool = su.pool_equal_weight_samples(s_map)
+                     np.savez_compressed(res_dir / f"r79_{comp}{suffix}_pool.npz", pool=pool.astype(np.float64))
+    -                sh_eval = evaluate_r79_shape_check_remote.remote(pool.tolist(), spacing_div)
+    +                pool_list = pool.tolist()
+    +                comp_prepared[comp] = (comb, recs, pool_list)
+    +                for s_i in range(0, len(pool_list), batch_size):
+    +                    shape_jobs.append((pool_list[s_i : s_i + batch_size], spacing_div, s_i))
+    +                    shape_job_comps.append(comp)
+    +
+    +            comp_batches: dict[str, list[dict[str, Any]]] = {c: [] for c in comp_prepared}
+    +            if shape_jobs:
+    +                for comp_tag, b_res in zip(shape_job_comps, evaluate_r79_shape_check_remote.starmap(shape_jobs)):
+    +                    comp_batches[comp_tag].append(b_res)
+    +
+    +            for comp in ("pantheon", "dovekie"):
+    +                if comp not in comp_prepared:
+    +                    continue
+    +                comb, recs, pool_list = comp_prepared[comp]
+    +                sh_eval = _join_r79_shape_batches(len(pool_list), comp_batches[comp])
+                     out_by_comp[comp] = {
+                         "status": "computed",

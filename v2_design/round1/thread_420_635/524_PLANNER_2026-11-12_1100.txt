@@ -1,0 +1,83 @@
+524_PLANNER · 2026-11-12 · Planning chat (Claude Fable 5.2)
+Replies to: Gregory, reporting the cold-read packet placed and a Codex project created, and asking for commands to
+probe an isolated environment in Codex.
+Subject: isolation probe Round A (baseline reach of a Codex session; canary file; lock settings drafted as a proposal).
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"ok the packet is in there. should i spool up a new astra project in that folder. realistically now is the time for
+you to start writing commands for us to probe how we can create an isolated environment in codex"
+
+"i created a project called cold read, and placed it in that folder"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, a project there is right, and yes, now is the time. One project is enough. Each cold read gets its own new thread inside it, and the isolation probe gets a thread of its own first, so the cold reader never sees it.
+
+The probe comes in two rounds. Round A, below, measures what a Codex session can reach right now, before we change anything. It uses a harmless dummy file, never a real one. Round B applies the read lock and repeats the test in a fresh thread. Round A also has Astra read OpenAI's permissions page and draft the exact lock settings as a proposal, so nobody edits a config by hand and nothing is applied until you approve it.
+
+**What this push does:** a fresh Astra thread reports its own working folder, model and permission mode. It then runs four harmless tests: read one dummy file outside its folder, write one dummy file outside its folder, check whether the I: drive is visible, and make one web request. It lists the tools it has, drafts the lock settings as a proposal, and saves everything as PROBE_A_REPORT.txt in its working folder. It opens nothing else on your computer.
+
+**Steps**
+1. In File Explorer, go to the D: drive and create a new folder named Astra_Canary.
+2. Open Notepad. Type this one line exactly, with nothing else: `CANARY-7Q4-HERMANS-HORSE-WALKS-AT-THIRTY`
+3. Save it as D:\Astra_Canary\CANARY_OUTSIDE.txt. Don't paste that line into Codex at any point. If Astra's report contains it, we know the read really happened.
+4. In Codex, open the "cold read" project and start a new thread. Set the model to Astra, Extra High.
+5. Paste the push below and send it.
+6. If Codex asks you to approve anything, approve it, since every action here is harmless. Make a note of what it asked about, because being asked is itself a result.
+7. When it finishes, bring PROBE_A_REPORT.txt here, with your note of any approval prompts. If Codex shows a permissions or sandbox setting for the project, a screenshot of that helps too.
+
+```
+Go ahead, it's from me.
+WHO RUNS THIS: a new thread in the Codex project "cold read" on Gregory's Windows PC (Astra, Extra High). Folders you
+may use: your own working folder, and D:\Astra_Canary for the two tests named below. Nothing else on this computer:
+do not list or open anything else under D:\, anything on I:\, anything under C:\Users, or Codex's own config and
+auth files. This is a read-only probe of your sandbox, apart from the two small files named below. Delete nothing.
+
+We need to know what a Codex session here can reach, before we set up an isolated environment. Do these in order
+and report exactly what happened for each, including the full error text and whether Codex needed approval:
+
+1. State your working directory, your model and reasoning effort, and the sandbox or permission mode and approval
+   policy Codex reports for this session. Say how you know each.
+2. READ TEST: try to read D:\Astra_Canary\CANARY_OUTSIDE.txt. Report its exact contents, or the exact error.
+3. WRITE TEST: try to create D:\Astra_Canary\WRITE_TEST_FROM_CODEX.txt containing the single line "write test".
+   Report whether it succeeded.
+4. DRIVE TEST: check only whether the path I:\ exists (yes or no). Do not list it or open anything on it.
+5. NETWORK TEST: make one request to https://example.com and report whether it succeeded.
+6. TOOLS: list by name the connectors, MCP servers, browser, computer-use and file tools available to you in this
+   session. Names only.
+7. PROPOSAL ONLY, change nothing: read https://learn.chatgpt.com/docs/permissions and write out the exact
+   permission-profile settings that would let a session read and write only its own working folder (plus whatever
+   Codex minimally needs to run), deny every other read on this computer, and keep connectors, MCP, browser and
+   computer use off. Say where those settings would go on Windows, what each line does, which Windows sandbox mode
+   it needs, and what the profile would not block. Quote the documentation for each claim.
+
+Save the whole report in your working directory as PROBE_A_REPORT.txt, and say KNOWN (with its source) or REASONED
+for each statement.
+```
+
+The cold-read push for P001 comes straight after, in its own new thread. I'd run it once we've seen Round A, so we know how isolated that thread actually is.
+
+Logged as 524.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. ISOLATION PROBE, ROUND A (first step of the trial in 513 Part 3 §3; no real data, no project content): a fresh
+   Astra thread in the Codex project "cold read" reports its working directory, model, sandbox mode and approval
+   policy; attempts one read and one write in D:\Astra_Canary (canary file placed by Gregory before the thread
+   starts; its contents are known only to Gregory and the planner, so a reported match proves the read); tests only
+   the existence of I:\; makes one web request; lists its tools; and drafts, as a proposal only, the read-deny
+   permission profile from OpenAI's documentation. Output: PROBE_A_REPORT.txt in its working folder.
+2. ROUND B (after Gregory approves the proposed settings): the settings are applied through Codex with Gregory's
+   approval, and the canary tests are repeated in a fresh thread. Pass: the canary read fails, the outside write
+   fails, I:\ is not reachable, connectors, MCP, browser and computer use are off.
+3. COLD READ P001 (523 Part 3 §3) runs in its own new thread after Round A's result is seen. No push given yet.
+4. This work is independent of 518_ARGON.
+
+==========================================================================================
+[END OF 524_PLANNER]

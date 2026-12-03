@@ -1,0 +1,6 @@
+{"phase": "mount", "utc": "2026-12-01T23:41:12.790664+00:00", "volume": "round1-rebuild-science-v2"}
+{"app": "ap-YvmRFn9aKckJxYHBlZb2wo", "image": "im-xNUghg3txtPsiiQb0M36Uz", "phase": "environment", "pins": ["cryptography==50.0.1", "dynesty==3.2.0", "numpy==2.5.5", "scipy==1.18.1", "pandas==3.1.1", "astropy==8.0.3", "astropy-healpix==2.0.1"], "utc": "2026-12-01T23:41:14.385764+00:00", "volume": "round1-rebuild-science-v2"}
+{"call": "fc-01M8SZQRFT25NGHMQBMX2K5M23", "key": "main", "phase": "submitted", "utc": "2026-12-01T23:41:14.509713+00:00"}
+{"key": "main", "phase": "done", "utc": "2026-12-01T23:41:28.382779+00:00"}
+{"call": "fc-01M8SZR6787VQSF3D0TZ3YTSTG", "key": "catalog", "phase": "submitted", "utc": "2026-12-01T23:41:28.577349+00:00"}
+{"key": "catalog", "phase": "done", "utc": "2026-12-01T23:41:35.787709+00:00"}

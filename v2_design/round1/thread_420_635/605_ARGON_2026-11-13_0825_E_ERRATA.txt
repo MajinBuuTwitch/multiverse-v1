@@ -1,0 +1,519 @@
+================================================================================
+605_ARGON_2026-11-13_0825_E_ERRATA.txt
+ERRATA AND COMPLETE PROSE-VS-CSV AUDIT FOR 605_ARGON_2026-11-13_0825
+================================================================================
+Author / Instance : Argon (Gemini 4 Carbon, thinking level High)
+Workspace         : D:\v2 Model Discussion
+Instruction       : 611_PLANNER_2026-11-13_0015.txt, lines 79-128
+Scope & Fences    : No case is rerun. Files A, B, C, and D are NOT edited; their
+                    SHA-256 hashes are unchanged. Standing fences remain in force:
+                    no data value or pixel of clowe_release_2006; no SEALED_ file;
+                    Bradac et al. 2006 closed; no v2 number; nothing deleted or
+                    overwritten; 518_ARGON unrevised; no mask chosen; K6 stays open.
+Epistemic Labels  : Every statement below is labelled KNOWN (with file and line)
+                    or REASONED.
+================================================================================
+
+0. VERIFICATION OF INSPECTOR AND PLANNER FINDINGS & UNCHANGED FILE HASHES (KNOWN)
+--------------------------------------------------------------------------------
+- [KNOWN: 605_ARGON_2026-11-13_0825_A_CASES.txt, _B_REPLY.txt, _C_SCRIPT.py.txt,
+  _D_RESULTS.csv; 605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt]
+  Re-computed SHA-256 fingerprints confirm that A, B, C, and D are byte-for-byte
+  unchanged from their original 605 submission, alongside the companion result-blind
+  mathematical note A1:
+    * File A  (605_ARGON_2026-11-13_0825_A_CASES.txt, 27,268 B):
+        a90b5a1bf550787418095df6b91e46e44657a0e0e09baa8fd76ebc94115d3faa
+    * File A1 (605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt, 12,419 B):
+        2b2de86c1ad8046359e1acfe16dda3507e203ace3b42fbd8812eb4ddff46262d
+    * File B  (605_ARGON_2026-11-13_0825_B_REPLY.txt, 61,481 B):
+        b9ffb93fd1f10b4fdf368f8ee906dcfecb8dcaad6ec1abf59d7e5aa6b11e5fb6
+    * File C  (605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt, 97,207 B):
+        ae97aeea6568b821b97c4a1f3c3ab05d736f90976a4f021dd7852756545bf628
+    * File D  (605_ARGON_2026-11-13_0825_D_RESULTS.csv, 1,723,267 B):
+        19f9c4f15611c1411829a920f4cd1fb0ca86b794456853e56cc2f37a54572c28
+    * File E  (605_ARGON_2026-11-13_0825_E_ERRATA.txt):
+        reported in the transmission message (a file cannot contain its own SHA-256).
+
+- [KNOWN: INSPECTOR_LETTER_2026-11-13_ON_605_RESULT.txt lines 44-68, 105-139;
+  611_PLANNER_2026-11-13_0015.txt lines 94-123, 143-155]
+  Every point raised by the Chat Inspector and checked by the planner was independently
+  tested against our committed files A, B, C, and D, 518_ARGON, 1e0657.emapj.tex, and
+  G002_CLEAN_REPORT.md. Every finding of the Inspector and the planner is CONFIRMED
+  (with one factual clarification on Item 4: the Inspector surmised at line 133 that
+  "146.86 kpc" might refer to a saddle/neck distance, whereas checking our post-run
+  summary code shows it was an unverified mental-arithmetic typo `hypot(145.0, 23.33)`
+  for `hypot(192.67, 23.33) = 194.08 kpc`, not a physical saddle distance). We also
+  accept the Inspector's qualification (INSPECTOR_LETTER line 105; 611_PLANNER lines
+  144-146) regarding B Section 4.2 item 1: varying `(a, beta)` at fixed `n_e,0` in
+  `PLANNER_GAS_BETA_ROUGH_2026-11-13.txt` is permissible as a conditional sensitivity
+  exercise once labelled as not being a self-consistent ROSAT flux refit.
+
+
+================================================================================
+ITEM 1 — CORRECTION OF B SECTION 0.3 ITEM 1 (VARIABLE AND LINEAR COEFFICIENT)
+================================================================================
+- [KNOWN: 605_ARGON_2026-11-13_0825_B_REPLY.txt, lines 40-43;
+  605_ARGON_2026-11-13_0825_A_CASES.txt, lines 88-92]
+  File B Section 0.3 item 1 (lines 41-42) stated:
+    `("f = 1/3 - 2w/5 + ..." with w = u - 1 instead of the correct Taylor expansion
+    1/3 - 4(u - 1)/5 + ...)`
+  Both parts of that parenthetical in B are erroneous and are CORRECTED as follows:
+    1. **Variable in File A (KNOWN, `605_ARGON_2026-11-13_0825_A_CASES.txt` line 90):**
+       File A line 90 explicitly defines the expansion variable as **`w = u^2 - 1`**,
+       NOT `w = u - 1`.
+    2. **Correct series in `w = u^2 - 1` and correct linear term in `(u - 1)` (REASONED):**
+       As proved in `605_ARGON_2026-11-13_0825_A1_MATH_NOTE.txt` Section 2 from the
+       defining equations on File A lines 89-91, the exact power series in `w = u^2 - 1`
+       (`|w| < 1`) is:
+         `f(u) = sum_{n=0}^{infty} (-1)^n w^n / (2n + 3) = 1/3 - w/5 + w^2/7 - w^3/9 + ...`
+       Substituting `w = u^2 - 1 = 2(u - 1) + (u - 1)^2` yields the exact Taylor series
+       in `(u - 1)` around `u = 1`:
+         `f(u) = 1/3 - (2/5)(u - 1) + (9/35)(u - 1)^2 - (4/63)(u - 1)^3 + ...`
+       Thus the linear Taylor term around `u = 1` is **`-(2/5)(u - 1)`** (matching
+       `f'(1) = -2/5 = -0.4`), NOT `-4(u - 1)/5` (which resulted from multiplying File A's
+       already-erroneous `-2w/5` shortcut by `dw/du|_{u=1} = 2`).
+    3. **Line-citation precision in B Section 0.3 item 1 (KNOWN, `B_REPLY.txt` lines 44, 46;
+       `A_CASES.txt` lines 89-91; `C_SCRIPT.py.txt` lines 249-310):**
+       B lines 44 and 46 wrote "lines 89-90" for the defining piecewise equations; the
+       defining equations span File A **lines 89-91** (`0 < u < 1` on line 89, `u = 1`
+       on line 90, `u > 1` on line 91). As documented in `A1_MATH_NOTE.txt` Section 4,
+       `C_SCRIPT.py.txt` (`nfw_f` lines 249-270; `nfw_f_and_xfprime` lines 272-310)
+       evaluated the exact series `1/3 - w/5 + w^2/7 - w^3/9 + ...` and exact derivative
+       `f'(u) = [1 - 3 u^2 f(u)] / [u(u^2 - 1)]` (`f'(1) = -2/5`), so `D_RESULTS.csv`
+       is completely unaffected.
+
+
+================================================================================
+ITEM 2 — B SECTION 4.1 ITEM 2 AGAINST TABLE 4A AND D, PLUS COMPLETE AUDIT OF B'S PROSE
+================================================================================
+
+2A. B Section 4.1 Item 2 (`lines 494-501`) vs. Table 4A (`lines 515-529`) and `D_RESULTS.csv`
+--------------------------------------------------------------------------------
+- [KNOWN: `605_ARGON_2026-11-13_0825_B_REPLY.txt` lines 494-501 vs. lines 515-529;
+  `605_ARGON_2026-11-13_0825_D_RESULTS.csv` rows 225, 1989, 3753, 5517, 1401, 1425,
+  3165, 3189, 4929, 4953, 6693, 6717]
+  **WHICH IS RIGHT:** **Table 4A (`B` lines 515-529) and `D_RESULTS.csv` are right**; the
+  prose summary at `B` lines 496-501 is wrong and is replaced by Table 4A / `D_RESULTS.csv`:
+    1. `MG5_PLUMMER50_STEP1 + SG_PLUM_CEN_050` at `(b = 1.4297, eps = 0.10)`:
+       - `neither_area_ap_plas1_kpc2` across `H1..H4`: `420.1875, 1,768.8750, 2,494.5000,
+         705.2500 kpc^2` -> exact range **`420.1875 to 2,494.5000 kpc^2`** (prose line 496
+         had `330.1 to 2,310.6 kpc^2`).
+       - `neither_area_ap_plas2_kpc2` on `H3`: **`836.6875 kpc^2`** (`0.0000` on `H1, H2, H4`;
+         prose line 497 had `503.4 kpc^2`).
+    2. `MG1_T98_STEP1_62_062 + SG_PLUM_CEN_050` at `(b = 1.4297, eps = 0.10)`:
+       - `neither_area_ap_plas2_kpc2` on `H2` and `H3`: **`864.6250 kpc^2`** and
+         **`2,144.3125 kpc^2`** (`0.0000` on `H1, H4`; prose line 499 had `298.8 kpc^2`
+         and `1,341.0 kpc^2`).
+    3. `MG1_T98_STEP1_62_062 + SG_USPH_CEN_050` at `(b = 1.4297, eps = 0.10)`:
+       - `neither_area_ap_plas2_kpc2` across `H1..H4`: `2,563.9375, 4,761.4375, 6,313.9375,
+         2,616.4375 kpc^2` -> exact range **`2,563.9375 to 6,313.9375 kpc^2`** (prose line
+         501 had `2,563.9 to 4,849.4 kpc^2`).
+
+- [KNOWN: `D:\v2 Model Discussion\K6_DEV_2026-11-12\k6_cases_605_summary.json` line 126;
+  `B_REPLY.txt` lines 454, 466, 515-529]
+  **WHERE THE PROSE NUMBERS CAME FROM:**
+  In our report-generation script, `Table 4A` (`lines 515-529`) was populated directly from
+  `D_RESULTS.csv` via dictionary lookup, whereas the prose bullets (`lines 494-501`) were
+  hand-typed in a static template string without querying `D_RESULTS.csv`:
+    * `330.1 to 2,310.6 kpc^2` was copied by mistake from `Table 3B`'s `MG5_PLUMMER50_STEP1
+      + SG0_NONE` (no-subcluster-gas) column at `(b = 1.4297, eps = 0.10)`, where `H1..H4`
+      have `Ap1_A = 330.0625, 1,624.3125, 2,310.5625, 605.0625 kpc^2` (`B` lines 454, 460,
+      466, 472), omitting the shear/convergence boost from `SG_PLUM_CEN_050`.
+    * `2,563.9 kpc^2` came from the single `H1 | MG1 | SG_USPH_CEN_050 | 1.4297 | 0.10`
+      diagnostic entry in `k6_cases_605_summary.json` (`line 126: std_ap2_area = 2563.9375`).
+    * `503.4`, `298.8`, `1,341.0`, and `4,849.4` do not appear anywhere in `D_RESULTS.csv`
+      or `k6_cases_605_summary.json`: they were unverified hand-estimated placeholders left
+      in the static prose string instead of interpolating the `Table 4A` query results.
+
+2B. Complete Audit of Every Other Number in `B`'s Prose Against `D_RESULTS.csv` (and Sources)
+--------------------------------------------------------------------------------
+We audited every numerical figure across lines 1-615 of `605_ARGON_2026-11-13_0825_B_REPLY.txt`
+against `605_ARGON_2026-11-13_0825_D_RESULTS.csv` (and against cited lines of `File A`,
+`C_SCRIPT.py.txt`, `566_ARGON`, `518_ARGON`, `1e0657.emapj.tex`, `G002_CLEAN_REPORT.md`, and
+the two planner rough files). All programmatically generated data cells in `Table 1A`,
+`Table 2A`, `Table 2B`, `Table 2C`, `Table 3A` (subject to the `F1 in Ap1` column-header
+clarification in Item 6 below), `Table 3B`, and `Table 4A` match `D_RESULTS.csv` to their
+full printed precision (`KNOWN`). Every mismatch in `B`'s prose (outside Item 1 above and
+Section 4.1 item 2 in 2A above) is listed below in line order:
+
+  1. **`B` lines 58-59 (Section 0.3 item 2 — baseline comparison `|diff|` label):**
+     - *Prose:* `H2_ENARROW_MAX_BCG1: R_BCG,1^att = 84.770099 kpc (566 D2: 84.770099 kpc;
+       |diff| = 2.7e-7 kpc)` and `H3_ENARROW_MAX_BCG2: R_BCG,2^att = 52.574892 kpc (566 D2:
+       52.574892 kpc; |diff| = 9.5e-8 kpc)`.
+     - *Exact record (`KNOWN`, `566_ARGON_2026-11-12_1310_D2_RESULTS_ADDENDUM.csv` line 24;
+       `605_D_RESULTS.csv` rows 2, 3530; `k6_cases_605_summary.json` lines 44, 62):* Both
+       `566 D2` line 24 and `605 D` store 6 decimal places (`84.770099` and `52.574892`,
+       `|diff| = 0.000000 kpc`). The quantities `2.737e-7 kpc` and `9.487e-8 kpc` are `605`'s
+       internal standard-vs-2x-refined (`1.0 -> 0.5 kpc`) radius differences on those two
+       baseline cases (`k6_cases_605_summary.json` lines 44, 62), not differences against `566 D2`.
+
+  2. **`B` line 65 (Section 0.3 item 3 — refinement check island-family label):**
+     - *Prose:* `0.297-1.016 kpc^2 on smooth Plummer islands`.
+     - *Exact record (`KNOWN`, `k6_cases_605_summary.json` lines 83, 128, 143, 155):* Among
+       the 8 refinement-check cases, the two smooth Plummer subcluster islands had `|dArea_Ap2|`
+       equal to `0.296875 kpc^2` (`H4|MG5|SG_PLUM_CEN_050`) and `0.875 kpc^2`
+       (`H1|MG1|SG_PLUM_CEN_035`), i.e. **`0.297-0.875 kpc^2`**; `1.015625 kpc^2` (`line 128`,
+       `H1|MG1|SG_USPH_CEN_050`) belongs to a sharp-edged uniform sphere (`1.016-4.375 kpc^2`).
+
+  3. **`B` lines 77, 86, 93-107, 112-119, 134-135, 141, 149-153, 156-169 (Section 1.1-1.3 —
+     line citations and stellar-mass numbers cited to `1e0657.emapj.tex`):**
+     - While Table 2's four `M_X` values (`5.5 +/- 0.6`, `6.6 +/- 0.7`, `2.7 +/- 0.3`,
+       `5.8 +/- 0.6 x 10^12 M_sun`, lines 279-282), weak-lensing `kappabar` values (`0.05 +/- 0.06`,
+       `0.02 +/- 0.06`, lines 280, 282), cosmology (`4.413 kpc arcsec^-1`, lines 131-134), and
+       `Table 1A` conversions are exact (`KNOWN`), the accompanying prose mis-cited line numbers
+       and stellar-mass figures in `D:\Blind_Rebuild\data\papers\clowe2006\src_clean\1e0657.emapj.tex` (`KNOWN`):
+         * `B` lines 77, 114: Table 2's `\tablecaption` at `1e0657.emapj.tex` line 275 is
+           `"Component Masses"` (not `"Masses Within 100 kpc Radius Apertures"`); the `100 kpc`
+           aperture statement is in `\tablecomments` (lines 284-286) and main text (lines 292-294).
+         * `B` line 86: Cosmology (`Omega_m = 0.3, Lambda = 0.7, H_0 = 70`, `4.413 kpc/arcsec` at
+           `z = 0.296`) is at `1e0657.emapj.tex` **lines 131-134**, not `113-115`.
+         * `B` lines 93-107, 112-119, 134-135, 141, 149-153: In `1e0657.emapj.tex`, the plasma-mass
+           derivation is at **lines 297-307** (stating `M_X` was computed from a multicomponent 3D
+           model fit to the Chandra X-ray image accurate to `10%`, `"details of this fit will be
+           given elsewhere"`, plus **lines 331-334** noting a non-peaked plasma component between
+           the shock front and subcluster; Note: line 292 also uses the word `"projected"` in
+           `"The projected cluster galaxy stellar mass and plasma mass within 100 kpc apertures"`,
+           whereas lines 297-307 describe a 3D model without stating cylindrical vs spherical
+           truncation explicitly). `1e0657.emapj.tex` lines 131-145 are cosmology and Table 1's
+           optical imaging header and do NOT contain the `86.2 ks`, `2" pixel / 4" Gaussian`,
+           `log(r)` axis-ratio, or `0.8%` cosmic-variance details written from unverified memory
+           in `B` lines 94-107, 153 (those unverified external details are withdrawn).
+         * `B` lines 160-164, 168-169: `1e0657.emapj.tex` Table 2 (`lines 277, 279-282`) has ONE
+           stellar-mass column `M_* (10^12 M_sun)`, calculated from `I`-band luminosity assuming
+           `M/L_I = 2` (`lines 309-320`), reporting:
+             - Main cluster BCG (line 279):    `M_* = 0.54 +/- 0.08 x 10^12 M_sun`
+             - Main cluster plasma (line 280): **`M_* = 0.23 +/- 0.02 x 10^12 M_sun`** (`3.5%` of `M_X`)
+             - Subcluster BCG (line 281):      `M_* = 0.58 +/- 0.09 x 10^12 M_sun`
+             - Subcluster plasma (line 282):   **`M_* = 0.12 +/- 0.01 x 10^12 M_sun`** (`2.1%` of `M_X`).
+           `B` lines 160-164 erroneously stated two `I`/`B` columns (`2.0`, `0.5`, `2.1`, `1.0 x 10^12
+           M_sun`), which do not exist in `1e0657.emapj.tex` and are withdrawn; likewise `lines 318-320`
+           state that omitting colour selection makes `M_*` an upper limit without printing `"~5%"`,
+           and the two-peak BCG subtraction description is at **lines 322-326** (not `324-326`).
+
+  4. **`B` lines 143, 230, 239, 591 (and `Table 2C` `(lobe:...)` cutoff at lines 337, 343, 350, 355):**
+     - *Prose:* `146.86 kpc` for `BCG2`-to-`Plas2` centre separation.
+     - *Exact committed distance (`KNOWN`, `File A` lines 52-53; `C_SCRIPT.py.txt` line 93):*
+       **`194.077350 kpc` (`194.08 kpc`)**; see Item 4 below for full explanation.
+
+  5. **`B` line 204 (Section 1.4 note on `MG2` — `File A` section/line citation):**
+     - *Prose:* `File A Section 2.2 lines 155-182`.
+     - *Exact location (`KNOWN`, `File A` lines 123-134, 200):* In `File A`, `MG2_T98_NE0_62_062`
+       is specified in **Section 2.3 lines 123-134** and listed at **line 200**.
+
+  6. **`B` lines 205 and 545-547 (T98 cosmology convention and `G002` citation):**
+     - *Prose:* `(H_0 = 50, q_0 = 0.5, Lambda = 0)` (`line 205`) and `exact EdS (q_0 = 0.5,
+       H_0 = 50)` (`line 545`) for `D_A^T98 = 1213.0377 / 1213.04 Mpc`, plus attributing
+       `5.881 kpc/arcsec -> 62" = 364.6 kpc` to `G002_CLEAN_REPORT.md lines 43-45` (`line 547`).
+     - *Exact convention (`KNOWN`, `G002_CLEAN_REPORT.md` lines 22, 41-44; `File A` lines 124-125):*
+       `1213.04 Mpc` belongs to T98's **`q_0 = 0, Lambda = 0, H_0 = 50`** convention (see Item 5
+       below), and `5.881 kpc/arcsec -> 364.6 kpc` is `REASONED` from `D_A = 1213.04 Mpc` rather
+       than printed in `G002_CLEAN_REPORT.md` lines 41-45 (which retain T98's printed `62"` and
+       `360 h_50^-1 kpc` without supplying a derived `kpc/arcsec` ratio).
+
+  7. **`B` line 221 (Section 2.1 — `BCG1` to `BCG2` separation):**
+     - *Prose:* `721.52 kpc`.
+     - *Exact committed value (`KNOWN`, `File A` lines 50, 52; `C_SCRIPT.py.txt` line 84):*
+       From `(5168.77, 5016.90)` and `(5884.53, 5107.68) kpc`, `hypot(715.76, 90.78) =`
+       **`721.493857 kpc` (`721.49 kpc`)**. (`721.52 kpc` was the unrounded RA/Dec separation
+       before snapping to `518_P1`'s two-decimal `kpc` coordinates; also note `File A` explanatory
+       bullets at lines 55 and 59 had minor last-digit typos `721.494383` and `194.077391` vs
+       exact `hypot` `721.493857` and `194.077350` computed in `C_SCRIPT.py.txt` lines 84, 93.)
+
+  8. **`B` line 240 (Section 2.1 — `PLASMA_MERGED_2 == True` `R_BCG,2^att` minimum):**
+     - *Prose:* `inflating R_BCG,2^att to 205.33-259.65 kpc`.
+     - *Exact `D_RESULTS.csv` range (`KNOWN`, across all `139` rows with `plasma_merged_2 == True`):*
+       **`205.284665 to 259.652739 kpc` (`205.28-259.65 kpc`)**, with minimum `205.284665 kpc` on
+       `H3_ENARROW_MAX_BCG2 | MG1_T98_STEP1_62_062 | SG_USPH_M1S_075 | 1.4297 | 0.20` (`row 3804`;
+       `205.332459 kpc` at `row 4686` is `MG4`, the second-smallest).
+
+  9. **`B` lines 263-265 (Section 2.2 — count of `MG5` conditions with persistent `Ap_plas,1` island):**
+     - *Prose:* `In the 14 / 24 (halo, b, eps) rows where MG5 itself creates a persistent
+       main-plasma NEITHER island inside Ap_plas,1 (see Table 3B), global NEITHER_EXISTS remains
+       True at all subcluster scales`.
+     - *Exact `D_RESULTS.csv` and `Table 3B` count (`KNOWN`, `B` lines 450-473; `D_RESULTS.csv`):*
+       At `SG0_NONE` (`Table 3B`), **`13 / 24`** `(halo, b, eps)` conditions have `MG5 Ap1_A > 0`
+       (and have `neither_area_ap_plas1_kpc2 > 0` across all `49` subcluster-gas variants:
+       `13 x 49 = 637` rows). The 14th condition (`H2_ENARROW_MAX_BCG1, b = 1.2405, eps = 0.10`,
+       `Table 3B` line 457) has `Ap1_A = 0.0000` at `SG0_NONE` (`NEITHER_EXISTS == False` at
+       `SG0_NONE`) and `Ap1_A > 0` on the `48` non-zero subcluster-gas variants (`637 + 48 = 685`
+       rows total under `MG5`).
+
+  10. **`B` line 373 (Section 2.2 summary note — `H3 | MG3 | SG_USPH_M1S_075` & `_100` `R_BCG,2^att`):**
+      - *Prose:* `R_BCG,2^att = 193.36 kpc before dropping to 108.15 kpc at 100 kpc`.
+      - *Exact `D_RESULTS.csv` values (`KNOWN`, rows 4392 and 4398; cf. `Table 2C` line 350 `193.4`):*
+        **`193.425572 kpc` (`193.43 kpc`)** at `75 kpc` and **`108.064094 kpc` (`108.06 kpc`)** at
+        `100 kpc`.
+
+  11. **`B` lines 384 and 398 (`109.393 kpc` distance from `BCG1` to `Ap_plas,1` edge):**
+      - *Prose:* `109.393 kpc = |BCG1 - Plas1| - 100 kpc`.
+      - *Exact committed geometry (`KNOWN`, `File A` lines 50-51, 58; `C_SCRIPT.py.txt` line 92):*
+        `hypot(5358.13 - 5168.77, 5106.27 - 5016.90) - 100.0 = 209.390082 - 100.0 =`
+        **`109.390082 kpc` (`109.390 kpc`)**. (`109.393 kpc` came from unrounded sky coordinates
+        prior to `518_P1`'s two-decimal `kpc` rounding; in `D_RESULTS.csv`, zero rows lie in
+        `[109.390082, 109.393]`, so row counts above `109.390082` and `109.393` are identical.)
+
+  12. **`B` line 385 (Section 3.1 item 1 — maximum `R_BCG,1^att` under `MG0_NONE`):**
+      - *Prose:* `max R_BCG,1^att under MG0_NONE is 107.61 kpc`.
+      - *Exact `D_RESULTS.csv` value (`KNOWN`, across all `1,176` `MG0_NONE` rows, max at row 2052
+        `H2_ENARROW_MAX_BCG1 | MG0_NONE | SG_PLUM_P1S_150 | 1.4297 | 0.20`):*
+        **`108.317181 kpc` (`108.32 kpc`)**.
+
+  13. **`B` lines 391-392 (Section 3.1 item 2 — `kappa_0,mg` range across `MG1..MG4`):**
+      - *Prose:* `kappa_0,mg = 0.0725 to 0.0833`.
+      - *Exact `File A` / `C_SCRIPT` values (`KNOWN`, `File A` lines 199-202):* Across `MG1..MG4`,
+        `kappa_0,mg` is `0.075783` (`MG1`), `0.083255` (`MG2`), `0.077319` (`MG3`), and `0.074888`
+        (`MG4`), i.e. **`0.074888 to 0.083255` (`0.0749 to 0.0833`)**.
+
+  14. **`B` lines 395-400, `Table 3A` line 445 (`F1 in Ap1`), and `B` lines 571-573:**
+      - *Prose (`lines 395-400`):* Equates `R_BCG,1^att > 109.393 kpc` with `F_1` intruding into
+        `Ap_plas,1` (`98 / 1,176` cases for `MG1..MG4`), quotes `R_BCG,1^att = 120.39-138.60 kpc`
+        (`pushing F_1 11-29 kpc across the eastern boundary`) and `min lambda_+ inside Ap_plas,1
+        to 0.1085-0.1192`; `line 572` states that under `MG2 + SG_PLUM_CEN_075 or SG_PLUM_P1S_100`,
+        `R_BCG,1^att reaches 138.60 kpc (pushing 29.2 kpc inside Ap_plas,1!)`; `line 573` states
+        `190.61 kpc` for `R_BCG,2^att` on `H3` at `(b = 1.4297, eps = 0.20)` at `a_sub = 100 kpc`.
+      - *Exact `D_RESULTS.csv` record (`KNOWN`):*
+        * As detailed in Item 6 below, `R_BCG,1^att > 109.393 kpc` occurs in **`109` rows for `MG2`**
+          (`98` rows for `MG1, MG3, MG4, MG5`), whereas actual failure inside `Ap_plas,1`
+          (`min_lambda_ap_plas1 <= eps`) occurs in **`98` rows for each of `MG1..MG4`** and **`783`
+          rows for `MG5`**. Also in `Table 3A` (`line 445`), column `F1 in Ap1` printed `0/1176`
+          for `MG5` only because the formatting query filtered `plasma_merged_1 == False`,
+          excluding `MG5`'s `98` neck-merged rows (`PM1=T` column) where `F_1` swallows `Plas1`.
+        * Across the `98 x 4 = 392` rows of `MG1..MG4` with actual failure inside `Ap_plas,1`
+          (`H2` and `H3` at `b = 1.4297, eps = 0.20`), `bcg1_r_att_kpc` spans **`120.397446 to
+          143.001405 kpc` (`120.40-143.00 kpc`**, up to `33.61 kpc` beyond `109.390 kpc`), and
+          `min_lambda_ap_plas1` across those `392` rows spans **`0.108514 to 0.186172`** (`< 0.20`;
+          `0.1085-0.1192` was only the range of the per-variant global minima in `Table 3A`
+          column `min lam1`, `0.108514` to `0.119240`).
+        * At `B` line 572, `138.600223 kpc` was `H2 | MG2 | SG_USPH_P1S_050 | 1.4297 | 0.20` (from
+          `k6_cases_605_summary.json` line 161, which HAS a subcluster island), whereas on the two
+          no-island cases named at line 571 (`H2 | MG2 | SG_PLUM_CEN_075` and `SG_PLUM_P1S_100` at
+          `1.4297, 0.20`), `bcg1_r_att_kpc` is **`139.449461 kpc`** and **`140.654033 kpc`** (`rows
+          2490, 2550`).
+        * At `B` line 573, `H3 | MG2 | SG_PLUM_P1S_100 | 1.4297 | 0.20` (`row 4314`, cf. `Table 2C`
+          line 343 `190.6`) has `bcg2_r_att_kpc =` **`190.572710 kpc` (`190.57 kpc`)**, not `190.61 kpc`.
+
+  15. **`B` lines 413-420 and line 552 (Section 3.2 & 4.2 — `MG1..MG4` vs `MG5` shift ratios,
+      `MG5`/`MG1` profile evaluations at `BCG1`, and `BCG2`-to-`Plas1` distance):**
+      - *Exact `D_RESULTS.csv` ratios (`KNOWN`, `line 413`):* Across the `22` `(halo, b, eps)`
+        conditions with `PM1 == False` at `SG0_NONE`, `dR(MG1..MG4) / dR(MG5)` spans **`1.65x to
+        4.15x`** for `R_BCG,1^att` and **`12.95x to 21.22x`** for `R_BCG,2^att` (`1.65x to 21.22x`
+        combined, vs `"2.5x to 15x"` in prose).
+      - *Exact profile values at `BCG1` (`R = 209.390082 kpc` from `Plas1`; `KNOWN` / `REASONED`
+        from `File A` lines 113-114, 121-122, 199, 203):* `B` line 416 used `0.2949` (`4 * kappabar`)
+        instead of `File A` line 203's `kappa_0,mg = 5 * kappabar_X,mp = 0.36866390` (`M_tot /
+        M_cyl(<100) = (100^2 + 50^2)/100^2 = 1.25`). Exact `MG5` values at `BCG1` are **`kappa_mg =
+        0.001073, gamma_t,mg = 0.018814, S_mg = 0.019887`** (vs `0.00086, 0.0148, 0.0157` in prose),
+        and exact `MG1` values at `BCG1` are **`kappa_mg = 0.062154, gamma_t,mg = 0.006068, S_mg =
+        0.068222`** (**`3.43x`** larger `S_mg`, vs `0.0080, 0.0702, 4.5x` in prose).
+      - *Exact `BCG2`-to-`Plas1` distance (`KNOWN`, `lines 420, 552`; `File A` lines 51-52):*
+        From `(5884.53, 5107.68)` and `(5358.13, 5106.27) kpc`, `hypot(526.40, 1.41) =`
+        **`526.401888 kpc` (`526.40 kpc`)** (prose had `512.16` / `512.2 kpc` from a collinear
+        subtraction `721.55 - 209.39`), where `kappa_mg(526.40)` across `MG1..MG4` spans
+        **`0.028976` (`MG3`) to `0.048759` (`MG4`)** (`S_mg = 0.042558 to 0.058132`, vs
+        `0.0385-0.0457` in prose).
+
+  16. **`B` lines 505-506 (Section 4.1 item 3 — `M_*` envelope bounds and crosscheck corner radii):**
+      - *Prose:* `M_* in [2.2e11, 1.14e12] M_sun` (`line 505`) and `(75.2 kpc, 42.1 kpc at lines
+        73-74)` (`line 506`).
+      - *Exact source values (`KNOWN`, `566_ARGON_2026-11-12_0930_A_ENVELOPE.txt` line 69; `File A`
+        lines 171-194; `PLANNER_K6_CROSSCHECK_2026-11-13.txt` line 38):* In `566` `E-narrow`, the
+        individual BCG bulge mass bounds are **`M_*,1 in [0, 5.40e11] M_sun`** and **`M_*,2 in [0,
+        5.80e11] M_sun`** (sum `<= 1.12e12 M_sun`; across `H1..H4`, `M_*,i in [2.70e11, 5.80e11]
+        M_sun`), and in `PLANNER_K6_CROSSCHECK_2026-11-13.txt`, the spherical corner radii are at
+        **line 38**: **`71.2 kpc` and `46.2 kpc`** (`+1 sigma, c = 20, with point-mass stars`;
+        `80.8 / 54.8 kpc` at `+2 sigma`).
+
+  17. **`B` lines 534 and 541 (Section 4.2 item 1 — `kappa_0` ranges in `PLANNER_GAS_BETA_ROUGH`
+      and `MG1, MG3, MG4`):**
+      - *Prose:* `producing kappa_0 = 0.064 to 0.107` (`line 534`) and `kappa_0,mg varies only over
+        0.07253-0.08072` (`line 541`).
+      - *Exact source values (`KNOWN`, `PLANNER_GAS_BETA_ROUGH_2026-11-13.txt` lines 28-32; `File A`
+        lines 199, 201, 202):* In `PLANNER_GAS_BETA_ROUGH` lines 28-32, the five printed `kappa_gas(0)`
+        values are `0.083, 0.070, 0.097, 0.075, 0.102` (range **`0.070 to 0.102`**, `-16% to +23%`),
+        and across `MG1, MG3, MG4`, `kappa_0,mg` is `0.075783, 0.077319, 0.074888` (range
+        **`0.074888 to 0.077319`**). As noted in Section 0 above, we also record the Inspector's
+        qualification (`INSPECTOR_LETTER` line 105; `611_PLANNER` lines 144-146) that varying
+        `(a, beta)` at fixed `n_e,0` is valid as a conditional sensitivity exercise provided it is
+        not presented as a ROSAT flux refit.
+
+  18. **`B` line 590 (Section 5.2 item 3 — `R_BCG,2^att > 100 kpc` `"even without detached islands"`):**
+      - *Exact `D_RESULTS.csv` record (`KNOWN`):* Besides the wrong `p2` geometry corrected in Item 3
+        below, on `H3_ENARROW_MAX_BCG2` under `MG1..MG4` at `(b = 1.4297, eps = 0.20)`, the no-subcluster-gas
+        row `SG0_NONE` (which has no detached island) has `R_BCG,2^att = 81.522 to 86.721 kpc < 100 kpc`
+        (`Table 3B` line 467); `R_BCG,2^att > 100 kpc` holds on the **`48 / 49` non-zero subcluster-gas
+        rows** per variant (`192` rows across `MG1..MG4`, `105.98 to 259.65 kpc`), including all
+        no-detached-island rows at scales `100` and `150 kpc` (`105.98 to 190.57 kpc`).
+
+
+================================================================================
+ITEM 3 — CORRECTION OF B SECTION 5.2 ITEM 3 (`p2` DEFINITION AND CONCLUSIONS)
+================================================================================
+- [KNOWN: `518_ARGON_2026-11-12_0325_P2.txt` lines 144-183 vs.
+  `605_ARGON_2026-11-13_0825_B_REPLY.txt` lines 585-593]
+  **WITHDRAWAL OF ERRONEOUS DESCRIPTION:**
+  `B` Section 5.2 item 3 (`lines 585-593`) falsely described `518`'s baseline `p2` as
+  fitting reduced shear inside BCG-centred annuli `[120, 250] kpc` around `BCG1` and
+  `[100, 220] kpc` around `BCG2`. Those two BCG-centred annuli do not exist in `518_ARGON`;
+  lines 585-593 of `B` are WITHDRAWN and replaced by the exact comparison below.
+
+- [KNOWN: `518_ARGON_2026-11-12_0325_P2.txt`, Section `S3(b)`, lines 144-183 and 203-206]
+  **TRUE DEFINITION OF `p2` IN `518_ARGON`:**
+  Estimator `p2` is **plasma-centred** NFW-demodulated residual aperture densitometry
+  `zeta_c`:
+    1. **Galaxy sample and BCG core exclusion (`lines 145-146, 156-157`):** Uses background
+       galaxies with `b_m > 0.10` lying outside **fixed `100.0 kpc` circular BCG exclusions**
+       (`R_{1,m} >= 100.0 kpc` from `BCG1` and `R_{2,m} >= 100.0 kpc` from `BCG2`).
+    2. **Two-halo NFW subtraction and demodulation (`lines 145-151`):** Subtracts `A1`'s
+       fitted two-halo NFW reduced shear `g_mod,m(theta_hat^*)` (itself fitted outside the
+       `100.0 kpc` BCG exclusions) and demodulates by `(1 - b_m * kappa_NFW,tot,m) / b_m`
+       to form per-galaxy residual shear `gamma_hat_res,ref,m`.
+    3. **Plasma-centred radial `zeta_c` integration (`lines 154-183`):** Around each **plasma
+       centre** `(x_plas,i, y_plas,i)` (`i in {1, 2}`), computes tangential residual shear
+       `gamma_hat_+,res,i,m` (`lines 158-160`), averages in `N_int = 16` equal logarithmic
+       radial bins across **`R_plas,i in [100.0, 1500.0] kpc`** (`lines 173-174`) and
+       `N_ref = 8` equal logarithmic background-control bins across **`R_plas,i in
+       [1500.0, 3300.0] kpc`** (`lines 162-166, 174-175`), and evaluates
+       `kappabar_plas,i^(p2) = zeta_hat_{c,i}(100.0; 1500.0, 3300.0)` (`lines 181-183`).
+
+- [KNOWN / REASONED: `D_RESULTS.csv`; `File A` lines 50-53; `518_P2` lines 145-183, 203-205]
+  **CORRECTED CONCLUSIONS FOR `p2` FROM THE 7,056 LISTED CASES:**
+  This synthetic K6 calculation still does NOT establish `p2`'s validity or mask adequacy,
+  for two reasons grounded in `518_P2` lines 144-183:
+    1. **BCG-connected weak-branch failure protruding past the `100.0 kpc` BCG exclusions into
+       `A1` and `p2`'s `[100.0, 1500.0] kpc` radial integration band (`KNOWN` / `REASONED`):**
+       Because `BCG1` sits at `R_plas,1 = 209.39 kpc` (`100 kpc` BCG1 disk spans `R_plas,1 in
+       [109.39, 309.39] kpc`) and `BCG2` sits at `R_plas,2 = 194.08 kpc` (`100 kpc` BCG2 disk
+       spans `R_plas,2 in [94.08, 294.08] kpc`; `518_P2` line 204), both BCG cores lie inside
+       `p2`'s `[100.0, 1500.0] kpc` `zeta_c` integration band (and `BCG2` is `526.40 kpc` from
+       `Plas1`, `BCG1` is `535.39 kpc` from `Plas2` — also inside `[100.0, 1500.0] kpc`). In
+       **`933 / 7,056` listed rows** (`49` in `MG0`, `196` each in `MG1, MG2, MG4`, `195` in
+       `MG3`, `101` in `MG5`), `R_BCG,1^att > 100.0 kpc`, and in **`192 / 7,056` listed rows**
+       (`48` each in `MG1..MG4`, a subset of the `933`), `R_BCG,2^att > 100.0 kpc`, so
+       BCG-connected failing regions protrude outside `518`'s `100.0 kpc` BCG masks into the
+       unmasked shear sample used both to fit `theta_hat^*` (`A1`) and to integrate `zeta_c`
+       on `R_plas,i in [100.0, 1500.0] kpc`. Conversely, enlarging circular BCG masks merely
+       widens the azimuthal gaps in `R_plas,i in [94, 309] kpc` that break `zeta_c`'s `360 deg`
+       completeness assumption (`518_P2` lines 169-170, 204).
+    2. **Cross-aperture detached islands inside the opposite peak's `[100.0, 1500.0] kpc`
+       `zeta_c` band (`KNOWN` / `REASONED`):**
+       Because the two plasma centres are **`334.65 kpc`** apart (`File A` lines 51, 53:
+       `hypot(5691.86 - 5358.13, 5131.01 - 5106.27) = 334.646218 kpc`; `518_P2` line 171) and
+       both lie well outside the `100.0 kpc` BCG masks, every detached `NEITHER` island around
+       `Plas2` (`3,792 / 7,056` rows) lies at `R_plas,1 ~ 334.65 kpc in [100.0, 1500.0] kpc`
+       **unmasked inside `Plas1`'s `zeta_c` integration band** (and under `MG5`, every detached
+       island around `Plas1` in `685 / 7,056` rows lies at `R_plas,2 ~ 334.65 kpc in [100.0,
+       1500.0] kpc` unmasked inside `Plas2`'s `zeta_c` integration band). (Note also that inside
+       a peak's *own* `R_plas,i >= 100.0 kpc` `zeta_c` band, `0 / 7,056` listed rows have any
+       `NEITHER` area outside `Ap_plas,1 U Ap_plas,2`, because all listed detached islands stay
+       within `< 50 kpc` of `Plas1` or `Plas2`.)
+
+
+================================================================================
+ITEM 4 — "146.86 kpc FROM BCG2": EXACT COMMITTED DISTANCE AND ORIGIN OF 146.86 kpc
+================================================================================
+- [KNOWN: `605_ARGON_2026-11-13_0825_A_CASES.txt` lines 52-53;
+  `605_ARGON_2026-11-13_0825_C_SCRIPT.py.txt` lines 79-80, 93;
+  `518_ARGON_2026-11-12_0325_P1.txt` lines 201, 207]
+  **EXACT `BCG2` TO `PLASMA 2` CENTRE DISTANCE:**
+  From the committed coordinates in `File A` lines 52-53:
+    * `Subcluster BCG (BCG2)`:       `(x_2, y_2)         = (5884.53, 5107.68) kpc`
+    * `Subcluster plasma (Plas2)`:   `(x_plas,2, y_plas,2) = (5691.86, 5131.01) kpc`
+  the exact Euclidean separation is:
+    `dx = 5691.86 - 5884.53 = -192.67 kpc`,  `dy = 5131.01 - 5107.68 = +23.33 kpc`
+    `sep(BCG2, Plas2) = hypot(-192.67, 23.33) = sqrt(37121.7289 + 544.2889)`
+                      `= sqrt(37666.0178) = 194.07735004... kpc = 194.08 kpc.`
+  (And the distance from `BCG2` to the nearest boundary of the `100.0 kpc` circular
+  aperture `Ap_plas,2` is `194.077350 - 100.0 = 94.077350 kpc = 94.08 kpc`.)
+
+- [KNOWN: `C_SCRIPT.py.txt` line 93 vs. `B_REPLY.txt` lines 143, 230, 239, 337, 343, 350,
+  355, 591]
+  **WHAT `146.86 kpc` IS:**
+  `146.86 kpc` is **NOT** a physical, geometric, or saddle-point quantity of the model: it
+  was a mental-arithmetic error (`hypot(145.0, 23.33) = 146.86146... kpc`, misremembering
+  `|dx| = 192.67 kpc` as `145 kpc`) typed into an ad-hoc post-run inspection script and
+  carried into `B`'s prose (`lines 143, 230, 239, 591`) and `Table 2C`'s purely descriptive
+  `(lobe:...)` display tag (`lines 337, 343, 350, 355`). `C_SCRIPT.py.txt` (`line 93:
+  DIST_BCG2_PLAS2 = math.hypot(X_BCG2 - X_PLAS2, Y_BCG2 - Y_PLAS2)`) and `D_RESULTS.csv`
+  used the exact `194.077350 kpc` throughout.
+
+
+================================================================================
+ITEM 5 — COSMOLOGICAL CONVENTION FOR `D_A = 1213.04 Mpc` (B SECTION 4.2 ITEM 2)
+================================================================================
+- [KNOWN: `G002_CLEAN_REPORT.md` line 22; `605_ARGON_2026-11-13_0825_A_CASES.txt`
+  lines 124-125; `605_ARGON_2026-11-13_0825_B_REPLY.txt` lines 205, 545]
+  1. **Tucker et al. (1998)'s published convention (`KNOWN`, `G002_CLEAN_REPORT.md` line 22):**
+     `G002_CLEAN_REPORT.md` line 22 records T98's cosmology as:
+       **`q_0 = Lambda = 0`**,  **`h_50 = H_0 / (50 km s^-1 Mpc^-1)`**,  **`z = 0.296`**.
+  2. **Which convention `1213.04 Mpc` belongs to (`KNOWN` / `REASONED`, `File A` lines 124-125):**
+     Under **`q_0 = 0, Lambda = 0, H_0 = 50 km s^-1 Mpc^-1`** (the empty / Milne Mattig
+     relation `D_A(z) = (c / H_0) * z * (1 + z/2) / (1 + z)^2`, correctly stated and used in
+     `File A` lines 124-125 and `C_SCRIPT.py.txt` lines 118-120), at `z = 0.296` with
+     `c = 299,792.458 km s^-1`:
+       `D_A(0.296; q_0 = 0, Lambda = 0, H_0 = 50) = 1213.037689 Mpc = 1213.04 Mpc.`
+     Therefore `1213.04 Mpc` belongs to T98's **`q_0 = 0, Lambda = 0, H_0 = 50`** convention,
+     **NOT** Einstein-de Sitter (`q_0 = 0.5, Lambda = 0, H_0 = 50`), which instead gives
+     `D_A^EdS(0.296) = (2c / H_0) * [1 - (1 + z)^(-1/2)] / (1 + z) = 1125.050207 Mpc`
+     (`1125.05 Mpc`) (`REASONED`). Both `B` line 545 (`"exact EdS (q_0 = 0.5, H_0 = 50)"`)
+     and `B` line 205 (`"(H_0 = 50, q_0 = 0.5, Lambda = 0)"`) mislabelled `q_0 = 0` as
+     `q_0 = 0.5` in prose while quoting the `q_0 = 0` distance `1213.04 Mpc`; `File A` and
+     `C_SCRIPT.py.txt` used the exact `q_0 = 0` formula and value.
+
+
+================================================================================
+ITEM 6 — CIRCLE REACH VS. ACTUAL FAILURE IN `Ap_plas,1` ACROSS ALL MAIN-GAS VARIANTS
+================================================================================
+- [KNOWN: `605_ARGON_2026-11-13_0825_D_RESULTS.csv`, all 7,056 rows (`1,176` rows per
+  main-gas variant)]
+  For each of the six main-gas variants (`1,176` rows each), the table below gives:
+    * **Count 1:** rows with `bcg1_r_att_kpc > 109.393` (note: identical on every variant to
+      `bcg1_r_att_kpc > 109.390082 = |BCG1 - Plas1| - 100.0`, i.e. rows where a circumscribing
+      circle `D(BCG1, R_BCG,1^att)` overlaps `Ap_plas,1`);
+    * **Count 2:** rows with `min_lambda_ap_plas1 <= eps` (rows where `Ap_plas,1` actually
+      contains at least one point failing `1 - b * S_ref > eps`).
+
+  --------------------------------------------------------------------------------------------
+  Main-Gas Variant        | Total Rows | Rows: R_BCG,1^att > 109.393 | Rows: min_lambda_ap_plas1 <= eps
+  --------------------------------------------------------------------------------------------
+  MG0_NONE                |      1,176 |                           0 |                                0
+  MG1_T98_STEP1_62_062    |      1,176 |                          98 |                               98
+  MG2_T98_NE0_62_062      |      1,176 |                         109 |                               98
+  MG3_T98_STEP1_52_069    |      1,176 |                          98 |                               98
+  MG4_T98_STEP1_72_055    |      1,176 |                          98 |                               98
+  MG5_PLUMMER50_STEP1     |      1,176 |                          98 |                              783
+  --------------------------------------------------------------------------------------------
+  Total across all 6      |      7,056 |                         501 |                            1,175
+  --------------------------------------------------------------------------------------------
+
+- [KNOWN / REASONED: `D_RESULTS.csv`; `PLANNER_CHECK_OF_605_AND_ERRATUM_2026-11-13.txt`
+  lines 154-175; `INSPECTOR_LETTER_2026-11-13_ON_605_RESULT.txt` line 135]
+  This confirms the planner's and Inspector's exact counts (**`109` and `98` for `MG2`**, and
+  **`98` and `98` for each of `MG1`, `MG3`, and `MG4`**; plus **`0` and `0` for `MG0_NONE`**
+  and **`98` and `783` for `MG5_PLUMMER50_STEP1`**, where the `783` rows comprise `685` rows
+  with a detached `NEITHER` island inside `Ap_plas,1` and `98` neck-merged `PLASMA_MERGED_1`
+  rows). On the **`11` difference rows of `MG2`** (`H2_ENARROW_MAX_BCG1, b = 1.4297, eps = 0.10`
+  at `SG_PLUM_M1S_100, _150`, `SG_PLUM_CEN_075, _100, _150`, `SG_PLUM_P1S_075, _100, _150`, and
+  `SG_USPH_M1S_150, _CEN_150, _P1S_150`), `F_1` reaches `R_BCG,1^att = 109.447022 to 111.610771
+  kpc` along `H2`'s `phi_1 = 7.23 deg` major axis while stopping short of `Ap_plas,1` along the
+  `25.27 deg` `BCG1 -> Plas1` chord (`min_lambda_ap_plas1 = 0.108514 to 0.117039 > eps = 0.10`).
+  Thus `R_BCG,1^att > 109.390 kpc` tests **circumscribing-circle overlap** with `Ap_plas,1`,
+  whereas `min_lambda_ap_plas1 <= eps` tests **actual point-wise failure inside `Ap_plas,1`**.
+
+
+================================================================================
+ITEM 7 — OBSERVED NATURE OF THE `NEITHER_EXISTS` VS. TWO-CIRCLE COVERAGE MATCH
+================================================================================
+- [KNOWN: `605_ARGON_2026-11-13_0825_D_RESULTS.csv`, all 7,056 rows; REASONED]
+  Across the `7,056` rows of `605_ARGON_2026-11-13_0825_D_RESULTS.csv`, `neither_exists == True`
+  (`4,085` rows) and `two_circles_cover_all == False` (`4,085` rows) coincide row-for-row (`0`
+  mismatches out of `7,056`). We state plainly: **that `NEITHER_EXISTS` matches the failure of
+  two-circle coverage in all `7,056` rows is strictly an observed empirical property of these
+  `7,056` listed rows, NOT a general geometric or topological identity** (`REASONED`). While
+  `NEITHER_EXISTS == False` implies `TWO_CIRCLES_COVER_ALL == True` by definition of
+  `R_BCG,i^att = sup_{(x,y) in F_i} |(x,y) - BCG_i|`, the converse does NOT hold in general: an
+  anisotropic connected component `F_i` extending to a large radius along one azimuth can
+  coexist with a detached component of `F \ (F_1 U F_2)` lying closer than `R_BCG,i^att` to
+  `BCG_i` along a different azimuth (`B` lines 229-232 overstated that direction deductively).
+
+================================================================================
+[END OF 605_ARGON_2026-11-13_0825_E_ERRATA.txt]

@@ -1,0 +1,792 @@
+LOCK_EXCEPTION_001 PART 11 (execution only; PLANNER_PUSH_111; PUSH_primary_82)
+Timestamp UTC: 2026-12-01T22:34:48.214391+00:00
+Source notice: D:\Multiverse_V2_Primary\_ORIGINALS\LOCK_EXCEPTION_001_PART11_TO_NEON.txt
+Source SHA256: c7dd4b28df572fb1a2f19651601106ecea180ba67a54cdd61585af4de1a3a5dd
+Baseline lock: G_R8.2_3 + LOCK_EXCEPTION_001 part 8 (logs/r71a_timeout_lock_record.json)
+
+=== CONDITION AUDIT: PER-SEED INDEPENDENT RNG & ZERO SHARED STATE (NO VALUES) ===
+1. Stage B track1 & track2 (r82_analyse_stage_b_ev_track1_modal.py, r82_analyse_stage_b_ev_track2_modal.py):
+   - Per-seed sampler RNG created fresh inside run_cosmo_seed_extended:
+     src/stage_b_ev_fit_core.py:266 -> rstate = np.random.default_rng(seed)
+     passed to dynesty.NestedSampler(..., rstate=rstate) at src/stage_b_ev_fit_core.py:267-275.
+   - Per-seed systematic resampling + permutation RNG created fresh:
+     src/stage_b_ev_fit_core.py:289 -> rng = np.random.default_rng(seed)
+     used at src/stage_b_ev_fit_core.py:290-293.
+   - Auxiliary sampler utility (reference): src/sampler_utils.py:78 (rstate = np.random.default_rng(seed))
+     and src/sampler_utils.py:25 (rng = np.random.default_rng(seed)).
+   - No shared random stream, no static mutable C state (src/v2_de_kernel.c audited), no cross-seed state.
+   - Condition MET for both Stage B track1 and track2.
+2. R7.2 V_pass sharding & S5 .spawn (r72_evidence_fits_modal.py):
+   - V_pass unit-cube draws generated up front from one dedicated RNG:
+     src/v2_priors.py:294 -> rng = np.random.default_rng(seed) inside draw_vpass_unit_cube(option, n_prior=10000, seed=20261112),
+     invoked at scripts/r72_evidence_fits_modal.py:288.
+   - Zero RNG calls inside the per-draw evaluation loop; batches (20 x 500 = 10,000) slice u_mat[start:end]
+     and join pass_u_rows in strictly verified ascending batch order before _finalize_vpass.
+   - S5 reweighting (compute_s5_reweighting_remote, scripts/r72_evidence_fits_modal.py:365-407):
+     purely deterministic per-sample ODE + band evaluation, zero RNG calls, zero cross-compilation state;
+     both compilations launched via .spawn and collected via .get() in exact ("pantheon", "dovekie") order.
+   - Condition MET for both R7.2 V_pass sharding and S5 .spawn.
+
+=== SYNTHETIC BYTE-IDENTITY VERIFICATION (ZERO REAL DATA, ZERO STAGED FAKES) ===
+- Stage B Track 1 (serial 9-in-a-row vs fanned-out per-(model, seed) in scrambled order -> _assemble_bundle_outputs):
+  models JSON byte-identical = True (SHA256 prefix 04af7bbce072); NPZ bytes byte-identical = True (SHA256 prefix 23cbb74d65fd).
+- Stage B Track 2 (serial 9-in-a-row vs fanned-out per-(model, seed) in scrambled order -> _assemble_bundle_outputs):
+  models JSON byte-identical = True (SHA256 prefix 04af7bbce072); NPZ bytes byte-identical = True (SHA256 prefix 23cbb74d65fd).
+- Track 2 blindness check: zero references to track1 or pantheon in r82_analyse_stage_b_ev_track2_modal.py.
+- R7.2 V_pass (serial vs 4 shards joined in order -> _finalize_vpass):
+  200-draw classifier check byte-identical = True (SHA256 prefix 763de4f38326);
+  20-draw real v2_dark_energy.solve_point + eval_bands_from_solution ODE check byte-identical = True (SHA256 prefix 0345c9cdd2bd).
+- R7.2 S5 reweighting (serial vs concurrent .spawn collected in ("pantheon", "dovekie") order):
+  JSON byte-identical = True (SHA256 prefix 4380e9db3cda).
+
+=== UPDATED FILES, BACKUPS, SHA-256 HASHES, AND FULL UNIFIED DIFFS ===
+
+FILE: D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track1_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py
+  OLD_SHA256: 768c5019c86f5faa5748d089d129764cc0be3d772862cc3d755ac5a3b0ccd2d3
+  NEW_SHA256: b57d4337aa945b5a457e6fa212884e85d9e1d437c988c0c8c439e854a3b46bef
+  UNIFIED_DIFF:
+    --- _versions/scripts_r82_analyse_stage_b_ev_track1_modal_pre_dispatch.py
+    +++ scripts/r82_analyse_stage_b_ev_track1_modal.py
+    @@ -78,5 +78,5 @@
+         timeout=86400,
+     )
+    -def fit_one_bundle_remote(
+    +def fit_one_model_seed_remote(
+         stem: str,
+         bao_bytes: bytes,
+    @@ -85,8 +85,9 @@
+         stamped_option: int,
+         spacing_div: int,
+    -    seeds: list[int],
+    +    model_name: str,
+    +    seed: int,
+         repeat_suffix: str = "",
+    -) -> tuple[str, dict[str, Any], bytes]:
+    -    """Fit v2 (stamped option), LCDM, and CPL to one staged Pantheon+ fake bundle."""
+    +) -> tuple[str, str, int, dict[str, Any], bytes | None]:
+    +    """Fit one (model, seed) to one staged Pantheon+ fake bundle (LOCK_EXCEPTION_001 part 11 dispatch)."""
+         import tempfile
+         import numpy as np
+    @@ -102,10 +103,14 @@
+         ckpt_dir = pathlib.Path(f"/vol/fits{repeat_suffix}")
+         ckpt_dir.mkdir(parents=True, exist_ok=True)
+    -    meta_ckpt = ckpt_dir / f"{stem}.meta.json"
+    -    npz_ckpt = ckpt_dir / f"{stem}.npz"
+    +    meta_ckpt = ckpt_dir / f"{stem}_{model_name}_s{seed}.meta.json"
+    +    npz_ckpt = ckpt_dir / f"{stem}_{model_name}_s{seed}.npz"
+     
+         vol.reload()
+    -    if meta_ckpt.exists() and npz_ckpt.exists():
+    -        return stem, json.loads(meta_ckpt.read_text(encoding="utf-8")), npz_ckpt.read_bytes()
+    +    if meta_ckpt.exists():
+    +        m = json.loads(meta_ckpt.read_text(encoding="utf-8"))
+    +        if m.get("status") == "computed" and npz_ckpt.exists():
+    +            return stem, model_name, seed, m, npz_ckpt.read_bytes()
+    +        if m.get("status") == "not_computed":
+    +            return stem, model_name, seed, m, None
+     
+         orig = pathlib.Path("/app/_ORIGINALS")
+    @@ -123,30 +128,128 @@
+             sn_lik = lik.PantheonPlusLikelihood(p_sn, orig / "Pantheon+SH0ES_STAT+SYS.cov")
+     
+    -    solver = fast.FastDESolver(spacing_div=spacing_div, so_path=pathlib.Path("/app/src/libv2_de_kernel.so"))
+    -    v2_pt, v2_ndim = priors.make_v2_cosmo_prior_transform(stamped_option, box="registered", run_mode="run2")
+    -
+    -    models_spec = [
+    -        ("lcdm", core.build_lcdm_loglike(bao_lik, cmb_lik, sn_lik, spacing_div), priors.prior_transform_lcdm, 3, None),
+    -        ("cpl", core.build_cpl_loglike(bao_lik, cmb_lik, sn_lik, spacing_div), priors.prior_transform_cpl, 5, None),
+    -    ]
+    -    v2_ll, v2_exits = core.build_v2_loglike(bao_lik, cmb_lik, sn_lik, solver, stamped_option, run_mode="run2", apply_v4_cut=True)
+    -    models_spec.append(("v2", v2_ll, v2_pt, v2_ndim, v2_exits))
+    +    solver = None
+    +    ex_dict = None
+    +    if model_name == "lcdm":
+    +        ll_fn = core.build_lcdm_loglike(bao_lik, cmb_lik, sn_lik, spacing_div)
+    +        pt_fn = priors.prior_transform_lcdm
+    +        ndim = 3
+    +    elif model_name == "cpl":
+    +        ll_fn = core.build_cpl_loglike(bao_lik, cmb_lik, sn_lik, spacing_div)
+    +        pt_fn = priors.prior_transform_cpl
+    +        ndim = 5
+    +    elif model_name == "v2":
+    +        solver = fast.FastDESolver(spacing_div=spacing_div, so_path=pathlib.Path("/app/src/libv2_de_kernel.so"))
+    +        pt_fn, ndim = priors.make_v2_cosmo_prior_transform(stamped_option, box="registered", run_mode="run2")
+    +        ll_fn, ex_dict = core.build_v2_loglike(
+    +            bao_lik, cmb_lik, sn_lik, solver, stamped_option, run_mode="run2", apply_v4_cut=True
+    +        )
+    +    else:
+    +        raise ValueError(f"Unknown model_name: {model_name!r}")
+    +
+    +    r = core.run_cosmo_seed_extended(ll_fn, pt_fn, ndim, seed, base_nlive=su.PRIMARY_NLIVE, allow_retries=True)
+    +    if solver is not None:
+    +        solver.close()
+    +
+    +    if r["status"] != "computed":
+    +        task_meta = {
+    +            "stem": stem,
+    +            "model": model_name,
+    +            "seed": int(seed),
+    +            "status": "not_computed",
+    +            "exit_counts": ex_dict,
+    +            "volume_mount_utc": mount_utc,
+    +            "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    +            "wall_seconds": time.perf_counter() - t0,
+    +        }
+    +        meta_ckpt.write_text(json.dumps(task_meta, indent=2) + "\n", encoding="utf-8")
+    +        for attempt in range(5):
+    +            try:
+    +                vol.commit()
+    +                break
+    +            except Exception:
+    +                if attempt == 4:
+    +                    raise
+    +                time.sleep(0.5 * (attempt + 1))
+    +        return stem, model_name, seed, task_meta, None
+    +
+    +    buf = io.BytesIO()
+    +    np.savez_compressed(
+    +        buf,
+    +        eq_samples=r["eq_samples"].astype(np.float64),
+    +        eq_logl=r["eq_logl"].astype(np.float64),
+    +    )
+    +    seed_npz_bytes = buf.getvalue()
+    +    task_meta = {
+    +        "stem": stem,
+    +        "model": model_name,
+    +        "seed": int(seed),
+    +        "status": "computed",
+    +        "record": r["record"],
+    +        "exit_counts": ex_dict,
+    +        "volume_mount_utc": mount_utc,
+    +        "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    +        "wall_seconds": time.perf_counter() - t0,
+    +    }
+    +    npz_ckpt.write_bytes(seed_npz_bytes)
+    +    meta_ckpt.write_text(json.dumps(task_meta, indent=2) + "\n", encoding="utf-8")
+    +    for attempt in range(5):
+    +        try:
+    +            vol.commit()
+    +            break
+    +        except Exception:
+    +            if attempt == 4:
+    +                raise
+    +            time.sleep(0.5 * (attempt + 1))
+    +
+    +    return stem, model_name, seed, task_meta, seed_npz_bytes
+    +
+    +
+    +def _assemble_bundle_outputs(
+    +    stem: str,
+    +    stamped_option: int,
+    +    spacing_div: int,
+    +    seeds: list[int],
+    +    task_results: dict[tuple[str, int], tuple[dict[str, Any], bytes | None]],
+    +) -> tuple[dict[str, Any], bytes]:
+    +    """Assemble per-(model, seed) outputs into the exact bundle meta and NPZ format."""
+    +    import numpy as np
+    +
+    +    from src import sampler_utils as su
+     
+         model_summaries: dict[str, Any] = {}
+         arrays_to_save: dict[str, np.ndarray] = {}
+    -
+    -    for mname, ll_fn, pt_fn, ndim, ex_dict in models_spec:
+    +    mount_utcs: list[str] = []
+    +    img_id = "unknown"
+    +    total_wall = 0.0
+    +
+    +    for mname in ("lcdm", "cpl", "v2"):
+             seed_recs = []
+    -        seed_samples = {}
+    -        seed_logl = {}
+    +        seed_samples: dict[int, np.ndarray] = {}
+    +        seed_logl: dict[int, np.ndarray] = {}
+    +        ex_agg: dict[str, int] | None = None
+             failed = False
+    +
+             for sd in seeds:
+    -            r = core.run_cosmo_seed_extended(ll_fn, pt_fn, ndim, sd, base_nlive=su.PRIMARY_NLIVE, allow_retries=True)
+    -            if r["status"] != "computed":
+    +            t_meta, s_npz = task_results[(mname, sd)]
+    +            mount_utcs.append(str(t_meta["volume_mount_utc"]))
+    +            if img_id == "unknown" and t_meta.get("modal_image_id"):
+    +                img_id = str(t_meta["modal_image_id"])
+    +            total_wall += float(t_meta.get("wall_seconds", 0.0))
+    +
+    +        for sd in seeds:
+    +            t_meta, s_npz = task_results[(mname, sd)]
+    +            if t_meta.get("exit_counts") is not None:
+    +                if ex_agg is None:
+    +                    ex_agg = {k: int(v) for k, v in t_meta["exit_counts"].items()}
+    +                else:
+    +                    for k, v in t_meta["exit_counts"].items():
+    +                        ex_agg[k] = ex_agg.get(k, 0) + int(v)
+    +            if t_meta.get("status") != "computed" or s_npz is None:
+                     failed = True
+                     break
+    -            seed_recs.append(r["record"])
+    -            seed_samples[sd] = r["eq_samples"]
+    -            seed_logl[sd] = r["eq_logl"]
+    +            seed_recs.append(t_meta["record"])
+    +            with np.load(io.BytesIO(s_npz)) as d:
+    +                seed_samples[sd] = d["eq_samples"]
+    +                seed_logl[sd] = d["eq_logl"]
+     
+             if failed:
+    @@ -165,8 +268,7 @@
+                     "sigma_adopted": comb["sigma_adopted"],
+                     "seeds": seed_recs,
+    -                "exit_counts": ex_dict,
+    +                "exit_counts": ex_agg,
+                 }
+     
+    -    solver.close()
+         buf = io.BytesIO()
+         np.savez_compressed(buf, **arrays_to_save)
+    @@ -179,21 +281,10 @@
+             "spacing_div": spacing_div,
+             "models": model_summaries,
+    -        "volume_mount_utc": mount_utc,
+    +        "volume_mount_utc": min(mount_utcs) if mount_utcs else "",
+             "modal_volume": VOL_NAME,
+    -        "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    -        "wall_seconds": time.perf_counter() - t0,
+    +        "modal_image_id": img_id,
+    +        "wall_seconds": total_wall,
+         }
+    -    npz_ckpt.write_bytes(npz_bytes)
+    -    meta_ckpt.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    -    for attempt in range(5):
+    -        try:
+    -            vol.commit()
+    -            break
+    -        except Exception:
+    -            if attempt == 4:
+    -                raise
+    -            time.sleep(0.5 * (attempt + 1))
+    -
+    -    return stem, meta, npz_bytes
+    +    return meta, npz_bytes
+     
+     
+    @@ -227,25 +318,36 @@
+             jobs = []
+             for st in stems:
+    -            jobs.append(
+    -                (
+    -                    st,
+    -                    (sdir / f"{st}_bao.csv").read_bytes(),
+    -                    (sdir / f"{st}_cmb.csv").read_bytes(),
+    -                    (sdir / f"{st}_sn.csv").read_bytes(),
+    -                    stamped_option,
+    -                    spacing_div,
+    -                    seeds,
+    -                    suffix,
+    -                )
+    -            )
+    -
+    -        results: dict[str, Any] = {}
+    +            b_bao = (sdir / f"{st}_bao.csv").read_bytes()
+    +            b_cmb = (sdir / f"{st}_cmb.csv").read_bytes()
+    +            b_sn = (sdir / f"{st}_sn.csv").read_bytes()
+    +            for mname in ("lcdm", "cpl", "v2"):
+    +                for sd in seeds:
+    +                    jobs.append(
+    +                        (
+    +                            st,
+    +                            b_bao,
+    +                            b_cmb,
+    +                            b_sn,
+    +                            stamped_option,
+    +                            spacing_div,
+    +                            mname,
+    +                            sd,
+    +                            suffix,
+    +                        )
+    +                    )
+    +
+    +        per_bundle: dict[str, dict[tuple[str, int], tuple[dict[str, Any], bytes | None]]] = {st: {} for st in stems}
+             mount_times: list[str] = []
+             with app.run():
+                 app_id = getattr(app, "app_id", None)
+    -            for st, meta, npz_bytes in fit_one_bundle_remote.starmap(jobs):
+    -                results[st] = meta
+    -                mount_times.append(meta["volume_mount_utc"])
+    -                (out_dir / f"{st}.npz").write_bytes(npz_bytes)
+    +            for st, mname, sd, task_meta, seed_npz_bytes in fit_one_model_seed_remote.starmap(jobs):
+    +                per_bundle[st][(mname, sd)] = (task_meta, seed_npz_bytes)
+    +                mount_times.append(task_meta["volume_mount_utc"])
+    +
+    +        results: dict[str, Any] = {}
+    +        for st in stems:
+    +            meta, npz_bytes = _assemble_bundle_outputs(st, stamped_option, spacing_div, seeds, per_bundle[st])
+    +            results[st] = meta
+    +            (out_dir / f"{st}.npz").write_bytes(npz_bytes)
+     
+             ordered = {k: results[k] for k in sorted(results.keys())}
+
+FILE: D:\Multiverse_V2_Primary\scripts\r82_analyse_stage_b_ev_track2_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py
+  OLD_SHA256: 84eadfe50e42e721b97f7ca1fb323582f202b4381a1ae7e2e8f9422b4634081e
+  NEW_SHA256: c9542809c59cb2aaf25ad5f3a9664c307cdc91f35c95e90c99125d9fdcd73ab1
+  UNIFIED_DIFF:
+    --- _versions/scripts_r82_analyse_stage_b_ev_track2_modal_pre_dispatch.py
+    +++ scripts/r82_analyse_stage_b_ev_track2_modal.py
+    @@ -72,5 +72,5 @@
+         timeout=86400,
+     )
+    -def fit_one_bundle_remote(
+    +def fit_one_model_seed_remote(
+         stem: str,
+         bao_bytes: bytes,
+    @@ -79,8 +79,9 @@
+         stamped_option: int,
+         spacing_div: int,
+    -    seeds: list[int],
+    +    model_name: str,
+    +    seed: int,
+         repeat_suffix: str = "",
+    -) -> tuple[str, dict[str, Any], bytes]:
+    -    """Fit v2 (stamped option), LCDM, and CPL to one staged DES-Dovekie fake bundle."""
+    +) -> tuple[str, str, int, dict[str, Any], bytes | None]:
+    +    """Fit one (model, seed) to one staged DES-Dovekie fake bundle (LOCK_EXCEPTION_001 part 11 dispatch)."""
+         import tempfile
+         import numpy as np
+    @@ -96,10 +97,14 @@
+         ckpt_dir = pathlib.Path(f"/vol/fits{repeat_suffix}")
+         ckpt_dir.mkdir(parents=True, exist_ok=True)
+    -    meta_ckpt = ckpt_dir / f"{stem}.meta.json"
+    -    npz_ckpt = ckpt_dir / f"{stem}.npz"
+    +    meta_ckpt = ckpt_dir / f"{stem}_{model_name}_s{seed}.meta.json"
+    +    npz_ckpt = ckpt_dir / f"{stem}_{model_name}_s{seed}.npz"
+     
+         vol.reload()
+    -    if meta_ckpt.exists() and npz_ckpt.exists():
+    -        return stem, json.loads(meta_ckpt.read_text(encoding="utf-8")), npz_ckpt.read_bytes()
+    +    if meta_ckpt.exists():
+    +        m = json.loads(meta_ckpt.read_text(encoding="utf-8"))
+    +        if m.get("status") == "computed" and npz_ckpt.exists():
+    +            return stem, model_name, seed, m, npz_ckpt.read_bytes()
+    +        if m.get("status") == "not_computed":
+    +            return stem, model_name, seed, m, None
+     
+         orig = pathlib.Path("/app/_ORIGINALS")
+    @@ -117,30 +122,128 @@
+             sn_lik = lik.DESDovekieLikelihood(p_sn, orig / "STAT+SYS.npz")
+     
+    -    solver = fast.FastDESolver(spacing_div=spacing_div, so_path=pathlib.Path("/app/src/libv2_de_kernel.so"))
+    -    v2_pt, v2_ndim = priors.make_v2_cosmo_prior_transform(stamped_option, box="registered", run_mode="run2")
+    -
+    -    models_spec = [
+    -        ("lcdm", core.build_lcdm_loglike(bao_lik, cmb_lik, sn_lik, spacing_div), priors.prior_transform_lcdm, 3, None),
+    -        ("cpl", core.build_cpl_loglike(bao_lik, cmb_lik, sn_lik, spacing_div), priors.prior_transform_cpl, 5, None),
+    -    ]
+    -    v2_ll, v2_exits = core.build_v2_loglike(bao_lik, cmb_lik, sn_lik, solver, stamped_option, run_mode="run2", apply_v4_cut=True)
+    -    models_spec.append(("v2", v2_ll, v2_pt, v2_ndim, v2_exits))
+    +    solver = None
+    +    ex_dict = None
+    +    if model_name == "lcdm":
+    +        ll_fn = core.build_lcdm_loglike(bao_lik, cmb_lik, sn_lik, spacing_div)
+    +        pt_fn = priors.prior_transform_lcdm
+    +        ndim = 3
+    +    elif model_name == "cpl":
+    +        ll_fn = core.build_cpl_loglike(bao_lik, cmb_lik, sn_lik, spacing_div)
+    +        pt_fn = priors.prior_transform_cpl
+    +        ndim = 5
+    +    elif model_name == "v2":
+    +        solver = fast.FastDESolver(spacing_div=spacing_div, so_path=pathlib.Path("/app/src/libv2_de_kernel.so"))
+    +        pt_fn, ndim = priors.make_v2_cosmo_prior_transform(stamped_option, box="registered", run_mode="run2")
+    +        ll_fn, ex_dict = core.build_v2_loglike(
+    +            bao_lik, cmb_lik, sn_lik, solver, stamped_option, run_mode="run2", apply_v4_cut=True
+    +        )
+    +    else:
+    +        raise ValueError(f"Unknown model_name: {model_name!r}")
+    +
+    +    r = core.run_cosmo_seed_extended(ll_fn, pt_fn, ndim, seed, base_nlive=su.PRIMARY_NLIVE, allow_retries=True)
+    +    if solver is not None:
+    +        solver.close()
+    +
+    +    if r["status"] != "computed":
+    +        task_meta = {
+    +            "stem": stem,
+    +            "model": model_name,
+    +            "seed": int(seed),
+    +            "status": "not_computed",
+    +            "exit_counts": ex_dict,
+    +            "volume_mount_utc": mount_utc,
+    +            "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    +            "wall_seconds": time.perf_counter() - t0,
+    +        }
+    +        meta_ckpt.write_text(json.dumps(task_meta, indent=2) + "\n", encoding="utf-8")
+    +        for attempt in range(5):
+    +            try:
+    +                vol.commit()
+    +                break
+    +            except Exception:
+    +                if attempt == 4:
+    +                    raise
+    +                time.sleep(0.5 * (attempt + 1))
+    +        return stem, model_name, seed, task_meta, None
+    +
+    +    buf = io.BytesIO()
+    +    np.savez_compressed(
+    +        buf,
+    +        eq_samples=r["eq_samples"].astype(np.float64),
+    +        eq_logl=r["eq_logl"].astype(np.float64),
+    +    )
+    +    seed_npz_bytes = buf.getvalue()
+    +    task_meta = {
+    +        "stem": stem,
+    +        "model": model_name,
+    +        "seed": int(seed),
+    +        "status": "computed",
+    +        "record": r["record"],
+    +        "exit_counts": ex_dict,
+    +        "volume_mount_utc": mount_utc,
+    +        "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    +        "wall_seconds": time.perf_counter() - t0,
+    +    }
+    +    npz_ckpt.write_bytes(seed_npz_bytes)
+    +    meta_ckpt.write_text(json.dumps(task_meta, indent=2) + "\n", encoding="utf-8")
+    +    for attempt in range(5):
+    +        try:
+    +            vol.commit()
+    +            break
+    +        except Exception:
+    +            if attempt == 4:
+    +                raise
+    +            time.sleep(0.5 * (attempt + 1))
+    +
+    +    return stem, model_name, seed, task_meta, seed_npz_bytes
+    +
+    +
+    +def _assemble_bundle_outputs(
+    +    stem: str,
+    +    stamped_option: int,
+    +    spacing_div: int,
+    +    seeds: list[int],
+    +    task_results: dict[tuple[str, int], tuple[dict[str, Any], bytes | None]],
+    +) -> tuple[dict[str, Any], bytes]:
+    +    """Assemble per-(model, seed) outputs into the exact bundle meta and NPZ format."""
+    +    import numpy as np
+    +
+    +    from src import sampler_utils as su
+     
+         model_summaries: dict[str, Any] = {}
+         arrays_to_save: dict[str, np.ndarray] = {}
+    -
+    -    for mname, ll_fn, pt_fn, ndim, ex_dict in models_spec:
+    +    mount_utcs: list[str] = []
+    +    img_id = "unknown"
+    +    total_wall = 0.0
+    +
+    +    for mname in ("lcdm", "cpl", "v2"):
+             seed_recs = []
+    -        seed_samples = {}
+    -        seed_logl = {}
+    +        seed_samples: dict[int, np.ndarray] = {}
+    +        seed_logl: dict[int, np.ndarray] = {}
+    +        ex_agg: dict[str, int] | None = None
+             failed = False
+    +
+             for sd in seeds:
+    -            r = core.run_cosmo_seed_extended(ll_fn, pt_fn, ndim, sd, base_nlive=su.PRIMARY_NLIVE, allow_retries=True)
+    -            if r["status"] != "computed":
+    +            t_meta, s_npz = task_results[(mname, sd)]
+    +            mount_utcs.append(str(t_meta["volume_mount_utc"]))
+    +            if img_id == "unknown" and t_meta.get("modal_image_id"):
+    +                img_id = str(t_meta["modal_image_id"])
+    +            total_wall += float(t_meta.get("wall_seconds", 0.0))
+    +
+    +        for sd in seeds:
+    +            t_meta, s_npz = task_results[(mname, sd)]
+    +            if t_meta.get("exit_counts") is not None:
+    +                if ex_agg is None:
+    +                    ex_agg = {k: int(v) for k, v in t_meta["exit_counts"].items()}
+    +                else:
+    +                    for k, v in t_meta["exit_counts"].items():
+    +                        ex_agg[k] = ex_agg.get(k, 0) + int(v)
+    +            if t_meta.get("status") != "computed" or s_npz is None:
+                     failed = True
+                     break
+    -            seed_recs.append(r["record"])
+    -            seed_samples[sd] = r["eq_samples"]
+    -            seed_logl[sd] = r["eq_logl"]
+    +            seed_recs.append(t_meta["record"])
+    +            with np.load(io.BytesIO(s_npz)) as d:
+    +                seed_samples[sd] = d["eq_samples"]
+    +                seed_logl[sd] = d["eq_logl"]
+     
+             if failed:
+    @@ -159,8 +262,7 @@
+                     "sigma_adopted": comb["sigma_adopted"],
+                     "seeds": seed_recs,
+    -                "exit_counts": ex_dict,
+    +                "exit_counts": ex_agg,
+                 }
+     
+    -    solver.close()
+         buf = io.BytesIO()
+         np.savez_compressed(buf, **arrays_to_save)
+    @@ -173,21 +275,10 @@
+             "spacing_div": spacing_div,
+             "models": model_summaries,
+    -        "volume_mount_utc": mount_utc,
+    +        "volume_mount_utc": min(mount_utcs) if mount_utcs else "",
+             "modal_volume": VOL_NAME,
+    -        "modal_image_id": os.environ.get("MODAL_IMAGE_ID", "unknown"),
+    -        "wall_seconds": time.perf_counter() - t0,
+    +        "modal_image_id": img_id,
+    +        "wall_seconds": total_wall,
+         }
+    -    npz_ckpt.write_bytes(npz_bytes)
+    -    meta_ckpt.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    -    for attempt in range(5):
+    -        try:
+    -            vol.commit()
+    -            break
+    -        except Exception:
+    -            if attempt == 4:
+    -                raise
+    -            time.sleep(0.5 * (attempt + 1))
+    -
+    -    return stem, meta, npz_bytes
+    +    return meta, npz_bytes
+     
+     
+    @@ -221,25 +312,36 @@
+             jobs = []
+             for st in stems:
+    -            jobs.append(
+    -                (
+    -                    st,
+    -                    (sdir / f"{st}_bao.csv").read_bytes(),
+    -                    (sdir / f"{st}_cmb.csv").read_bytes(),
+    -                    (sdir / f"{st}_sn.csv").read_bytes(),
+    -                    stamped_option,
+    -                    spacing_div,
+    -                    seeds,
+    -                    suffix,
+    -                )
+    -            )
+    -
+    -        results: dict[str, Any] = {}
+    +            b_bao = (sdir / f"{st}_bao.csv").read_bytes()
+    +            b_cmb = (sdir / f"{st}_cmb.csv").read_bytes()
+    +            b_sn = (sdir / f"{st}_sn.csv").read_bytes()
+    +            for mname in ("lcdm", "cpl", "v2"):
+    +                for sd in seeds:
+    +                    jobs.append(
+    +                        (
+    +                            st,
+    +                            b_bao,
+    +                            b_cmb,
+    +                            b_sn,
+    +                            stamped_option,
+    +                            spacing_div,
+    +                            mname,
+    +                            sd,
+    +                            suffix,
+    +                        )
+    +                    )
+    +
+    +        per_bundle: dict[str, dict[tuple[str, int], tuple[dict[str, Any], bytes | None]]] = {st: {} for st in stems}
+             mount_times: list[str] = []
+             with app.run():
+                 app_id = getattr(app, "app_id", None)
+    -            for st, meta, npz_bytes in fit_one_bundle_remote.starmap(jobs):
+    -                results[st] = meta
+    -                mount_times.append(meta["volume_mount_utc"])
+    -                (out_dir / f"{st}.npz").write_bytes(npz_bytes)
+    +            for st, mname, sd, task_meta, seed_npz_bytes in fit_one_model_seed_remote.starmap(jobs):
+    +                per_bundle[st][(mname, sd)] = (task_meta, seed_npz_bytes)
+    +                mount_times.append(task_meta["volume_mount_utc"])
+    +
+    +        results: dict[str, Any] = {}
+    +        for st in stems:
+    +            meta, npz_bytes = _assemble_bundle_outputs(st, stamped_option, spacing_div, seeds, per_bundle[st])
+    +            results[st] = meta
+    +            (out_dir / f"{st}.npz").write_bytes(npz_bytes)
+     
+             ordered = {k: results[k] for k in sorted(results.keys())}
+
+FILE: D:\Multiverse_V2_Primary\scripts\r72_evidence_fits_modal.py
+  BACKUP:     D:\Multiverse_V2_Primary\_versions\scripts_r72_evidence_fits_modal_pre_dispatch.py
+  OLD_SHA256: 8bf7020f90c28de61cdc715b9c8345ce087ec25e3905f5719fd21c71b8dc6e19
+  NEW_SHA256: 8df549bf3752210eac1709f1e63da4446434117d0da8e7600862be3de4371afd
+  UNIFIED_DIFF:
+    --- _versions/scripts_r72_evidence_fits_modal_pre_dispatch.py
+    +++ scripts/r72_evidence_fits_modal.py
+    @@ -215,4 +215,47 @@
+     
+     
+    +def _finalize_vpass(
+    +    stamped_option: int,
+    +    n_prior: int,
+    +    pass_u_rows: list[Any],
+    +    n_undef: int,
+    +) -> dict[str, Any]:
+    +    """Assemble final R7.2 V_pass summary dictionary from ordered passing unit-cube rows."""
+    +    import numpy as np
+    +
+    +    from src import v2_priors as priors
+    +
+    +    k_pass = len(pass_u_rows)
+    +    cp_lo, cp_hi = priors.clopper_pearson_95(k_pass, n_prior)
+    +    pnames = ["omega_m", "h", "100omega_b", "gamma_u", "omega_coh"] + (["omega_tinit"] if stamped_option == 2 else [])
+    +    per_param: dict[str, Any] = {}
+    +    if k_pass >= 2:
+    +        pu = np.vstack(pass_u_rows)
+    +        for j, pn in enumerate(pnames):
+    +            wp = float(np.max(pu[:, j]) - np.min(pu[:, j]))
+    +            per_param[pn] = {
+    +                "W_p": wp,
+    +                "neg_ln_W_p": (-math.log(wp) if wp > 0.0 else None),
+    +                "K": k_pass,
+    +                "status": "resolved" if wp > 0.0 else "not_resolved",
+    +            }
+    +    else:
+    +        for pn in pnames:
+    +            per_param[pn] = {"W_p": None, "neg_ln_W_p": None, "K": k_pass, "status": "not_resolved"}
+    +
+    +    return {
+    +        "N_prior": n_prior,
+    +        "K": k_pass,
+    +        "n_model_undefined": n_undef,
+    +        "V_pass": (float(k_pass) / float(n_prior)) if k_pass > 0 else 0.0,
+    +        "neg_ln_V_pass": (-math.log(k_pass / n_prior)) if k_pass > 0 else None,
+    +        "upper_bound_rule_of_3": (3.0 / n_prior) if k_pass == 0 else None,
+    +        "neg_ln_V_pass_lower_bound": math.log(n_prior / 3.0) if k_pass == 0 else None,
+    +        "ci95_clopper_pearson": [cp_lo, cp_hi],
+    +        "low_count": bool(0 < k_pass < 10),
+    +        "per_parameter_span": per_param,
+    +    }
+    +
+    +
+     @app.function(
+         image=image,
+    @@ -228,6 +271,7 @@
+         run_vpass: bool,
+         run_variants: bool,
+    +    vpass_batch: tuple[int, int] | None = None,
+     ) -> dict[str, Any]:
+    -    """Run R7.2 V_pass (10,000 draws, seed 20261112) and spec §2.9 sensitivity variants on Modal."""
+    +    """Run R7.2 V_pass (full or sharded batch, 10,000 draws, seed 20261112) and spec §2.9 sensitivity variants on Modal."""
+         import numpy as np
+     
+    @@ -247,5 +291,7 @@
+             pass_u_rows: list[np.ndarray] = []
+             n_undef = 0
+    -        for idx in range(len(u_mat)):
+    +        start_i = int(vpass_batch[0]) if vpass_batch is not None else 0
+    +        end_i = int(vpass_batch[1]) if vpass_batch is not None else len(u_mat)
+    +        for idx in range(start_i, end_i):
+                 u_row = u_mat[idx]
+                 th = pt_fn(u_row)
+    @@ -265,35 +311,13 @@
+             solver.close()
+     
+    -        n_prior = len(u_mat)
+    -        k_pass = len(pass_u_rows)
+    -        cp_lo, cp_hi = priors.clopper_pearson_95(k_pass, n_prior)
+    -        pnames = ["omega_m", "h", "100omega_b", "gamma_u", "omega_coh"] + (["omega_tinit"] if stamped_option == 2 else [])
+    -        per_param: dict[str, Any] = {}
+    -        if k_pass >= 2:
+    -            pu = np.vstack(pass_u_rows)
+    -            for j, pn in enumerate(pnames):
+    -                wp = float(np.max(pu[:, j]) - np.min(pu[:, j]))
+    -                per_param[pn] = {
+    -                    "W_p": wp,
+    -                    "neg_ln_W_p": (-math.log(wp) if wp > 0.0 else None),
+    -                    "K": k_pass,
+    -                    "status": "resolved" if wp > 0.0 else "not_resolved",
+    -                }
+    +        if vpass_batch is not None:
+    +            out["v_pass_batch"] = {
+    +                "start": start_i,
+    +                "end": end_i,
+    +                "n_undef": n_undef,
+    +                "pass_u_rows": [r.tolist() for r in pass_u_rows],
+    +            }
+             else:
+    -            for pn in pnames:
+    -                per_param[pn] = {"W_p": None, "neg_ln_W_p": None, "K": k_pass, "status": "not_resolved"}
+    -
+    -        out["v_pass"] = {
+    -            "N_prior": n_prior,
+    -            "K": k_pass,
+    -            "n_model_undefined": n_undef,
+    -            "V_pass": (float(k_pass) / float(n_prior)) if k_pass > 0 else 0.0,
+    -            "neg_ln_V_pass": (-math.log(k_pass / n_prior)) if k_pass > 0 else None,
+    -            "upper_bound_rule_of_3": (3.0 / n_prior) if k_pass == 0 else None,
+    -            "neg_ln_V_pass_lower_bound": math.log(n_prior / 3.0) if k_pass == 0 else None,
+    -            "ci95_clopper_pearson": [cp_lo, cp_hi],
+    -            "low_count": bool(0 < k_pass < 10),
+    -            "per_parameter_span": per_param,
+    -        }
+    +            out["v_pass"] = _finalize_vpass(stamped_option, len(u_mat), pass_u_rows, n_undef)
+     
+         if run_variants:
+    @@ -625,10 +649,48 @@
+                         final_fits[fkey] = _aggregate_fit(fkey, init_seeds, seed_meta, seed_npz, pools_dir)
+     
+    -            # 5. V_pass (10,000 draws) & spec §2.9 sensitivity variants & S5 reweighting
+    +            # 5. V_pass (10,000 draws sharded in batches joined in order) & spec §2.9 sensitivity variants & S5 reweighting (.spawn)
+                 do_vpass = ("vpass_draws" not in cut_set and 5 not in cut_set)
+                 do_vars = ("sensitivity_variants" not in cut_set and 2 not in cut_set)
+    -            vp_var_out = run_vpass_and_variants_remote.remote(
+    -                stamped_opt, centroid_pt, spacing_div, do_vpass, do_vars
+    +            var_call = (
+    +                run_vpass_and_variants_remote.spawn(stamped_opt, centroid_pt, spacing_div, False, True, None)
+    +                if do_vars
+    +                else None
+                 )
+    +
+    +            s5_calls: dict[str, Any] = {}
+    +            for comp in ("pantheon", "dovekie"):
+    +                r2 = final_fits[f"{comp}_v2_run2_opt{stamped_opt}"]
+    +                if r2["status"] != "computed":
+    +                    continue
+    +                with np.load(pools_dir / r2["pool_file"]) as d:
+    +                    p_samp = d["pool"].tolist()
+    +                    p_ll = d["logl"].tolist()
+    +                s5_calls[comp] = compute_s5_reweighting_remote.spawn(stamped_opt, p_samp, p_ll, spacing_div)
+    +
+    +            vp_obj: dict[str, Any] | None = None
+    +            if do_vpass:
+    +                n_prior_total = 10000
+    +                batch_size = 500
+    +                vpass_jobs = [
+    +                    (stamped_opt, None, spacing_div, True, False, (s_i, min(s_i + batch_size, n_prior_total)))
+    +                    for s_i in range(0, n_prior_total, batch_size)
+    +                ]
+    +                all_pass_rows: list[np.ndarray] = []
+    +                total_undef = 0
+    +                expected_start = 0
+    +                for b_out in run_vpass_and_variants_remote.starmap(vpass_jobs):
+    +                    b_res = b_out["v_pass_batch"]
+    +                    if int(b_res["start"]) != expected_start:
+    +                        raise RuntimeError(f"Out-of-order V_pass batch: expected {expected_start}, got {b_res['start']}")
+    +                    expected_start = int(b_res["end"])
+    +                    total_undef += int(b_res["n_undef"])
+    +                    for row in b_res["pass_u_rows"]:
+    +                        all_pass_rows.append(np.asarray(row, dtype=np.float64))
+    +                if expected_start != n_prior_total:
+    +                    raise RuntimeError(f"Incomplete V_pass shard join: ended at {expected_start} != {n_prior_total}")
+    +                vp_obj = _finalize_vpass(stamped_opt, n_prior_total, all_pass_rows, total_undef)
+    +
+    +            var_obj = var_call.get()["sensitivity_variants"] if var_call is not None else None
+    +            vp_var_out = {"v_pass": vp_obj, "sensitivity_variants": var_obj}
+     
+                 s5_s4_by_comp: dict[str, Any] = {}
+    @@ -639,8 +701,5 @@
+                         s5_s4_by_comp[comp] = {"status": "not_computed"}
+                         continue
+    -                with np.load(pools_dir / r2["pool_file"]) as d:
+    -                    p_samp = d["pool"].tolist()
+    -                    p_ll = d["logl"].tolist()
+    -                s5_raw = compute_s5_reweighting_remote.remote(stamped_opt, p_samp, p_ll, spacing_div)
+    +                s5_raw = s5_calls[comp].get()
+                     f_pass = float(s5_raw["f_pass"])
+                     n_eff = float(r2["n_eff"])

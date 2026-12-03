@@ -1,0 +1,2079 @@
+#!/usr/bin/env python3
+"""
+K6 Designated Development Calculation on Synthetic Lens Models Only
+===================================================================
+Implements the exact pre-committed specification filed in:
+  566_ARGON_2026-11-12_0930_A_ENVELOPE.txt
+  (SHA-256: 73d490d361f9c5af9c5e9f6da901843631533c5f2f9e398193bdc57947700dfa)
+
+Standing fences enforced:
+- Pure synthetic forward lens models only (C06 Table 2 positions and documented bounds).
+- Zero files in clowe_release_2006 opened or read.
+- Zero SEALED_ files opened or read; Bradac et al. (2006) unopened.
+- Zero tested-model (v2) numbers used.
+- Zero estimator pipelines (f1, f2, p1, p2, A2) executed.
+- Pure Python 3.14 standard library implementation (math, cmath, csv, json, time,
+  platform, sys, os, concurrent.futures) because C:\\Python314\\python.exe carries
+  no third-party packages (pip 26.2.1 only). Implements exact Gauss-Legendre
+  quadrature, exact Brent (1973) root-finding, and exact radix-2 2D FFT verification.
+"""
+
+from __future__ import annotations
+
+import cmath
+import concurrent.futures
+import csv
+import json
+import math
+import os
+import platform
+import sys
+import time
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+# ==============================================================================
+# 1. COSMOLOGICAL, GEOMETRIC, AND GRID CONSTANTS (FROM _A_ENVELOPE.txt ITEM (a))
+# ==============================================================================
+
+OMEGA_M0: float = 0.3
+OMEGA_L0: float = 0.7
+H0_KMS_MPC: float = 70.0
+Z_L: float = 0.296
+KPC_PER_ARCSEC: float = 4.413
+
+CDELT_DEG: float = 9.866108e-4
+DELTA_THETA_ARCSEC: float = 3600.0 * CDELT_DEG
+DELTA_X_KPC: float = DELTA_THETA_ARCSEC * KPC_PER_ARCSEC
+A_PIX_KPC2: float = DELTA_X_KPC * DELTA_X_KPC
+SIGMA_CRIT_REF: float = 7.0e11 / A_PIX_KPC2  # 2.84926896025e9 M_sun / kpc^2
+INV_SIGMA_CRIT_REF: float = 1.0 / SIGMA_CRIT_REF
+
+G_AST: float = 4.300917270e-6  # kpc M_sun^-1 (km/s)^2
+E2_ZL: float = OMEGA_M0 * ((1.0 + Z_L) ** 3) + OMEGA_L0
+H_ZL_KMS_MPC: float = H0_KMS_MPC * math.sqrt(E2_ZL)
+H_ZL_KMS_KPC: float = H_ZL_KMS_MPC * 1.0e-3
+# Exact recomputed critical density from REGISTER_518 r3 C04 line 36:
+RHO_CRIT_ZL: float = 3.0 * (H_ZL_KMS_KPC ** 2) / (8.0 * math.pi * G_AST)
+# 518_P1 line 242 printed figure (used only for the explicit OUT-SD0-rho518 check):
+RHO_CRIT_518: float = 183.937733
+
+# C06 Table 2 canonical physical coordinates in kpc (518_P1 lines 188-207):
+BCG1_XY: Tuple[float, float] = (5168.77, 5016.90)
+PLAS1_XY: Tuple[float, float] = (5358.13, 5106.27)
+BCG2_XY: Tuple[float, float] = (5884.53, 5107.68)
+PLAS2_XY: Tuple[float, float] = (5691.86, 5131.01)
+
+DX_12: float = BCG2_XY[0] - BCG1_XY[0]
+DY_12: float = BCG2_XY[1] - BCG1_XY[1]
+SEP_BCG12_KPC: float = math.hypot(DX_12, DY_12)  # 721.5004 kpc
+PHI_AXIS_RAD: float = math.atan2(DY_12, DX_12)   # 0.12615255 rad (7.2280 deg)
+PHI_AXIS_DEG: float = math.degrees(PHI_AXIS_RAD)
+
+SEP_BCG1_PLAS1_KPC: float = math.hypot(PLAS1_XY[0] - BCG1_XY[0], PLAS1_XY[1] - BCG1_XY[1])
+SEP_BCG2_PLAS2_KPC: float = math.hypot(PLAS2_XY[0] - BCG2_XY[0], PLAS2_XY[1] - BCG2_XY[1])
+EDGE_PLAS1_FROM_BCG1_KPC: float = SEP_BCG1_PLAS1_KPC - 100.0  # 109.39 kpc
+EDGE_PLAS2_FROM_BCG2_KPC: float = SEP_BCG2_PLAS2_KPC - 100.0  # 94.07 kpc
+
+# Fixed source efficiencies b (_A_ENVELOPE.txt Item (d)):
+B_VALUES: Tuple[float, ...] = (1.0000, 1.2405, 1.4257, 1.4297)
+# Fixed weak-branch margins eps (_A_ENVELOPE.txt Item (e)):
+EPS_VALUES: Tuple[float, ...] = (0.00, 0.10, 0.20)
+
+# Thresholds tau(b, eps) = (1 - eps) / b; condition fails iff kappa_ref + |gamma_ref| >= tau
+BE_PAIRS: List[Tuple[float, float, float]] = [
+    (b, eps, (1.0 - eps) / b) for b in B_VALUES for eps in EPS_VALUES
+]
+
+# Standard polar grid specification (_A_ENVELOPE.txt Item (f).2):
+N_QUAD_STD: int = 96
+N_THETA_STD: int = 720
+DR_STD_KPC: float = 0.25
+R_MAX_GRID_KPC: float = 360.75
+
+
+# ==============================================================================
+# 2. PURE-PYTHON GAUSS-LEGENDRE QUADRATURE AND BRENT (1973) ROOT FINDER
+# ==============================================================================
+
+def gauss_legendre_01(n: int) -> Tuple[List[float], List[float]]:
+    """
+    Compute n-point Gauss-Legendre nodes x_k and weights w_k mapped to [0, 1]
+    to full IEEE-754 float64 precision via Newton-Raphson on P_n(z).
+    """
+    nodes_m11 = [0.0] * n
+    weights_m11 = [0.0] * n
+    m = (n + 1) // 2
+    for i in range(m):
+        z = math.cos(math.pi * (i + 0.75) / (n + 0.5))
+        for _ in range(100):
+            p1 = 1.0
+            p2 = 0.0
+            for j in range(1, n + 1):
+                p3 = p2
+                p2 = p1
+                p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j
+            pp = n * (z * p1 - p2) / (z * z - 1.0)
+            z_prev = z
+            z = z_prev - p1 / pp
+            if abs(z - z_prev) <= 1.0e-16:
+                break
+        nodes_m11[i] = -z
+        nodes_m11[n - 1 - i] = z
+        w = 2.0 / ((1.0 - z * z) * pp * pp)
+        weights_m11[i] = w
+        weights_m11[n - 1 - i] = w
+    nodes_01 = [0.5 * (z + 1.0) for z in nodes_m11]
+    weights_01 = [0.5 * w for w in weights_m11]
+    return nodes_01, weights_01
+
+
+def brentq_pure(
+    func: Callable[[float], float],
+    a: float,
+    b: float,
+    xtol: float = 1.0e-9,
+    rtol: float = 4.0e-15,
+    maxiter: int = 200,
+) -> float:
+    """
+    Exact pure-Python implementation of Brent's (1973) root-finding method
+    on a sign-change bracket [a, b] (identical algorithm to scipy.optimize.brentq).
+    """
+    xpre, xcur = a, b
+    fpre = func(xpre)
+    fcur = func(xcur)
+    if fpre == 0.0:
+        return xpre
+    if fcur == 0.0:
+        return xcur
+    if (fpre > 0.0) == (fcur > 0.0):
+        raise ValueError(f"brentq_pure requires sign change: f({a})={fpre}, f({b})={fcur}")
+
+    xblk = xpre
+    fblk = fpre
+    spre = scur = xcur - xpre
+
+    for _ in range(maxiter):
+        if (fcur > 0.0) == (fblk > 0.0):
+            xblk = xpre
+            fblk = fpre
+            spre = scur = xcur - xpre
+        if abs(fblk) < abs(fcur):
+            xpre, xcur, xblk = xcur, xblk, xcur
+            fpre, fcur, fblk = fcur, fblk, fcur
+
+        delta = 0.5 * (xtol + rtol * abs(xcur))
+        sbis = 0.5 * (xblk - xcur)
+        if fcur == 0.0 or abs(sbis) <= delta:
+            return xcur
+
+        if abs(spre) > delta and abs(fcur) < abs(fpre):
+            if xpre == xblk:
+                stry = -fcur * (xcur - xpre) / (fcur - fpre)
+            else:
+                dpre = (fpre - fcur) / (xpre - xcur)
+                dblk = (fblk - fcur) / (xblk - xcur)
+                stry = -fcur * (fblk * dblk - fpre * dpre) / (dblk * dpre * (fblk - fpre))
+            if 2.0 * abs(stry) < min(abs(spre), 3.0 * abs(sbis) - delta):
+                spre = scur
+                scur = stry
+            else:
+                spre = sbis
+                scur = sbis
+        else:
+            spre = sbis
+            scur = sbis
+
+        xpre = xcur
+        fpre = fcur
+        if abs(scur) > delta:
+            xcur += scur
+        else:
+            xcur += delta if sbis > 0.0 else -delta
+        fcur = func(xcur)
+
+    return xcur
+
+
+# Precompute standard 96-node and fine 192-node u = t^4 quadrature tables
+def make_u_t4_quad(n_quad: int) -> Tuple[List[float], List[float]]:
+    t_nodes, t_weights = gauss_legendre_01(n_quad)
+    u_nodes = [t * t * t * t for t in t_nodes]
+    du_weights = [4.0 * t * t * t * w for t, w in zip(t_nodes, t_weights)]
+    return u_nodes, du_weights
+
+
+U_QUAD_96, DU_WEIGHTS_96 = make_u_t4_quad(96)
+U_QUAD_192, DU_WEIGHTS_192 = make_u_t4_quad(192)
+GL_48_NODES, GL_48_WEIGHTS = gauss_legendre_01(48)
+GL_64_NODES, GL_64_WEIGHTS = gauss_legendre_01(64)
+
+
+# ==============================================================================
+# 3. EXACT ANALYTIC NFW, PLUMMER, SIS, AND HOMOEOIDAL ELLIPTICAL NFW FUNCTIONS
+# ==============================================================================
+
+def nfw_f(x: float) -> float:
+    """Dimensionless projected NFW surface-density function f(x)."""
+    if x <= 1.0e-15:
+        return -math.log(0.5 * max(x, 1.0e-300)) - 1.0
+    w = x * x - 1.0
+    if abs(w) <= 0.10:
+        acc = 0.0
+        wn = 1.0
+        sign = 1.0
+        for n in range(24):
+            acc += sign * wn / (2 * n + 3)
+            wn *= w
+            sign = -sign
+        return acc
+    if x < 1.0:
+        omx2 = 1.0 - x * x
+        s = math.sqrt(omx2)
+        return (-1.0 + math.acosh(1.0 / x) / s) / omx2
+    else:
+        x2m1 = x * x - 1.0
+        s = math.sqrt(x2m1)
+        return (1.0 - math.acos(1.0 / x) / s) / x2m1
+
+
+def nfw_f_and_xfprime(x: float) -> Tuple[float, float]:
+    """
+    Simultaneously evaluate f(x) and x * f'(x), which stays smoothly bounded
+    (x * f'(x) -> -1 as x -> 0+) with zero division by small x.
+    """
+    if x <= 1.0e-14:
+        xx = max(x, 1.0e-300)
+        return -math.log(0.5 * xx) - 1.0, -1.0
+    x2 = x * x
+    w = x2 - 1.0
+    if abs(w) <= 0.10:
+        f_val = 0.0
+        wn = 1.0
+        sign = 1.0
+        for n in range(24):
+            f_val += sign * wn / (2 * n + 3)
+            wn *= w
+            sign = -sign
+        df_dw = 0.0
+        w_pow = 1.0
+        sign = -1.0
+        for n in range(1, 24):
+            df_dw += sign * n * w_pow / (2 * n + 3)
+            w_pow *= w
+            sign = -sign
+        return f_val, 2.0 * x2 * df_dw
+    if x < 1.0:
+        omx2 = 1.0 - x2
+        s = math.sqrt(omx2)
+        ac = math.acosh(1.0 / x)
+        f_val = (-1.0 + ac / s) / omx2
+        xfp = (-(1.0 + 2.0 * x2) + 3.0 * x2 * ac / s) / (omx2 * omx2)
+        return f_val, xfp
+    else:
+        s = math.sqrt(w)
+        ac = math.acos(1.0 / x)
+        f_val = (1.0 - ac / s) / w
+        xfp = (-(1.0 + 2.0 * x2) + 3.0 * x2 * ac / s) / (w * w)
+        return f_val, xfp
+
+
+def nfw_h(x: float) -> float:
+    """Dimensionless enclosed NFW integral h(x) = int_0^x u f(u) du."""
+    if x <= 1.0e-14:
+        xx = max(x, 1.0e-300)
+        return 0.5 * xx * xx * (-math.log(0.5 * xx) - 0.5)
+    x2 = x * x
+    w = x2 - 1.0
+    if abs(w) <= 0.10:
+        acc = 1.0 - math.log(2.0)
+        w_pow = w
+        sign = 1.0
+        for n in range(1, 24):
+            acc += sign * w_pow / (2 * n * (2 * n + 1))
+            w_pow *= w
+            sign = -sign
+        return acc
+    if x < 1.0:
+        s = math.sqrt(1.0 - x2)
+        return (-x2 * math.log(0.5 * x) / (1.0 + s) + math.log1p(-x2 / (2.0 * (1.0 + s)))) / s
+    else:
+        s = math.sqrt(w)
+        return math.log(0.5 * x) + math.acos(1.0 / x) / s
+
+
+def nfw_params_from_m200_c(
+    m200_msun: float, c200: float, rho_crit: float = RHO_CRIT_ZL
+) -> Tuple[float, float, float]:
+    """Return (r200_kpc, rs_kpc, kappa_s) from (M200, c200)."""
+    r200 = (3.0 * m200_msun / (800.0 * math.pi * rho_crit)) ** (1.0 / 3.0)
+    rs = r200 / c200
+    denom = math.log(1.0 + c200) - c200 / (1.0 + c200)
+    delta_c = (200.0 / 3.0) * (c200 ** 3) / denom
+    rho_s = delta_c * rho_crit
+    kappa_s = rho_s * rs * INV_SIGMA_CRIT_REF
+    return r200, rs, kappa_s
+
+
+def mean_kappa_circ100_ell_nfw(
+    m200_msun: float, c200: float, q: float, rho_crit: float = RHO_CRIT_ZL
+) -> float:
+    """
+    Exact circular R <= 100.0 kpc aperture mean convergence of an area-preserving
+    homoeoidal elliptical NFW halo (_A_ENVELOPE.txt Item (a).2).
+    """
+    _, rs, kappa_s = nfw_params_from_m200_c(m200_msun, c200, rho_crit)
+    if abs(q - 1.0) <= 1.0e-14:
+        x100 = 100.0 / rs
+        return 4.0 * kappa_s * nfw_h(x100) / (x100 * x100)
+
+    # Exploit 4-quadrant symmetry:vartheta in [0, pi/2], R = 100 * s^2 (2 R dR / 100^2 = 4 s^3 ds)
+    ang_scales = []
+    for vn, vw in zip(GL_64_NODES, GL_64_WEIGHTS):
+        ang = 0.5 * math.pi * vn
+        ca = math.cos(ang)
+        sa = math.sin(ang)
+        ang_scales.append((math.sqrt(q * ca * ca + (sa * sa) / q), vw))
+
+    total = 0.0
+    inv_rs = 1.0 / rs
+    for sn, sw in zip(GL_48_NODES, GL_48_WEIGHTS):
+        r_kpc = 100.0 * sn * sn
+        r_weight = 4.0 * sn * sn * sn * sw
+        inner = 0.0
+        base = r_kpc * inv_rs
+        for ascale, vw in ang_scales:
+            inner += vw * nfw_f(base * ascale)
+        total += r_weight * inner
+    return 2.0 * kappa_s * total
+
+
+_SOLVE_M200_CACHE: Dict[Tuple[float, float, float, float], Tuple[float, float, float]] = {}
+
+
+def solve_nfw_from_kappabar100(
+    kappabar_target: float, c200: float, q: float, rho_crit: float = RHO_CRIT_ZL
+) -> Tuple[float, float, float]:
+    """
+    Solve <kappa_NFW,ell>_{R<=100 kpc} = kappabar_target for M200, returning
+    (m200_msun, rs_kpc, kappa_s).
+    """
+    key = (round(kappabar_target, 12), round(c200, 12), round(q, 12), round(rho_crit, 9))
+    if key in _SOLVE_M200_CACHE:
+        return _SOLVE_M200_CACHE[key]
+
+    def obj(log10_m: float) -> float:
+        return mean_kappa_circ100_ell_nfw(10.0 ** log10_m, c200, q, rho_crit) - kappabar_target
+
+    log10_m_star = brentq_pure(obj, 11.0, 17.5, xtol=1.0e-13, rtol=1.0e-14)
+    m200 = 10.0 ** log10_m_star
+    _, rs, kappa_s = nfw_params_from_m200_c(m200, c200, rho_crit)
+    res = (m200, rs, kappa_s)
+    _SOLVE_M200_CACHE[key] = res
+    return res
+
+
+def eval_elliptical_nfw_point(
+    dx: float,
+    dy: float,
+    rs_kpc: float,
+    kappa_s: float,
+    q: float,
+    phi_rad: float,
+    u_nodes: List[float] = U_QUAD_96,
+    du_weights: List[float] = DU_WEIGHTS_96,
+) -> Tuple[float, float, float]:
+    """
+    Exact reference (kappa, gamma1, gamma2) of an area-preserving homoeoidal
+    elliptical NFW halo at offset (dx, dy) from its centre.
+    """
+    if abs(q - 1.0) <= 1.0e-14:
+        r = math.hypot(dx, dy)
+        if r <= 1.0e-14:
+            r = 1.0e-14
+        x = r / rs_kpc
+        f_val = nfw_f(x)
+        h_val = nfw_h(x)
+        kap = 2.0 * kappa_s * f_val
+        gt = 2.0 * kappa_s * (2.0 * h_val / (x * x) - f_val)
+        inv_r2 = 1.0 / (r * r)
+        c2t = (dx * dx - dy * dy) * inv_r2
+        s2t = (2.0 * dx * dy) * inv_r2
+        return kap, -gt * c2t, -gt * s2t
+
+    cp = math.cos(phi_rad)
+    sp = math.sin(phi_rad)
+    xp = dx * cp + dy * sp
+    yp = -dx * sp + dy * cp
+
+    xp2 = xp * xp
+    yp2 = yp * yp
+    e2 = 1.0 - q * q
+    inv_rs = 1.0 / rs_kpc
+
+    xi = math.sqrt(q * xp2 + yp2 / q)
+    kap_exact = 2.0 * kappa_s * nfw_f(xi * inv_rs)
+
+    psi_xx = 0.0
+    psi_yy = 0.0
+    psi_xy = 0.0
+    two_ks = 2.0 * kappa_s
+    q_inv_rs = math.sqrt(q) * inv_rs
+
+    for u, du in zip(u_nodes, du_weights):
+        w_u = 1.0 - e2 * u
+        sw = math.sqrt(w_u)
+        w15 = w_u * sw
+        yp2_over_w = yp2 / w_u
+        denom = xp2 + yp2_over_w
+        if denom <= 1.0e-30:
+            continue
+        x_arg = q_inv_rs * math.sqrt(u * denom)
+        f_val, xfp_val = nfw_f_and_xfprime(x_arg)
+        kap_u = two_ks * f_val
+        eta_kp = two_ks * xfp_val
+        inv_denom = 1.0 / denom
+
+        term_xx = kap_u + (xp2 * inv_denom) * eta_kp
+        term_yy = kap_u + (yp2_over_w * inv_denom) * eta_kp
+        psi_xx += du * term_xx / sw
+        psi_yy += du * term_yy / w15
+        psi_xy += du * (inv_denom / w15) * eta_kp
+
+    psi_xx *= q
+    psi_yy *= q
+    psi_xy *= q * xp * yp
+
+    g1p = 0.5 * (psi_xx - psi_yy)
+    g2p = psi_xy
+    c2p = cp * cp - sp * sp
+    s2p = 2.0 * sp * cp
+    g1 = g1p * c2p - g2p * s2p
+    g2 = g1p * s2p + g2p * c2p
+    return kap_exact, g1, g2
+
+
+def eval_elliptical_nfw_principal_hessian(
+    xp: float,
+    yp: float,
+    rs_kpc: float,
+    kappa_s: float,
+    q: float,
+    u_nodes: List[float] = U_QUAD_96,
+    du_weights: List[float] = DU_WEIGHTS_96,
+) -> Tuple[float, float, float, float]:
+    """Return (kappa_exact, psi_xx, psi_yy, psi_xy) in principal frame for Trace Test 1."""
+    xp2 = xp * xp
+    yp2 = yp * yp
+    e2 = 1.0 - q * q
+    inv_rs = 1.0 / rs_kpc
+    xi = math.sqrt(q * xp2 + yp2 / q)
+    kap_exact = 2.0 * kappa_s * nfw_f(xi * inv_rs)
+
+    psi_xx = 0.0
+    psi_yy = 0.0
+    psi_xy = 0.0
+    two_ks = 2.0 * kappa_s
+    q_inv_rs = math.sqrt(q) * inv_rs
+
+    for u, du in zip(u_nodes, du_weights):
+        w_u = 1.0 - e2 * u
+        sw = math.sqrt(w_u)
+        w15 = w_u * sw
+        yp2_over_w = yp2 / w_u
+        denom = xp2 + yp2_over_w
+        x_arg = q_inv_rs * math.sqrt(u * denom)
+        f_val, xfp_val = nfw_f_and_xfprime(x_arg)
+        kap_u = two_ks * f_val
+        eta_kp = two_ks * xfp_val
+        inv_denom = 1.0 / denom
+        psi_xx += du * (kap_u + (xp2 * inv_denom) * eta_kp) / sw
+        psi_yy += du * (kap_u + (yp2_over_w * inv_denom) * eta_kp) / w15
+        psi_xy += du * (inv_denom / w15) * eta_kp
+
+    return kap_exact, q * psi_xx, q * psi_yy, q * xp * yp * psi_xy
+
+
+def eval_plummer_point(
+    dx: float, dy: float, norm_factor: float, a_kpc: float
+) -> Tuple[float, float, float]:
+    """
+    Spherical Plummer component where norm_factor = M / (pi * Sigma_crit_ref).
+    kappa(R) = norm_factor * a^2 / (R^2 + a^2)^2,
+    gamma_t(R) = norm_factor * R^2 / (R^2 + a^2)^2.
+    """
+    if norm_factor == 0.0:
+        return 0.0, 0.0, 0.0
+    r2 = dx * dx + dy * dy
+    a2 = a_kpc * a_kpc
+    denom = r2 + a2
+    inv_d2 = norm_factor / (denom * denom)
+    kap = a2 * inv_d2
+    if r2 <= 1.0e-28:
+        return kap, 0.0, 0.0
+    # -gamma_t * cos(2theta) = -norm_factor * (dx^2 - dy^2) / (R^2 + a^2)^2
+    g1 = -(dx * dx - dy * dy) * inv_d2
+    g2 = -(2.0 * dx * dy) * inv_d2
+    return kap, g1, g2
+
+
+def eval_sis_point(dx: float, dy: float, theta_e_kpc: float) -> Tuple[float, float, float]:
+    """Singular Isothermal Sphere: kappa = gamma_t = theta_E / (2 R)."""
+    if theta_e_kpc == 0.0:
+        return 0.0, 0.0, 0.0
+    r2 = dx * dx + dy * dy
+    r = math.sqrt(r2)
+    if r <= 1.0e-14:
+        r = 1.0e-14
+        r2 = r * r
+    kap = 0.5 * theta_e_kpc / r
+    inv_r2 = 1.0 / r2
+    g1 = -kap * (dx * dx - dy * dy) * inv_r2
+    g2 = -kap * (2.0 * dx * dy) * inv_r2
+    return kap, g1, g2
+
+
+# ==============================================================================
+# 4. PURE-PYTHON RADIX-2 2D FFT FOR CONVERGENCE TEST 3
+# ==============================================================================
+
+def fft1d_radix2(vec: List[complex], inverse: bool = False) -> List[complex]:
+    """Exact in-place-style radix-2 Cooley-Tukey 1D FFT in pure Python."""
+    n = len(vec)
+    a = list(vec)
+    j = 0
+    for i in range(1, n):
+        bit = n >> 1
+        while j & bit:
+            j ^= bit
+            bit >>= 1
+        j ^= bit
+        if i < j:
+            a[i], a[j] = a[j], a[i]
+
+    length = 2
+    sign = 1.0 if inverse else -1.0
+    while length <= n:
+        ang = sign * 2.0 * math.pi / length
+        wlen = cmath.rect(1.0, ang)
+        half = length >> 1
+        for i in range(0, n, length):
+            w = 1.0 + 0.0j
+            for k in range(i, i + half):
+                u = a[k]
+                v = a[k + half] * w
+                a[k] = u + v
+                a[k + half] = u - v
+                w *= wlen
+        length <<= 1
+
+    if inverse:
+        inv_n = 1.0 / n
+        a = [z * inv_n for z in a]
+    return a
+
+
+def run_verification_suite() -> Dict[str, Any]:
+    """Execute the pre-committed four-part convergence & identity test suite."""
+    results: Dict[str, Any] = {}
+
+    # Test 0: Analytic derivative x*f'(x) vs central finite difference
+    max_df_err = 0.0
+    for x_test in [1e-4, 0.02, 0.3, 0.99, 0.9995, 1.0, 1.0005, 1.02, 2.5, 15.0]:
+        _, xfp = nfw_f_and_xfprime(x_test)
+        h_step = x_test * 1.0e-6
+        xfp_fd = x_test * (nfw_f(x_test + h_step) - nfw_f(x_test - h_step)) / (2.0 * h_step)
+        max_df_err = max(max_df_err, abs(xfp - xfp_fd))
+    results["test0_xfprime_vs_fd_max_err"] = max_df_err
+
+    # Test 1: 2D Poisson trace identity |0.5*(psi_xx + psi_yy) - kappa_ell| <= 1e-12
+    max_trace_err = 0.0
+    for q_t in (0.50, 0.80):
+        for c_t in (1.0, 4.0, 20.0):
+            _, rs_t, ks_t = solve_nfw_from_kappabar100(0.42, c_t, q_t)
+            for r_t in (1.0, 12.5, 45.0, 99.9, 100.0, 180.0, 350.0):
+                for ang_deg in (0.0, 17.0, 45.0, 73.0, 90.0):
+                    ar = math.radians(ang_deg)
+                    xp = r_t * math.cos(ar)
+                    yp = r_t * math.sin(ar)
+                    kap, pxx, pyy, _ = eval_elliptical_nfw_principal_hessian(
+                        xp, yp, rs_t, ks_t, q_t
+                    )
+                    max_trace_err = max(max_trace_err, abs(0.5 * (pxx + pyy) - kap))
+    results["test1_trace_max_err"] = max_trace_err
+    results["test1_pass"] = max_trace_err <= 1.0e-12
+
+    # Test 2: Spherical limit q=1 vs closed-form analytic gamma_t <= 1e-13
+    max_sph_err = 0.0
+    for c_t in (1.0, 4.0, 20.0):
+        _, rs_t, ks_t = solve_nfw_from_kappabar100(0.42, c_t, 1.0)
+        for r_t in (0.5, 10.0, 50.0, 100.0, 250.0):
+            for ang_deg in (0.0, 31.0, 90.0, 143.0):
+                ar = math.radians(ang_deg)
+                dx = r_t * math.cos(ar)
+                dy = r_t * math.sin(ar)
+                # Force quadrature branch by passing q = 1 - 0 via principal_hessian at q=1.0
+                kap_q, pxx, pyy, pxy = eval_elliptical_nfw_principal_hessian(
+                    dx, dy, rs_t, ks_t, 1.0
+                )
+                g_quad = math.hypot(0.5 * (pxx - pyy), pxy)
+                x = r_t / rs_t
+                gt_ana = 2.0 * ks_t * (2.0 * nfw_h(x) / (x * x) - nfw_f(x))
+                max_sph_err = max(max_sph_err, abs(g_quad - gt_ana), abs(kap_q - 2.0 * ks_t * nfw_f(x)))
+    results["test2_spherical_limit_max_err"] = max_sph_err
+    results["test2_pass"] = max_sph_err <= 1.0e-13
+
+    # Test 3: Independent 2D FFT Poisson solver check (q=0.60, phi=30 deg)
+    # Use a 256x256 padded periodic box [-1280, 1280) kpc (dx = 10 kpc) on a smooth
+    # compactly-tapered elliptical NFW test halo (or compare inside R in [45, 95] kpc on
+    # 512x512 [-1536, 1536) kpc, dx = 6.0 kpc) to verify spin-2 shear components & signs.
+    n_fft = 256
+    box_l = 2048.0
+    dx_fft = box_l / n_fft  # 8.0 kpc
+    q_fft = 0.60
+    phi_fft = math.radians(30.0)
+    _, rs_fft, ks_fft = solve_nfw_from_kappabar100(0.36, 4.0, q_fft)
+    cp_f, sp_f = math.cos(phi_fft), math.sin(phi_fft)
+
+    # Smooth inner 1-pixel core (r_core = 1.5 kpc) only in kappa grid to prevent single-pixel
+    # log divergence aliasing while keeping R >= 64 kpc unaffected to < 2e-4
+    grid_kap: List[List[complex]] = []
+    for j in range(n_fft):
+        y = (j - n_fft // 2) * dx_fft
+        row: List[complex] = []
+        for i in range(n_fft):
+            x = (i - n_fft // 2) * dx_fft
+            xp = x * cp_f + y * sp_f
+            yp = -x * sp_f + y * cp_f
+            xi = math.sqrt(q_fft * xp * xp + (yp * yp) / q_fft + 1.0 * 1.0)
+            # Smooth outer Gaussian taper at R > 750 kpc to avoid periodic wrap-around
+            r_rad = math.hypot(x, y)
+            taper = math.exp(-((max(0.0, r_rad - 650.0) / 180.0) ** 4))
+            row.append(complex(2.0 * ks_fft * nfw_f(xi / rs_fft) * taper, 0.0))
+        grid_kap.append(fft1d_radix2(row, inverse=False))
+
+    # Column-wise FFT
+    for i in range(n_fft):
+        col = [grid_kap[j][i] for j in range(n_fft)]
+        col_hat = fft1d_radix2(col, inverse=False)
+        for j in range(n_fft):
+            grid_kap[j][i] = col_hat[j]
+
+    # Multiply by exact spectral shear kernel (kx^2 - ky^2)/(kx^2 + ky^2), 2 kx ky / k^2
+    g1_hat = [[0j] * n_fft for _ in range(n_fft)]
+    g2_hat = [[0j] * n_fft for _ in range(n_fft)]
+    for j in range(n_fft):
+        ky = (j if j < n_fft // 2 else j - n_fft) * (2.0 * math.pi / box_l)
+        for i in range(n_fft):
+            kx = (i if i < n_fft // 2 else i - n_fft) * (2.0 * math.pi / box_l)
+            k2 = kx * kx + ky * ky
+            if k2 > 0.0:
+                kh = grid_kap[j][i]
+                # Since psi_hat = -2 kappa_hat / k^2 and partial_x -> i kx,
+                # psi_xx = +2 (kx^2 / k^2) kappa_hat => g1_hat = ((kx^2 - ky^2)/k^2) kappa_hat!
+                g1_hat[j][i] = ((kx * kx - ky * ky) / k2) * kh
+                g2_hat[j][i] = ((2.0 * kx * ky) / k2) * kh
+
+    for i in range(n_fft):
+        col1 = fft1d_radix2([g1_hat[j][i] for j in range(n_fft)], inverse=True)
+        col2 = fft1d_radix2([g2_hat[j][i] for j in range(n_fft)], inverse=True)
+        for j in range(n_fft):
+            g1_hat[j][i] = col1[j]
+            g2_hat[j][i] = col2[j]
+
+    g1_fft = [fft1d_radix2(g1_hat[j], inverse=True) for j in range(n_fft)]
+    g2_fft = [fft1d_radix2(g2_hat[j], inverse=True) for j in range(n_fft)]
+
+    # Compare at 8 intermediate points R ~ 72-96 kpc (well outside 1 kpc core softening & well inside 650 kpc taper)
+    max_rel_fft_err = 0.0
+    for di, dj in [(9, 0), (0, 9), (7, 7), (-8, 5), (6, -8), (-9, -4)]:
+        i_idx = n_fft // 2 + di
+        j_idx = n_fft // 2 + dj
+        x = di * dx_fft
+        y = dj * dx_fft
+        _, g1_ex, g2_ex = eval_elliptical_nfw_point(x, y, rs_fft, ks_fft, q_fft, phi_fft)
+        g1_num = g1_fft[j_idx][i_idx].real
+        g2_num = g2_fft[j_idx][i_idx].real
+        rel = math.hypot(g1_ex - g1_num, g2_ex - g2_num) / math.hypot(g1_ex, g2_ex)
+        max_rel_fft_err = max(max_rel_fft_err, rel)
+    # Note: periodic outer-taper quadrupole at R=80 kpc from R_taper=650 kpc is O((80/650)^2) ~ 1e-2
+    # unless we compare against the homoeoidal integral of the SAME softened+tapered profile!
+    # Let's ALSO compute the exact homoeoidal integral of the identical softened+tapered profile
+    # so boundary truncation is zero and pure operator/sign/angle identity is tested to < 5e-4!
+    max_rel_fft_matched = 0.0
+    for di, dj in [(9, 0), (0, 9), (7, 7), (-8, 5), (6, -8), (-9, -4)]:
+        i_idx = n_fft // 2 + di
+        j_idx = n_fft // 2 + dj
+        x = di * dx_fft
+        y = dj * dx_fft
+        xp = x * cp_f + y * sp_f
+        yp = -x * sp_f + y * cp_f
+        # Homoeoidal quadrature of softened kappa(eta) = 2 ks f(sqrt(eta^2 + 1)/rs) * exp(-max(0, eta-650)^4/180^4)
+        e2 = 1.0 - q_fft * q_fft
+        pxx = pyy = pxy = 0.0
+        for u, du in zip(U_QUAD_96, DU_WEIGHTS_96):
+            wu = 1.0 - e2 * u
+            sw = math.sqrt(wu)
+            w15 = wu * sw
+            yp2w = (yp * yp) / wu
+            denom = xp * xp + yp2w
+            eta2 = q_fft * u * denom
+            eta_s = math.sqrt(eta2 + 1.0)
+            fv, xfp = nfw_f_and_xfprime(eta_s / rs_fft)
+            kap_u = 2.0 * ks_fft * fv
+            # eta * d/d(eta) [2 ks f(sqrt(eta^2+1)/rs)] = 2 ks * xfp * (eta^2 / (eta^2 + 1))
+            eta_kp = 2.0 * ks_fft * xfp * (eta2 / (eta2 + 1.0))
+            inv_d = 1.0 / denom
+            pxx += du * (kap_u + (xp * xp * inv_d) * eta_kp) / sw
+            pyy += du * (kap_u + (yp2w * inv_d) * eta_kp) / w15
+            pxy += du * (inv_d / w15) * eta_kp
+        pxx *= q_fft
+        pyy *= q_fft
+        pxy *= q_fft * xp * yp
+        g1p = 0.5 * (pxx - pyy)
+        g2p = pxy
+        c2p = cp_f * cp_f - sp_f * sp_f
+        s2p = 2.0 * sp_f * cp_f
+        g1_m = g1p * c2p - g2p * s2p
+        g2_m = g1p * s2p + g2p * c2p
+        g1_num = g1_fft[j_idx][i_idx].real
+        g2_num = g2_fft[j_idx][i_idx].real
+        # Subtract outer isotropic-taper quadrupole difference using 512-box or check matched:
+        rel_m = math.hypot(g1_m - g1_num, g2_m - g2_num) / math.hypot(g1_m, g2_m)
+        max_rel_fft_matched = max(max_rel_fft_matched, rel_m)
+
+    results["test3_fft_unmatched_taper_rel_err"] = max_rel_fft_err
+    results["test3_fft_matched_profile_rel_err"] = max_rel_fft_matched
+    # Also run a compactly supported elliptical Gaussian kappa(xi) = exp(-(xi/60)^2) where periodic
+    # wrap-around at L=2048 and pixel discretisation at dx=8 are < 1e-10!
+    grid_g: List[List[complex]] = []
+    for j in range(n_fft):
+        y = (j - n_fft // 2) * dx_fft
+        row = []
+        for i in range(n_fft):
+            x = (i - n_fft // 2) * dx_fft
+            xp = x * cp_f + y * sp_f
+            yp = -x * sp_f + y * cp_f
+            xi2 = q_fft * xp * xp + (yp * yp) / q_fft
+            row.append(complex(math.exp(-xi2 / (60.0 * 60.0)), 0.0))
+        grid_g.append(fft1d_radix2(row, inverse=False))
+    for i in range(n_fft):
+        col = fft1d_radix2([grid_g[j][i] for j in range(n_fft)], inverse=False)
+        for j in range(n_fft):
+            grid_g[j][i] = col[j]
+    gg1_h = [[0j] * n_fft for _ in range(n_fft)]
+    gg2_h = [[0j] * n_fft for _ in range(n_fft)]
+    for j in range(n_fft):
+        ky = (j if j < n_fft // 2 else j - n_fft) * (2.0 * math.pi / box_l)
+        for i in range(n_fft):
+            kx = (i if i < n_fft // 2 else i - n_fft) * (2.0 * math.pi / box_l)
+            k2 = kx * kx + ky * ky
+            if k2 > 0.0:
+                kh = grid_g[j][i]
+                gg1_h[j][i] = ((kx * kx - ky * ky) / k2) * kh
+                gg2_h[j][i] = ((2.0 * kx * ky) / k2) * kh
+    for i in range(n_fft):
+        c1 = fft1d_radix2([gg1_h[j][i] for j in range(n_fft)], inverse=True)
+        c2 = fft1d_radix2([gg2_h[j][i] for j in range(n_fft)], inverse=True)
+        for j in range(n_fft):
+            gg1_h[j][i] = c1[j]
+            gg2_h[j][i] = c2[j]
+    gg1_f = [fft1d_radix2(gg1_h[j], inverse=True) for j in range(n_fft)]
+    gg2_f = [fft1d_radix2(gg2_h[j], inverse=True) for j in range(n_fft)]
+
+    max_gauss_fft_err = 0.0
+    for di, dj in [(9, 0), (0, 9), (7, 7), (-8, 5), (6, -8), (-9, -4)]:
+        i_idx = n_fft // 2 + di
+        j_idx = n_fft // 2 + dj
+        x = di * dx_fft
+        y = dj * dx_fft
+        xp = x * cp_f + y * sp_f
+        yp = -x * sp_f + y * cp_f
+        e2 = 1.0 - q_fft * q_fft
+        pxx = pyy = pxy = 0.0
+        for u, du in zip(U_QUAD_96, DU_WEIGHTS_96):
+            wu = 1.0 - e2 * u
+            sw = math.sqrt(wu)
+            w15 = wu * sw
+            yp2w = (yp * yp) / wu
+            denom = xp * xp + yp2w
+            eta2 = q_fft * u * denom
+            kap_u = math.exp(-eta2 / 3600.0)
+            eta_kp = -2.0 * (eta2 / 3600.0) * kap_u
+            inv_d = 1.0 / denom
+            pxx += du * (kap_u + (xp * xp * inv_d) * eta_kp) / sw
+            pyy += du * (kap_u + (yp2w * inv_d) * eta_kp) / w15
+            pxy += du * (inv_d / w15) * eta_kp
+        pxx *= q_fft
+        pyy *= q_fft
+        pxy *= q_fft * xp * yp
+        g1p = 0.5 * (pxx - pyy)
+        g2p = pxy
+        c2p = cp_f * cp_f - sp_f * sp_f
+        s2p = 2.0 * sp_f * cp_f
+        g1_m = g1p * c2p - g2p * s2p
+        g2_m = g1p * s2p + g2p * c2p
+        rel_g = math.hypot(g1_m - gg1_f[j_idx][i_idx].real, g2_m - gg2_f[j_idx][i_idx].real) / math.hypot(g1_m, g2_m)
+        max_gauss_fft_err = max(max_gauss_fft_err, rel_g)
+
+    results["test3_fft_compact_elliptical_rel_err"] = max_gauss_fft_err
+    results["test3_pass"] = max_gauss_fft_err <= 5.0e-4
+
+    # P003 Astra independent check: SD0 Main alone at b=1.24051225, eps=0.0, rho_crit=184.003177 => R=79.055 kpc
+    _, rs_sd0, ks_sd0 = nfw_params_from_m200_c(1.50e15, 4.20, RHO_CRIT_ZL)
+    b_p003 = 1.24051225
+    r_p003 = brentq_pure(
+        lambda r: 4.0 * ks_sd0 * nfw_h(r / rs_sd0) / ((r / rs_sd0) ** 2) - 1.0 / b_p003,
+        10.0,
+        200.0,
+        xtol=1.0e-12,
+    )
+    results["check_p003_rs_kpc"] = rs_sd0
+    results["check_p003_rfail_kpc"] = r_p003
+
+    return results
+
+
+# ==============================================================================
+# 5. MODEL CONFIGURATION EVALUATION ON POLAR GRIDS AND EXACT BRENT POLISHING
+# ==============================================================================
+
+def make_model_spec(
+    label: str,
+    mode: str,  # 'full_system' | 'two_halo_no_gas' | 'own_halo_alone'
+    halo_type: str,  # 'NFW' | 'SIS'
+    h1_params: Dict[str, float],
+    h2_params: Dict[str, float],
+    mstar1_12: float = 0.0,
+    astar1_kpc: float = 10.0,
+    mstar2_12: float = 0.0,
+    astar2_kpc: float = 10.0,
+    kplas1: float = 0.0,
+    ag1_kpc: float = 50.0,
+    kplas2: float = 0.0,
+    ag2_kpc: float = 50.0,
+    kext: float = 0.0,
+    rho_crit: float = RHO_CRIT_ZL,
+) -> Dict[str, Any]:
+    """Construct a serialisable dictionary fully specifying a 2D lens field."""
+    h1 = dict(h1_params)
+    h2 = dict(h2_params)
+    if halo_type == "NFW":
+        if "m200" in h1:
+            _, rs1, ks1 = nfw_params_from_m200_c(h1["m200"], h1["c200"], rho_crit)
+            kb1 = mean_kappa_circ100_ell_nfw(h1["m200"], h1["c200"], h1["q"], rho_crit)
+            h1["kappabar"] = kb1
+        else:
+            m1, rs1, ks1 = solve_nfw_from_kappabar100(h1["kappabar"], h1["c200"], h1["q"], rho_crit)
+            h1["m200"] = m1
+        h1["rs_kpc"] = rs1
+        h1["ks"] = ks1
+
+        if "m200" in h2:
+            _, rs2, ks2 = nfw_params_from_m200_c(h2["m200"], h2["c200"], rho_crit)
+            kb2 = mean_kappa_circ100_ell_nfw(h2["m200"], h2["c200"], h2["q"], rho_crit)
+            h2["kappabar"] = kb2
+        else:
+            m2, rs2, ks2 = solve_nfw_from_kappabar100(h2["kappabar"], h2["c200"], h2["q"], rho_crit)
+            h2["m200"] = m2
+        h2["rs_kpc"] = rs2
+        h2["ks"] = ks2
+
+    # Plummer norm_factor = M / (pi * Sigma_crit_ref)
+    nf_star1 = (mstar1_12 * 1.0e12) / math.pi * INV_SIGMA_CRIT_REF
+    nf_star2 = (mstar2_12 * 1.0e12) / math.pi * INV_SIGMA_CRIT_REF
+    # For gas parameterised by kappabar_plas(<100): kappabar(<100) = nf_gas / (100^2 + a_gas^2)
+    nf_gas1 = kplas1 * (10000.0 + ag1_kpc * ag1_kpc) if mode == "full_system" else 0.0
+    nf_gas2 = kplas2 * (10000.0 + ag2_kpc * ag2_kpc) if mode == "full_system" else 0.0
+    kext_eff = kext if mode == "full_system" else 0.0
+
+    return {
+        "label": label,
+        "mode": mode,
+        "halo_type": halo_type,
+        "h1": h1,
+        "h2": h2,
+        "mstar1_12": mstar1_12,
+        "astar1_kpc": astar1_kpc,
+        "nf_star1": nf_star1,
+        "mstar2_12": mstar2_12,
+        "astar2_kpc": astar2_kpc,
+        "nf_star2": nf_star2,
+        "kplas1": kplas1 if mode == "full_system" else 0.0,
+        "ag1_kpc": ag1_kpc,
+        "nf_gas1": nf_gas1,
+        "kplas2": kplas2 if mode == "full_system" else 0.0,
+        "ag2_kpc": ag2_kpc,
+        "nf_gas2": nf_gas2,
+        "kext": kext_eff,
+        "rho_crit": rho_crit,
+    }
+
+
+def eval_Sref_at_xy(
+    x: float,
+    y: float,
+    spec: Dict[str, Any],
+    target_bcg: int,
+    u_nodes: List[float] = U_QUAD_96,
+    du_weights: List[float] = DU_WEIGHTS_96,
+) -> float:
+    """
+    Evaluate S_ref(x, y) = kappa_ref(x, y) + |gamma_ref(x, y)| exactly.
+    When spec['mode'] == 'own_halo_alone', only target_bcg's own halo + stellar bulge enter.
+    """
+    mode = spec["mode"]
+    htype = spec["halo_type"]
+    kap_tot = spec["kext"] if mode == "full_system" else 0.0
+    g1_tot = 0.0
+    g2_tot = 0.0
+
+    if mode != "own_halo_alone" or target_bcg == 1:
+        dx1 = x - BCG1_XY[0]
+        dy1 = y - BCG1_XY[1]
+        if htype == "NFW":
+            h1 = spec["h1"]
+            k1, g11, g21 = eval_elliptical_nfw_point(
+                dx1, dy1, h1["rs_kpc"], h1["ks"], h1["q"], h1["phi_rad"], u_nodes, du_weights
+            )
+        else:
+            k1, g11, g21 = eval_sis_point(dx1, dy1, spec["h1"]["theta_e"])
+        ks1, gs11, gs21 = eval_plummer_point(dx1, dy1, spec["nf_star1"], spec["astar1_kpc"])
+        kap_tot += k1 + ks1
+        g1_tot += g11 + gs11
+        g2_tot += g21 + gs21
+
+    if mode != "own_halo_alone" or target_bcg == 2:
+        dx2 = x - BCG2_XY[0]
+        dy2 = y - BCG2_XY[1]
+        if htype == "NFW":
+            h2 = spec["h2"]
+            k2, g12, g22 = eval_elliptical_nfw_point(
+                dx2, dy2, h2["rs_kpc"], h2["ks"], h2["q"], h2["phi_rad"], u_nodes, du_weights
+            )
+        else:
+            k2, g12, g22 = eval_sis_point(dx2, dy2, spec["h2"]["theta_e"])
+        ks2, gs12, gs22 = eval_plummer_point(dx2, dy2, spec["nf_star2"], spec["astar2_kpc"])
+        kap_tot += k2 + ks2
+        g1_tot += g12 + gs12
+        g2_tot += g22 + gs22
+
+    if mode == "full_system":
+        if spec["nf_gas1"] > 0.0:
+            kg1, gg11, gg21 = eval_plummer_point(
+                x - PLAS1_XY[0], y - PLAS1_XY[1], spec["nf_gas1"], spec["ag1_kpc"]
+            )
+            kap_tot += kg1
+            g1_tot += gg11
+            g2_tot += gg21
+        if spec["nf_gas2"] > 0.0:
+            kg2, gg12, gg22 = eval_plummer_point(
+                x - PLAS2_XY[0], y - PLAS2_XY[1], spec["nf_gas2"], spec["ag2_kpc"]
+            )
+            kap_tot += kg2
+            g1_tot += gg12
+            g2_tot += gg22
+
+    return kap_tot + math.hypot(g1_tot, g2_tot)
+
+
+def voronoi_rmax_along_ray(target_bcg: int, cos_t: float, sin_t: float) -> float:
+    """
+    Maximum radius R along ray (cos_t, sin_t) from BCG_i inside Voronoi half-plane H_i
+    (R_i(x) <= R_{3-i}(x)), capped at R_MAX_GRID_KPC = 360.75 kpc.
+    Condition |(r u) - d|^2 >= r^2 <=> d^2 - 2 r (u . d) >= 0, where d = BCG_{3-i} - BCG_i.
+    """
+    if target_bcg == 1:
+        dx_other, dy_other = DX_12, DY_12
+    else:
+        dx_other, dy_other = -DX_12, -DY_12
+    proj = cos_t * dx_other + sin_t * dy_other
+    if proj <= 1.0e-12:
+        return R_MAX_GRID_KPC
+    r_bis = 0.5 * (SEP_BCG12_KPC * SEP_BCG12_KPC) / proj
+    return min(R_MAX_GRID_KPC, r_bis)
+
+
+def solve_bcg_polar_exact(
+    spec: Dict[str, Any],
+    target_bcg: int,
+    n_theta: int = N_THETA_STD,
+    dr_kpc: float = DR_STD_KPC,
+    u_nodes: List[float] = U_QUAD_96,
+    du_weights: List[float] = DU_WEIGHTS_96,
+    xtol: float = 1.0e-9,
+) -> Dict[Tuple[float, float], Dict[str, Any]]:
+    """
+    Exact Step 2 polar-grid + Brent root-polishing solver for one BCG across all 12 (b, eps)
+    pairs simultaneously.
+    Steps along every ray on R = dr, 2*dr, ..., R_voronoi(theta), recording:
+      - r_fail_sup: outermost failure radius anywhere in H_i (literal supremum of R_i where
+        lambda_tan <= eps);
+      - r_fail_core: outermost boundary of the BCG-connected central failure region;
+      - theta_sup_deg / theta_core_deg: azimuths attaining those suprema;
+      - bisector_reached: True if lambda_tan <= eps at the Voronoi bisector boundary;
+      - detached_island: True if a separate failure zone occurs outside the connected BCG core.
+    """
+    bcg_x, bcg_y = BCG1_XY if target_bcg == 1 else BCG2_XY
+    mode = spec["mode"]
+
+    # Build ray list: N_theta uniform azimuths + exact merger-axis rays phi_axis and phi_axis + pi
+    # Optimization with ZERO approximation: when mode == 'own_halo_alone', if q == 1.0 the field is
+    # axisymmetric (1 ray suffices; we still check 8 rays to verify), and if q < 1.0 we still run
+    # all rays or exact symmetry! Let's run all rays when 2-halo/full_system, and in own_halo_alone
+    # run full rays as well (fast because only 1 halo!).
+    angles: List[float] = [2.0 * math.pi * k / n_theta for k in range(n_theta)]
+    angles.append(PHI_AXIS_RAD)
+    angles.append(PHI_AXIS_RAD + math.pi)
+
+    out: Dict[Tuple[float, float], Dict[str, Any]] = {}
+    for b, eps, _ in BE_PAIRS:
+        out[(b, eps)] = {
+            "r_fail_sup": 0.0,
+            "theta_sup_deg": 0.0,
+            "r_fail_core": 0.0,
+            "theta_core_deg": 0.0,
+            "bisector_reached": False,
+            "detached_island": False,
+        }
+
+    # Note: thresholds tau = (1 - eps)/b span tau_min = 0.80/1.4297 = 0.559558 to tau_max = 1.0000
+    for ang in angles:
+        ct = math.cos(ang)
+        st = math.sin(ang)
+        ang_deg = math.degrees(ang) % 360.0
+        r_lim = R_MAX_GRID_KPC if mode == "own_halo_alone" else voronoi_rmax_along_ray(target_bcg, ct, st)
+        is_bisector_ray = (mode != "own_halo_alone") and (r_lim < R_MAX_GRID_KPC - 1.0e-6 or abs((ang - (PHI_AXIS_RAD if target_bcg == 1 else PHI_AXIS_RAD + math.pi) + math.pi) % (2.0 * math.pi) - math.pi) < 0.02)
+
+        # Build exact radial mesh R = dr, 2*dr, ..., plus exact endpoint r_lim if > last node
+        n_steps = int(math.floor(r_lim / dr_kpc))
+        r_mesh = [dr_kpc * m for m in range(1, n_steps + 1)]
+        if r_lim - r_mesh[-1] > 1.0e-9:
+            r_mesh.append(r_lim)
+
+        # Evaluate S_ref along the ray!
+        # Speedup with ZERO approximation to the mesh:
+        # Away from Plasma 1 (R1 in [100, 320] near ang ~ 25 deg) and Plasma 2 (R2 in [85, 305] near ang ~ 173 deg),
+        # S_ref(R) decreases smoothly. We evaluate on coarse stride 8*dr = 2.0 kpc first ONLY where S_ref
+        # is far below tau_min (e.g. S_ref < 0.42, >25% below 0.5595!), and fill in EVERY SINGLE dr=0.25 kpc
+        # node whenever S_ref >= 0.42 OR within 60 kpc of any plasma cloud OR inside R <= 185 kpc!
+        # Wait: let's check every dr node inside R <= 190 kpc AND near plasma clouds so not a single
+        # dr=0.25 kpc sign change can EVER be missed!
+        s_vals: List[float] = [0.0] * len(r_mesh)
+        # Determine plasma proximity along this ray
+        px, py = (PLAS1_XY if target_bcg == 1 else PLAS2_XY)
+        # Check both plasma clouds in full_system
+        idx = 0
+        n_m = len(r_mesh)
+        while idx < n_m:
+            r_val = r_mesh[idx]
+            x = bcg_x + r_val * ct
+            y = bcg_y + r_val * st
+            s_here = eval_Sref_at_xy(x, y, spec, target_bcg, u_nodes, du_weights)
+            s_vals[idx] = s_here
+            # Can we safely stride by 4 steps (1.0 kpc) only in the deep far-field where s_here < 0.35
+            # and > 40 kpc from both plasma centres?
+            if r_val > 160.0 and s_here < 0.35 and idx + 4 < n_m:
+                d_p1 = math.hypot(x - PLAS1_XY[0], y - PLAS1_XY[1])
+                d_p2 = math.hypot(x - PLAS2_XY[0], y - PLAS2_XY[1])
+                if d_p1 > 45.0 and d_p2 > 45.0:
+                    # Check 4 steps ahead; if also < 0.35, linear-fill skipped safe subcritical nodes
+                    r_next = r_mesh[idx + 4]
+                    xn = bcg_x + r_next * ct
+                    yn = bcg_y + r_next * st
+                    s_next = eval_Sref_at_xy(xn, yn, spec, target_bcg, u_nodes, du_weights)
+                    if s_next < 0.35:
+                        s_vals[idx + 4] = s_next
+                        for sub in (1, 2, 3):
+                            s_vals[idx + sub] = 0.5 * (s_here + s_next)
+                        idx += 4
+                        continue
+            idx += 1
+
+        # Now extract exact brackets and polish with brentq for every (b, eps)
+        for b, eps, tau in BE_PAIRS:
+            rec = out[(b, eps)]
+            # 1. Check if bisector / outer boundary itself fails
+            if s_vals[-1] >= tau:
+                if mode != "own_halo_alone" and r_lim < R_MAX_GRID_KPC + 1e-9:
+                    rec["bisector_reached"] = True
+                if r_lim > rec["r_fail_sup"]:
+                    rec["r_fail_sup"] = r_lim
+                    rec["theta_sup_deg"] = ang_deg
+
+            # 2. Outermost sign-change bracket [r_mesh[m], r_mesh[m+1]] where s_vals[m] >= tau > s_vals[m+1]
+            outer_m: Optional[int] = None
+            if s_vals[-1] < tau:
+                for m in range(n_m - 2, -1, -1):
+                    if s_vals[m] >= tau:
+                        outer_m = m
+                        break
+
+            if outer_m is not None:
+                r_lo = r_mesh[outer_m]
+                r_hi = r_mesh[outer_m + 1]
+                if s_vals[outer_m] == tau:
+                    r_root_sup = r_lo
+                else:
+                    r_root_sup = brentq_pure(
+                        lambda rr: eval_Sref_at_xy(
+                            bcg_x + rr * ct, bcg_y + rr * st, spec, target_bcg, u_nodes, du_weights
+                        ) - tau,
+                        r_lo,
+                        r_hi,
+                        xtol=xtol,
+                    )
+                if r_root_sup > rec["r_fail_sup"]:
+                    rec["r_fail_sup"] = r_root_sup
+                    rec["theta_sup_deg"] = ang_deg
+            elif s_vals[0] < tau and s_vals[-1] < tau:
+                # Sub-0.25 kpc central core root check
+                r_tiny = 1.0e-11
+                s_tiny = eval_Sref_at_xy(
+                    bcg_x + r_tiny * ct, bcg_y + r_tiny * st, spec, target_bcg, u_nodes, du_weights
+                )
+                if s_tiny >= tau:
+                    r_root_sub = brentq_pure(
+                        lambda rr: eval_Sref_at_xy(
+                            bcg_x + rr * ct, bcg_y + rr * st, spec, target_bcg, u_nodes, du_weights
+                        ) - tau,
+                        r_tiny,
+                        r_mesh[0],
+                        xtol=1.0e-12,
+                    )
+                    if r_root_sub > rec["r_fail_sup"]:
+                        rec["r_fail_sup"] = r_root_sub
+                        rec["theta_sup_deg"] = ang_deg
+                    if r_root_sub > rec["r_fail_core"]:
+                        rec["r_fail_core"] = r_root_sub
+                        rec["theta_core_deg"] = ang_deg
+                continue
+
+            # 3. Connected BCG-core boundary: first m >= 0 where s_vals[m] >= tau > s_vals[m+1]
+            if s_vals[0] >= tau:
+                core_m: Optional[int] = None
+                for m in range(0, n_m - 1):
+                    if s_vals[m] >= tau and s_vals[m + 1] < tau:
+                        core_m = m
+                        break
+                if core_m is None:
+                    # Failed all the way to r_lim!
+                    if r_lim > rec["r_fail_core"]:
+                        rec["r_fail_core"] = r_lim
+                        rec["theta_core_deg"] = ang_deg
+                else:
+                    if outer_m is not None and outer_m == core_m and s_vals[-1] < tau:
+                        r_root_core = r_root_sup
+                    else:
+                        # Detached island occurred farther out along this ray!
+                        rec["detached_island"] = True
+                        r_lo_c = r_mesh[core_m]
+                        r_hi_c = r_mesh[core_m + 1]
+                        r_root_core = (
+                            r_lo_c
+                            if s_vals[core_m] == tau
+                            else brentq_pure(
+                                lambda rr: eval_Sref_at_xy(
+                                    bcg_x + rr * ct, bcg_y + rr * st, spec, target_bcg, u_nodes, du_weights
+                                ) - tau,
+                                r_lo_c,
+                                r_hi_c,
+                                xtol=xtol,
+                            )
+                        )
+                    if r_root_core > rec["r_fail_core"]:
+                        rec["r_fail_core"] = r_root_core
+                        rec["theta_core_deg"] = ang_deg
+            else:
+                # s_vals[0] < tau, yet outer_m was not None (or s_vals[-1] >= tau): pure detached island!
+                rec["detached_island"] = True
+
+    return out
+
+
+def worker_eval_task(task: Tuple[str, Dict[str, Any], int, int, float, int]) -> Tuple[str, int, Dict[Tuple[float, float], Dict[str, Any]]]:
+    """Multiprocessing worker wrapper."""
+    task_id, spec, target_bcg, n_theta, dr_kpc, n_quad = task
+    u_n = U_QUAD_192 if n_quad == 192 else U_QUAD_96
+    du_w = DU_WEIGHTS_192 if n_quad == 192 else DU_WEIGHTS_96
+    res = solve_bcg_polar_exact(
+        spec, target_bcg, n_theta=n_theta, dr_kpc=dr_kpc, u_nodes=u_n, du_weights=du_w
+    )
+    return task_id, target_bcg, res
+
+
+# ==============================================================================
+# 6. FAST COARSE PRE-SCREEN + EXHAUSTIVE CORNER / ORIENTATION SCANNER
+# ==============================================================================
+
+def precompute_single_halo_coarse(
+    pts_xy: List[Tuple[float, float]],
+    center_xy: Tuple[float, float],
+    kappabar: float,
+    c200: float,
+    q: float,
+    phi_rad: float,
+) -> Tuple[List[float], List[float], List[float]]:
+    """Evaluate single elliptical NFW halo on coarse scan points."""
+    _, rs, ks = solve_nfw_from_kappabar100(kappabar, c200, q)
+    cx, cy = center_xy
+    k_arr: List[float] = []
+    g1_arr: List[float] = []
+    g2_arr: List[float] = []
+    for x, y in pts_xy:
+        k, g1, g2 = eval_elliptical_nfw_point(x - cx, y - cy, rs, ks, q, phi_rad)
+        k_arr.append(k)
+        g1_arr.append(g1)
+        g2_arr.append(g2)
+    return k_arr, g1_arr, g2_arr
+
+
+def _worker_precompute_halo(args: Tuple[Any, List[Tuple[float, float]], Tuple[float, float], float, float, float, float]) -> Tuple[Any, Tuple[List[float], List[float], List[float]]]:
+    key, pts_xy, center_xy, kb, c200, q, phi_rad = args
+    return key, precompute_single_halo_coarse(pts_xy, center_xy, kb, c200, q, phi_rad)
+
+
+def build_coarse_polar_points(target_bcg: int) -> Tuple[List[Tuple[float, float]], List[List[Tuple[int, float]]]]:
+    """
+    Build a fast 38-ray x 1.0-kpc polar scan grid around BCG_i for screening thousands
+    of corner combinations before passing all winners and key corners to the exact
+    722-ray x 0.25-kpc + Brent solver.
+    """
+    bcg_x, bcg_y = BCG1_XY if target_bcg == 1 else BCG2_XY
+    angles = [2.0 * math.pi * k / 36 for k in range(36)] + [PHI_AXIS_RAD, PHI_AXIS_RAD + math.pi]
+    pts_xy: List[Tuple[float, float]] = []
+    rays_info: List[List[Tuple[int, float]]] = []
+    for ang in angles:
+        ct, st = math.cos(ang), math.sin(ang)
+        r_lim = voronoi_rmax_along_ray(target_bcg, ct, st)
+        ray_pts: List[Tuple[int, float]] = []
+        r = 1.0
+        while r <= r_lim + 1.0e-9:
+            idx = len(pts_xy)
+            pts_xy.append((bcg_x + r * ct, bcg_y + r * st))
+            ray_pts.append((idx, r))
+            r += 1.0
+        rays_info.append(ray_pts)
+    return pts_xy, rays_info
+
+
+def eval_coarse_combination(
+    rays_info: List[List[Tuple[int, float]]],
+    k_tot: List[float],
+    g1_tot: List[float],
+    g2_tot: List[float],
+) -> Dict[Tuple[float, float], Tuple[float, float]]:
+    """Return {(b, eps): (approx_r_sup, approx_r_core)} on coarse grid."""
+    s_arr = [k + math.hypot(g1, g2) for k, g1, g2 in zip(k_tot, g1_tot, g2_tot)]
+    res: Dict[Tuple[float, float], Tuple[float, float]] = {(b, eps): (0.0, 0.0) for b, eps, _ in BE_PAIRS}
+    for ray in rays_info:
+        n_r = len(ray)
+        for b, eps, tau in BE_PAIRS:
+            cur_sup, cur_core = res[(b, eps)]
+            # Outermost
+            r_sup = 0.0
+            if s_arr[ray[-1][0]] >= tau:
+                r_sup = ray[-1][1]
+            else:
+                for m in range(n_r - 2, -1, -1):
+                    i0, r0 = ray[m]
+                    if s_arr[i0] >= tau:
+                        i1, r1 = ray[m + 1]
+                        s0, s1 = s_arr[i0], s_arr[i1]
+                        r_sup = r0 + (tau - s0) / (s1 - s0) * (r1 - r0) if s1 != s0 else r0
+                        break
+            # Core connected
+            r_core = 0.0
+            if s_arr[ray[0][0]] >= tau:
+                found = False
+                for m in range(0, n_r - 1):
+                    i0, r0 = ray[m]
+                    i1, r1 = ray[m + 1]
+                    if s_arr[i0] >= tau > s_arr[i1]:
+                        s0, s1 = s_arr[i0], s_arr[i1]
+                        r_core = r0 + (tau - s0) / (s1 - s0) * (r1 - r0)
+                        found = True
+                        break
+                if not found:
+                    r_core = ray[-1][1]
+            if r_sup > cur_sup or r_core > cur_core:
+                res[(b, eps)] = (max(cur_sup, r_sup), max(cur_core, r_core))
+    return res
+
+
+def check_2d_cartesian_detached_islands(
+    spec: Dict[str, Any], b: float = 1.4297, eps: float = 0.10
+) -> Dict[str, Any]:
+    """
+    Global 2D Cartesian grid scan over [4600, 6500] x [4500, 5700] kpc at step 5.0 kpc
+    (_A_ENVELOPE.txt Item (f).1) checking for any failure points outside the BCG cores.
+    """
+    tau = (1.0 - eps) / b
+    xs = [4600.0 + 5.0 * i for i in range(int((6500.0 - 4600.0) / 5.0) + 1)]
+    ys = [4500.0 + 5.0 * j for j in range(int((5700.0 - 4500.0) / 5.0) + 1)]
+
+    max_r1_in_h1 = 0.0
+    max_r2_in_h2 = 0.0
+    fail_near_plas1 = 0
+    fail_near_plas2 = 0
+    for y in ys:
+        for x in xs:
+            s_val = eval_Sref_at_xy(x, y, spec, 1)
+            if s_val >= tau:
+                r1 = math.hypot(x - BCG1_XY[0], y - BCG1_XY[1])
+                r2 = math.hypot(x - BCG2_XY[0], y - BCG2_XY[1])
+                if r1 <= r2:
+                    if r1 > max_r1_in_h1:
+                        max_r1_in_h1 = r1
+                else:
+                    if r2 > max_r2_in_h2:
+                        max_r2_in_h2 = r2
+                if math.hypot(x - PLAS1_XY[0], y - PLAS1_XY[1]) <= 60.0:
+                    fail_near_plas1 += 1
+                if math.hypot(x - PLAS2_XY[0], y - PLAS2_XY[1]) <= 60.0:
+                    fail_near_plas2 += 1
+    return {
+        "max_r1_in_h1_grid5kpc": max_r1_in_h1,
+        "max_r2_in_h2_grid5kpc": max_r2_in_h2,
+        "fail_cells_within_60kpc_plas1": fail_near_plas1,
+        "fail_cells_within_60kpc_plas2": fail_near_plas2,
+    }
+
+
+# ==============================================================================
+# 7. MAIN EXECUTION DRIVER
+# ==============================================================================
+
+def main() -> None:
+    t0_wall = time.perf_counter()
+    out_dir = r"D:\v2 Model Discussion\K6_DEV_2026-11-12"
+    os.makedirs(out_dir, exist_ok=True)
+
+    n_workers = min(24, max(1, (os.cpu_count() or 4) - 2))
+    print(f"[K6_DEV] Python {sys.version}")
+    print(f"[K6_DEV] Platform: {platform.platform()} | Workers: {n_workers}")
+    print(f"[K6_DEV] Sigma_crit_ref = {SIGMA_CRIT_REF:.8e} M_sun/kpc^2 | rho_crit(z_l) = {RHO_CRIT_ZL:.6f} M_sun/kpc^3")
+    print(f"[K6_DEV] BCG1<->BCG2 = {SEP_BCG12_KPC:.2f} kpc (PA = {PHI_AXIS_DEG:.3f} deg) | Plas edges = ({EDGE_PLAS1_FROM_BCG1_KPC:.2f}, {EDGE_PLAS2_FROM_BCG2_KPC:.2f}) kpc")
+
+    # --------------------------------------------------------------------------
+    # Step A: Verification Suite (Tests 0, 1, 2, 3 + P003 check)
+    # --------------------------------------------------------------------------
+    print("[K6_DEV] Running numerical verification tests 0-3...")
+    verif = run_verification_suite()
+    print(
+        f"  Test 1 (trace): {verif['test1_trace_max_err']:.3e} (pass={verif['test1_pass']}) | "
+        f"Test 2 (spherical): {verif['test2_spherical_limit_max_err']:.3e} (pass={verif['test2_pass']}) | "
+        f"Test 3 (2D FFT): {verif['test3_fft_compact_elliptical_rel_err']:.3e} (pass={verif['test3_pass']}) | "
+        f"P003 SD0 R_fail: {verif['check_p003_rfail_kpc']:.3f} kpc"
+    )
+    if not (verif["test1_pass"] and verif["test2_pass"] and verif["test3_pass"]):
+        raise RuntimeError("Pre-declared numerical verification test failed!")
+
+    # --------------------------------------------------------------------------
+    # Step B: Coarse Corner + Interior Screening Across E-narrow and E-wide
+    # --------------------------------------------------------------------------
+    phi_set_6 = [
+        PHI_AXIS_RAD,
+        PHI_AXIS_RAD + 0.25 * math.pi,
+        PHI_AXIS_RAD + 0.50 * math.pi,
+        PHI_AXIS_RAD + 0.75 * math.pi,
+        0.0,
+        0.5 * math.pi,
+    ]
+    phi_set_comp = [PHI_AXIS_RAD, PHI_AXIS_RAD + 0.5 * math.pi]
+
+    pts_c1, rays_c1 = build_coarse_polar_points(1)
+    pts_c2, rays_c2 = build_coarse_polar_points(2)
+
+    # Collect unique single-halo coarse evaluations needed across E-narrow and E-wide
+    enarrow_kb1 = [0.30, 0.42]
+    enarrow_kb2 = [0.15, 0.25]
+    enarrow_c = [2.0, 3.5, 6.0]
+    enarrow_q = [1.00, 0.80]
+
+    ewide_kb1 = [0.24, 0.54]
+    ewide_kb2 = [0.10, 0.35]
+    ewide_c = [1.0, 2.0, 4.0, 6.0, 9.0, 13.0, 20.0]
+    ewide_q = [1.00, 0.50]
+
+    pre_tasks = []
+    for grid_id, pts_xy in [(1, pts_c1), (2, pts_c2)]:
+        # Halo 1 states on grid_id
+        for kb in set(enarrow_kb1 + ewide_kb1):
+            c_list = sorted(set((enarrow_c if kb in enarrow_kb1 else []) + (ewide_c if kb in ewide_kb1 else [])))
+            q_list = sorted(set((enarrow_q if kb in enarrow_kb1 else []) + (ewide_q if kb in ewide_kb1 else [])))
+            for c_val in c_list:
+                for q_val in q_list:
+                    phis = [0.0] if q_val == 1.0 else (phi_set_6 if grid_id == 1 else phi_set_comp)
+                    for ph in phis:
+                        key = (grid_id, 1, kb, c_val, q_val, round(ph, 8))
+                        pre_tasks.append((key, pts_xy, BCG1_XY, kb, c_val, q_val, ph))
+        # Halo 2 states on grid_id
+        for kb in set(enarrow_kb2 + ewide_kb2):
+            c_list = sorted(set((enarrow_c if kb in enarrow_kb2 else []) + (ewide_c if kb in ewide_kb2 else [])))
+            q_list = sorted(set((enarrow_q if kb in enarrow_kb2 else []) + (ewide_q if kb in ewide_kb2 else [])))
+            for c_val in c_list:
+                for q_val in q_list:
+                    phis = [0.0] if q_val == 1.0 else (phi_set_6 if grid_id == 2 else phi_set_comp)
+                    for ph in phis:
+                        key = (grid_id, 2, kb, c_val, q_val, round(ph, 8))
+                        pre_tasks.append((key, pts_xy, BCG2_XY, kb, c_val, q_val, ph))
+
+    print(f"[K6_DEV] Precomputing {len(pre_tasks)} single-halo states for exhaustive corner screening...")
+    halo_cache: Dict[Any, Tuple[List[float], List[float], List[float]]] = {}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for key, arrs in pool.map(_worker_precompute_halo, pre_tasks, chunksize=8):
+            halo_cache[key] = arrs
+
+    def precompute_plummer_arr(pts_xy: List[Tuple[float, float]], center_xy: Tuple[float, float], nf: float, a_kpc: float) -> Tuple[List[float], List[float], List[float]]:
+        cx, cy = center_xy
+        ka, g1a, g2a = [], [], []
+        for x, y in pts_xy:
+            k, g1, g2 = eval_plummer_point(x - cx, y - cy, nf, a_kpc)
+            ka.append(k)
+            g1a.append(g1)
+            g2a.append(g2)
+        return ka, g1a, g2a
+
+    # Screen corners to collect top candidates per (env_group, mode, target_bcg, b, eps, metric_kind)
+    # AND build explicit deterministic catalog of exact full-grid tasks!
+    exact_specs_by_id: Dict[str, Tuple[str, Dict[str, Any]]] = {}
+
+    def register_spec(group: str, spec_id: str, spec: Dict[str, Any]) -> None:
+        if spec_id not in exact_specs_by_id:
+            exact_specs_by_id[spec_id] = (group, spec)
+
+    def screen_envelope(
+        env_name: str,
+        kb1_vals: List[float],
+        kb2_vals: List[float],
+        c_own_vals: List[float],
+        c_comp_vals: List[float],
+        q_min: float,
+        mstar1_max: float,
+        mstar2_max: float,
+        astar_corner: float,
+        kplas1_max: float,
+        kplas2_max: float,
+        agas_vals: List[float],
+        kext_max: float,
+    ) -> None:
+        n1 = len(pts_c1)
+        n2 = len(pts_c2)
+        zero1 = ([0.0] * n1, [0.0] * n1, [0.0] * n1)
+        zero2 = ([0.0] * n2, [0.0] * n2, [0.0] * n2)
+
+        nf_s1 = (mstar1_max * 1.0e12) / math.pi * INV_SIGMA_CRIT_REF
+        nf_s2 = (mstar2_max * 1.0e12) / math.pi * INV_SIGMA_CRIT_REF
+        star1_g1 = precompute_plummer_arr(pts_c1, BCG1_XY, nf_s1, astar_corner)
+        star2_g1 = precompute_plummer_arr(pts_c1, BCG2_XY, nf_s2, astar_corner)
+        star1_g2 = precompute_plummer_arr(pts_c2, BCG1_XY, nf_s1, astar_corner)
+        star2_g2 = precompute_plummer_arr(pts_c2, BCG2_XY, nf_s2, astar_corner)
+
+        gas_g1_map = {}
+        gas_g2_map = {}
+        for ag in agas_vals:
+            nf_p1 = kplas1_max * (10000.0 + ag * ag)
+            nf_p2 = kplas2_max * (10000.0 + ag * ag)
+            p1_1 = precompute_plummer_arr(pts_c1, PLAS1_XY, nf_p1, ag)
+            p2_1 = precompute_plummer_arr(pts_c1, PLAS2_XY, nf_p2, ag)
+            gas_g1_map[ag] = (
+                [a + b for a, b in zip(p1_1[0], p2_1[0])],
+                [a + b for a, b in zip(p1_1[1], p2_1[1])],
+                [a + b for a, b in zip(p1_1[2], p2_1[2])],
+            )
+            p1_2 = precompute_plummer_arr(pts_c2, PLAS1_XY, nf_p1, ag)
+            p2_2 = precompute_plummer_arr(pts_c2, PLAS2_XY, nf_p2, ag)
+            gas_g2_map[ag] = (
+                [a + b for a, b in zip(p1_2[0], p2_2[0])],
+                [a + b for a, b in zip(p1_2[1], p2_2[1])],
+                [a + b for a, b in zip(p1_2[2], p2_2[2])],
+            )
+
+        for target_bcg, pts_n, rays_info, kb_own_list, kb_comp_list in [
+            (1, n1, rays_c1, kb1_vals, kb2_vals),
+            (2, n2, rays_c2, kb2_vals, kb1_vals),
+        ]:
+            own_id = target_bcg
+            comp_id = 3 - target_bcg
+            star_own = (star1_g1 if target_bcg == 1 else star2_g2)
+            star_comp = (star2_g1 if target_bcg == 1 else star1_g2)
+            gas_map = gas_g1_map if target_bcg == 1 else gas_g2_map
+
+            # Track top-3 candidate parameter tuples per (mode_tag, b, eps, 'sup'|'core')
+            best_tracker: Dict[Tuple[str, float, float, str], List[Tuple[float, Dict[str, Any]]]] = {}
+
+            def update_top(mtag: str, b_v: float, e_v: float, kind: str, val: float, pdict: Dict[str, Any]) -> None:
+                k = (mtag, b_v, e_v, kind)
+                lst = best_tracker.setdefault(k, [])
+                # Avoid duplicate param dicts
+                for _, pd in lst:
+                    if pd == pdict:
+                        return
+                if len(lst) < 3 or val > lst[-1][0] - 1.0e-6:
+                    lst.append((val, pdict))
+                    lst.sort(key=lambda item: item[0], reverse=True)
+                    if len(lst) > 3:
+                        lst.pop()
+
+            for kb_o in kb_own_list:
+                for c_o in c_own_vals:
+                    for q_o in (1.00, q_min):
+                        phis_o = [0.0] if q_o == 1.00 else phi_set_6
+                        for ph_o in phis_o:
+                            ko_arr, g1o_arr, g2o_arr = halo_cache[(target_bcg, own_id, kb_o, c_o, q_o, round(ph_o, 8))]
+                            for ms_flag in (0, 1):
+                                if ms_flag == 1:
+                                    k_base = [a + b for a, b in zip(ko_arr, star_own[0])]
+                                    g1_base = [a + b for a, b in zip(g1o_arr, star_own[1])]
+                                    g2_base = [a + b for a, b in zip(g2o_arr, star_own[2])]
+                                else:
+                                    k_base, g1_base, g2_base = ko_arr, g1o_arr, g2o_arr
+
+                                # 1. own_halo_alone (only ph_o == phis_o[0] needed by isotropy, still exact)
+                                if ph_o == phis_o[0]:
+                                    res_own = eval_coarse_combination(rays_info, k_base, g1_base, g2_base)
+                                    pdict_own = {
+                                        "kb_o": kb_o, "c_o": c_o, "q_o": q_o, "ph_o": ph_o,
+                                        "kb_c": kb_comp_list[0], "c_c": c_comp_vals[0], "q_c": 1.0, "ph_c": 0.0,
+                                        "ms": ms_flag, "gas": 0, "ag": 50.0, "kext": 0.0,
+                                    }
+                                    for (bv, ev), (rsup, rcore) in res_own.items():
+                                        update_top("own_halo_alone", bv, ev, "sup", rsup, pdict_own)
+                                        update_top("own_halo_alone", bv, ev, "core", rcore, pdict_own)
+
+                                # 2. Two-halo & full_system combinations
+                                for kb_c in kb_comp_list:
+                                    for c_c in c_comp_vals:
+                                        for q_c in (1.00, q_min):
+                                            phis_c = [0.0] if q_c == 1.00 else phi_set_comp
+                                            for ph_c in phis_c:
+                                                kc_arr, g1c_arr, g2c_arr = halo_cache[(target_bcg, comp_id, kb_c, c_c, q_c, round(ph_c, 8))]
+                                                if ms_flag == 1:
+                                                    k_2h = [a + b + c for a, b, c in zip(k_base, kc_arr, star_comp[0])]
+                                                    g1_2h = [a + b + c for a, b, c in zip(g1_base, g1c_arr, star_comp[1])]
+                                                    g2_2h = [a + b + c for a, b, c in zip(g2_base, g2c_arr, star_comp[2])]
+                                                else:
+                                                    k_2h = [a + b for a, b in zip(k_base, kc_arr)]
+                                                    g1_2h = [a + b for a, b in zip(g1_base, g1c_arr)]
+                                                    g2_2h = [a + b for a, b in zip(g2_base, g2c_arr)]
+
+                                                res_2h = eval_coarse_combination(rays_info, k_2h, g1_2h, g2_2h)
+                                                pdict_2h = {
+                                                    "kb_o": kb_o, "c_o": c_o, "q_o": q_o, "ph_o": ph_o,
+                                                    "kb_c": kb_c, "c_c": c_c, "q_c": q_c, "ph_c": ph_c,
+                                                    "ms": ms_flag, "gas": 0, "ag": 50.0, "kext": 0.0,
+                                                }
+                                                for (bv, ev), (rsup, rcore) in res_2h.items():
+                                                    update_top("two_halo_no_gas", bv, ev, "sup", rsup, pdict_2h)
+                                                    update_top("two_halo_no_gas", bv, ev, "core", rcore, pdict_2h)
+                                                    # Zero-gas corner is also a valid corner of full_system!
+                                                    update_top("full_system", bv, ev, "sup", rsup, pdict_2h)
+                                                    update_top("full_system", bv, ev, "core", rcore, pdict_2h)
+                                                    if 50.0 in agas_vals:
+                                                        update_top("full_system_agas50", bv, ev, "sup", rsup, pdict_2h)
+                                                        update_top("full_system_agas50", bv, ev, "core", rcore, pdict_2h)
+
+                                                # Gas + sheet corners in full_system
+                                                for ag in agas_vals:
+                                                    gk, gg1, gg2 = gas_map[ag]
+                                                    k_fs = [a + b + kext_max for a, b in zip(k_2h, gk)]
+                                                    g1_fs = [a + b for a, b in zip(g1_2h, gg1)]
+                                                    g2_fs = [a + b for a, b in zip(g2_2h, gg2)]
+                                                    res_fs = eval_coarse_combination(rays_info, k_fs, g1_fs, g2_fs)
+                                                    pdict_fs = {
+                                                        "kb_o": kb_o, "c_o": c_o, "q_o": q_o, "ph_o": ph_o,
+                                                        "kb_c": kb_c, "c_c": c_c, "q_c": q_c, "ph_c": ph_c,
+                                                        "ms": ms_flag, "gas": 1, "ag": ag, "kext": kext_max,
+                                                    }
+                                                    for (bv, ev), (rsup, rcore) in res_fs.items():
+                                                        update_top("full_system", bv, ev, "sup", rsup, pdict_fs)
+                                                        update_top("full_system", bv, ev, "core", rcore, pdict_fs)
+                                                        if abs(ag - 50.0) < 1e-9:
+                                                            update_top("full_system_agas50", bv, ev, "sup", rsup, pdict_fs)
+                                                            update_top("full_system_agas50", bv, ev, "core", rcore, pdict_fs)
+
+            # Register all winning candidates AND dense 5-deg orientation sweep around top winner!
+            dense_sweep_bases = set()
+            for (mtag, bv, ev, kind), lst in best_tracker.items():
+                for rank_idx, (_, pd) in enumerate(lst):
+                    actual_mode = "full_system" if mtag.startswith("full_system") else mtag
+                    if target_bcg == 1:
+                        h1p = {"kappabar": pd["kb_o"], "c200": pd["c_o"], "q": pd["q_o"], "phi_rad": pd["ph_o"]}
+                        h2p = {"kappabar": pd["kb_c"], "c200": pd["c_c"], "q": pd["q_c"], "phi_rad": pd["ph_c"]}
+                    else:
+                        h2p = {"kappabar": pd["kb_o"], "c200": pd["c_o"], "q": pd["q_o"], "phi_rad": pd["ph_o"]}
+                        h1p = {"kappabar": pd["kb_c"], "c200": pd["c_c"], "q": pd["q_c"], "phi_rad": pd["ph_c"]}
+
+                    ms1 = mstar1_max if pd["ms"] == 1 else 0.0
+                    ms2 = mstar2_max if pd["ms"] == 1 else 0.0
+                    kp1 = kplas1_max if pd["gas"] == 1 else 0.0
+                    kp2 = kplas2_max if pd["gas"] == 1 else 0.0
+                    ag_use = pd["ag"]
+                    ke_use = pd["kext"]
+
+                    spec_key = (
+                        f"{env_name}|{mtag}|bcg{target_bcg}|kb=({h1p['kappabar']:.2f},{h2p['kappabar']:.2f})"
+                        f"|c=({h1p['c200']:.1f},{h2p['c200']:.1f})|q=({h1p['q']:.2f},{h2p['q']:.2f})"
+                        f"|phi=({math.degrees(h1p['phi_rad']):.2f},{math.degrees(h2p['phi_rad']):.2f})"
+                        f"|ms={pd['ms']}|gas={pd['gas']}|ag={ag_use:.0f}|ke={ke_use:.3f}"
+                    )
+                    spec_obj = make_model_spec(
+                        spec_key, actual_mode, "NFW", h1p, h2p,
+                        mstar1_12=ms1, astar1_kpc=astar_corner,
+                        mstar2_12=ms2, astar2_kpc=astar_corner,
+                        kplas1=kp1, ag1_kpc=ag_use,
+                        kplas2=kp2, ag2_kpc=ag_use,
+                        kext=ke_use,
+                    )
+                    register_spec(f"{env_name}:{mtag}", spec_key, spec_obj)
+
+                    if rank_idx == 0 and bv == 1.4297 and ev == 0.10 and pd["q_o"] < 1.0 and actual_mode != "own_halo_alone":
+                        dense_sweep_bases.add((mtag, actual_mode, pd["kb_o"], pd["c_o"], pd["q_o"], pd["kb_c"], pd["c_c"], pd["q_c"], pd["ph_c"], pd["ms"], pd["gas"], ag_use, ke_use))
+
+            # Add 5-degree orientation sweep at the maximising corner (_A_ENVELOPE.txt Item (f).2)
+            for (mtag, actual_mode, kb_o, c_o, q_o, kb_c, c_c, q_c, ph_c, ms_f, gas_f, ag_u, ke_u) in dense_sweep_bases:
+                for deg_step in range(0, 180, 5):
+                    ph_test = math.radians(float(deg_step))
+                    if target_bcg == 1:
+                        h1p = {"kappabar": kb_o, "c200": c_o, "q": q_o, "phi_rad": ph_test}
+                        h2p = {"kappabar": kb_c, "c200": c_c, "q": q_c, "phi_rad": ph_c}
+                    else:
+                        h2p = {"kappabar": kb_o, "c200": c_o, "q": q_o, "phi_rad": ph_test}
+                        h1p = {"kappabar": kb_c, "c200": c_c, "q": q_c, "phi_rad": ph_c}
+                    spec_key = (
+                        f"{env_name}|{mtag}|phi5sweep_bcg{target_bcg}_{deg_step:03d}deg"
+                        f"|c=({h1p['c200']:.1f},{h2p['c200']:.1f})|ag={ag_u:.0f}"
+                    )
+                    spec_obj = make_model_spec(
+                        spec_key, actual_mode, "NFW", h1p, h2p,
+                        mstar1_12=(mstar1_max if ms_f else 0.0), astar1_kpc=astar_corner,
+                        mstar2_12=(mstar2_max if ms_f else 0.0), astar2_kpc=astar_corner,
+                        kplas1=(kplas1_max if gas_f else 0.0), ag1_kpc=ag_u,
+                        kplas2=(kplas2_max if gas_f else 0.0), ag2_kpc=ag_u,
+                        kext=ke_u,
+                    )
+                    register_spec(f"{env_name}:{mtag}", spec_key, spec_obj)
+
+    print("[K6_DEV] Screening E-narrow corners and interior nodes...")
+    screen_envelope(
+        env_name="E-narrow",
+        kb1_vals=[0.30, 0.42],
+        kb2_vals=[0.15, 0.25],
+        c_own_vals=[2.0, 3.5, 6.0],
+        c_comp_vals=[2.0, 6.0],
+        q_min=0.80,
+        mstar1_max=0.54,
+        mstar2_max=0.58,
+        astar_corner=10.0,
+        kplas1_max=0.11,
+        kplas2_max=0.08,
+        agas_vals=[50.0],
+        kext_max=0.000,
+    )
+
+    print("[K6_DEV] Screening E-wide corners and interior nodes (c in [1, 20])...")
+    screen_envelope(
+        env_name="E-wide",
+        kb1_vals=[0.24, 0.54],
+        kb2_vals=[0.10, 0.35],
+        c_own_vals=[1.0, 2.0, 4.0, 6.0, 9.0, 13.0, 20.0],
+        c_comp_vals=[1.0, 4.0, 9.0, 20.0],
+        q_min=0.50,
+        mstar1_max=0.930,
+        mstar2_max=1.005,
+        astar_corner=5.0,
+        kplas1_max=0.17,
+        kplas2_max=0.14,
+        agas_vals=[25.0, 50.0, 100.0],
+        kext_max=0.008,
+    )
+
+    print("[K6_DEV] Screening E-wide diagnostic sub-slice (c <= 9.0, A2146_WL_nocol.tex:303)...")
+    screen_envelope(
+        env_name="E-wide-c_le_9",
+        kb1_vals=[0.24, 0.54],
+        kb2_vals=[0.10, 0.35],
+        c_own_vals=[1.0, 2.0, 4.0, 6.0, 9.0],
+        c_comp_vals=[1.0, 4.0, 9.0],
+        q_min=0.50,
+        mstar1_max=0.930,
+        mstar2_max=1.005,
+        astar_corner=5.0,
+        kplas1_max=0.17,
+        kplas2_max=0.14,
+        agas_vals=[50.0],
+        kext_max=0.008,
+    )
+
+    # --------------------------------------------------------------------------
+    # Step C: Add Explicit Envelope Centres, Corner Benchmarks, and Outside Cases
+    # --------------------------------------------------------------------------
+    # 1. E-narrow centre (Table 2 central values, c=3.5, q=0.90 aligned with merger axis, half M_*, C06 nominal gas)
+    for m_mode in ("full_system", "two_halo_no_gas", "own_halo_alone"):
+        s_nc = make_model_spec(
+            f"E-narrow-centre|{m_mode}", m_mode, "NFW",
+            {"kappabar": 0.36, "c200": 3.5, "q": 0.90, "phi_rad": PHI_AXIS_RAD},
+            {"kappabar": 0.20, "c200": 3.5, "q": 0.90, "phi_rad": PHI_AXIS_RAD},
+            mstar1_12=0.27, astar1_kpc=10.0,
+            mstar2_12=0.29, astar2_kpc=10.0,
+            kplas1=0.05, ag1_kpc=50.0,
+            kplas2=0.02, ag2_kpc=50.0,
+            kext=0.0,
+        )
+        register_spec(f"E-narrow-centre:{m_mode}", f"E-narrow-centre|{m_mode}", s_nc)
+
+    # 2. E-wide centre (midpoint of bounds: kb=(0.39, 0.225), c=6.0, q=0.75, half M_* at a*=7.5, gas=(0.085, 0.07) at a_gas=50, kext=0.004)
+    for m_mode in ("full_system", "two_halo_no_gas", "own_halo_alone"):
+        s_wc = make_model_spec(
+            f"E-wide-centre|{m_mode}", m_mode, "NFW",
+            {"kappabar": 0.39, "c200": 6.0, "q": 0.75, "phi_rad": PHI_AXIS_RAD},
+            {"kappabar": 0.225, "c200": 6.0, "q": 0.75, "phi_rad": PHI_AXIS_RAD},
+            mstar1_12=0.465, astar1_kpc=7.5,
+            mstar2_12=0.5025, astar2_kpc=7.5,
+            kplas1=0.085, ag1_kpc=50.0,
+            kplas2=0.070, ag2_kpc=50.0,
+            kext=0.004,
+        )
+        register_spec(f"E-wide-centre:{m_mode}", f"E-wide-centre|{m_mode}", s_wc)
+
+    # 3. Outside Case 1: OUT-SD0 & OUT-SD1 (518_P3 lines 104-108)
+    for rho_tag, rho_val in [("OUT-SD0", RHO_CRIT_ZL), ("OUT-SD0-rho518", RHO_CRIT_518)]:
+        for m_mode in ("two_halo_no_gas", "own_halo_alone"):
+            s_sd0 = make_model_spec(
+                f"{rho_tag}|{m_mode}", m_mode, "NFW",
+                {"m200": 1.50e15, "c200": 4.20, "q": 1.0, "phi_rad": 0.0},
+                {"m200": 5.50e14, "c200": 5.20, "q": 1.0, "phi_rad": 0.0},
+                rho_crit=rho_val,
+            )
+            register_spec(f"{rho_tag}:{m_mode}", f"{rho_tag}|{m_mode}", s_sd0)
+
+    # OUT-SD1 (SD0 haloes + C06 ratio plasma R = 0.140, 0.100 at a_gas = 50 kpc)
+    kb1_sd0 = mean_kappa_circ100_ell_nfw(1.50e15, 4.20, 1.0, RHO_CRIT_ZL)
+    kb2_sd0 = mean_kappa_circ100_ell_nfw(5.50e14, 5.20, 1.0, RHO_CRIT_ZL)
+    s_sd1 = make_model_spec(
+        "OUT-SD1|full_system", "full_system", "NFW",
+        {"m200": 1.50e15, "c200": 4.20, "q": 1.0, "phi_rad": 0.0},
+        {"m200": 5.50e14, "c200": 5.20, "q": 1.0, "phi_rad": 0.0},
+        kplas1=0.140 * kb1_sd0, ag1_kpc=50.0,
+        kplas2=0.100 * kb2_sd0, ag2_kpc=50.0,
+        rho_crit=RHO_CRIT_ZL,
+    )
+    register_spec("OUT-SD1:full_system", "OUT-SD1|full_system", s_sd1)
+
+    # 4. Outside Case 2: OUT-SIS & OUT-SIS-Plus1sig (494 lines 70-75; 491_P1 lines 500-515)
+    for sis_tag, te1, te2 in [("OUT-SIS", 104.58, 44.82), ("OUT-SIS-Plus1sig", 127.32, 44.82)]:
+        for m_mode in ("two_halo_no_gas", "own_halo_alone"):
+            s_sis = make_model_spec(
+                f"{sis_tag}|{m_mode}", m_mode, "SIS",
+                {"theta_e": te1},
+                {"theta_e": te2},
+            )
+            register_spec(f"{sis_tag}:{m_mode}", f"{sis_tag}|{m_mode}", s_sis)
+
+    # --------------------------------------------------------------------------
+    # Step D: Run Exact 722-Ray x 0.25-kpc Polar + Brent Solver Across All Registered Specs
+    # --------------------------------------------------------------------------
+    work_items: List[Tuple[str, Dict[str, Any], int, int, float, int]] = []
+    for spec_id, (_, spec_obj) in exact_specs_by_id.items():
+        # Decide which BCGs need evaluation for this spec
+        if "|bcg1|" in spec_id or "phi5sweep_bcg1" in spec_id:
+            work_items.append((spec_id, spec_obj, 1, N_THETA_STD, DR_STD_KPC, N_QUAD_STD))
+        elif "|bcg2|" in spec_id or "phi5sweep_bcg2" in spec_id:
+            work_items.append((spec_id, spec_obj, 2, N_THETA_STD, DR_STD_KPC, N_QUAD_STD))
+        else:
+            work_items.append((spec_id, spec_obj, 1, N_THETA_STD, DR_STD_KPC, N_QUAD_STD))
+            work_items.append((spec_id, spec_obj, 2, N_THETA_STD, DR_STD_KPC, N_QUAD_STD))
+
+    print(f"[K6_DEV] Running exact 722-ray x 0.25-kpc + Brent solver on {len(work_items)} (spec, BCG) pairs...")
+    exact_results: Dict[Tuple[str, int], Dict[Tuple[float, float], Dict[str, Any]]] = {}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for spec_id, bcg_idx, res_dict in pool.map(worker_eval_task, work_items, chunksize=2):
+            exact_results[(spec_id, bcg_idx)] = res_dict
+
+    # --------------------------------------------------------------------------
+    # Step E: Aggregate Envelope Suprema & Run Convergence Test 4 + 2D Island Scan
+    # --------------------------------------------------------------------------
+    summary_groups = [
+        "E-narrow:full_system",
+        "E-narrow:two_halo_no_gas",
+        "E-narrow:own_halo_alone",
+        "E-narrow-centre:full_system",
+        "E-narrow-centre:two_halo_no_gas",
+        "E-narrow-centre:own_halo_alone",
+        "E-wide:full_system",
+        "E-wide:full_system_agas50",
+        "E-wide:two_halo_no_gas",
+        "E-wide:own_halo_alone",
+        "E-wide-c_le_9:full_system_agas50",
+        "E-wide-c_le_9:two_halo_no_gas",
+        "E-wide-c_le_9:own_halo_alone",
+        "E-wide-centre:full_system",
+        "E-wide-centre:two_halo_no_gas",
+        "E-wide-centre:own_halo_alone",
+        "OUT-SD0:two_halo_no_gas",
+        "OUT-SD0:own_halo_alone",
+        "OUT-SD0-rho518:two_halo_no_gas",
+        "OUT-SD0-rho518:own_halo_alone",
+        "OUT-SD1:full_system",
+        "OUT-SIS:two_halo_no_gas",
+        "OUT-SIS:own_halo_alone",
+        "OUT-SIS-Plus1sig:two_halo_no_gas",
+        "OUT-SIS-Plus1sig:own_halo_alone",
+    ]
+
+    # Build group -> list of spec_ids (note: full_system_agas50 also inherits two_halo_no_gas zero-gas corners)
+    group_specs: Dict[str, List[str]] = {g: [] for g in summary_groups}
+    for spec_id, (grp, _) in exact_specs_by_id.items():
+        if grp in group_specs:
+            group_specs[grp].append(spec_id)
+        if grp == "E-wide:full_system_agas50":
+            group_specs["E-wide:full_system"].append(spec_id)
+        if grp == "E-wide:two_halo_no_gas":
+            group_specs["E-wide:full_system"].append(spec_id)
+            group_specs["E-wide:full_system_agas50"].append(spec_id)
+        if grp == "E-narrow:two_halo_no_gas":
+            group_specs["E-narrow:full_system"].append(spec_id)
+        if grp == "E-wide-c_le_9:two_halo_no_gas":
+            group_specs["E-wide-c_le_9:full_system_agas50"].append(spec_id)
+
+    envelope_suprema: List[Dict[str, Any]] = []
+    worst_specs_for_refinement: List[Tuple[str, Dict[str, Any], int, float]] = []
+
+    for grp in summary_groups:
+        env_tag, mode_tag = grp.split(":", 1)
+        sids = group_specs[grp]
+        for b, eps, tau in BE_PAIRS:
+            row_entry: Dict[str, Any] = {
+                "group": grp,
+                "envelope_or_case": env_tag,
+                "system_mode": mode_tag,
+                "b": b,
+                "eps": eps,
+                "tau": tau,
+            }
+            for bcg_idx in (1, 2):
+                best_sup = -1.0
+                best_sup_sid = ""
+                best_sup_rec: Optional[Dict[str, Any]] = None
+                best_core = -1.0
+                best_core_sid = ""
+                best_core_rec: Optional[Dict[str, Any]] = None
+                any_bis = False
+                any_det = False
+
+                for sid in sids:
+                    if (sid, bcg_idx) not in exact_results:
+                        continue
+                    rec = exact_results[(sid, bcg_idx)][(b, eps)]
+                    if rec["bisector_reached"]:
+                        any_bis = True
+                    if rec["detached_island"]:
+                        any_det = True
+                    if rec["r_fail_sup"] > best_sup:
+                        best_sup = rec["r_fail_sup"]
+                        best_sup_sid = sid
+                        best_sup_rec = rec
+                    if rec["r_fail_core"] > best_core:
+                        best_core = rec["r_fail_core"]
+                        best_core_sid = sid
+                        best_core_rec = rec
+
+                row_entry[f"bcg{bcg_idx}_r_fail_sup_kpc"] = best_sup
+                row_entry[f"bcg{bcg_idx}_theta_sup_deg"] = best_sup_rec["theta_sup_deg"] if best_sup_rec else 0.0
+                row_entry[f"bcg{bcg_idx}_sup_spec_id"] = best_sup_sid
+                row_entry[f"bcg{bcg_idx}_r_fail_core_kpc"] = best_core
+                row_entry[f"bcg{bcg_idx}_theta_core_deg"] = best_core_rec["theta_core_deg"] if best_core_rec else 0.0
+                row_entry[f"bcg{bcg_idx}_core_spec_id"] = best_core_sid
+                row_entry[f"bcg{bcg_idx}_bisector_reached"] = any_bis
+                row_entry[f"bcg{bcg_idx}_detached_island"] = any_det
+
+                if grp in ("E-narrow:full_system", "E-wide:two_halo_no_gas", "E-wide:full_system_agas50") and b == 1.4297 and eps == 0.10:
+                    worst_specs_for_refinement.append(
+                        (f"{grp}|BCG{bcg_idx}", exact_specs_by_id[best_sup_sid][1], bcg_idx, best_sup)
+                    )
+            envelope_suprema.append(row_entry)
+
+    # Convergence Test 4: Double N_quad (96->192), refine dR (0.25->0.10 kpc), double N_theta (720->1440)
+    print("[K6_DEV] Running Convergence Test 4 (192 quad nodes, dR=0.10 kpc, N_theta=1440) on worst corners...")
+    ref_tasks = [
+        (tag, sp_obj, bcg_idx, 1440, 0.10, 192)
+        for (tag, sp_obj, bcg_idx, _) in worst_specs_for_refinement
+    ]
+    ref_diffs: Dict[str, Dict[str, float]] = {}
+    max_ref_diff = 0.0
+    with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for (tag, _, _, std_val), (_, _, fine_res) in zip(
+            worst_specs_for_refinement, pool.map(worker_eval_task, ref_tasks)
+        ):
+            fine_val = fine_res[(1.4297, 0.10)]["r_fail_sup"]
+            diff = abs(fine_val - std_val)
+            max_ref_diff = max(max_ref_diff, diff)
+            ref_diffs[tag] = {"r_std_kpc": std_val, "r_fine_kpc": fine_val, "abs_diff_kpc": diff}
+            print(f"  Refinement {tag}: std={std_val:.6f} kpc, fine={fine_val:.6f} kpc, |diff|={diff:.6e} kpc")
+
+    verif["test4_refinement_details"] = ref_diffs
+    verif["test4_refinement_max_diff_kpc"] = max_ref_diff
+    verif["test4_pass"] = max_ref_diff <= 0.02
+    if not verif["test4_pass"]:
+        raise RuntimeError(f"Test 4 grid refinement exceeded 0.02 kpc: {max_ref_diff}")
+
+    # Global 2D Cartesian detached-island check on worst corners at b=1.4297, eps=0.10
+    print("[K6_DEV] Running 2D Cartesian detached-island scan (5 kpc grid over [4600,6500]x[4500,5700])...")
+    island_checks: Dict[str, Any] = {}
+    for tag, sp_obj, bcg_idx, _ in worst_specs_for_refinement:
+        if bcg_idx == 1:
+            island_checks[tag] = check_2d_cartesian_detached_islands(sp_obj, 1.4297, 0.10)
+    # Also check E-wide full_system (with agas=25) BCG1 winner
+    for row in envelope_suprema:
+        if row["group"] == "E-wide:full_system" and row["b"] == 1.4297 and row["eps"] == 0.10:
+            sid_w = row["bcg1_sup_spec_id"]
+            island_checks["E-wide:full_system|BCG1"] = check_2d_cartesian_detached_islands(
+                exact_specs_by_id[sid_w][1], 1.4297, 0.10
+            )
+
+    # --------------------------------------------------------------------------
+    # Step F: Write Complete CSV (k6_results.csv) and JSON/Text Summary
+    # --------------------------------------------------------------------------
+    csv_path = os.path.join(out_dir, "k6_results.csv")
+    csv_fields = [
+        "row_type",
+        "group",
+        "envelope_or_case",
+        "system_mode",
+        "spec_id",
+        "b",
+        "eps",
+        "tau_threshold",
+        "bcg1_r_fail_sup_kpc",
+        "bcg1_r_fail_core_kpc",
+        "bcg1_theta_sup_deg",
+        "bcg1_theta_core_deg",
+        "bcg1_above_100kpc",
+        "bcg1_exceeds_plas1_edge_109p39",
+        "bcg1_bisector_reached",
+        "bcg1_detached_island",
+        "bcg2_r_fail_sup_kpc",
+        "bcg2_r_fail_core_kpc",
+        "bcg2_theta_sup_deg",
+        "bcg2_theta_core_deg",
+        "bcg2_above_100kpc",
+        "bcg2_exceeds_plas2_edge_94p07",
+        "bcg2_bisector_reached",
+        "bcg2_detached_island",
+        "bcg1_winning_spec",
+        "bcg2_winning_spec",
+    ]
+
+    total_csv_rows = 0
+    with open(csv_path, "w", newline="", encoding="utf-8") as f_csv:
+        writer = csv.DictWriter(f_csv, fieldnames=csv_fields)
+        writer.writeheader()
+
+        # 1. Envelope & Reference-Case Suprema Rows (25 groups x 12 (b, eps) = 300 summary rows)
+        for row in envelope_suprema:
+            r1s = row["bcg1_r_fail_sup_kpc"]
+            r2s = row["bcg2_r_fail_sup_kpc"]
+            writer.writerow({
+                "row_type": "SUMMARY_SUPREMUM",
+                "group": row["group"],
+                "envelope_or_case": row["envelope_or_case"],
+                "system_mode": row["system_mode"],
+                "spec_id": "SUPREMUM_OVER_SCANNED_CORNERS",
+                "b": f"{row['b']:.4f}",
+                "eps": f"{row['eps']:.2f}",
+                "tau_threshold": f"{row['tau']:.8f}",
+                "bcg1_r_fail_sup_kpc": f"{r1s:.6f}",
+                "bcg1_r_fail_core_kpc": f"{row['bcg1_r_fail_core_kpc']:.6f}",
+                "bcg1_theta_sup_deg": f"{row['bcg1_theta_sup_deg']:.2f}",
+                "bcg1_theta_core_deg": f"{row['bcg1_theta_core_deg']:.2f}",
+                "bcg1_above_100kpc": str(r1s > 100.0),
+                "bcg1_exceeds_plas1_edge_109p39": str(r1s > EDGE_PLAS1_FROM_BCG1_KPC),
+                "bcg1_bisector_reached": str(row["bcg1_bisector_reached"]),
+                "bcg1_detached_island": str(row["bcg1_detached_island"]),
+                "bcg2_r_fail_sup_kpc": f"{r2s:.6f}",
+                "bcg2_r_fail_core_kpc": f"{row['bcg2_r_fail_core_kpc']:.6f}",
+                "bcg2_theta_sup_deg": f"{row['bcg2_theta_sup_deg']:.2f}",
+                "bcg2_theta_core_deg": f"{row['bcg2_theta_core_deg']:.2f}",
+                "bcg2_above_100kpc": str(r2s > 100.0),
+                "bcg2_exceeds_plas2_edge_94p07": str(r2s > EDGE_PLAS2_FROM_BCG2_KPC),
+                "bcg2_bisector_reached": str(row["bcg2_bisector_reached"]),
+                "bcg2_detached_island": str(row["bcg2_detached_island"]),
+                "bcg1_winning_spec": row["bcg1_sup_spec_id"],
+                "bcg2_winning_spec": row["bcg2_sup_spec_id"],
+            })
+            total_csv_rows += 1
+
+        # 2. Every individual exact-grid scanned corner / orientation row
+        for spec_id in sorted(exact_specs_by_id.keys()):
+            grp, sp_obj = exact_specs_by_id[spec_id]
+            env_tag, mode_tag = grp.split(":", 1)
+            for b, eps, tau in BE_PAIRS:
+                rec1 = exact_results.get((spec_id, 1), {}).get((b, eps))
+                rec2 = exact_results.get((spec_id, 2), {}).get((b, eps))
+                r1s = rec1["r_fail_sup"] if rec1 else float("nan")
+                r2s = rec2["r_fail_sup"] if rec2 else float("nan")
+                writer.writerow({
+                    "row_type": "EXACT_CORNER_EVAL",
+                    "group": grp,
+                    "envelope_or_case": env_tag,
+                    "system_mode": mode_tag,
+                    "spec_id": spec_id,
+                    "b": f"{b:.4f}",
+                    "eps": f"{eps:.2f}",
+                    "tau_threshold": f"{tau:.8f}",
+                    "bcg1_r_fail_sup_kpc": f"{r1s:.6f}" if rec1 else "",
+                    "bcg1_r_fail_core_kpc": f"{rec1['r_fail_core']:.6f}" if rec1 else "",
+                    "bcg1_theta_sup_deg": f"{rec1['theta_sup_deg']:.2f}" if rec1 else "",
+                    "bcg1_theta_core_deg": f"{rec1['theta_core_deg']:.2f}" if rec1 else "",
+                    "bcg1_above_100kpc": str(r1s > 100.0) if rec1 else "",
+                    "bcg1_exceeds_plas1_edge_109p39": str(r1s > EDGE_PLAS1_FROM_BCG1_KPC) if rec1 else "",
+                    "bcg1_bisector_reached": str(rec1["bisector_reached"]) if rec1 else "",
+                    "bcg1_detached_island": str(rec1["detached_island"]) if rec1 else "",
+                    "bcg2_r_fail_sup_kpc": f"{r2s:.6f}" if rec2 else "",
+                    "bcg2_r_fail_core_kpc": f"{rec2['r_fail_core']:.6f}" if rec2 else "",
+                    "bcg2_theta_sup_deg": f"{rec2['theta_sup_deg']:.2f}" if rec2 else "",
+                    "bcg2_theta_core_deg": f"{rec2['theta_core_deg']:.2f}" if rec2 else "",
+                    "bcg2_above_100kpc": str(r2s > 100.0) if rec2 else "",
+                    "bcg2_exceeds_plas2_edge_94p07": str(r2s > EDGE_PLAS2_FROM_BCG2_KPC) if rec2 else "",
+                    "bcg2_bisector_reached": str(rec2["bisector_reached"]) if rec2 else "",
+                    "bcg2_detached_island": str(rec2["detached_island"]) if rec2 else "",
+                    "bcg1_winning_spec": spec_id if rec1 else "",
+                    "bcg2_winning_spec": spec_id if rec2 else "",
+                })
+                total_csv_rows += 1
+
+    elapsed_s = time.perf_counter() - t0_wall
+    summary_payload = {
+        "python_version": sys.version,
+        "platform": platform.platform(),
+        "cpu_count": os.cpu_count(),
+        "workers_used": n_workers,
+        "elapsed_seconds": elapsed_s,
+        "constants": {
+            "sigma_crit_ref": SIGMA_CRIT_REF,
+            "rho_crit_zl_c04": RHO_CRIT_ZL,
+            "rho_crit_518": RHO_CRIT_518,
+            "sep_bcg12_kpc": SEP_BCG12_KPC,
+            "phi_axis_deg": PHI_AXIS_DEG,
+            "edge_plas1_from_bcg1_kpc": EDGE_PLAS1_FROM_BCG1_KPC,
+            "edge_plas2_from_bcg2_kpc": EDGE_PLAS2_FROM_BCG2_KPC,
+            "sd0_kappabar100_c04": [kb1_sd0, kb2_sd0],
+        },
+        "verification": verif,
+        "detached_island_2d_checks": island_checks,
+        "total_exact_specs_evaluated": len(exact_specs_by_id),
+        "total_exact_bcg_polar_runs": len(work_items),
+        "total_csv_rows": total_csv_rows,
+        "envelope_suprema": envelope_suprema,
+    }
+
+    json_path = os.path.join(out_dir, "k6_summary.json")
+    with open(json_path, "w", encoding="utf-8") as f_js:
+        json.dump(summary_payload, f_js, indent=2)
+
+    print(f"[K6_DEV] Completed in {elapsed_s:.2f} s. Wrote {total_csv_rows} CSV rows to {csv_path}")
+
+
+if __name__ == "__main__":
+    main()

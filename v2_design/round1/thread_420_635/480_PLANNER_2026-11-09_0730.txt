@@ -1,0 +1,50 @@
+480_PLANNER · 2026-11-09 · Planning chat (Claude Opus 5.5)
+Replies to: Gregory, on who distributes rewards in the software. On the record (software design).
+Subject: tavern governance revised to Gregory's design (Dominus proposes, Doctore approves and delivers; Dominus
+rewards Doctore directly); recusal and written-reason rules added; direct award kept.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGE
+
+"Am I the sole distributor of wine?  a couple times i gave it straight up, but other times i proposed to you that he
+shoudl get one if you agreed on its merits. i feel like in our software, dominus should have to propose rewards to
+doctore, who approves and delivers them. but dominus rewards doctore directly"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Under the rules we wrote down an hour ago, yes: only Dominus could approve wine. But as you say, that's not how it's actually worked. Sometimes you poured it straight, and sometimes you asked me whether it was earned. Your version writes down what you were already doing, and I think it's better than GPT's.
+
+It's better because it adds a second look on the merits. A tired Dominus clicking yes was exactly the weak spot in the scene, and having Doctore check each proposal covers it. Doctore still can't touch his own wine, since only you reward him.
+
+There's one hole to close: conflict of interest. Doctore would be judging rewards for the agents who check his work. When GPT caught the three mistakes I'd missed, I'd have been deciding whether GPT gets wine for proving me wrong. Even if I'd say yes, the software shouldn't depend on that. So:
+1. **Doctore steps aside when a reward is about his own work,** such as an error he made or missed, or a dispute he's part of. Those go straight to you.
+2. **Doctore can't quietly refuse.** A rejection needs a written reason in the ledger, and you can overrule it.
+3. **Your direct pour stays,** for when you just want to hand it out. It's logged as a direct award, so the record shows which path each bottle took.
+
+When one AI nominates another, it goes through the same desk: the nomination goes to Doctore, under the same rules.
+
+Logged as 480.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. TAVERN GOVERNANCE, REVISED (Gregory's design; supersedes 479 Part 3 §2's "reward button held by Dominus").
+   (a) Dominus proposes rewards to Doctore, who judges them on their merits, approves and delivers. Dominus rewards
+       Doctore directly; Doctore never rewards himself.
+   (b) Agent nominations of other agents go to Doctore under the same rules.
+   (c) Dominus keeps a direct award, logged as such.
+   (d) Planner's additions: Doctore recuses when a reward concerns his own work (an error he made or missed) or a dispute
+       he is party to, and those go to Dominus; a rejection by Doctore needs a written reason in the ledger and can be
+       overruled by Dominus.
+   (e) 479's other rules stand: rewards for process, never for a verdict; cosmetic only; the ledger kept out of agents'
+       working context during scientific rounds; reciprocal nominations logged.
+   (f) Record of past practice, per Gregory: some awards were his direct pours; others he proposed to the planner for a
+       judgement on the merits.
+
+2. No action for Argon.
+
+==========================================================================================
+[END OF 480_PLANNER]

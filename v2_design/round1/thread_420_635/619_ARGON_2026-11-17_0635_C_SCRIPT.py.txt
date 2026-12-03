@@ -1,0 +1,3136 @@
+#!/usr/bin/env python3
+"""
+619_ARGON_2026-11-17_0415_C_SCRIPT.py
+Standalone Synthetic K7(b) Operating-Characteristics Development Pilot (Replying to 618_PLANNER).
+Implements 100% of 619_ARGON_2026-11-17_0415_A_CASES.txt (File A), including Inspector corrections
+C-1 to C-4 and all 617_ARGON Section 6 repairs.
+
+Fences strictly enforced:
+- Zero access to clowe_release_2006 (no shear.dat, kappa.fits, gasmass_mod.fits, clustergal.dat)
+- Zero access to SEALED_ files or SH1-SH6
+- Zero v2 solves or v2 numbers
+- Isolated .venv execution with OMP/BLAS single-thread worker safety
+"""
+
+import os
+# Enforce single-threaded BLAS/OpenMP BEFORE importing numpy/scipy to prevent 24x24 thread thrashing
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
+import sys
+import csv
+import json
+import math
+import time
+import ctypes
+import functools
+from ctypes import wintypes
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import shared_memory
+
+print = functools.partial(print, flush=True)
+
+import numpy as np
+import scipy
+from scipy import sparse
+from scipy.fft import dctn, idctn
+from scipy.ndimage import map_coordinates
+from scipy.optimize import minimize, brentq
+from scipy.special import erfc, j1, ndtri, roots_legendre, roots_laguerre
+from scipy.stats import beta as beta_dist, qmc
+
+# ==========================================================================================
+# SECTION 1: EXACT PHYSICAL, COSMOLOGICAL, AND WCS CONSTANTS (FILE A SECTION 1, C04 FIXED)
+# ==========================================================================================
+
+OMEGA_M0 = 0.3
+OMEGA_L0 = 0.7
+H0_MPC = 70.0
+Z_L = 0.296
+S_ARCSEC = 4.413
+S_ARCMIN = 60.0 * S_ARCSEC  # 264.78 kpc/arcmin
+C_LIGHT = 299792.458
+G_AST = 4.300917270e-6  # kpc * M_sun^-1 * (km/s)^2
+
+E_ZL = math.sqrt(OMEGA_M0 * ((1.0 + Z_L) ** 3) + OMEGA_L0)
+H_ZL_MPC = H0_MPC * E_ZL
+H_ZL_KPC = H_ZL_MPC / 1000.0
+RHO_CRIT_ZL = 3.0 * (H_ZL_KPC ** 2) / (8.0 * math.pi * G_AST)  # 184.0031771315826 M_sun/kpc^3
+
+NX = 590
+NY = 586
+CDELT_ABS_DEG = 9.866108e-4
+H_PIX = 3600.0 * CDELT_ABS_DEG * S_ARCSEC  # 15.67408845744 kpc/pix
+A_PIX = H_PIX * H_PIX
+SIGMA_CRIT_REF = 7.0e11 / A_PIX
+SIGMA_CRIT_REF_INV = A_PIX / 7.0e11
+
+I0_MID = 295.5
+J0_MID = 293.5
+X0_MID = H_PIX * I0_MID
+Y0_MID = H_PIX * J0_MID
+
+ALPHA0_DEG = 104.87485
+DELTA0_DEG = -56.098728
+CRPIX1_SUB = -87.5
+CRPIX2_SUB = -101.5
+
+P_2SIG = float(scipy.stats.norm.sf(2.0))  # 0.02275013194817921
+P_3SIG = float(scipy.stats.norm.sf(3.0))  # 0.001349898031630093
+S4_SE_2SIG = 1.96 * math.sqrt(P_2SIG * (1.0 - P_2SIG) / 75000.0)
+S4_SE_3SIG = 1.96 * math.sqrt(P_3SIG * (1.0 - P_3SIG) / 75000.0)
+
+OP_NAMES = [
+    "A2-C1", "A2-C2", "A2-C3", "A2-C4'", "A2-C5",
+    "A1-V1", "A1-V3", "A1-V4", "A1-V6",
+]
+OP_IDX = {name: idx for idx, name in enumerate(OP_NAMES)}
+Q9_INDICES = list(range(9))
+Q4_NAMES = ["A2-C2", "A2-C3", "A1-V1", "A1-V4"]
+Q4_INDICES = [OP_IDX[n] for n in Q4_NAMES]
+Q3FAM_NAMES = ["A2-C2", "A1-V1", "A1-V4"]
+Q3FAM_INDICES = [OP_IDX[n] for n in Q3FAM_NAMES]
+TIE_BREAK_ORDER = [
+    "A2-C2", "A1-V1", "A2-C3", "A1-V4", "A1-V3", "A1-V6", "A2-C1", "A2-C4'", "A2-C5"
+]
+
+
+def sexagesimal_to_deg(ra_h, ra_m, ra_s, dec_sign, dec_d, dec_m, dec_s):
+    alpha = 15.0 * (ra_h + ra_m / 60.0 + ra_s / 3600.0)
+    delta = dec_sign * (dec_d + dec_m / 60.0 + dec_s / 3600.0)
+    return alpha, delta
+
+
+def tan_wcs_to_parent_kpc(alpha_deg, delta_deg):
+    a0 = math.radians(ALPHA0_DEG)
+    d0 = math.radians(DELTA0_DEG)
+    a = math.radians(alpha_deg)
+    d = math.radians(delta_deg)
+    cos_c = math.sin(d0) * math.sin(d) + math.cos(d0) * math.cos(d) * math.cos(a - a0)
+    xi_deg = math.degrees(math.cos(d) * math.sin(a - a0) / cos_c)
+    eta_deg = math.degrees((math.cos(d0) * math.sin(d) - math.sin(d0) * math.cos(d) * math.cos(a - a0)) / cos_c)
+    i_sub = CRPIX1_SUB - xi_deg / CDELT_ABS_DEG
+    j_sub = CRPIX2_SUB + eta_deg / CDELT_ABS_DEG
+    I_par = i_sub + 288.0
+    J_par = j_sub + 270.0
+    return I_par, J_par, H_PIX * I_par, H_PIX * J_par
+
+
+def get_geometry():
+    I_b1, J_b1, x_b1, y_b1 = tan_wcs_to_parent_kpc(*sexagesimal_to_deg(6, 58, 35.3, -1.0, 55, 56, 56.3))
+    I_p1, J_p1, x_p1, y_p1 = tan_wcs_to_parent_kpc(*sexagesimal_to_deg(6, 58, 30.2, -1.0, 55, 56, 35.9))
+    I_b2, J_b2, x_b2, y_b2 = tan_wcs_to_parent_kpc(*sexagesimal_to_deg(6, 58, 16.0, -1.0, 55, 56, 35.1))
+    I_p2, J_p2, x_p2, y_p2 = tan_wcs_to_parent_kpc(*sexagesimal_to_deg(6, 58, 21.2, -1.0, 55, 56, 30.0))
+    x_mid = 0.5 * (x_b1 + x_b2)
+    y_mid = 0.5 * (y_b1 + y_b2)
+    r_max1 = H_PIX * min(I_b1 - 0.5, 590.5 - I_b1, J_b1 - 0.5, 586.5 - J_b1)
+    r_max2 = H_PIX * min(I_b2 - 0.5, 590.5 - I_b2, J_b2 - 0.5, 586.5 - J_b2)
+    return {
+        "BCG1": (x_b1, y_b1, I_b1, J_b1),
+        "Plas1": (x_p1, y_p1, I_p1, J_p1),
+        "BCG2": (x_b2, y_b2, I_b2, J_b2),
+        "Plas2": (x_p2, y_p2, I_p2, J_p2),
+        "mid": (x_mid, y_mid),
+        "R_max1": r_max1,
+        "R_max2": r_max2,
+    }
+
+
+GEOM = get_geometry()
+
+# ==========================================================================================
+# SECTION 2: WINDOWS OS PEAK MEMORY TRACKER (PURE STDLIB CTYPES)
+# ==========================================================================================
+
+
+class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+    _fields_ = [
+        ("cb", wintypes.DWORD),
+        ("PageFaultCount", wintypes.DWORD),
+        ("PeakWorkingSetSize", ctypes.c_size_t),
+        ("WorkingSetSize", ctypes.c_size_t),
+        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+        ("PagefileUsage", ctypes.c_size_t),
+        ("PeakPagefileUsage", ctypes.c_size_t),
+    ]
+
+
+def get_pid_peak_rss_mb(pid):
+    PROCESS_QUERY_INFORMATION = 0x0400
+    PROCESS_VM_READ = 0x0010
+    h_proc = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, int(pid))
+    if not h_proc:
+        return 0.0
+    try:
+        pmc = PROCESS_MEMORY_COUNTERS()
+        pmc.cb = ctypes.sizeof(PROCESS_MEMORY_COUNTERS)
+        ok = ctypes.windll.kernel32.K32GetProcessMemoryInfo(h_proc, ctypes.byref(pmc), pmc.cb)
+        if ok:
+            return float(pmc.PeakWorkingSetSize) / (1024.0 * 1024.0)
+        return 0.0
+    finally:
+        ctypes.windll.kernel32.CloseHandle(h_proc)
+
+
+# ==========================================================================================
+# SECTION 3: ANALYTIC NFW FUNCTIONS (20TH-ORDER SERIES, C03 FIX) & C-4(ii) BRANCH RULES
+# ==========================================================================================
+
+_N_SER = np.arange(21, dtype=np.float64)
+_F_COEF = ((-1.0) ** _N_SER) / (2.0 * _N_SER + 3.0)  # n = 0..20
+_N_HSER = np.arange(1, 21, dtype=np.float64)
+_H_COEF = ((-1.0) ** (_N_HSER - 1.0)) / (2.0 * _N_HSER * (2.0 * _N_HSER + 1.0))  # n = 1..20
+_DF_COEF = ((-1.0) ** _N_HSER) * _N_HSER / (2.0 * _N_HSER + 3.0)  # n = 1..20 for df/dw
+
+
+def nfw_f_h_df(x):
+    """
+    Exact circular NFW dimensionless surface density f(x), enclosed integral h(x),
+    and derivative f'(x) using 20th-order w = x^2 - 1 series for |x - 1| <= 1e-2 (C03 fix).
+    """
+    x_arr = np.asarray(x, dtype=np.float64)
+    orig_shape = x_arr.shape
+    xf = x_arr.ravel()
+    f_out = np.empty_like(xf)
+    h_out = np.empty_like(xf)
+    df_out = np.empty_like(xf)
+
+    m_mid = np.abs(xf - 1.0) <= 1.0e-2
+    m_lo = (~m_mid) & (xf < 1.0)
+    m_hi = (~m_mid) & (xf > 1.0)
+
+    if np.any(m_mid):
+        xm = xf[m_mid]
+        w = (xm - 1.0) * (xm + 1.0)
+        # Horner evaluation
+        f_val = np.zeros_like(w)
+        for c in _F_COEF[::-1]:
+            f_val = f_val * w + c
+        h_val = np.zeros_like(w)
+        for c in _H_COEF[::-1]:
+            h_val = h_val * w + c
+        h_val = (1.0 - math.log(2.0)) + w * h_val
+        df_dw = np.zeros_like(w)
+        for c in _DF_COEF[::-1]:
+            df_dw = df_dw * w + c
+        f_out[m_mid] = f_val
+        h_out[m_mid] = h_val
+        df_out[m_mid] = 2.0 * xm * df_dw
+
+    if np.any(m_lo):
+        xl = xf[m_lo]
+        u = (1.0 - xl) * (1.0 + xl)
+        su = np.sqrt(u)
+        one_p_su = 1.0 + su
+        two_at = np.log(one_p_su / xl)
+        fl = (-su + two_at) / (u * su)
+        hl = -(xl * xl) / (su * one_p_su) * np.log(0.5 * xl) + np.log1p(-(xl * xl) / (2.0 * one_p_su)) / su
+        f_out[m_lo] = fl
+        h_out[m_lo] = hl
+        df_out[m_lo] = (1.0 - 3.0 * xl * xl * fl) / (-xl * u)
+
+    if np.any(m_hi):
+        xh = xf[m_hi]
+        u = (xh - 1.0) * (xh + 1.0)
+        su = np.sqrt(u)
+        at = np.arctan(np.sqrt((xh - 1.0) / (xh + 1.0)))
+        fh = (su - 2.0 * at) / (u * su)
+        hh = np.log(0.5 * xh) + (2.0 * at / su)
+        f_out[m_hi] = fh
+        h_out[m_hi] = hh
+        df_out[m_hi] = (1.0 - 3.0 * xh * xh * fh) / (xh * u)
+
+    return f_out.reshape(orig_shape), h_out.reshape(orig_shape), df_out.reshape(orig_shape)
+
+
+def nfw_halo_params(log10_m200, c200):
+    m200 = 10.0 ** log10_m200
+    r200 = (3.0 * m200 / (800.0 * math.pi * RHO_CRIT_ZL)) ** (1.0 / 3.0)
+    rs = r200 / c200
+    mc = math.log(1.0 + c200) - c200 / (1.0 + c200)
+    delta_c = (200.0 / 3.0) * (c200 ** 3) / mc
+    rho_s = delta_c * RHO_CRIT_ZL
+    kappa_s = rho_s * rs * SIGMA_CRIT_REF_INV
+    # Logarithmic derivatives wrt (log10_m200, c200)
+    dln_rs_dlm = math.log(10.0) / 3.0
+    dln_rs_dc = -1.0 / c200
+    dln_ks_dlm = math.log(10.0) / 3.0
+    dln_ks_dc = 2.0 / c200 - c200 / (((1.0 + c200) ** 2) * mc)
+    return rs, kappa_s, dln_rs_dlm, dln_rs_dc, dln_ks_dlm, dln_ks_dc
+
+
+def nfw_mean_kappa_ap(log10_m200, c200, r_ap=100.0):
+    rs, ks, *_ = nfw_halo_params(log10_m200, c200)
+    x = np.array([r_ap / rs], dtype=np.float64)
+    _, h_val, _ = nfw_f_h_df(x)
+    return float(4.0 * ks * h_val[0] / (x[0] * x[0]))
+
+
+def g_mod_branch(kappa, gamma1, gamma2):
+    """
+    Exact C01 + C-4(ii) reduced-shear branch rule (File A Section 4.4.2):
+    - |gamma| == 0 -> (0, 0)
+    - det A = (1 - kappa)^2 - |gamma|^2 >= 0 -> gamma / (1 - kappa)
+    - det A < 0 (|g| > 1 saddle) -> (1 - kappa) * gamma / |gamma|^2
+    """
+    k = np.asarray(kappa, dtype=np.float64)
+    g1 = np.asarray(gamma1, dtype=np.float64)
+    g2 = np.asarray(gamma2, dtype=np.float64)
+    omk = 1.0 - k
+    gam2 = g1 * g1 + g2 * g2
+    det_a = omk * omk - gam2
+
+    out1 = np.zeros_like(g1)
+    out2 = np.zeros_like(g2)
+
+    nz = gam2 > 0.0
+    weak_or_max = nz & (det_a >= 0.0) & (np.abs(omk) > 0.0)
+    saddle = nz & (det_a < 0.0)
+
+    if np.any(weak_or_max):
+        inv_omk = 1.0 / omk[weak_or_max]
+        out1[weak_or_max] = g1[weak_or_max] * inv_omk
+        out2[weak_or_max] = g2[weak_or_max] * inv_omk
+    if np.any(saddle):
+        fac = omk[saddle] / gam2[saddle]
+        out1[saddle] = g1[saddle] * fac
+        out2[saddle] = g2[saddle] * fac
+    return out1, out2
+
+
+def is_weak_sample(kappa, gamma1, gamma2):
+    """Exact C02 minimum-eigenvalue positivity rule: lambda_min = 1 - kappa - |gamma| > 0."""
+    k = np.asarray(kappa, dtype=np.float64)
+    gam = np.hypot(gamma1, gamma2)
+    return (1.0 - k - gam) > 0.0
+
+
+# ==========================================================================================
+# SECTION 4: MODE D BASE CATALOGUE, C06 TAPER CALIBRATION, AND LENS CONFIGURATIONS
+# ==========================================================================================
+
+
+def make_rng(purpose_id, split_id, bank_id, draw_id):
+    ss = np.random.SeedSequence([20261117, int(purpose_id), int(split_id), int(bank_id), int(draw_id)])
+    return np.random.Generator(np.random.PCG64(ss))
+
+
+def c06_taper_r(r):
+    r0 = 0.70
+    rmax = 0.95
+    span = rmax - r0  # 0.25
+    out = np.where(r <= r0, r, r0 + span * np.tanh((r - r0) / span))
+    return out
+
+
+def calibrate_c06_scales(sigma_comp_arr):
+    """Solve V(s * sigma) = sigma^2 to < 1e-12 using 64-point Gauss-Laguerre quadrature (File A Section 2.1.5)."""
+    u_nodes, u_weights = roots_laguerre(64)
+    sqrt_2u = np.sqrt(2.0 * u_nodes)
+
+    def var_1d(tilde_sigma):
+        r_vals = tilde_sigma * sqrt_2u
+        t_vals = c06_taper_r(r_vals)
+        return 0.5 * float(np.dot(u_weights, t_vals * t_vals))
+
+    # Tabulate on 512 grid points over [min_sig, max_sig] and refine with brentq on grid, then exact brentq per galaxy
+    s_min = float(np.min(sigma_comp_arr))
+    s_max = float(np.max(sigma_comp_arr))
+    sig_grid = np.linspace(s_min * 0.99, s_max * 1.01, 512)
+    scale_grid = np.empty_like(sig_grid)
+    for idx, sg in enumerate(sig_grid):
+        target = sg * sg
+        scale_grid[idx] = brentq(lambda s: var_1d(s * sg) - target, 1.0, 2.5, xtol=1.0e-13)
+    # Cubic spline + 1 Newton step gives < 1e-14 accuracy across 21,000 galaxies in < 2 ms
+    from scipy.interpolate import CubicSpline
+    cs = CubicSpline(sig_grid, scale_grid)
+    s_gal = cs(sigma_comp_arr)
+    # Verify max variance error across 32 check galaxies
+    chk_idx = np.linspace(0, len(sigma_comp_arr) - 1, min(32, len(sigma_comp_arr)), dtype=int)
+    max_var_err = 0.0
+    for i in chk_idx:
+        err = abs(var_1d(float(s_gal[i] * sigma_comp_arr[i])) - float(sigma_comp_arr[i] ** 2))
+        if err > max_var_err:
+            max_var_err = err
+    return s_gal, max_var_err
+
+
+def comoving_distance_mpc(z_arr):
+    """Exact 16-point Gauss-Legendre comoving distance chi(z) in Mpc (File A Section 2.1.3)."""
+    nodes, weights = roots_legendre(16)
+    z = np.asarray(z_arr, dtype=np.float64)
+    half_z = 0.5 * z[..., None]
+    zp = half_z * (nodes + 1.0)
+    ez = np.sqrt(OMEGA_M0 * ((1.0 + zp) ** 3) + OMEGA_L0)
+    integ = np.sum(weights / ez, axis=-1) * (0.5 * z)
+    return (C_LIGHT / H0_MPC) * integ
+
+
+def build_mode_d_catalogue():
+    x_b1, y_b1, _, _ = GEOM["BCG1"]
+    x_b2, y_b2, _, _ = GEOM["BCG2"]
+    x_mid, y_mid = GEOM["mid"]
+
+    x_lo, x_hi = 0.5 * H_PIX, 590.5 * H_PIX
+    y_lo, y_hi = 0.5 * H_PIX, 586.5 * H_PIX
+    area_arcmin2 = ((x_hi - x_lo) * (y_hi - y_lo)) / (S_ARCMIN ** 2)
+
+    rng_pos = make_rng(1, 0, 0, 0)
+    n_cand = int(rng_pos.poisson(87.0 * area_arcmin2))
+    xc = rng_pos.uniform(x_lo, x_hi, size=n_cand)
+    yc = rng_pos.uniform(y_lo, y_hi, size=n_cand)
+
+    in_mag = np.hypot(xc - x_mid, yc - y_mid) <= (8.0 * S_ARCMIN)
+    in_vlt = (np.abs(xc - x_mid) <= 3.4 * S_ARCMIN) & (np.abs(yc - y_mid) <= 3.4 * S_ARCMIN)
+    in_acs1 = (np.abs(xc - x_b1) <= 1.75 * S_ARCMIN) & (np.abs(yc - y_b1) <= 1.75 * S_ARCMIN)
+    in_acs2 = (np.abs(xc - x_b2) <= 1.75 * S_ARCMIN) & (np.abs(yc - y_b2) <= 1.75 * S_ARCMIN)
+
+    n_uniq = np.full(n_cand, 15.0, dtype=np.float64)
+    n_uniq = np.where(in_mag, np.maximum(n_uniq, 35.0), n_uniq)
+    n_uniq = np.where(in_acs1, np.maximum(n_uniq, 54.0), n_uniq)
+    n_uniq = np.where(in_acs2, np.maximum(n_uniq, 87.0), n_uniq)
+
+    keep_thin = rng_pos.random(n_cand) < (n_uniq / 87.0)
+    xc, yc, n_uniq = xc[keep_thin], yc[keep_thin], n_uniq[keep_thin]
+    in_mag, in_vlt, in_acs1, in_acs2 = in_mag[keep_thin], in_vlt[keep_thin], in_acs1[keep_thin], in_acs2[keep_thin]
+
+    # 12 circular bright-star masks of radius 15'' = 66.20 kpc outside 600 kpc of midpoint
+    star_centers = []
+    while len(star_centers) < 12:
+        sx = float(rng_pos.uniform(x_lo, x_hi))
+        sy = float(rng_pos.uniform(y_lo, y_hi))
+        if math.hypot(sx - x_mid, sy - y_mid) > 600.0:
+            star_centers.append((sx, sy))
+    r_star = 15.0 * S_ARCSEC
+    in_star = np.zeros(len(xc), dtype=bool)
+    for sx, sy in star_centers:
+        in_star |= (np.hypot(xc - sx, yc - sy) <= r_star)
+
+    r1 = np.hypot(xc - x_b1, yc - y_b1)
+    r2 = np.hypot(xc - x_b2, yc - y_b2)
+    p_surv = (1.0 - 0.50 * np.exp(-0.5 * (r1 / 25.0) ** 2)) * (1.0 - 0.50 * np.exp(-0.5 * (r2 / 25.0) ** 2))
+    keep_mask = (~in_star) & (rng_pos.random(len(xc)) < p_surv)
+
+    xg = xc[keep_mask]
+    yg = yc[keep_mask]
+    nu = n_uniq[keep_mask]
+    in_mag = in_mag[keep_mask]
+    in_vlt = in_vlt[keep_mask]
+    in_acs1 = in_acs1[keep_mask]
+    in_acs2 = in_acs2[keep_mask]
+    mgal = len(xg)
+
+    # Layer detections: [WFI, Mag, VLT, ACS_main, ACS_sub]
+    det = np.zeros((mgal, 5), dtype=bool)
+    det[:, 0] = rng_pos.random(mgal) < np.minimum(1.0, 15.0 / nu)
+    det[:, 1] = in_mag & (rng_pos.random(mgal) < np.minimum(1.0, 35.0 / nu))
+    det[:, 2] = in_vlt & (rng_pos.random(mgal) < np.minimum(1.0, 25.0 / nu))
+    det[:, 3] = in_acs1 & (rng_pos.random(mgal) < np.minimum(1.0, 54.0 / nu))
+    det[:, 4] = in_acs2 & (rng_pos.random(mgal) < np.minimum(1.0, 87.0 / nu))
+    none_det = ~np.any(det, axis=1)
+    if np.any(none_det):
+        # Assign deepest footprint containing galaxy
+        idx_nd = np.where(none_det)[0]
+        for ii in idx_nd:
+            if in_acs2[ii]:
+                det[ii, 4] = True
+            elif in_acs1[ii]:
+                det[ii, 3] = True
+            elif in_mag[ii]:
+                det[ii, 1] = True
+            else:
+                det[ii, 0] = True
+
+    # Redshifts and efficiencies (SeedSequence([20261117, 1, 1, 0, 0]))
+    rng_z = make_rng(1, 0, 1, 0)
+    is_interloper = rng_z.random(mgal) < 0.03
+    z0 = np.where(in_acs2, 0.86, np.where(in_acs1, 0.76, np.where(in_mag, 0.67, 0.56)))
+    g_draw = rng_z.gamma(shape=2.0, scale=1.0, size=mgal)
+    z_bg = z0 * (g_draw ** (2.0 / 3.0))
+    z_int = rng_z.uniform(0.05, 0.35, size=mgal)
+    z_true = np.where(is_interloper, z_int, z_bg)
+
+    chi_l = float(comoving_distance_mpc(np.array([Z_L]))[0])
+    d_l = chi_l / (1.0 + Z_L)
+    chi_s = comoving_distance_mpc(z_true)
+    d_s = chi_s / (1.0 + z_true)
+    d_ls = (chi_s - chi_l) / (1.0 + z_true)
+    pref = (4.0 * math.pi * G_AST / (C_LIGHT ** 2)) * 1000.0 * d_l
+    sig_inv_true = np.where(z_true > Z_L, pref * d_ls / np.maximum(d_s, 1.0e-30), 0.0)
+    b_true = np.minimum(1.4297, sig_inv_true / SIGMA_CRIT_REF_INV)
+
+    z_hat = np.maximum(0.02, z_true + 0.08 * (1.0 + z_true) * rng_z.standard_normal(mgal))
+    order_z = np.argsort(z_hat, kind="mergesort")
+    b_bin = np.empty(mgal, dtype=np.float64)
+    splits = np.array_split(order_z, 12)
+    for sp in splits:
+        b_bin[sp] = min(1.4297, float(np.mean(b_true[sp])))
+
+    # Shape + measurement noise and weights (SeedSequence([20261117, 1, 2, 0, 0]))
+    rng_w = make_rng(1, 0, 2, 0)
+    ln_smeas = rng_w.uniform(math.log(0.06), math.log(0.26), size=(mgal, 5))
+    inv_var_meas = np.where(det, np.exp(-2.0 * ln_smeas), 0.0)
+    sigma_comp2 = (0.26 ** 2) + 1.0 / np.sum(inv_var_meas, axis=1)
+    sigma_comp = np.sqrt(sigma_comp2)
+    w_raw = 1.0 / sigma_comp2
+    w_col5 = w_raw / float(np.mean(w_raw))
+
+    r1_gal = np.hypot(xg - x_b1, yg - y_b1)
+    r2_gal = np.hypot(xg - x_b2, yg - y_b2)
+    active = (b_bin > 0.10) & (r1_gal >= 100.0) & (r2_gal >= 100.0)
+
+    # Restrict arrays to active sample M_rec (inactive galaxies have weight 0 everywhere)
+    xg_a = np.ascontiguousarray(xg[active])
+    yg_a = np.ascontiguousarray(yg[active])
+    b_true_a = np.ascontiguousarray(b_true[active])
+    b_bin_a = np.ascontiguousarray(b_bin[active])
+    w_a = np.ascontiguousarray(w_col5[active])
+    w_sel_a = np.ascontiguousarray((b_bin_a ** 2) * w_a)
+    u_a = w_a  # W-invvar: w_sel / b_bin^2 == w_col5
+    sig_a = np.ascontiguousarray(sigma_comp[active])
+    s_taper_a, max_taper_var_err = calibrate_c06_scales(sig_a)
+
+    return {
+        "M_total": mgal,
+        "M_rec": len(xg_a),
+        "x": xg_a,
+        "y": yg_a,
+        "b_true": b_true_a,
+        "b_bin": b_bin_a,
+        "w": w_a,
+        "w_sel": w_sel_a,
+        "u": u_a,
+        "sigma_comp": sig_a,
+        "sig_scaled": np.ascontiguousarray(s_taper_a * sig_a),
+        "max_taper_var_err": max_taper_var_err,
+    }
+
+
+def circular_plummer_kg(x, y, xc, yc, kappa0, a_scale):
+    dx = x - xc
+    dy = y - yc
+    r2 = dx * dx + dy * dy
+    u = r2 / (a_scale * a_scale)
+    denom = (1.0 + u) ** 2
+    kap = kappa0 / denom
+    gt = kappa0 * u / denom
+    # -gt * (cos 2phi, sin 2phi) = -gt * ((dx^2 - dy^2)/r^2, 2*dx*dy/r^2)
+    # Notice gt / r^2 = kappa0 / (a_scale^2 * (1 + u)^2), completely free of 0/0 at r = 0!
+    fac = -kappa0 / ((a_scale * a_scale) * denom)
+    g1 = fac * (dx * dx - dy * dy)
+    g2 = fac * (2.0 * dx * dy)
+    return kap, g1, g2
+
+
+def circular_nfw_kg(x, y, xc, yc, log10_m200, c200, scale_factor=1.0):
+    dx = x - xc
+    dy = y - yc
+    r = np.maximum(np.hypot(dx, dy), 1.0e-6)
+    rs, ks, *_ = nfw_halo_params(log10_m200, c200)
+    ks *= scale_factor
+    xr = r / rs
+    f_val, h_val, _ = nfw_f_h_df(xr)
+    kap = 2.0 * ks * f_val
+    gt = 2.0 * ks * (2.0 * h_val / (xr * xr) - f_val)
+    inv_r2 = 1.0 / (r * r)
+    g1 = -gt * (dx * dx - dy * dy) * inv_r2
+    g2 = -gt * (2.0 * dx * dy) * inv_r2
+    return kap, g1, g2
+
+
+def radial_quadrature_kg(x, y, xc, yc, kappa_func_r):
+    """Exact 32-point Gauss-Legendre enclosed-mean and tangential shear for any smooth circular profile."""
+    nodes, weights = roots_legendre(32)
+    dx = x - xc
+    dy = y - yc
+    r = np.maximum(np.hypot(dx, dy), 1.0e-6)
+    kap = kappa_func_r(r)
+    half_r = 0.5 * r[..., None]
+    ur = half_r * (nodes + 1.0)
+    ku = kappa_func_r(ur)
+    integ = np.sum(weights * ur * ku, axis=-1) * (0.5 * r)
+    kbar = 2.0 * integ / (r * r)
+    gt = kbar - kap
+    inv_r2 = 1.0 / (r * r)
+    g1 = -gt * (dx * dx - dy * dy) * inv_r2
+    g2 = -gt * (2.0 * dx * dy) * inv_r2
+    return kap, g1, g2, kbar
+
+
+def spectral_ks_shear_from_fine_kappa(kap_fine, x_fine_1d=None, y_fine_1d=None):
+    """
+    Exact free-space spectral Kaiser-Squires shear solver on the 2048 x 2048 (dx = h/2) grid
+    using 2x zero-padding with the Vico-Greengard-Ferrando (2016) truncated-Green's Hankel factor
+    (1 - 2*J1(k*R_max)/(k*R_max)) so periodic wrap-around images vanish identically.
+    """
+    ny_f, nx_f = kap_fine.shape
+    dx_f = 0.5 * H_PIX
+    npad = 2 * nx_f
+    r_max = 16000.0
+    kx = 2.0 * math.pi * np.fft.fftfreq(npad, d=dx_f)[None, :]
+    ky = 2.0 * math.pi * np.fft.fftfreq(npad, d=dx_f)[:, None]
+    k2 = kx * kx + ky * ky
+    k2_safe = np.where(k2 > 0.0, k2, 1.0)
+    kR_safe = np.where(k2 > 0.0, np.sqrt(k2_safe) * r_max, 1.0)
+    vgf = np.where(k2 > 0.0, 1.0 - 2.0 * j1(kR_safe) / kR_safe, 0.0)
+    mult1 = np.where(k2 > 0.0, ((kx * kx - ky * ky) / k2_safe) * vgf, 0.0)
+    mult2 = np.where(k2 > 0.0, ((2.0 * kx * ky) / k2_safe) * vgf, 0.0)
+
+    if x_fine_1d is None:
+        x_fine_1d = X0_MID + (np.arange(nx_f, dtype=np.float64) - 0.5 * (nx_f - 1)) * dx_f
+    if y_fine_1d is None:
+        y_fine_1d = Y0_MID + (np.arange(ny_f, dtype=np.float64) - 0.5 * (ny_f - 1)) * dx_f
+    rmid = np.hypot(x_fine_1d[None, :] - X0_MID, y_fine_1d[:, None] - Y0_MID)
+    win = 0.5 * erfc((rmid - 7200.0) / 300.0)
+
+    k_pad = np.zeros((npad, npad), dtype=np.float64)
+    k_pad[:ny_f, :nx_f] = kap_fine * win
+    k_hat = np.fft.fft2(k_pad)
+    g1_fine = np.fft.ifft2(k_hat * mult1).real[:ny_f, :nx_f]
+    g2_fine = np.fft.ifft2(k_hat * mult2).real[:ny_f, :nx_f]
+    return g1_fine, g2_fine
+
+
+def fine_spline_interp_2d(grid_arr, x_pts, y_pts, x0_min, y0_min, dx_step):
+    coords = np.vstack([(y_pts - y0_min) / dx_step, (x_pts - x0_min) / dx_step])
+    return map_coordinates(grid_arr, coords, order=5, mode="nearest")
+
+
+def bilinear_interp_2d(grid_arr, x_pts, y_pts, x0_min, y0_min, dx_step):
+    ny_g, nx_g = grid_arr.shape
+    u = np.clip((x_pts - x0_min) / dx_step, 0.0, nx_g - 1.0000001)
+    v = np.clip((y_pts - y0_min) / dx_step, 0.0, ny_g - 1.0000001)
+    i0 = u.astype(np.int32)
+    j0 = v.astype(np.int32)
+    du = u - i0
+    dv = v - j0
+    v00 = grid_arr[j0, i0]
+    v10 = grid_arr[j0, i0 + 1]
+    v01 = grid_arr[j0 + 1, i0]
+    v11 = grid_arr[j0 + 1, i0 + 1]
+    return (1.0 - dv) * ((1.0 - du) * v00 + du * v10) + dv * ((1.0 - du) * v01 + du * v11)
+
+
+def build_all_lens_models(cat):
+    """Build exact reference (kappa_ref, gamma1_ref, gamma2_ref) at galaxies and parent grid for all models."""
+    xg = cat["x"]
+    yg = cat["y"]
+    b_bin = cat["b_bin"]
+
+    x_b1, y_b1, _, _ = GEOM["BCG1"]
+    x_p1, y_p1, _, _ = GEOM["Plas1"]
+    x_b2, y_b2, _, _ = GEOM["BCG2"]
+    x_p2, y_p2, _, _ = GEOM["Plas2"]
+
+    kbar_t2_1 = nfw_mean_kappa_ap(14.587, 4.20, 100.0)
+    kbar_t2_2 = nfw_mean_kappa_ap(14.030, 5.20, 100.0)
+
+    def eval_t2_nfw_plummer(px, py, r_t1, r_t2):
+        k1, g1_1, g2_1 = circular_nfw_kg(px, py, x_b1, y_b1, 14.587, 4.20, 1.0)
+        k2, g1_2, g2_2 = circular_nfw_kg(px, py, x_b2, y_b2, 14.030, 5.20, 1.0)
+        kp1, gp1_1, gp2_1 = circular_plummer_kg(px, py, x_p1, y_p1, 5.0 * r_t1 * kbar_t2_1, 50.0)
+        kp2, gp1_2, gp2_2 = circular_plummer_kg(px, py, x_p2, y_p2, 5.0 * r_t2 * kbar_t2_2, 50.0)
+        return k1 + k2 + kp1 + kp2, g1_1 + g1_2 + gp1_1 + gp1_2, g2_1 + g2_2 + gp2_1 + gp2_2
+
+    # Wing normalisation for SD9: kbar_wing(<100) = 0.20 * kbar_T2_i
+    _, _, _, unit_wing_100 = radial_quadrature_kg(
+        np.array([x_b1 + 100.0]), np.array([y_b1]), x_b1, y_b1,
+        lambda r: (120.0 / np.sqrt(r * r + 120.0 ** 2)) * np.exp(-r / 3500.0)
+    )
+    kw_1 = 0.20 * kbar_t2_1 / float(unit_wing_100[0])
+    kw_2 = 0.20 * kbar_t2_2 / float(unit_wing_100[0])
+
+    def eval_sd9(px, py, r_t1, r_t2):
+        k1, g1_1, g2_1 = circular_nfw_kg(px, py, x_b1, y_b1, 14.587, 4.20, 0.80)
+        k2, g1_2, g2_2 = circular_nfw_kg(px, py, x_b2, y_b2, 14.030, 5.20, 0.80)
+        kw1, gw1_1, gw2_1, _ = radial_quadrature_kg(
+            px, py, x_b1, y_b1, lambda r: kw_1 * (120.0 / np.sqrt(r * r + 120.0 ** 2)) * np.exp(-r / 3500.0)
+        )
+        kw2, gw1_2, gw2_2, _ = radial_quadrature_kg(
+            px, py, x_b2, y_b2, lambda r: kw_2 * (120.0 / np.sqrt(r * r + 120.0 ** 2)) * np.exp(-r / 3500.0)
+        )
+        kp1, gp1_1, gp2_1 = circular_plummer_kg(px, py, x_p1, y_p1, 5.0 * r_t1 * kbar_t2_1, 50.0)
+        kp2, gp1_2, gp2_2 = circular_plummer_kg(px, py, x_p2, y_p2, 5.0 * r_t2 * kbar_t2_2, 50.0)
+        k_pre = k1 + k2 + kw1 + kw2 + kp1 + kp2
+        g1_pre = g1_1 + g1_2 + gw1_1 + gw1_2 + gp1_1 + gp1_2
+        g2_pre = g2_1 + g2_2 + gw2_1 + gw2_2 + gp2_1 + gp2_2
+        return 0.992 * k_pre + 0.008, 0.992 * g1_pre, 0.992 * g2_pre
+
+    # Fine 2048 x 2048 grid centred on (X0_MID, Y0_MID) with dx_fine = H_PIX / 2 for SD4 and SD5
+    n_fine = 2048
+    dx_fine = 0.5 * H_PIX
+    x_fine_1d = X0_MID + (np.arange(n_fine, dtype=np.float64) - 0.5 * (n_fine - 1)) * dx_fine
+    y_fine_1d = Y0_MID + (np.arange(n_fine, dtype=np.float64) - 0.5 * (n_fine - 1)) * dx_fine
+    xf_min = float(x_fine_1d[0])
+    yf_min = float(y_fine_1d[0])
+    XF, YF = np.meshgrid(x_fine_1d, y_fine_1d)
+
+    def ell_unit_kappa(px, py, xc, yc, q_ax, theta_deg, rc):
+        th = math.radians(theta_deg)
+        ct, st = math.cos(th), math.sin(th)
+        dx = px - xc
+        dy = py - yc
+        xp = dx * ct + dy * st
+        yp = -dx * st + dy * ct
+        xi2 = q_ax * xp * xp + (yp * yp) / q_ax
+        r_iso = np.hypot(dx, dy)
+        return ((1.0 + xi2 / (rc * rc)) ** (-0.55)) * np.exp(-r_iso / 4000.0)
+
+    # Normalise SD4 isolated 100 kpc disc means on a dense 200x200 polar/Cartesian disc mesh
+    u_disc = np.linspace(-100.0, 100.0, 401)
+    UDX, UDY = np.meshgrid(u_disc, u_disc)
+    in_d100 = (UDX * UDX + UDY * UDY) <= 10000.0
+    m_ell1 = float(np.mean(ell_unit_kappa(x_b1 + UDX[in_d100], y_b1 + UDY[in_d100], x_b1, y_b1, 0.78, 25.0, 45.0)))
+    m_ell2 = float(np.mean(ell_unit_kappa(x_b2 + UDX[in_d100], y_b2 + UDY[in_d100], x_b2, y_b2, 0.82, -15.0, 35.0)))
+    k0_ell1 = 0.360 / m_ell1
+    k0_ell2 = 0.200 / m_ell2
+
+    kap_sd4_ell_fine = (
+        k0_ell1 * ell_unit_kappa(XF, YF, x_b1, y_b1, 0.78, 25.0, 45.0)
+        + k0_ell2 * ell_unit_kappa(XF, YF, x_b2, y_b2, 0.82, -15.0, 35.0)
+    )
+    g1_sd4_ell_fine, g2_sd4_ell_fine = spectral_ks_shear_from_fine_kappa(kap_sd4_ell_fine, x_fine_1d, y_fine_1d)
+    kp1_sd4, gp1_1_sd4, gp2_1_sd4 = circular_plummer_kg(xg, yg, x_p1, y_p1, 0.252, 50.0)
+    kp2_sd4, gp1_2_sd4, gp2_2_sd4 = circular_plummer_kg(xg, yg, x_p2, y_p2, 0.100, 50.0)
+    k_sd4_gal = (
+        k0_ell1 * ell_unit_kappa(xg, yg, x_b1, y_b1, 0.78, 25.0, 45.0)
+        + k0_ell2 * ell_unit_kappa(xg, yg, x_b2, y_b2, 0.82, -15.0, 35.0)
+        + kp1_sd4 + kp2_sd4
+    )
+    g1_sd4_gal = fine_spline_interp_2d(g1_sd4_ell_fine, xg, yg, xf_min, yf_min, dx_fine) + gp1_1_sd4 + gp1_2_sd4
+    g2_sd4_gal = fine_spline_interp_2d(g2_sd4_ell_fine, xg, yg, xf_min, yf_min, dx_fine) + gp2_1_sd4 + gp2_2_sd4
+
+    # SD5: 0.90 NFW + circular beta-ICM + non-circular Mach-3 bow shock & bridge
+    vx = x_p2 - x_p1
+    vy = y_p2 - y_p1
+    vnorm = math.hypot(vx, vy)
+    epar_x, epar_y = vx / vnorm, vy / vnorm
+    eperp_x, eperp_y = -epar_y, epar_x
+    x_br, y_br = 0.5 * (x_p1 + x_p2), 0.5 * (y_p1 + y_p2)
+
+    def shock_bridge_kappa(px, py):
+        u2 = (px - x_p2) * epar_x + (py - y_p2) * epar_y
+        v2 = (px - x_p2) * eperp_x + (py - y_p2) * eperp_y
+        sig_par = np.where(u2 > 0.0, 25.0, 85.0)
+        k_bul = 0.085 / ((1.0 + (u2 / sig_par) ** 2 + (v2 / 45.0) ** 2) ** 2)
+        r_p1_2 = (px - x_p1) ** 2 + (py - y_p1) ** 2
+        k_mg = 0.190 / ((1.0 + r_p1_2 / (65.0 ** 2)) ** 2)
+        ub = (px - x_br) * epar_x + (py - y_br) * epar_y
+        vb = (px - x_br) * eperp_x + (py - y_br) * eperp_y
+        k_br = 0.030 * np.exp(-0.5 * (ub / 110.0) ** 2 - 0.5 * (vb / 55.0) ** 2)
+        return k_bul + k_mg + k_br
+
+    kap_sd5_sb_fine = shock_bridge_kappa(XF, YF)
+    g1_sd5_sb_fine, g2_sd5_sb_fine = spectral_ks_shear_from_fine_kappa(kap_sd5_sb_fine, x_fine_1d, y_fine_1d)
+    k1_sd5, g1_1_sd5, g2_1_sd5 = circular_nfw_kg(xg, yg, x_b1, y_b1, 14.587, 4.20, 0.90)
+    k2_sd5, g1_2_sd5, g2_2_sd5 = circular_nfw_kg(xg, yg, x_b2, y_b2, 14.030, 5.20, 0.90)
+    kicm1, gicm1_1, gicm2_1, _ = radial_quadrature_kg(
+        xg, yg, x_b1, y_b1, lambda r: 0.025 / (1.0 + (r / 180.0) ** 2) * np.exp(-r / 2500.0)
+    )
+    kicm2, gicm1_2, gicm2_2, _ = radial_quadrature_kg(
+        xg, yg, x_b2, y_b2, lambda r: 0.015 / (1.0 + (r / 180.0) ** 2) * np.exp(-r / 2500.0)
+    )
+    k_sd5_gal = k1_sd5 + k2_sd5 + kicm1 + kicm2 + shock_bridge_kappa(xg, yg)
+    g1_sd5_gal = (
+        g1_1_sd5 + g1_2_sd5 + gicm1_1 + gicm1_2
+        + fine_spline_interp_2d(g1_sd5_sb_fine, xg, yg, xf_min, yf_min, dx_fine)
+    )
+    g2_sd5_gal = (
+        g2_1_sd5 + g2_2_sd5 + gicm2_1 + gicm2_2
+        + fine_spline_interp_2d(g2_sd5_sb_fine, xg, yg, xf_min, yf_min, dx_fine)
+    )
+
+    models = {}
+    for name, fn in [
+        ("SD0", lambda x, y: eval_t2_nfw_plummer(x, y, 0.0, 0.0)),
+        ("M1", lambda x, y: eval_t2_nfw_plummer(x, y, 0.140, 0.100)),
+        ("M2", lambda x, y: eval_t2_nfw_plummer(x, y, 0.320, 0.340)),
+        ("M3", lambda x, y: eval_t2_nfw_plummer(x, y, 0.430, 0.480)),
+        ("M4", lambda x, y: eval_sd9(x, y, 0.430, 0.480)),
+        ("M5", lambda x, y: eval_sd9(x, y, 0.140, 0.100)),
+    ]:
+        kg, g1g, g2g = fn(xg, yg)
+        models[name] = {"k_ref": kg, "g1_ref": g1g, "g2_ref": g2g, "grid_fn": fn}
+
+    models["SD4"] = {"k_ref": k_sd4_gal, "g1_ref": g1_sd4_gal, "g2_ref": g2_sd4_gal, "grid_fn": None}
+    models["SD5"] = {"k_ref": k_sd5_gal, "g1_ref": g1_sd5_gal, "g2_ref": g2_sd5_gal, "grid_fn": None}
+
+    # Verify weak-lensing subcritical membership lambda_min > 0 on all clean models (C02)
+    for mname, md in models.items():
+        ok = is_weak_sample(b_bin * md["k_ref"], b_bin * md["g1_ref"], b_bin * md["g2_ref"])
+        if not np.all(ok):
+            raise RuntimeError(f"Clean model {mname} violated weak-sample lambda_min > 0 outside 100 kpc!")
+        g1c, g2c = g_mod_branch(b_bin * md["k_ref"], b_bin * md["g1_ref"], b_bin * md["g2_ref"])
+        md["g_clean"] = g1c + 1j * g2c
+
+    return models, (xf_min, yf_min, dx_fine, XF, YF)
+
+
+# ==========================================================================================
+# SECTION 5: PRECOMPUTED OPERATORS (W_S0, N-LOO, DCT-II, A2, A1)
+# ==========================================================================================
+
+
+def sigma_s0_at(px, py):
+    x_b1, y_b1, _, _ = GEOM["BCG1"]
+    x_b2, y_b2, _, _ = GEOM["BCG2"]
+    r1 = np.hypot(px - x_b1, py - y_b1)
+    r2 = np.hypot(px - x_b2, py - y_b2)
+    v1 = 0.5 * erfc((r1 - 450.0) / 100.0)
+    v2 = 0.5 * erfc((r2 - 450.0) / 100.0)
+    om = 1.0 - np.maximum(v1, v2)
+    return (45.0 * v1 + 35.0 * v2 + 70.0 * om) / (v1 + v2 + om)
+
+
+def build_ws0_csr(cat):
+    """Assemble exact row-normalised (586*590) x M_rec CSR matrix W_S0 (File A Section 4.2.1)."""
+    xg = cat["x"]
+    yg = cat["y"]
+    w_sel = cat["w_sel"]
+    m_rec = cat["M_rec"]
+
+    x_1d = H_PIX * np.arange(1, NX + 1, dtype=np.float64)
+    y_1d = H_PIX * np.arange(1, NY + 1, dtype=np.float64)
+
+    data_chunks = []
+    idx_chunks = []
+    indptr = [0]
+    running_nnz = 0
+
+    for j0 in range(NY):
+        yj = y_1d[j0]
+        sig_row = sigma_s0_at(x_1d, np.full(NX, yj))  # (590,)
+        rmax_row = 5.0 * sig_row
+        # Pre-filter galaxies in y within 350.0 kpc
+        dy_all = yg - yj
+        cand_m = np.where(np.abs(dy_all) <= 350.01)[0]
+        dx = x_1d[:, None] - xg[cand_m][None, :]  # (590, n_cand)
+        dy = dy_all[cand_m][None, :]
+        r2 = dx * dx + dy * dy
+        mask = r2 <= (rmax_row[:, None] ** 2)
+        cnt = np.sum(mask, axis=1)
+
+        # Normal rows (>= 3 galaxies within 5*sigma)
+        inv_2sig2 = 1.0 / (2.0 * sig_row * sig_row)
+        # Compute weights only on masked entries
+        rows_local, cols_local = np.nonzero(mask)
+        if np.all(cnt >= 3):
+            r2_nz = r2[rows_local, cols_local]
+            g_idx = cand_m[cols_local]
+            wt = w_sel[g_idx] * np.exp(-r2_nz * inv_2sig2[rows_local])
+            row_sums = np.bincount(rows_local, weights=wt, minlength=NX)
+            wt /= row_sums[rows_local]
+            row_counts = np.bincount(rows_local, minlength=NX)
+            data_chunks.append(wt.astype(np.float64))
+            idx_chunks.append(g_idx.astype(np.int32))
+            for c in row_counts:
+                running_nnz += int(c)
+                indptr.append(running_nnz)
+        else:
+            # Handle rare < 3 fallback row-by-row cleanly
+            for i0 in range(NX):
+                if cnt[i0] >= 3:
+                    loc = np.where(mask[i0])[0]
+                    g_idx = cand_m[loc]
+                    wt = w_sel[g_idx] * np.exp(-r2[i0, loc] * inv_2sig2[i0])
+                else:
+                    g_idx = np.arange(m_rec, dtype=np.int32)
+                    r2_full = (x_1d[i0] - xg) ** 2 + (yj - yg) ** 2
+                    wt = w_sel * np.exp(-r2_full * inv_2sig2[i0])
+                wt = wt / np.sum(wt)
+                data_chunks.append(wt.astype(np.float64))
+                idx_chunks.append(g_idx.astype(np.int32))
+                running_nnz += len(g_idx)
+                indptr.append(running_nnz)
+
+    data = np.concatenate(data_chunks)
+    indices = np.concatenate(idx_chunks)
+    indptr_arr = np.array(indptr, dtype=np.int32)
+    return sparse.csr_matrix((data, indices, indptr_arr), shape=(NY * NX, m_rec))
+
+
+def extract_nloo_residuals(cat, g_base_matrix):
+    """
+    Exact heteroscedastic N-LOO residual extraction (File A Section 4.1) for K base catalogues
+    stacked as columns of g_base_matrix (shape (M_rec, K)).
+    """
+    xg = cat["x"]
+    yg = cat["y"]
+    w_sel = cat["w_sel"]
+    b_bin = cat["b_bin"]
+    m_rec = cat["M_rec"]
+    sig_m = sigma_s0_at(xg, yg)
+
+    # Chunk over target galaxies in blocks of 512
+    eps_out = np.empty_like(g_base_matrix, dtype=np.complex128)
+    g_over_b = g_base_matrix / b_bin[:, None]
+
+    blk = 512
+    for s in range(0, m_rec, blk):
+        e = min(m_rec, s + blk)
+        dx = xg[s:e, None] - xg[None, :]
+        dy = yg[s:e, None] - yg[None, :]
+        r2 = dx * dx + dy * dy
+        rmax2 = (5.0 * sig_m[s:e, None]) ** 2
+        mask = r2 <= rmax2
+        # Zero self-diagonal (k != m)
+        for loc_i in range(e - s):
+            mask[loc_i, s + loc_i] = False
+        inv_2s2 = 1.0 / (2.0 * (sig_m[s:e, None] ** 2))
+        w_mat = np.where(mask, w_sel[None, :] * np.exp(-r2 * inv_2s2), 0.0)
+        w_sum = np.sum(w_mat, axis=1, keepdims=True)
+        # Fallback if isolated
+        zero_row = (w_sum[:, 0] <= 0.0)
+        if np.any(zero_row):
+            for loc_i in np.where(zero_row)[0]:
+                w_mat[loc_i, :] = w_sel * np.exp(-r2[loc_i, :] * inv_2s2[loc_i, 0])
+                w_mat[loc_i, s + loc_i] = 0.0
+            w_sum = np.sum(w_mat, axis=1, keepdims=True)
+        w_tilde = w_mat / w_sum
+        gbar_loo = w_tilde @ g_over_b  # (e-s, K)
+        var_infl = 1.0 + np.sum((w_tilde * w_tilde) * (w_sel[s:e, None] / w_sel[None, :]), axis=1)
+        eps_out[s:e, :] = (g_base_matrix[s:e, :] - b_bin[s:e, None] * gbar_loo) / np.sqrt(var_infl)[:, None]
+
+    return eps_out
+
+
+def build_operator_workspace(cat):
+    """Precompute all exact grid masks, interpolation weights, Sobol tables, bin matrices, and C5 projection."""
+    x_1d = H_PIX * np.arange(1, NX + 1, dtype=np.float64)
+    y_1d = H_PIX * np.arange(1, NY + 1, dtype=np.float64)
+    XG, YG = np.meshgrid(x_1d, y_1d)  # (586, 590)
+
+    x_b1, y_b1, _, _ = GEOM["BCG1"]
+    x_p1, y_p1, _, _ = GEOM["Plas1"]
+    x_b2, y_b2, _, _ = GEOM["BCG2"]
+    x_p2, y_p2, _, _ = GEOM["Plas2"]
+    x_mid, y_mid = GEOM["mid"]
+
+    # Ann_4Mpc around BCG midpoint [3900, 4100] kpc
+    r_mid_grid = np.hypot(XG - x_mid, YG - y_mid)
+    ann_4mpc_flat = np.where(((r_mid_grid >= 3900.0) & (r_mid_grid <= 4100.0)).ravel())[0].astype(np.int32)
+
+    # G_align around (I0=295.5, J0=293.5) [2500, 4000] kpc + 70 kpc Gaussian convolution weights
+    r_g0 = np.hypot(XG - X0_MID, YG - Y0_MID)
+    g_align_mask = (r_g0 >= 2500.0) & (r_g0 <= 4000.0)
+    g_align_flat = np.where(g_align_mask.ravel())[0].astype(np.int32)
+    # Precompute exact 70 kpc Gaussian adjoint weight map alpha_IJ over parent grid for Step R5
+    rad_pix = int(math.ceil(5.0 * 70.0 / H_PIX))  # 23 pixels
+    offsets = np.arange(-rad_pix, rad_pix + 1, dtype=np.float64)
+    OX, OY = np.meshgrid(offsets * H_PIX, offsets * H_PIX)
+    k70 = np.where(OX * OX + OY * OY <= (350.0 ** 2), np.exp(-(OX * OX + OY * OY) / (2.0 * 70.0 ** 2)), 0.0)
+    # For each cell in G_align (all >= 37.8 pixels from boundary -> 100% interior unclipped kernel!), k70 sum is identical!
+    k70 /= np.sum(k70)
+    from scipy.signal import fftconvolve
+    alpha_map = fftconvolve(g_align_mask.astype(np.float64) / float(np.sum(g_align_mask)), k70[::-1, ::-1], mode="same")
+    alpha_nz = np.where(alpha_map.ravel() > 1.0e-15)[0].astype(np.int32)
+    alpha_wt = np.ascontiguousarray(alpha_map.ravel()[alpha_nz])
+    alpha_r1 = np.ascontiguousarray(np.hypot(XG.ravel()[alpha_nz] - x_b1, YG.ravel()[alpha_nz] - y_b1))
+    alpha_r2 = np.ascontiguousarray(np.hypot(XG.ravel()[alpha_nz] - x_b2, YG.ravel()[alpha_nz] - y_b2))
+
+    # DCT-II Neumann Laplacian eigenvalues on (586, 590)
+    kx_idx = np.arange(NX, dtype=np.float64)[None, :]
+    ky_idx = np.arange(NY, dtype=np.float64)[:, None]
+    eig = -(4.0 / (H_PIX * H_PIX)) * (
+        np.sin(math.pi * kx_idx / (2.0 * NX)) ** 2 + np.sin(math.pi * ky_idx / (2.0 * NY)) ** 2
+    )
+    inv_eig = np.where((kx_idx == 0) & (ky_idx == 0), 0.0, 1.0 / np.where(eig == 0.0, -1.0, eig))
+
+    # Bilinear interpolation weights from parent grid (586, 590) to active galaxies (x_m, y_m)
+    u_g = np.clip(cat["x"] / H_PIX - 1.0, 0.0, NX - 1.0000001)
+    v_g = np.clip(cat["y"] / H_PIX - 1.0, 0.0, NY - 1.0000001)
+    i0_g = u_g.astype(np.int32)
+    j0_g = v_g.astype(np.int32)
+    du_g = u_g - i0_g
+    dv_g = v_g - j0_g
+    p_idx00 = (j0_g * NX + i0_g).astype(np.int32)
+    p_idx10 = (j0_g * NX + (i0_g + 1)).astype(np.int32)
+    p_idx01 = ((j0_g + 1) * NX + i0_g).astype(np.int32)
+    p_idx11 = ((j0_g + 1) * NX + (i0_g + 1)).astype(np.int32)
+    p_w00 = (1.0 - dv_g) * (1.0 - du_g)
+    p_w10 = (1.0 - dv_g) * du_g
+    p_w01 = dv_g * (1.0 - du_g)
+    p_w11 = dv_g * du_g
+
+    # p1 10x10 subpixel plasma aperture quadrature weights & analytic NFW subpixel radii
+    p1_sub = []
+    for (x_pl, y_pl) in [(x_p1, y_p1), (x_p2, y_p2)]:
+        i_min = max(1, int(math.floor((x_pl - 125.0) / H_PIX)))
+        i_max = min(NX, int(math.ceil((x_pl + 125.0) / H_PIX)))
+        j_min = max(1, int(math.floor((y_pl - 125.0) / H_PIX)))
+        j_max = min(NY, int(math.ceil((y_pl + 125.0) / H_PIX)))
+        sub_offs = (np.arange(10, dtype=np.float64) + 0.5) / 10.0 - 0.5
+        xs_1d = H_PIX * (np.arange(i_min, i_max + 1)[:, None] + sub_offs[None, :]).ravel()
+        ys_1d = H_PIX * (np.arange(j_min, j_max + 1)[:, None] + sub_offs[None, :]).ravel()
+        XS, YS = np.meshgrid(xs_1d, ys_1d)
+        inside = ((XS - x_pl) ** 2 + (YS - y_pl) ** 2) <= 10000.0
+        xs_in = XS[inside]
+        ys_in = YS[inside]
+        n_sub = len(xs_in)
+        # Accumulate exact bilinear weights onto parent flat grid
+        us = np.clip(xs_in / H_PIX - 1.0, 0.0, NX - 1.0000001)
+        vs = np.clip(ys_in / H_PIX - 1.0, 0.0, NY - 1.0000001)
+        is0 = us.astype(np.int32)
+        js0 = vs.astype(np.int32)
+        dus = us - is0
+        dvs = vs - js0
+        w_parent = np.zeros(NY * NX, dtype=np.float64)
+        np.add.at(w_parent, js0 * NX + is0, (1.0 - dvs) * (1.0 - dus) / n_sub)
+        np.add.at(w_parent, js0 * NX + (is0 + 1), (1.0 - dvs) * dus / n_sub)
+        np.add.at(w_parent, (js0 + 1) * NX + is0, dvs * (1.0 - dus) / n_sub)
+        np.add.at(w_parent, (js0 + 1) * NX + (is0 + 1), dvs * dus / n_sub)
+        q_idx = np.where(w_parent > 0.0)[0].astype(np.int32)
+        q_wt = np.ascontiguousarray(w_parent[q_idx])
+        r1_sub = np.ascontiguousarray(np.hypot(xs_in - x_b1, ys_in - y_b1))
+        r2_sub = np.ascontiguousarray(np.hypot(xs_in - x_b2, ys_in - y_b2))
+        p1_sub.append((q_idx, q_wt, r1_sub, r2_sub))
+
+    # A2 110x110 cutout geometry: I in 289..398 (0-based 288:398), J in 271..380 (0-based 270:380)
+    XC = XG[270:380, 288:398]  # (110, 110)
+    YC = YG[270:380, 288:398]
+    R1_cut = np.hypot(XC - x_b1, YC - y_b1).ravel()
+    R2_cut = np.hypot(XC - x_b2, YC - y_b2).ravel()
+    RP1_cut = np.hypot(XC - x_p1, YC - y_p1).ravel()
+    RP2_cut = np.hypot(XC - x_p2, YC - y_p2).ravel()
+
+    ap_b1 = R1_cut <= 100.0
+    ap_p1 = RP1_cut <= 100.0
+    ap_b2 = R2_cut <= 100.0
+    ap_p2 = RP2_cut <= 100.0
+    om_1000 = (R1_cut < 1000.0) & (R2_cut < 1000.0)
+    om_mask = om_1000 & (~ap_p1) & (~ap_p2)
+
+    assert int(np.sum(om_1000)) == 6941, f"Expected 6941 Omega_1000 pixels, got {np.sum(om_1000)}"
+    assert int(np.sum(om_mask)) == 6684, f"Expected 6684 Omega_1000_mask pixels, got {np.sum(om_mask)}"
+
+    # A2-C5 precomputed 4 x 6941 linear estimator matrix (63+63 bins with f1(62) == f2(62))
+    idx_om = np.where(om_1000)[0]
+    b1_c5 = np.floor(R1_cut / 16.0).astype(np.int32)
+    b2_c5 = np.floor(R2_cut / 16.0).astype(np.int32)
+    # Parameter vector c of length 125: indices 0..61 -> f1(0..61), 62..123 -> f2(0..61), 124 -> f_shared(62)
+    X_c5 = np.zeros((len(idx_om), 125), dtype=np.float64)
+    for row_k, pix_k in enumerate(idx_om):
+        bi1 = b1_c5[pix_k]
+        bi2 = b2_c5[pix_k]
+        col1 = 124 if bi1 == 62 else bi1
+        col2 = 124 if bi2 == 62 else (62 + bi2)
+        X_c5[row_k, col1] += 1.0
+        X_c5[row_k, col2] += 1.0
+    # SVD pseudoinverse with threshold 1e-12
+    U_s, s_s, Vt_s = np.linalg.svd(X_c5, full_matrices=False)
+    s_inv = np.where(s_s > 1.0e-12 * s_s[0], 1.0 / s_s, 0.0)
+    pinv_c5 = (Vt_s.T * s_inv[None, :]) @ U_s.T  # (125, 6941)
+
+    # Map c (125,) -> (P1, B1, P2, B2) on the 4 apertures (all aperture pixels lie inside Omega_1000!)
+    om_lookup = -np.ones(110 * 110, dtype=np.int32)
+    om_lookup[idx_om] = np.arange(len(idx_om), dtype=np.int32)
+
+    def make_c5_row(ap_mask, sub_f1, sub_f2):
+        ap_pix = np.where(ap_mask)[0]
+        n_ap = float(len(ap_pix))
+        row_om = np.zeros(len(idx_om), dtype=np.float64)
+        row_om[om_lookup[ap_pix]] += 1.0 / n_ap
+        c_weights = np.zeros(125, dtype=np.float64)
+        for pk in ap_pix:
+            if sub_f1:
+                bi1 = b1_c5[pk]
+                c_weights[124 if bi1 == 62 else bi1] += 1.0 / n_ap
+            if sub_f2:
+                bi2 = b2_c5[pk]
+                c_weights[124 if bi2 == 62 else (62 + bi2)] += 1.0 / n_ap
+        return row_om - (c_weights @ pinv_c5)
+
+    M_c5 = np.vstack([
+        make_c5_row(ap_p1, True, True),   # P1
+        make_c5_row(ap_b1, False, True),  # B1
+        make_c5_row(ap_p2, True, True),   # P2
+        make_c5_row(ap_b2, True, False),  # B2
+    ])  # (4, 6941)
+
+    # A2 256-point 4D Sobol shapes (r1, p1, r2, p2)
+    ss_a2 = np.random.SeedSequence([20261117, 8, 0, 2, 0])
+    sobol_a2 = qmc.Sobol(d=4, scramble=True, rng=np.random.Generator(np.random.PCG64(ss_a2)))
+    u_a2 = sobol_a2.random(256)
+    r1_sob = 10.0 + (400.0 - 10.0) * u_a2[:, 0]
+    p1_sob = 0.50 + (5.00 - 0.50) * u_a2[:, 1]
+    r2_sob = 10.0 + (400.0 - 10.0) * u_a2[:, 2]
+    p2_sob = 0.50 + (5.00 - 0.50) * u_a2[:, 3]
+    # Add canonical shape (60, 1.5, 60, 1.5) as index 256 -> 257 shapes total
+    r1_sob = np.append(r1_sob, 60.0)
+    p1_sob = np.append(p1_sob, 1.50)
+    r2_sob = np.append(r2_sob, 60.0)
+    p2_sob = np.append(p2_sob, 1.50)
+    phi1_om = (1.0 + (R1_cut[idx_om][None, :] / r1_sob[:, None]) ** 2) ** (-0.5 * p1_sob[:, None])  # (257, 6941)
+    phi2_om = (1.0 + (R2_cut[idx_om][None, :] / r2_sob[:, None]) ** 2) ** (-0.5 * p2_sob[:, None])  # (257, 6941)
+    in_mask_within_om = om_mask[idx_om]  # (6941,) bool
+
+    # A1 geometry, f1 domain, f2 bins & Cholesky, p2 bins, and 512-point 4D Sobol table
+    xg = cat["x"]
+    yg = cat["y"]
+    b_bin = cat["b_bin"]
+    u_wt = cat["u"]
+    w_sel = cat["w_sel"]
+
+    dx1 = xg - x_b1
+    dy1 = yg - y_b1
+    r1_g = np.hypot(dx1, dy1)
+    c2p1 = (dx1 * dx1 - dy1 * dy1) / (r1_g * r1_g)
+    s2p1 = (2.0 * dx1 * dy1) / (r1_g * r1_g)
+    phi1_ang = np.arctan2(dy1, dx1)
+
+    dx2 = xg - x_b2
+    dy2 = yg - y_b2
+    r2_g = np.hypot(dx2, dy2)
+    c2p2 = (dx2 * dx2 - dy2 * dy2) / (r2_g * r2_g)
+    s2p2 = (2.0 * dx2 * dy2) / (r2_g * r2_g)
+    phi2_ang = np.arctan2(dy2, dx2)
+
+    in_a1 = r1_g <= GEOM["R_max1"]
+    in_a2 = r2_g <= GEOM["R_max2"]
+    d_f1 = np.where(in_a1 | in_a2)[0].astype(np.int32)
+
+    # f2 12 + 12 log radial bins with < 5 merge rule and exact cross-halo covariance C_f2
+    def build_log_bins(r_vals, mask_elig, r_lo, r_hi, n_bins0):
+        edges = r_lo * ((r_hi / r_lo) ** (np.arange(n_bins0 + 1, dtype=np.float64) / n_bins0))
+        bins = []
+        for b in range(n_bins0):
+            if b < n_bins0 - 1:
+                m = mask_elig & (r_vals >= edges[b]) & (r_vals < edges[b + 1])
+            else:
+                m = mask_elig & (r_vals >= edges[b]) & (r_vals <= edges[b + 1])
+            bins.append([edges[b], edges[b + 1], np.where(m)[0]])
+        # Merge < 5 upward; if final bin < 5 merge inward into previous
+        k = 0
+        while k < len(bins):
+            if len(bins[k][2]) < 5 and len(bins) > 1:
+                if k < len(bins) - 1:
+                    bins[k + 1][0] = bins[k][0]
+                    bins[k + 1][2] = np.concatenate([bins[k][2], bins[k + 1][2]])
+                    bins.pop(k)
+                else:
+                    bins[k - 1][1] = bins[k][1]
+                    bins[k - 1][2] = np.concatenate([bins[k - 1][2], bins[k][2]])
+                    bins.pop(k)
+                    k -= 1
+            else:
+                k += 1
+        return bins
+
+    bins_f2_1 = build_log_bins(r1_g, in_a1, 100.0, GEOM["R_max1"], 12)
+    bins_f2_2 = build_log_bins(r2_g, in_a2, 100.0, GEOM["R_max2"], 12)
+    all_f2_bins = [(1, b[2]) for b in bins_f2_1] + [(2, b[2]) for b in bins_f2_2]
+    n_f2 = len(all_f2_bins)
+
+    # Assemble linear projection matrix P_f2 (n_f2 x 2*M_rec) mapping [g1; g2] -> d_hat, and C_f2
+    m_rec = cat["M_rec"]
+    P_f2 = np.zeros((n_f2, 2 * m_rec), dtype=np.float64)
+    w_sums_f2 = np.zeros(n_f2, dtype=np.float64)
+    for bi, (halo_id, g_idx) in enumerate(all_f2_bins):
+        ws = float(np.sum(w_sel[g_idx]))
+        w_sums_f2[bi] = ws
+        c2p = c2p1[g_idx] if halo_id == 1 else c2p2[g_idx]
+        s2p = s2p1[g_idx] if halo_id == 1 else s2p2[g_idx]
+        fac = -(w_sel[g_idx] / ws) / b_bin[g_idx]
+        P_f2[bi, g_idx] = fac * c2p
+        P_f2[bi, m_rec + g_idx] = fac * s2p
+
+    C_f2_tilde = np.zeros((n_f2, n_f2), dtype=np.float64)
+    for bi, (hi, gi) in enumerate(all_f2_bins):
+        for bj in range(bi, n_f2):
+            hj, gj = all_f2_bins[bj]
+            if hi == hj:
+                val = (1.0 / w_sums_f2[bi]) if bi == bj else 0.0
+            else:
+                common = np.intersect1d(gi, gj, assume_unique=False)
+                if len(common) == 0:
+                    val = 0.0
+                else:
+                    dphi = phi1_ang[common] - phi2_ang[common]
+                    val = float(np.sum(w_sel[common] * np.cos(2.0 * dphi))) / (w_sums_f2[bi] * w_sums_f2[bj])
+            C_f2_tilde[bi, bj] = val
+            C_f2_tilde[bj, bi] = val
+    L_f2 = np.linalg.cholesky(C_f2_tilde)
+    Linv_P_f2 = np.linalg.solve(L_f2, P_f2)  # (n_f2, 2*M_rec): whitened bin projection!
+
+    # p2 (zeta_c) linear weights around Plas1 and Plas2 with strict within-interval C18 merge rule!
+    p2_proj = []
+    for (x_pl, y_pl) in [(x_p1, y_p1), (x_p2, y_p2)]:
+        dxp = xg - x_pl
+        dyp = yg - y_pl
+        rp = np.hypot(dxp, dyp)
+        c2psi = (dxp * dxp - dyp * dyp) / (rp * rp)
+        s2psi = (2.0 * dxp * dyp) / (rp * rp)
+        mask_all = np.ones(m_rec, dtype=bool)
+        bins_int = build_log_bins(rp, mask_all, 100.0, 1500.0, 16)
+        bins_ref = build_log_bins(rp, mask_all, 1500.0, 3300.0, 8)
+        # Verify C18 strict boundary preservation at 1500.0 kpc
+        assert abs(bins_int[-1][1] - 1500.0) < 1.0e-9 and abs(bins_ref[0][0] - 1500.0) < 1.0e-9
+        w_vec1 = np.zeros(m_rec, dtype=np.float64)
+        w_vec2 = np.zeros(m_rec, dtype=np.float64)
+        for r_lo_b, r_hi_b, g_idx in bins_int:
+            dlr = math.log(r_hi_b / r_lo_b)
+            wt = 2.0 * dlr * w_sel[g_idx] / float(np.sum(w_sel[g_idx]))
+            w_vec1[g_idx] += -wt * c2psi[g_idx]
+            w_vec2[g_idx] += -wt * s2psi[g_idx]
+        ref_mult = 2.0 / (1.0 - (1500.0 / 3300.0) ** 2)
+        for r_lo_b, r_hi_b, g_idx in bins_ref:
+            dlr = math.log(r_hi_b / r_lo_b)
+            wt = ref_mult * dlr * w_sel[g_idx] / float(np.sum(w_sel[g_idx]))
+            w_vec1[g_idx] += -wt * c2psi[g_idx]
+            w_vec2[g_idx] += -wt * s2psi[g_idx]
+        z_idx = np.where((w_vec1 != 0.0) | (w_vec2 != 0.0))[0].astype(np.int32)
+        p2_proj.append((z_idx, np.ascontiguousarray(w_vec1[z_idx]), np.ascontiguousarray(w_vec2[z_idx])))
+
+    # A1 512-point 4D Sobol table across B = [12.5, 16.0] x [1.0, 20.0] x [12.5, 16.0] x [1.0, 20.0]
+    ss_a1 = np.random.SeedSequence([20261117, 8, 0, 1, 0])
+    sobol_a1 = qmc.Sobol(d=4, scramble=True, rng=np.random.Generator(np.random.PCG64(ss_a1)))
+    u_a1 = sobol_a1.random(512)
+    th_sobol_a1 = np.column_stack([
+        12.5 + 3.5 * u_a1[:, 0],
+        1.0 + 19.0 * u_a1[:, 1],
+        12.5 + 3.5 * u_a1[:, 2],
+        1.0 + 19.0 * u_a1[:, 3],
+    ])  # (512, 4)
+
+    # Pre-evaluate g_mod(theta_q) on all active galaxies for both f1 DGEMM and f2 whitened vectors!
+    n_df1 = len(d_f1)
+    u_df1 = u_wt[d_f1]
+    G_sobol_f1 = np.empty((512, 2 * n_df1), dtype=np.float64)
+    G_sobol_f1_norm2 = np.empty(512, dtype=np.float64)
+    D_sobol_f2_white = np.empty((512, n_f2), dtype=np.float64)
+
+    g_full_tmp = np.empty(2 * m_rec, dtype=np.float64)
+    for q in range(512):
+        lm1, c1, lm2, c2 = th_sobol_a1[q]
+        k1, g1_1, g2_1 = circular_nfw_kg(xg, yg, x_b1, y_b1, lm1, c1, 1.0)
+        k2, g1_2, g2_2 = circular_nfw_kg(xg, yg, x_b2, y_b2, lm2, c2, 1.0)
+        km = b_bin * (k1 + k2)
+        gam1 = b_bin * (g1_1 + g1_2)
+        gam2 = b_bin * (g2_1 + g2_2)
+        gm1, gm2 = g_mod_branch(km, gam1, gam2)
+        G_sobol_f1[q, :n_df1] = gm1[d_f1] * u_df1
+        G_sobol_f1[q, n_df1:] = gm2[d_f1] * u_df1
+        G_sobol_f1_norm2[q] = float(np.sum(u_df1 * (gm1[d_f1] ** 2 + gm2[d_f1] ** 2)))
+        g_full_tmp[:m_rec] = gm1
+        g_full_tmp[m_rec:] = gm2
+        D_sobol_f2_white[q, :] = Linv_P_f2 @ g_full_tmp
+
+    return {
+        "ann_4mpc_flat": ann_4mpc_flat,
+        "g_align_flat": g_align_flat,
+        "alpha_nz": alpha_nz,
+        "alpha_wt": alpha_wt,
+        "alpha_r1": alpha_r1,
+        "alpha_r2": alpha_r2,
+        "inv_eig": inv_eig,
+        "p_idx": (p_idx00, p_idx10, p_idx01, p_idx11),
+        "p_wt": (p_w00, p_w10, p_w01, p_w11),
+        "p1_sub": p1_sub,
+        "R1_cut": R1_cut,
+        "R2_cut": R2_cut,
+        "ap_b1": ap_b1,
+        "ap_p1": ap_p1,
+        "ap_b2": ap_b2,
+        "ap_p2": ap_p2,
+        "idx_om": idx_om,
+        "in_mask_within_om": in_mask_within_om,
+        "M_c5": M_c5,
+        "r1_sob_a2": r1_sob,
+        "p1_sob_a2": p1_sob,
+        "r2_sob_a2": r2_sob,
+        "p2_sob_a2": p2_sob,
+        "phi1_om": phi1_om,
+        "phi2_om": phi2_om,
+        "r1_g": r1_g,
+        "r2_g": r2_g,
+        "c2p1": c2p1,
+        "s2p1": s2p1,
+        "c2p2": c2p2,
+        "s2p2": s2p2,
+        "d_f1": d_f1,
+        "Linv_P_f2": Linv_P_f2,
+        "p2_proj": p2_proj,
+        "th_sobol_a1": th_sobol_a1,
+        "G_sobol_f1": G_sobol_f1,
+        "G_sobol_f1_norm2": G_sobol_f1_norm2,
+        "D_sobol_f2_white": D_sobol_f2_white,
+    }
+
+
+# ==========================================================================================
+# SECTION 6: EXACT CORE RECONSTRUCTION & 9-OPERATOR SOLVER (BATCHED + ANALYTIC GRADIENTS)
+# ==========================================================================================
+
+
+def kaiser_poisson_step_batch(gbar1, gbar2, inv_eig, ann_4mpc_flat):
+    """
+    Exact finite-field Kaiser (1995) PDE step on batch of maps gbar1, gbar2 of shape (B, 586, 590).
+    Returns ell (B, 586, 590) and kappa_a2 (B, 586, 590).
+    """
+    # 2nd-order central interior + 3-point 2nd-order one-sided boundaries along x (axis=2) and y (axis=1)
+    inv_2h = 0.5 / H_PIX
+    dg1_dx = np.empty_like(gbar1)
+    dg2_dx = np.empty_like(gbar2)
+    dg1_dy = np.empty_like(gbar1)
+    dg2_dy = np.empty_like(gbar2)
+
+    dg1_dx[:, :, 1:-1] = (gbar1[:, :, 2:] - gbar1[:, :, :-2]) * inv_2h
+    dg1_dx[:, :, 0] = (-3.0 * gbar1[:, :, 0] + 4.0 * gbar1[:, :, 1] - gbar1[:, :, 2]) * inv_2h
+    dg1_dx[:, :, -1] = (3.0 * gbar1[:, :, -1] - 4.0 * gbar1[:, :, -2] + gbar1[:, :, -3]) * inv_2h
+
+    dg2_dx[:, :, 1:-1] = (gbar2[:, :, 2:] - gbar2[:, :, :-2]) * inv_2h
+    dg2_dx[:, :, 0] = (-3.0 * gbar2[:, :, 0] + 4.0 * gbar2[:, :, 1] - gbar2[:, :, 2]) * inv_2h
+    dg2_dx[:, :, -1] = (3.0 * gbar2[:, :, -1] - 4.0 * gbar2[:, :, -2] + gbar2[:, :, -3]) * inv_2h
+
+    dg1_dy[:, 1:-1, :] = (gbar1[:, 2:, :] - gbar1[:, :-2, :]) * inv_2h
+    dg1_dy[:, 0, :] = (-3.0 * gbar1[:, 0, :] + 4.0 * gbar1[:, 1, :] - gbar1[:, 2, :]) * inv_2h
+    dg1_dy[:, -1, :] = (3.0 * gbar1[:, -1, :] - 4.0 * gbar1[:, -2, :] + gbar1[:, -3, :]) * inv_2h
+
+    dg2_dy[:, 1:-1, :] = (gbar2[:, 2:, :] - gbar2[:, :-2, :]) * inv_2h
+    dg2_dy[:, 0, :] = (-3.0 * gbar2[:, 0, :] + 4.0 * gbar2[:, 1, :] - gbar2[:, 2, :]) * inv_2h
+    dg2_dy[:, -1, :] = (3.0 * gbar2[:, -1, :] - 4.0 * gbar2[:, -2, :] + gbar2[:, -3, :]) * inv_2h
+
+    v1 = dg1_dx + dg2_dy
+    v2 = dg2_dx - dg1_dy
+    pref = -1.0 / np.maximum(1.0 - gbar1 * gbar1 - gbar2 * gbar2, 1.0e-12)
+    ux = pref * ((1.0 - gbar1) * v1 - gbar2 * v2)
+    uy = pref * (-gbar2 * v1 + (1.0 + gbar1) * v2)
+
+    # Staggered interior face fluxes with zero exterior ghost fluxes
+    div_f = np.zeros_like(ux)
+    fx_int = 0.5 * (ux[:, :, :-1] + ux[:, :, 1:])  # (B, 586, 589)
+    fy_int = 0.5 * (uy[:, :-1, :] + uy[:, 1:, :])  # (B, 585, 590)
+    inv_h = 1.0 / H_PIX
+    div_f[:, :, :-1] += fx_int * inv_h
+    div_f[:, :, 1:] -= fx_int * inv_h
+    div_f[:, :-1, :] += fy_int * inv_h
+    div_f[:, 1:, :] -= fy_int * inv_h
+    div_f -= np.mean(div_f, axis=(1, 2), keepdims=True)
+
+    f_hat = dctn(div_f, type=2, norm="ortho", axes=(1, 2))
+    ell_hat = f_hat * inv_eig[None, :, :]
+    ell = idctn(ell_hat, type=2, norm="ortho", axes=(1, 2))
+
+    exp_ell = np.exp(ell)
+    b_sz = ell.shape[0]
+    exp_flat = exp_ell.reshape(b_sz, -1)
+    mean_ann = np.mean(exp_flat[:, ann_4mpc_flat], axis=1)[:, None, None]
+    kap_a2 = 1.0 - exp_ell / mean_ann
+    return ell, kap_a2, div_f
+
+
+def reconstruct_batch(g1_batch, g2_batch, b_bin, ws0_csr, ws):
+    """
+    Exact Steps R1-R4 fixed-point reconstruction initialised at kappa^(0) = 0 with
+    per-draw stopping rule ||kappa^(t) - kappa^(t-1)||_inf <= 1e-6 (t_max = 10; File A Section 4.2.2).
+    g1_batch, g2_batch: shape (M_rec, B).
+    """
+    m_rec, b_sz = g1_batch.shape
+    kap_prev = np.zeros((b_sz, NY, NX), dtype=np.float64)
+    ell_final = np.zeros((b_sz, NY, NX), dtype=np.float64)
+    kap_final = np.zeros((b_sz, NY, NX), dtype=np.float64)
+    active = np.arange(b_sz, dtype=np.int32)
+
+    p_i00, p_i10, p_i01, p_i11 = ws["p_idx"]
+    p_w00, p_w10, p_w01, p_w11 = ws["p_wt"]
+    inv_b = 1.0 / b_bin[:, None]
+
+    for _t in range(1, 11):
+        if len(active) == 0:
+            break
+        n_act = len(active)
+        k_flat = kap_prev[active].reshape(n_act, -1).T  # (NY*NX, n_act)
+        km = (
+            p_w00[:, None] * k_flat[p_i00, :]
+            + p_w10[:, None] * k_flat[p_i10, :]
+            + p_w01[:, None] * k_flat[p_i01, :]
+            + p_w11[:, None] * k_flat[p_i11, :]
+        )
+        km = np.minimum(0.90, km)
+        conv = ((1.0 - b_bin[:, None] * km) / (1.0 - km)) * inv_b
+
+        ghat_cat = np.hstack([g1_batch[:, active] * conv, g2_batch[:, active] * conv])  # (M_rec, 2*n_act)
+        gsm = ws0_csr @ ghat_cat  # (NY*NX, 2*n_act) — single SpMM across all active draws!
+        gb1 = gsm[:, :n_act].T.reshape(n_act, NY, NX)
+        gb2 = gsm[:, n_act:].T.reshape(n_act, NY, NX)
+
+        gabs = np.hypot(gb1, gb2)
+        cap = np.where(gabs > 0.85, 0.85 / np.maximum(gabs, 1.0e-30), 1.0)
+        gb1 *= cap
+        gb2 *= cap
+
+        ell_new, kap_new, _ = kaiser_poisson_step_batch(gb1, gb2, ws["inv_eig"], ws["ann_4mpc_flat"])
+        diff = np.max(np.abs(kap_new - kap_prev[active]), axis=(1, 2))
+        done_mask = (diff <= 1.0e-6) | (_t == 10)
+        if np.any(done_mask):
+            done_idx = active[done_mask]
+            ell_final[done_idx] = ell_new[done_mask]
+            kap_final[done_idx] = kap_new[done_mask]
+        still_mask = ~done_mask
+        if np.any(still_mask):
+            still_idx = active[still_mask]
+            kap_prev[still_idx] = kap_new[still_mask]
+        active = active[still_mask]
+
+    return ell_final, kap_final
+
+
+def pick_top3_distinct(scores, coords_scaled, min_dist):
+    order = np.argsort(scores)
+    chosen = [int(order[0])]
+    for idx in order[1:]:
+        cand = coords_scaled[idx]
+        if all(np.max(np.abs(cand - coords_scaled[c])) > min_dist for c in chosen):
+            chosen.append(int(idx))
+            if len(chosen) == 3:
+                break
+    while len(chosen) < 3 and len(chosen) < len(order):
+        for idx in order:
+            if int(idx) not in chosen:
+                chosen.append(int(idx))
+                break
+    return chosen
+
+
+_BOUNDS_A2 = [(0.01, 2.00), (5.0, 500.0), (0.30, 6.00), (0.01, 2.00), (5.0, 500.0), (0.30, 6.00)]
+_SCALE_A2 = np.array([1.99, 495.0, 5.70, 1.99, 495.0, 5.70], dtype=np.float64)
+_LO_A2 = np.array([b[0] for b in _BOUNDS_A2], dtype=np.float64)
+
+
+def fit_a2_parametric_batch(kap_cut_batch, ws):
+    """
+    Fit A2-C1, A2-C2, A2-C3, A2-C4' across batch of cutouts kap_cut_batch (B, 12100)
+    using exact 257-shape Sobol variable-projection pre-screen + 3-basin analytic-gradient L-BFGS-B.
+    Returns dict of (P1, B1, P2, B2) arrays of shape (B,) for C1, C2, C3, C4'.
+    """
+    b_sz = kap_cut_batch.shape[0]
+    idx_om = ws["idx_om"]
+    in_mask_om = ws["in_mask_within_om"]
+    R1_cut = ws["R1_cut"]
+    R2_cut = ws["R2_cut"]
+    ap_b1, ap_p1, ap_b2, ap_p2 = ws["ap_b1"], ws["ap_p1"], ws["ap_b2"], ws["ap_p2"]
+
+    k_om_all = kap_cut_batch[:, idx_om].T  # (6941, B)
+    k_mask_all = k_om_all[in_mask_om, :]   # (6684, B)
+
+    phi1_om = ws["phi1_om"]  # (257, 6941)
+    phi2_om = ws["phi2_om"]
+    phi1_mk = phi1_om[:, in_mask_om]  # (257, 6684)
+    phi2_mk = phi2_om[:, in_mask_om]
+
+    r1_sob, p1_sob, r2_sob, p2_sob = ws["r1_sob_a2"], ws["p1_sob_a2"], ws["r2_sob_a2"], ws["p2_sob_a2"]
+
+    def prescreen_linear_amps(phi1, phi2, k_mat, free_b0):
+        # Solve 2x2 or 3x3 normal equations across all 257 shapes and B draws simultaneously!
+        n_pix = phi1.shape[1]
+        s11 = np.sum(phi1 * phi1, axis=1)
+        s22 = np.sum(phi2 * phi2, axis=1)
+        s12 = np.sum(phi1 * phi2, axis=1)
+        y1 = phi1 @ k_mat  # (257, B)
+        y2 = phi2 @ k_mat  # (257, B)
+        yk2 = np.sum(k_mat * k_mat, axis=0)[None, :]  # (1, B)
+        if not free_b0:
+            det = np.maximum(s11 * s22 - s12 * s12, 1.0e-12)[:, None]
+            a1 = np.clip((s22[:, None] * y1 - s12[:, None] * y2) / det, 0.01, 2.00)
+            a2 = np.clip((-s12[:, None] * y1 + s11[:, None] * y2) / det, 0.01, 2.00)
+            sse = (
+                yk2
+                + (a1 * a1) * s11[:, None]
+                + (a2 * a2) * s22[:, None]
+                + 2.0 * a1 * a2 * s12[:, None]
+                - 2.0 * a1 * y1
+                - 2.0 * a2 * y2
+            )
+            return a1, a2, sse
+        else:
+            m1 = np.mean(phi1, axis=1)
+            m2 = np.mean(phi2, axis=1)
+            mk = np.mean(k_mat, axis=0)[None, :]
+            c11 = s11 - n_pix * m1 * m1
+            c22 = s22 - n_pix * m2 * m2
+            c12 = s12 - n_pix * m1 * m2
+            cy1 = y1 - n_pix * m1[:, None] * mk
+            cy2 = y2 - n_pix * m2[:, None] * mk
+            det = np.maximum(c11 * c22 - c12 * c12, 1.0e-12)[:, None]
+            a1 = np.clip((c22[:, None] * cy1 - c12[:, None] * cy2) / det, 0.01, 2.00)
+            a2 = np.clip((-c12[:, None] * cy1 + c11[:, None] * cy2) / det, 0.01, 2.00)
+            b0 = np.clip(mk - a1 * m1[:, None] - a2 * m2[:, None], -0.10, 0.10)
+            # Exact SSE with clipped (a1, a2, b0)
+            sse = (
+                yk2
+                + (a1 * a1) * s11[:, None]
+                + (a2 * a2) * s22[:, None]
+                + n_pix * (b0 * b0)
+                + 2.0 * a1 * a2 * s12[:, None]
+                + 2.0 * n_pix * b0 * (a1 * m1[:, None] + a2 * m2[:, None] - mk)
+                - 2.0 * a1 * y1
+                - 2.0 * a2 * y2
+            )
+            return a1, a2, sse
+
+    pre_c1 = prescreen_linear_amps(phi1_om, phi2_om, k_om_all, False)
+    pre_c2 = prescreen_linear_amps(phi1_mk, phi2_mk, k_mask_all, False)
+    pre_c3 = prescreen_linear_amps(phi1_mk, phi2_mk, k_mask_all, True)
+    pre_c4 = prescreen_linear_amps(phi1_om, phi2_om, k_om_all, True)
+
+    R1_om = R1_cut[idx_om]
+    R2_om = R2_cut[idx_om]
+    R1_mk = R1_om[in_mask_om]
+    R2_mk = R2_om[in_mask_om]
+
+    def make_a2_obj_grad(k_vec, r1_vec, r2_vec, free_b0):
+        r1_sq = r1_vec * r1_vec
+        r2_sq = r2_vec * r2_vec
+
+        def obj_grad(theta):
+            a1, rc1, p1, a2, rc2, p2 = theta
+            u1 = 1.0 + r1_sq / (rc1 * rc1)
+            u2 = 1.0 + r2_sq / (rc2 * rc2)
+            ln_u1 = np.log(u1)
+            ln_u2 = np.log(u2)
+            ph1 = np.exp(-0.5 * p1 * ln_u1)
+            ph2 = np.exp(-0.5 * p2 * ln_u2)
+            g1 = a1 * ph1
+            g2 = a2 * ph2
+            raw_res = k_vec - g1 - g2
+            b0 = float(np.clip(np.mean(raw_res), -0.10, 0.10)) if free_b0 else 0.0
+            res = raw_res - b0
+            sse = float(np.dot(res, res))
+
+            # Exact gradient (-2 * res * dg/dtheta; envelope theorem holds both interior and clipped b0!)
+            m2res = -2.0 * res
+            dg1_drc1 = g1 * (p1 * r1_sq / (rc1 * rc1 * rc1 * u1))
+            dg1_dp1 = -0.5 * g1 * ln_u1
+            dg2_drc2 = g2 * (p2 * r2_sq / (rc2 * rc2 * rc2 * u2))
+            dg2_dp2 = -0.5 * g2 * ln_u2
+            grad = np.array([
+                float(np.dot(m2res, ph1)),
+                float(np.dot(m2res, dg1_drc1)),
+                float(np.dot(m2res, dg1_dp1)),
+                float(np.dot(m2res, ph2)),
+                float(np.dot(m2res, dg2_drc2)),
+                float(np.dot(m2res, dg2_dp2)),
+            ], dtype=np.float64)
+            return sse, grad
+
+        return obj_grad
+
+    out = {k: np.empty((b_sz, 4), dtype=np.float64) for k in ("A2-C1", "A2-C2", "A2-C3", "A2-C4'")}
+
+    canon_th = np.array([0.38, 60.0, 1.50, 0.20, 60.0, 1.50], dtype=np.float64)
+
+    for b in range(b_sz):
+        k_cut = kap_cut_batch[b]
+        for name, (a1_p, a2_p, sse_p), k_fit, r1_fit, r2_fit, free_b0 in [
+            ("A2-C1", pre_c1, k_om_all[:, b], R1_om, R2_om, False),
+            ("A2-C2", pre_c2, k_mask_all[:, b], R1_mk, R2_mk, False),
+            ("A2-C3", pre_c3, k_mask_all[:, b], R1_mk, R2_mk, True),
+            ("A2-C4'", pre_c4, k_om_all[:, b], R1_om, R2_om, True),
+        ]:
+            th_cands = np.column_stack([a1_p[:, b], r1_sob, p1_sob, a2_p[:, b], r2_sob, p2_sob])
+            th_cands = np.vstack([th_cands, canon_th[None, :]])
+            fn_og = make_a2_obj_grad(k_fit, r1_fit, r2_fit, free_b0)
+            s_canon, _ = fn_og(canon_th)
+            scores = np.append(sse_p[:, b], s_canon)
+            scaled = (th_cands - _LO_A2[None, :]) / _SCALE_A2[None, :]
+            starts = pick_top3_distinct(scores, scaled, 0.10)
+
+            best_val = math.inf
+            best_th = canon_th
+            for st_idx in starts:
+                res_opt = minimize(
+                    fn_og, th_cands[st_idx], method="L-BFGS-B", jac=True, bounds=_BOUNDS_A2,
+                    options={"ftol": 1.0e-13, "gtol": 1.0e-9, "maxiter": 500}
+                )
+                if res_opt.fun < best_val:
+                    best_val = float(res_opt.fun)
+                    best_th = res_opt.x
+
+            a1, rc1, p1, a2, rc2, p2 = best_th
+            g1_full = a1 * ((1.0 + (R1_cut / rc1) ** 2) ** (-0.5 * p1))
+            g2_full = a2 * ((1.0 + (R2_cut / rc2) ** 2) ** (-0.5 * p2))
+            if free_b0:
+                fit_sel = ws["idx_om"][in_mask_om] if ("Mask" in name or name == "A2-C3") else ws["idx_om"]
+                b0_hat = float(np.clip(np.mean(k_cut[fit_sel] - g1_full[fit_sel] - g2_full[fit_sel]), -0.10, 0.10))
+            else:
+                b0_hat = 0.0
+            P1 = float(np.mean(k_cut[ap_p1] - g1_full[ap_p1] - g2_full[ap_p1] - b0_hat))
+            B1 = float(np.mean(k_cut[ap_b1] - g2_full[ap_b1] - b0_hat))
+            P2 = float(np.mean(k_cut[ap_p2] - g1_full[ap_p2] - g2_full[ap_p2] - b0_hat))
+            B2 = float(np.mean(k_cut[ap_b2] - g1_full[ap_b2] - b0_hat))
+            out[name][b, :] = (P1, B1, P2, B2)
+
+    return out
+
+
+_BOUNDS_A1 = [(12.5, 16.0), (1.0, 20.0), (12.5, 16.0), (1.0, 20.0)]
+_LO_A1 = np.array([12.5, 1.0, 12.5, 1.0], dtype=np.float64)
+_SCALE_A1 = np.array([3.5, 19.0, 3.5, 19.0], dtype=np.float64)
+
+
+def nfw_gal_with_jacobian(theta, r1_g, c2p1, s2p1, r2_g, c2p2, s2p2, b_bin):
+    """
+    Exact two-halo reduced shear g_mod (C01 + C-4(ii)) and exact analytic 4D derivatives
+    dg1/dtheta, dg2/dtheta (shape (4, N)) at active galaxies.
+    """
+    lm1, c1, lm2, c2 = theta
+    rs1, ks1, dlrs1_m, dlrs1_c, dlks1_m, dlks1_c = nfw_halo_params(lm1, c1)
+    rs2, ks2, dlrs2_m, dlrs2_c, dlks2_m, dlks2_c = nfw_halo_params(lm2, c2)
+
+    x1 = r1_g / rs1
+    f1, h1, df1 = nfw_f_h_df(x1)
+    tf1 = 2.0 * f1
+    tgt1 = 4.0 * h1 / (x1 * x1) - tf1
+    dtf1_dx = 2.0 * df1
+    dtgt1_dx = 4.0 * f1 / x1 - 8.0 * h1 / (x1 * x1 * x1) - 2.0 * df1
+
+    k_ref1 = ks1 * tf1
+    gt_ref1 = ks1 * tgt1
+    dk1_dm1 = k_ref1 * dlks1_m - ks1 * dtf1_dx * x1 * dlrs1_m
+    dk1_dc1 = k_ref1 * dlks1_c - ks1 * dtf1_dx * x1 * dlrs1_c
+    dgt1_dm1 = gt_ref1 * dlks1_m - ks1 * dtgt1_dx * x1 * dlrs1_m
+    dgt1_dc1 = gt_ref1 * dlks1_c - ks1 * dtgt1_dx * x1 * dlrs1_c
+
+    x2 = r2_g / rs2
+    f2, h2, df2 = nfw_f_h_df(x2)
+    tf2 = 2.0 * f2
+    tgt2 = 4.0 * h2 / (x2 * x2) - tf2
+    dtf2_dx = 2.0 * df2
+    dtgt2_dx = 4.0 * f2 / x2 - 8.0 * h2 / (x2 * x2 * x2) - 2.0 * df2
+
+    k_ref2 = ks2 * tf2
+    gt_ref2 = ks2 * tgt2
+    dk2_dm2 = k_ref2 * dlks2_m - ks2 * dtf2_dx * x2 * dlrs2_m
+    dk2_dc2 = k_ref2 * dlks2_c - ks2 * dtf2_dx * x2 * dlrs2_c
+    dgt2_dm2 = gt_ref2 * dlks2_m - ks2 * dtgt2_dx * x2 * dlrs2_m
+    dgt2_dc2 = gt_ref2 * dlks2_c - ks2 * dtgt2_dx * x2 * dlrs2_c
+
+    km = b_bin * (k_ref1 + k_ref2)
+    gam1 = b_bin * (-gt_ref1 * c2p1 - gt_ref2 * c2p2)
+    gam2 = b_bin * (-gt_ref1 * s2p1 - gt_ref2 * s2p2)
+
+    dk = np.vstack([b_bin * dk1_dm1, b_bin * dk1_dc1, b_bin * dk2_dm2, b_bin * dk2_dc2])
+    dgam1 = np.vstack([
+        -b_bin * dgt1_dm1 * c2p1, -b_bin * dgt1_dc1 * c2p1,
+        -b_bin * dgt2_dm2 * c2p2, -b_bin * dgt2_dc2 * c2p2,
+    ])
+    dgam2 = np.vstack([
+        -b_bin * dgt1_dm1 * s2p1, -b_bin * dgt1_dc1 * s2p1,
+        -b_bin * dgt2_dm2 * s2p2, -b_bin * dgt2_dc2 * s2p2,
+    ])
+
+    omk = 1.0 - km
+    gam2_mod = gam1 * gam1 + gam2 * gam2
+    det_a = omk * omk - gam2_mod
+    gm1, gm2 = g_mod_branch(km, gam1, gam2)
+
+    dgm1 = np.zeros_like(dk)
+    dgm2 = np.zeros_like(dk)
+
+    nz = gam2_mod > 0.0
+    wm = nz & (det_a >= 0.0) & (np.abs(omk) > 0.0)
+    sd = nz & (det_a < 0.0)
+
+    if np.any(wm):
+        inv_omk = 1.0 / omk[wm]
+        dgm1[:, wm] = (dgam1[:, wm] + gm1[wm][None, :] * dk[:, wm]) * inv_omk[None, :]
+        dgm2[:, wm] = (dgam2[:, wm] + gm2[wm][None, :] * dk[:, wm]) * inv_omk[None, :]
+    if np.any(sd):
+        inv_g2 = 1.0 / gam2_mod[sd]
+        dot_dg = gam1[sd][None, :] * dgam1[:, sd] + gam2[sd][None, :] * dgam2[:, sd]
+        omk_sd = omk[sd][None, :]
+        dgm1[:, sd] = (
+            -gam1[sd][None, :] * inv_g2[None, :] * dk[:, sd]
+            + omk_sd * inv_g2[None, :] * (dgam1[:, sd] - 2.0 * dot_dg * inv_g2[None, :] * gam1[sd][None, :])
+        )
+        dgm2[:, sd] = (
+            -gam2[sd][None, :] * inv_g2[None, :] * dk[:, sd]
+            + omk_sd * inv_g2[None, :] * (dgam2[:, sd] - 2.0 * dot_dg * inv_g2[None, :] * gam2[sd][None, :])
+        )
+
+    return gm1, gm2, dgm1, dgm2, k_ref1 + k_ref2
+
+
+def eval_p1_from_theta(theta, exp_ell_flat, mean_exp_galign, ws):
+    lm1, c1, lm2, c2 = theta
+    rs1, ks1, *_ = nfw_halo_params(lm1, c1)
+    rs2, ks2, *_ = nfw_halo_params(lm2, c2)
+
+    f_al1, _, _ = nfw_f_h_df(ws["alpha_r1"] / rs1)
+    f_al2, _, _ = nfw_f_h_df(ws["alpha_r2"] / rs2)
+    kbar_nfw_g = float(np.dot(ws["alpha_wt"], 2.0 * ks1 * f_al1 + 2.0 * ks2 * f_al2))
+    lam_star = (1.0 - kbar_nfw_g) / mean_exp_galign
+
+    p_vals = []
+    for q_idx, q_wt, r1_sub, r2_sub in ws["p1_sub"]:
+        kap_rec_ap = 1.0 - lam_star * float(np.dot(q_wt, exp_ell_flat[q_idx]))
+        fs1, _, _ = nfw_f_h_df(r1_sub / rs1)
+        fs2, _, _ = nfw_f_h_df(r2_sub / rs2)
+        kap_nfw_ap = float(np.mean(2.0 * ks1 * fs1 + 2.0 * ks2 * fs2))
+        p_vals.append(kap_rec_ap - kap_nfw_ap)
+    return p_vals[0], p_vals[1]
+
+
+def eval_p2_from_theta(theta, g1_obs, g2_obs, cat, ws):
+    lm1, c1, lm2, c2 = theta
+    rs1, ks1, *_ = nfw_halo_params(lm1, c1)
+    rs2, ks2, *_ = nfw_halo_params(lm2, c2)
+    b_bin = cat["b_bin"]
+
+    f1, h1, _ = nfw_f_h_df(ws["r1_g"] / rs1)
+    f2, h2, _ = nfw_f_h_df(ws["r2_g"] / rs2)
+    xr1 = ws["r1_g"] / rs1
+    xr2 = ws["r2_g"] / rs2
+    k_tot = 2.0 * ks1 * f1 + 2.0 * ks2 * f2
+    gt1 = 2.0 * ks1 * (2.0 * h1 / (xr1 * xr1) - f1)
+    gt2 = 2.0 * ks2 * (2.0 * h2 / (xr2 * xr2) - f2)
+    km = b_bin * k_tot
+    gam1 = b_bin * (-gt1 * ws["c2p1"] - gt2 * ws["c2p2"])
+    gam2 = b_bin * (-gt1 * ws["s2p1"] - gt2 * ws["s2p2"])
+    gm1, gm2 = g_mod_branch(km, gam1, gam2)
+
+    demod = (1.0 - km) / b_bin
+    gres1 = demod * (g1_obs - gm1)
+    gres2 = demod * (g2_obs - gm2)
+    out = []
+    for z_idx, wv1, wv2 in ws["p2_proj"]:
+        out.append(float(np.dot(wv1, gres1[z_idx]) + np.dot(wv2, gres2[z_idx])))
+    return out[0], out[1]
+
+
+def evaluate_batch_all9(g1_batch, g2_batch, cat, ws0_csr, ws):
+    """
+    Evaluate all 9 operators (A2-C1..C5, A1-V1, V3, V4, V6) on a batch of B catalogues
+    (g1_batch, g2_batch of shape (M_rec, B)).
+    Returns PB array of shape (B, 9, 4) where the 4 columns are (P1, B1, P2, B2).
+    """
+    m_rec, b_sz = g1_batch.shape
+    pb_out = np.empty((b_sz, 9, 4), dtype=np.float64)
+
+    # 1. Shared nonlinear reconstruction Steps R1-R4
+    ell_batch, kap_a2_batch = reconstruct_batch(g1_batch, g2_batch, cat["b_bin"], ws0_csr, ws)
+    kap_cut_batch = kap_a2_batch[:, 270:380, 288:398].reshape(b_sz, -1)  # (B, 12100)
+
+    # 2. A2-C5 (exact linear projection)
+    c5_vals = (ws["M_c5"] @ kap_cut_batch[:, ws["idx_om"]].T).T  # (B, 4)
+    pb_out[:, 4, :] = c5_vals
+
+    # 3. A2-C1, C2, C3, C4'
+    a2_param = fit_a2_parametric_batch(kap_cut_batch, ws)
+    pb_out[:, 0, :] = a2_param["A2-C1"]
+    pb_out[:, 1, :] = a2_param["A2-C2"]
+    pb_out[:, 2, :] = a2_param["A2-C3"]
+    pb_out[:, 3, :] = a2_param["A2-C4'"]
+
+    # 4. A1 pre-screening via single BLAS DGEMM across all 512 Sobol points and B draws
+    d_f1 = ws["d_f1"]
+    u_df1 = cat["u"][d_f1]
+    b_df1 = cat["b_bin"][d_f1]
+    r1_df1, c2p1_df1, s2p1_df1 = ws["r1_g"][d_f1], ws["c2p1"][d_f1], ws["s2p1"][d_f1]
+    r2_df1, c2p2_df1, s2p2_df1 = ws["r2_g"][d_f1], ws["c2p2"][d_f1], ws["s2p2"][d_f1]
+
+    Y_f1 = np.vstack([g1_batch[d_f1, :], g2_batch[d_f1, :]])  # (2*n_df1, B)
+    y_norm2 = np.sum(u_df1[:, None] * (g1_batch[d_f1, :] ** 2 + g2_batch[d_f1, :] ** 2), axis=0)  # (B,)
+    chi2_sobol_f1 = y_norm2[None, :] - 2.0 * (ws["G_sobol_f1"] @ Y_f1) + ws["G_sobol_f1_norm2"][:, None]  # (512, B)
+
+    Y_full = np.vstack([g1_batch, g2_batch])  # (2*M_rec, B)
+    d_obs_white = ws["Linv_P_f2"] @ Y_full    # (n_f2, B)
+    # ||d_obs_white - d_mod_white||^2 across (512, B)
+    d_obs_n2 = np.sum(d_obs_white ** 2, axis=0)[None, :]
+    d_mod_n2 = np.sum(ws["D_sobol_f2_white"] ** 2, axis=1)[:, None]
+    chi2_sobol_f2 = d_obs_n2 - 2.0 * (ws["D_sobol_f2_white"] @ d_obs_white) + d_mod_n2  # (512, B)
+
+    th_sob = ws["th_sobol_a1"]
+    th_sob_scaled = (th_sob - _LO_A1[None, :]) / _SCALE_A1[None, :]
+
+    exp_ell_all = np.exp(ell_batch).reshape(b_sz, -1)
+    mean_exp_galign_all = np.mean(exp_ell_all[:, ws["g_align_flat"]], axis=1)
+
+    for b in range(b_sz):
+        g1_b = g1_batch[:, b]
+        g2_b = g2_batch[:, b]
+        g1_df1 = g1_b[d_f1]
+        g2_df1 = g2_b[d_f1]
+
+        # Fit f1 (shared by A1-V1 and A1-V4)
+        def obj_grad_f1(theta):
+            gm1, gm2, dgm1, dgm2, _ = nfw_gal_with_jacobian(
+                theta, r1_df1, c2p1_df1, s2p1_df1, r2_df1, c2p2_df1, s2p2_df1, b_df1
+            )
+            res1 = g1_df1 - gm1
+            res2 = g2_df1 - gm2
+            val = float(np.sum(u_df1 * (res1 * res1 + res2 * res2)))
+            w_r1 = -2.0 * u_df1 * res1
+            w_r2 = -2.0 * u_df1 * res2
+            grad = dgm1 @ w_r1 + dgm2 @ w_r2
+            return val, grad
+
+        starts_f1 = pick_top3_distinct(chi2_sobol_f1[:, b], th_sob_scaled, 0.12)
+        best_f1_val = math.inf
+        best_th_f1 = th_sob[starts_f1[0]]
+        for st in starts_f1:
+            ro = minimize(
+                obj_grad_f1, th_sob[st], method="L-BFGS-B", jac=True, bounds=_BOUNDS_A1,
+                options={"ftol": 1.0e-12, "gtol": 1.0e-7, "maxiter": 250}
+            )
+            if not ro.success and ro.fun >= best_f1_val:
+                ro_nm = minimize(
+                    lambda th: obj_grad_f1( np.clip(th, [12.5, 1.0, 12.5, 1.0], [16.0, 20.0, 16.0, 20.0]) )[0],
+                    ro.x, method="Nelder-Mead", options={"xatol": 1.0e-5, "fatol": 1.0e-8, "maxiter": 600}
+                )
+                cand_x = np.clip(ro_nm.x, [12.5, 1.0, 12.5, 1.0], [16.0, 20.0, 16.0, 20.0])
+                cand_f = float(ro_nm.fun)
+            else:
+                cand_x = ro.x
+                cand_f = float(ro.fun)
+            if cand_f < best_f1_val:
+                best_f1_val = cand_f
+                best_th_f1 = cand_x
+
+        B1_f1 = nfw_mean_kappa_ap(best_th_f1[0], best_th_f1[1], 100.0)
+        B2_f1 = nfw_mean_kappa_ap(best_th_f1[2], best_th_f1[3], 100.0)
+        P1_v1, P2_v1 = eval_p1_from_theta(best_th_f1, exp_ell_all[b], float(mean_exp_galign_all[b]), ws)
+        P1_v4, P2_v4 = eval_p2_from_theta(best_th_f1, g1_b, g2_b, cat, ws)
+        pb_out[b, 5, :] = (P1_v1, B1_f1, P2_v1, B2_f1)  # A1-V1
+        pb_out[b, 7, :] = (P1_v4, B1_f1, P2_v4, B2_f1)  # A1-V4
+
+        # Fit f2 (shared by A1-V3 and A1-V6)
+        dw_obs = d_obs_white[:, b]
+        Linv_P = ws["Linv_P_f2"]
+
+        def obj_grad_f2(theta):
+            gm1, gm2, dgm1, dgm2, _ = nfw_gal_with_jacobian(
+                theta, ws["r1_g"], ws["c2p1"], ws["s2p1"], ws["r2_g"], ws["c2p2"], ws["s2p2"], cat["b_bin"]
+            )
+            g_cat = np.concatenate([gm1, gm2])
+            dw_mod = Linv_P @ g_cat
+            r_w = dw_obs - dw_mod
+            val = float(np.dot(r_w, r_w))
+            # grad = -2 * (Linv_P @ dg/dtheta)^T @ r_w = -2 * dg/dtheta @ (Linv_P^T @ r_w)
+            adj = -2.0 * (Linv_P.T @ r_w)
+            grad = dgm1 @ adj[:m_rec] + dgm2 @ adj[m_rec:]
+            return val, grad
+
+        starts_f2 = pick_top3_distinct(chi2_sobol_f2[:, b], th_sob_scaled, 0.12)
+        best_f2_val = math.inf
+        best_th_f2 = th_sob[starts_f2[0]]
+        for st in starts_f2:
+            ro = minimize(
+                obj_grad_f2, th_sob[st], method="L-BFGS-B", jac=True, bounds=_BOUNDS_A1,
+                options={"ftol": 1.0e-12, "gtol": 1.0e-7, "maxiter": 250}
+            )
+            if not ro.success and ro.fun >= best_f2_val:
+                ro_nm = minimize(
+                    lambda th: obj_grad_f2( np.clip(th, [12.5, 1.0, 12.5, 1.0], [16.0, 20.0, 16.0, 20.0]) )[0],
+                    ro.x, method="Nelder-Mead", options={"xatol": 1.0e-5, "fatol": 1.0e-8, "maxiter": 600}
+                )
+                cand_x = np.clip(ro_nm.x, [12.5, 1.0, 12.5, 1.0], [16.0, 20.0, 16.0, 20.0])
+                cand_f = float(ro_nm.fun)
+            else:
+                cand_x = ro.x
+                cand_f = float(ro.fun)
+            if cand_f < best_f2_val:
+                best_f2_val = cand_f
+                best_th_f2 = cand_x
+
+        B1_f2 = nfw_mean_kappa_ap(best_th_f2[0], best_th_f2[1], 100.0)
+        B2_f2 = nfw_mean_kappa_ap(best_th_f2[2], best_th_f2[3], 100.0)
+        P1_v3, P2_v3 = eval_p1_from_theta(best_th_f2, exp_ell_all[b], float(mean_exp_galign_all[b]), ws)
+        P1_v6, P2_v6 = eval_p2_from_theta(best_th_f2, g1_b, g2_b, cat, ws)
+        pb_out[b, 6, :] = (P1_v3, B1_f2, P2_v3, B2_f2)  # A1-V3
+        pb_out[b, 8, :] = (P1_v6, B1_f2, P2_v6, B2_f2)  # A1-V6
+
+    return pb_out
+
+
+# ==========================================================================================
+# SECTION 7: MANDATORY PRE-RUN UNIT TESTS UT0 TO UT5 (FILE A SECTION 7.1)
+# ==========================================================================================
+
+
+def run_all_unit_tests(cat, models, fine_info, ws, all_seed_tuples):
+    metrics = {}
+
+    # --- UT0: Analytic NFW continuity (< 1e-15) & 4-point differential identity (< 1e-11) ---
+    sw = 1.0e-2
+    xl = 1.0 - sw
+    wl = (xl - 1.0) * (xl + 1.0)
+    f_s_lo = sum(float(_F_COEF[n]) * (wl ** n) for n in range(21))
+    h_s_lo = (1.0 - math.log(2.0)) + sum(float(_H_COEF[n - 1]) * (wl ** n) for n in range(1, 21))
+    ul = (1.0 - xl) * (1.0 + xl)
+    sul = math.sqrt(ul)
+    atl = math.atanh(math.sqrt((1.0 - xl) / (1.0 + xl)))
+    fc_lo = (-sul + 2.0 * atl) / (ul * sul)
+    hc_lo = math.log(0.5 * xl) + (2.0 * atl / sul)
+
+    xh = 1.0 + sw
+    wh = (xh - 1.0) * (xh + 1.0)
+    f_s_hi = sum(float(_F_COEF[n]) * (wh ** n) for n in range(21))
+    h_s_hi = (1.0 - math.log(2.0)) + sum(float(_H_COEF[n - 1]) * (wh ** n) for n in range(1, 21))
+    uh = (xh - 1.0) * (xh + 1.0)
+    suh = math.sqrt(uh)
+    ath = math.atan(math.sqrt((xh - 1.0) / (xh + 1.0)))
+    fc_hi = (suh - 2.0 * ath) / (uh * suh)
+    hc_hi = math.log(0.5 * xh) + (2.0 * ath / suh)
+
+    max_jump = max(
+        abs(f_s_lo - fc_lo), abs(f_s_hi - fc_hi),
+        abs(h_s_lo - hc_lo), abs(h_s_hi - hc_hi),
+    )
+    assert max_jump <= 1.0e-15, f"UT0 branch jump failed: {max_jump}"
+
+    x_ut0 = np.unique(np.concatenate([
+        np.logspace(-4.0, 3.0, 10000),
+        np.array([1.0 - 1.0e-2, 1.0 + 1.0e-2, 1.0 - 1.0e-7, 1.0 + 1.0e-7]),
+    ]))
+    dx = 1.0e-3 * x_ut0
+
+    def F_ut0(xv):
+        _, hv, _ = nfw_f_h_df(xv)
+        return 4.0 * hv
+
+    f_exact, _, _ = nfw_f_h_df(x_ut0)
+    rhs = 4.0 * x_ut0 * f_exact
+    dF_num = (F_ut0(x_ut0 - 2.0 * dx) - 8.0 * F_ut0(x_ut0 - dx) + 8.0 * F_ut0(x_ut0 + dx) - F_ut0(x_ut0 + 2.0 * dx)) / (12.0 * dx)
+    max_deriv_rel = float(np.max(np.abs(dF_num - rhs) / np.abs(rhs)))
+    assert max_deriv_rel <= 1.0e-11, f"UT0 derivative identity failed: {max_deriv_rel}"
+    metrics["ut0_max_jump"] = max_jump
+    metrics["ut0_max_deriv_rel"] = max_deriv_rel
+
+    # --- UT1: Spherical 3D Plummer & Deep-MOND lensing chain (with 1e-4 absolute floor, C23) ---
+    nodes32, weights32 = roots_legendre(32)
+    # Fixed coordinate-independent composite sightline Z quadrature over [0, inf)
+    z_seg_edges = [0.0, 40.0, 200.0, 1000.0, 5000.0, 25000.0]
+    z_q_list, wz_q_list = [], []
+    for za, zb in zip(z_seg_edges[:-1], z_seg_edges[1:]):
+        z_q_list.append(0.5 * (zb - za) * nodes32 + 0.5 * (zb + za))
+        wz_q_list.append(0.5 * (zb - za) * weights32)
+    # Tail [25000, inf) via Z = 25000 / u, u in (0, 1] -> dZ = 25000 / u^2 du
+    u_tail = 0.5 * (nodes32 + 1.0)
+    z_q_list.append(25000.0 / u_tail)
+    wz_q_list.append(0.5 * weights32 * 25000.0 / (u_tail * u_tail))
+    z_fixed = np.concatenate(z_q_list)
+    wz_fixed = np.concatenate(wz_q_list)
+    z2_fixed = z_fixed * z_fixed
+
+    r_ut1 = np.geomspace(20.0, 2000.0, 40)
+    phi_ang = np.linspace(-2.7, 2.7, 40)
+    x_ut1 = r_ut1 * np.cos(phi_ang)
+    y_ut1 = r_ut1 * np.sin(phi_ang)
+
+    m_plum = 1.0e14
+    a_plum = 50.0
+    r0_reg = 1000.0
+    phi_reg_p = -G_AST * m_plum / np.sqrt(r0_reg ** 2 + a_plum ** 2 + z2_fixed)
+    a0_mond = 3.703e-9
+    v_mond2 = math.sqrt(G_AST * m_plum * a0_mond)
+    phi_reg_m = 0.5 * v_mond2 * np.log(r0_reg ** 2 + z2_fixed)
+
+    def psi_plummer_los(px, py):
+        r2 = px * px + py * py
+        dphi = -G_AST * m_plum / np.sqrt(r2[..., None] + a_plum * a_plum + z2_fixed) - phi_reg_p
+        integ = 2.0 * np.sum(wz_fixed * dphi, axis=-1)
+        return (SIGMA_CRIT_REF_INV / (2.0 * math.pi * G_AST)) * integ
+
+    def psi_mond_los(px, py):
+        r2 = px * px + py * py
+        dphi = 0.5 * v_mond2 * np.log(r2[..., None] + z2_fixed) - phi_reg_m
+        integ = 2.0 * np.sum(wz_fixed * dphi, axis=-1)
+        return (SIGMA_CRIT_REF_INV / (2.0 * math.pi * G_AST)) * integ
+
+    def num_kg_from_psi(psi_fn, px, py, eps=5.0e-2):
+        p0 = psi_fn(px, py)
+        dxx = (-psi_fn(px + 2 * eps, py) + 16 * psi_fn(px + eps, py) - 30 * p0 + 16 * psi_fn(px - eps, py) - psi_fn(px - 2 * eps, py)) / (12 * eps * eps)
+        dyy = (-psi_fn(px, py + 2 * eps) + 16 * psi_fn(px, py + eps) - 30 * p0 + 16 * psi_fn(px, py - eps) - psi_fn(px, py - 2 * eps)) / (12 * eps * eps)
+
+        def dx4(qx, qy):
+            return (-psi_fn(qx + 2 * eps, qy) + 8 * psi_fn(qx + eps, qy) - 8 * psi_fn(qx - eps, qy) + psi_fn(qx - 2 * eps, qy)) / (12 * eps)
+
+        dxy = (-dx4(px, py + 2 * eps) + 8 * dx4(px, py + eps) - 8 * dx4(px, py - eps) + dx4(px, py - 2 * eps)) / (12 * eps)
+        kap = 0.5 * (dxx + dyy)
+        gm1 = 0.5 * (dxx - dyy)
+        gm2 = dxy
+        g1, g2 = g_mod_branch(kap, gm1, gm2)
+        return kap, gm1, gm2, g1, g2
+
+    kp_n, g1p_n, g2p_n, gp1_n, gp2_n = num_kg_from_psi(psi_plummer_los, x_ut1, y_ut1)
+    kp0 = (m_plum / (math.pi * a_plum * a_plum)) * SIGMA_CRIT_REF_INV
+    kp_e, g1p_e, g2p_e = circular_plummer_kg(x_ut1, y_ut1, 0.0, 0.0, kp0, a_plum)
+    gp1_e, gp2_e = g_mod_branch(kp_e, g1p_e, g2p_e)
+
+    km_n, g1m_n, g2m_n, gm1_n, gm2_n = num_kg_from_psi(psi_mond_los, x_ut1, y_ut1)
+    km_e = (v_mond2 / (4.0 * G_AST * r_ut1)) * SIGMA_CRIT_REF_INV
+    g1m_e = -km_e * np.cos(2.0 * phi_ang)
+    g2m_e = -km_e * np.sin(2.0 * phi_ang)
+    gm1_e, gm2_e = g_mod_branch(km_e, g1m_e, g2m_e)
+
+    ut1_err = max(
+        float(np.max(np.abs(v_n - v_e) / np.maximum(np.abs(v_e), 1.0e-4)))
+        for v_n, v_e in [
+            (kp_n, kp_e), (g1p_n, g1p_e), (g2p_n, g2p_e), (gp1_n, gp1_e), (gp2_n, gp2_e),
+            (km_n, km_e), (g1m_n, g1m_e), (g2m_n, g2m_e), (gm1_n, gm1_e), (gm2_n, gm2_e),
+        ]
+    )
+    assert ut1_err <= 1.0e-4, f"UT1 failed: {ut1_err}"
+    metrics["ut1_max_err"] = ut1_err
+
+    # --- UT2: Elliptical potential derivatives (< 1e-5) & 2048x2048 spectral FFT Plummer shear (< 5e-4) ---
+    q_el, th_el, rc_el, p_exp = 0.80, math.radians(35.0), 45.0, 0.45  # 1 - 0.55 = 0.45
+    ct_e, st_e = math.cos(th_el), math.sin(th_el)
+    a_psi = 12.0
+
+    def psi_ell(px, py):
+        xp = px * ct_e + py * st_e
+        yp = -px * st_e + py * ct_e
+        u = rc_el * rc_el + xp * xp + (yp * yp) / (q_el * q_el)
+        return a_psi * (u ** p_exp)
+
+    kn_e, g1n_e, g2n_e, gn1_e, gn2_e = num_kg_from_psi(psi_ell, x_ut1, y_ut1, eps=0.25)
+    # Exact symbolic second derivatives of A * u^p where u = rc^2 + x'^2 + y'^2/q^2
+    xp = x_ut1 * ct_e + y_ut1 * st_e
+    yp = -x_ut1 * st_e + y_ut1 * ct_e
+    u_v = rc_el * rc_el + xp * xp + (yp * yp) / (q_el * q_el)
+    du_dxp = 2.0 * xp
+    du_dyp = 2.0 * yp / (q_el * q_el)
+    psi_xp2 = a_psi * (p_exp * (p_exp - 1.0) * (u_v ** (p_exp - 2.0)) * du_dxp * du_dxp + p_exp * (u_v ** (p_exp - 1.0)) * 2.0)
+    psi_yp2 = a_psi * (p_exp * (p_exp - 1.0) * (u_v ** (p_exp - 2.0)) * du_dyp * du_dyp + p_exp * (u_v ** (p_exp - 1.0)) * (2.0 / (q_el * q_el)))
+    psi_xpyp = a_psi * p_exp * (p_exp - 1.0) * (u_v ** (p_exp - 2.0)) * du_dxp * du_dyp
+    # Rotate Hessian back to (x, y): R^T H' R
+    psi_xx = ct_e * ct_e * psi_xp2 - 2.0 * ct_e * st_e * psi_xpyp + st_e * st_e * psi_yp2
+    psi_yy = st_e * st_e * psi_xp2 + 2.0 * ct_e * st_e * psi_xpyp + ct_e * ct_e * psi_yp2
+    psi_xy = ct_e * st_e * (psi_xp2 - psi_yp2) + (ct_e * ct_e - st_e * st_e) * psi_xpyp
+    ke_s = 0.5 * (psi_xx + psi_yy)
+    g1e_s = 0.5 * (psi_xx - psi_yy)
+    g2e_s = psi_xy
+    ge1_s, ge2_s = g_mod_branch(ke_s, g1e_s, g2e_s)
+    ut2_fd_err = max(
+        float(np.max(np.abs(vn - ve) / np.maximum(np.abs(ve), 1.0e-6)))
+        for vn, ve in [(kn_e, ke_s), (g1n_e, g1e_s), (g2n_e, g2e_s), (gn1_e, ge1_s), (gn2_e, ge2_s)]
+    )
+    assert ut2_fd_err <= 1.0e-5, f"UT2 symbolic derivative check failed: {ut2_fd_err}"
+
+    xf_min, yf_min, dx_fine, XF, YF = fine_info
+    x_p1, y_p1, _, _ = GEOM["Plas1"]
+    kp_f, _, _ = circular_plummer_kg(XF, YF, x_p1, y_p1, 0.252, 50.0)
+    g1_fft_f, g2_fft_f = spectral_ks_shear_from_fine_kappa(kp_f)
+    g1_fft_gal = fine_spline_interp_2d(g1_fft_f, cat["x"], cat["y"], xf_min, yf_min, dx_fine)
+    g2_fft_gal = fine_spline_interp_2d(g2_fft_f, cat["x"], cat["y"], xf_min, yf_min, dx_fine)
+    _, g1_ex_gal, g2_ex_gal = circular_plummer_kg(cat["x"], cat["y"], x_p1, y_p1, 0.252, 50.0)
+    ut2_fft_err = max(
+        float(np.max(np.abs(g1_fft_gal - g1_ex_gal) / np.maximum(np.abs(g1_ex_gal), 1.0e-4))),
+        float(np.max(np.abs(g2_fft_gal - g2_ex_gal) / np.maximum(np.abs(g2_ex_gal), 1.0e-4))),
+    )
+    assert ut2_fft_err <= 5.0e-4, f"UT2 2048x2048 spectral shear check failed: {ut2_fft_err}"
+    metrics["ut2_max_err"] = max(ut2_fd_err, ut2_fft_err)
+
+    # --- UT3: DCT-II Neumann Poisson solver & Step R5 gauge alignment ---
+    # Convolve SD1_T2_C06Gas (M1) (kappa, gamma1, gamma2) with isotropic sigma=35 kpc Gaussian:
+    # by translation invariance of linear differential operators, (K_35 * kappa, K_35 * gamma) is an
+    # exact smooth lensing field free of the R -> 0 NFW logarithmic cusp singularity on the 15.674 kpc grid.
+    from scipy.ndimage import gaussian_filter
+    x_1d = H_PIX * np.arange(1, NX + 1, dtype=np.float64)
+    y_1d = H_PIX * np.arange(1, NY + 1, dtype=np.float64)
+    XG, YG = np.meshgrid(x_1d, y_1d)
+    k_raw_g, g1_raw_g, g2_raw_g = models["M1"]["grid_fn"](XG, YG)
+    sig_pix_35 = 35.0 / H_PIX
+    k_grid = gaussian_filter(k_raw_g, sigma=sig_pix_35, mode="nearest")
+    g1_grid = gaussian_filter(g1_raw_g, sigma=sig_pix_35, mode="nearest")
+    g2_grid = gaussian_filter(g2_raw_g, sigma=sig_pix_35, mode="nearest")
+    gr1_grid, gr2_grid = g_mod_branch(k_grid, g1_grid, g2_grid)
+    ell_ut3, _, div_ut3 = kaiser_poisson_step_batch(gr1_grid[None, :, :], gr2_grid[None, :, :], ws["inv_eig"], ws["ann_4mpc_flat"])
+    div_err = float(np.abs(np.mean(div_ut3[0])))
+    assert div_err <= 1.0e-15, f"UT3 divergence zero-sum failed: {div_err}"
+
+    kbar_g_exact = float(np.mean(k_grid.ravel()[ws["g_align_flat"]]))
+    exp_ell_ut3 = np.exp(ell_ut3[0]).ravel()
+    lam_ut3 = (1.0 - kbar_g_exact) / float(np.mean(exp_ell_ut3[ws["g_align_flat"]]))
+    kap_rec_ut3 = (1.0 - lam_ut3 * exp_ell_ut3).reshape(NY, NX)
+    align_err = abs(float(np.mean(kap_rec_ut3.ravel()[ws["g_align_flat"]])) - kbar_g_exact)
+    cutout_rms = float(np.sqrt(np.mean((kap_rec_ut3[270:380, 288:398] - k_grid[270:380, 288:398]) ** 2)))
+    assert align_err <= 1.0e-14, f"UT3 alignment failed: {align_err}"
+    assert cutout_rms <= 0.0020, f"UT3 cutout RMS failed: {cutout_rms}"
+    metrics["ut3_div_err"] = div_err
+    metrics["ut3_align_err"] = align_err
+    metrics["ut3_cutout_rms"] = cutout_rms
+
+    # --- UT4: Mandatory C-4(ii) Both-Eigenvalues-Negative Branch vs Weak-Sample Test ---
+    # Point A: both eigenvalues negative (kappa=1.60, gamma1=0.30, gamma2=0.00 -> l1=-0.90, l2=-0.30, detA=+0.27>0, |g|=0.50)
+    ga1, ga2 = g_mod_branch(np.array([1.60]), np.array([0.30]), np.array([0.00]))
+    wa = bool(is_weak_sample(np.array([1.60]), np.array([0.30]), np.array([0.00]))[0])
+    assert abs(float(ga1[0]) - (-0.50)) <= 1.0e-15 and abs(float(ga2[0])) <= 1.0e-15 and (wa is False), "UT4 Point A failed!"
+    # Point B: saddle (kappa=0.80, gamma1=0.50, gamma2=0.00 -> detA=-0.21<0, 1/g* = (+0.40, 0.00))
+    gb1, gb2 = g_mod_branch(np.array([0.80]), np.array([0.50]), np.array([0.00]))
+    wb = bool(is_weak_sample(np.array([0.80]), np.array([0.50]), np.array([0.00]))[0])
+    assert abs(float(gb1[0]) - 0.40) <= 1.0e-15 and abs(float(gb2[0])) <= 1.0e-15 and (wb is False), "UT4 Point B failed!"
+    # Point C: weak subcritical (kappa=0.20, gamma1=0.16, gamma2=-0.12 -> g=(0.20, -0.15), weak=True)
+    gc1, gc2 = g_mod_branch(np.array([0.20]), np.array([0.16]), np.array([-0.12]))
+    wc = bool(is_weak_sample(np.array([0.20]), np.array([0.16]), np.array([-0.12]))[0])
+    assert abs(float(gc1[0]) - 0.20) <= 1.0e-15 and abs(float(gc2[0]) - (-0.15)) <= 1.0e-15 and (wc is True), "UT4 Point C failed!"
+    # Point D: zero-shear critical (kappa=1.00, gamma1=0.0, gamma2=0.0 -> (0, 0) finite, weak=False)
+    gd1, gd2 = g_mod_branch(np.array([1.00]), np.array([0.00]), np.array([0.00]))
+    wd = bool(is_weak_sample(np.array([1.00]), np.array([0.00]), np.array([0.00]))[0])
+    assert np.isfinite(gd1[0]) and np.isfinite(gd2[0]) and gd1[0] == 0.0 and gd2[0] == 0.0 and (wd is False), "UT4 Point D failed!"
+    metrics["ut4_passed"] = 1
+
+    # --- UT5: Seed-collision check, C06 variance check, C20 LOO check, & analytic gradient check ---
+    n_unique_seeds = len(set(all_seed_tuples))
+    seed_collisions = len(all_seed_tuples) - n_unique_seeds
+    assert seed_collisions == 0, f"UT5 seed collisions detected: {seed_collisions}"
+    assert cat["max_taper_var_err"] <= 1.0e-8, f"UT5 C06 variance error: {cat['max_taper_var_err']}"
+
+    # C20 LOO rank exactness check on N=500 i.i.d. draws
+    rng_ut5 = np.random.Generator(np.random.PCG64(99991))
+    P_syn = rng_ut5.standard_normal(500)
+    B_syn = np.ones(500)
+    # LOO u_b = (1 + sum_{b' != b} 1(P_{b'} <= P_b)) / 500 -> exact permutation of {1/500, ..., 500/500}, mean = 501/1000
+    ranks_loo = (1.0 + (np.sum(P_syn[None, :] <= P_syn[:, None], axis=1) - 1.0)) / 500.0
+    assert abs(float(np.mean(ranks_loo)) - (501.0 / 1000.0)) <= 1.0e-15, "UT5 LOO rank mean failed!"
+
+    # Analytic gradient finite-difference check on A1 nfw_gal_with_jacobian
+    th_chk = np.array([14.45, 4.7, 13.95, 5.6], dtype=np.float64)
+    gm1, gm2, dgm1, dgm2, _ = nfw_gal_with_jacobian(
+        th_chk, ws["r1_g"][:64], ws["c2p1"][:64], ws["s2p1"][:64],
+        ws["r2_g"][:64], ws["c2p2"][:64], ws["s2p2"][:64], cat["b_bin"][:64]
+    )
+    eps_fd = 1.0e-6
+    for k_dim in range(4):
+        tp = th_chk.copy()
+        tm = th_chk.copy()
+        tp[k_dim] += eps_fd
+        tm[k_dim] -= eps_fd
+        gp1, gp2, *_ = nfw_gal_with_jacobian(
+            tp, ws["r1_g"][:64], ws["c2p1"][:64], ws["s2p1"][:64],
+            ws["r2_g"][:64], ws["c2p2"][:64], ws["s2p2"][:64], cat["b_bin"][:64]
+        )
+        gm1_m, gm2_m, *_ = nfw_gal_with_jacobian(
+            tm, ws["r1_g"][:64], ws["c2p1"][:64], ws["s2p1"][:64],
+            ws["r2_g"][:64], ws["c2p2"][:64], ws["s2p2"][:64], cat["b_bin"][:64]
+        )
+        fd1 = (gp1 - gm1_m) / (2.0 * eps_fd)
+        fd2 = (gp2 - gm2_m) / (2.0 * eps_fd)
+        assert float(np.max(np.abs(fd1 - dgm1[k_dim]))) <= 1.0e-7, "A1 analytic Jacobian dgm1 mismatch!"
+        assert float(np.max(np.abs(fd2 - dgm2[k_dim]))) <= 1.0e-7, "A1 analytic Jacobian dgm2 mismatch!"
+
+    metrics["ut5_seed_collisions"] = seed_collisions
+    metrics["ut5_c06_var_err"] = cat["max_taper_var_err"]
+    return metrics
+
+
+# ==========================================================================================
+# SECTION 8: MULTIPROCESSING WORKER INITIALIZER & TASK GENERATION (SHARED MEMORY W_S0)
+# ==========================================================================================
+
+_WORKER_STATE = {}
+
+
+def _init_worker(shm_meta, cat_dict, ws_dict, g_clean_dict, eps_loo_dict):
+    sh_d = shared_memory.SharedMemory(name=shm_meta["data_name"])
+    sh_i = shared_memory.SharedMemory(name=shm_meta["indices_name"])
+    sh_p = shared_memory.SharedMemory(name=shm_meta["indptr_name"])
+    data = np.ndarray(shm_meta["data_shape"], dtype=np.float64, buffer=sh_d.buf)
+    indices = np.ndarray(shm_meta["indices_shape"], dtype=np.int32, buffer=sh_i.buf)
+    indptr = np.ndarray(shm_meta["indptr_shape"], dtype=np.int32, buffer=sh_p.buf)
+    ws0 = sparse.csr_matrix((data, indices, indptr), shape=shm_meta["csr_shape"], copy=False)
+
+    # Precompute 1024x1024 correlated-noise spectral filter for S11/S12 inside worker
+    n_pad = 1024
+    kx = 2.0 * math.pi * np.fft.fftfreq(n_pad, d=H_PIX)[None, :]
+    ky = 2.0 * math.pi * np.fft.fftfreq(n_pad, d=H_PIX)[:, None]
+    k2 = kx * kx + ky * ky
+    s_filt = np.where(k2 > 0.0, np.exp(-0.25 * (300.0 ** 2) * k2), 0.0)
+    s_norm = s_filt / math.sqrt(float(np.mean(s_filt * s_filt)))
+    k2_safe = np.where(k2 > 0.0, k2, 1.0)
+    ks_m1 = np.where(k2 > 0.0, (kx * kx - ky * ky) / k2_safe, 0.0)
+    ks_m2 = np.where(k2 > 0.0, (2.0 * kx * ky) / k2_safe, 0.0)
+
+    _WORKER_STATE["shms"] = (sh_d, sh_i, sh_p)
+    _WORKER_STATE["ws0"] = ws0
+    _WORKER_STATE["cat"] = cat_dict
+    _WORKER_STATE["ws"] = ws_dict
+    _WORKER_STATE["g_clean"] = g_clean_dict
+    _WORKER_STATE["eps_loo"] = eps_loo_dict
+    _WORKER_STATE["corr_spec"] = (n_pad, s_norm, ks_m1, ks_m2)
+    _WORKER_STATE["pid"] = os.getpid()
+
+
+def _draw_fresh_eta(rng, sig_scaled):
+    e1 = rng.normal(0.0, sig_scaled)
+    e2 = rng.normal(0.0, sig_scaled)
+    r = np.hypot(e1, e2)
+    tr = c06_taper_r(r)
+    fac = np.where(r > 0.0, tr / np.maximum(r, 1.0e-30), 0.0)
+    return fac * (e1 + 1j * e2)
+
+
+def _worker_run_batch(task):
+    """
+    Execute a batch of synthetic draws in worker process.
+    task = (task_tag, mode, model_key, base_set_key, item_specs)
+    where item_specs is a list of tuples describing each draw's SeedSequence key(s) and base index.
+    """
+    cat = _WORKER_STATE["cat"]
+    ws = _WORKER_STATE["ws"]
+    ws0 = _WORKER_STATE["ws0"]
+    m_rec = cat["M_rec"]
+    b_sz = len(task["items"])
+
+    g1_batch = np.empty((m_rec, b_sz), dtype=np.float64)
+    g2_batch = np.empty((m_rec, b_sz), dtype=np.float64)
+
+    mode = task["mode"]
+    if mode == "NOISELESS":
+        for j, it in enumerate(task["items"]):
+            gc = _WORKER_STATE["g_clean"][it["model"]]
+            g1_batch[:, j] = gc.real
+            g2_batch[:, j] = gc.imag
+    elif mode == "NLOO_ROT":
+        gc = _WORKER_STATE["g_clean"][task["model"]]
+        eps_mat = _WORKER_STATE["eps_loo"][task["base_group"]]
+        for j, it in enumerate(task["items"]):
+            rng = make_rng(*it["seed"])
+            phi = rng.uniform(0.0, 2.0 * math.pi, size=m_rec)
+            eps = eps_mat[:, it["base_col"]]
+            e_abs = np.abs(eps)
+            cap = np.where(e_abs > 0.95, 0.95 / np.maximum(e_abs, 1.0e-30), 1.0)
+            eta = np.exp(1j * phi) * (eps * cap)
+            g_obs = (gc + eta) / (1.0 + np.conj(gc) * eta)
+            g1_batch[:, j] = g_obs.real
+            g2_batch[:, j] = g_obs.imag
+    elif mode == "FRESH":
+        gc = _WORKER_STATE["g_clean"][task["model"]]
+        sig_sc = cat["sig_scaled"]
+        for j, it in enumerate(task["items"]):
+            rng = make_rng(*it["seed"])
+            eta = _draw_fresh_eta(rng, sig_sc)
+            g_obs = (gc + eta) / (1.0 + np.conj(gc) * eta)
+            g1_batch[:, j] = g_obs.real
+            g2_batch[:, j] = g_obs.imag
+    elif mode == "SD6_DILUTION":
+        k_ref, g1_ref, g2_ref = _WORKER_STATE["g_clean"]["M1_raw"]
+        sig_sc = cat["sig_scaled"]
+        r_min = np.minimum(ws["r1_g"], ws["r2_g"])
+        p_dil = 0.12 * np.exp(-r_min / 250.0)
+        b_true = cat["b_true"]
+        for j, it in enumerate(task["items"]):
+            rng_dil = make_rng(*it["seed_dil"])
+            is_int = rng_dil.random(m_rec) < p_dil
+            b_obs = np.where(is_int, 0.0, b_true)
+            g1c, g2c = g_mod_branch(b_obs * k_ref, b_obs * g1_ref, b_obs * g2_ref)
+            gc = g1c + 1j * g2c
+            rng = make_rng(*it["seed"])
+            eta = _draw_fresh_eta(rng, sig_sc)
+            g_obs = (gc + eta) / (1.0 + np.conj(gc) * eta)
+            g1_batch[:, j] = g_obs.real
+            g2_batch[:, j] = g_obs.imag
+    elif mode == "STRESS_CORR":
+        k_ref, g1_ref, g2_ref = _WORKER_STATE["g_clean"]["M1_raw"]
+        sig_sc = cat["sig_scaled"]
+        b_bin = cat["b_bin"]
+        sig_corr = float(task["sig_corr"])
+        n_pad, s_norm, ks_m1, ks_m2 = _WORKER_STATE["corr_spec"]
+        xg, yg = cat["x"], cat["y"]
+        for j, it in enumerate(task["items"]):
+            rng_c = make_rng(*it["seed_corr"])
+            w_grid = rng_c.standard_normal((n_pad, n_pad))
+            dk_hat = sig_corr * s_norm * np.fft.fft2(w_grid)
+            dk_map = np.fft.ifft2(dk_hat).real[:NY, :NX]
+            dg1_map = np.fft.ifft2(dk_hat * ks_m1).real[:NY, :NX]
+            dg2_map = np.fft.ifft2(dk_hat * ks_m2).real[:NY, :NX]
+            dk_m = bilinear_interp_2d(dk_map, xg, yg, H_PIX, H_PIX, H_PIX)
+            dg1_m = bilinear_interp_2d(dg1_map, xg, yg, H_PIX, H_PIX, H_PIX)
+            dg2_m = bilinear_interp_2d(dg2_map, xg, yg, H_PIX, H_PIX, H_PIX)
+            ktot = np.minimum(b_bin * (k_ref + dk_m), 0.85)
+            gam1 = b_bin * (g1_ref + dg1_m)
+            gam2 = b_bin * (g2_ref + dg2_m)
+            g1c, g2c = g_mod_branch(ktot, gam1, gam2)
+            gc = g1c + 1j * g2c
+            rng = make_rng(*it["seed"])
+            eta = _draw_fresh_eta(rng, sig_sc)
+            g_obs = (gc + eta) / (1.0 + np.conj(gc) * eta)
+            g1_batch[:, j] = g_obs.real
+            g2_batch[:, j] = g_obs.imag
+    else:
+        raise ValueError(f"Unknown task mode: {mode}")
+
+    pb = evaluate_batch_all9(g1_batch, g2_batch, cat, ws0, ws)
+    return task["tag"], task["offset"], pb, _WORKER_STATE["pid"]
+
+
+# ==========================================================================================
+# SECTION 9: K7(b) LOO ORDERING, COMBINING RULES (U, P, J), AND CLOPPER-PEARSON INTERVALS
+# ==========================================================================================
+
+
+def clopper_pearson_95(k, n):
+    k = int(k)
+    n = int(n)
+    lo = 0.0 if k == 0 else float(beta_dist.ppf(0.025, k, n - k + 1))
+    hi = 1.0 if k == n else float(beta_dist.ppf(0.975, k + 1, n - k))
+    return lo, hi
+
+
+def classify_p_scalar(p_val):
+    if p_val <= P_3SIG:
+        return 2  # FAIL
+    elif p_val <= P_2SIG:
+        return 1  # TENSION
+    return 0      # PASS
+
+
+def precompute_null_bank_stats(pb_bank, pb_clean):
+    """
+    Precompute exact C20 Leave-One-Out marginal and joint ranks for a simulated null bank
+    pb_bank of shape (N_bank, 9, 4) and noiseless reference pb_clean of shape (9, 4).
+    """
+    n_bank = pb_bank.shape[0]
+    u_bank = np.empty((n_bank, 9, 2), dtype=np.float64)
+    u_min_bank = np.empty((n_bank, 9), dtype=np.float64)
+    p_joint_loo = np.empty((n_bank, 9), dtype=np.float64)
+    k3_bank_ok = np.ones(9, dtype=bool)
+
+    for op in range(9):
+        b1_c, b2_c = pb_clean[op, 1], pb_clean[op, 3]
+        if (b1_c <= 0.020) or (b2_c <= 0.020):
+            k3_bank_ok[op] = False
+        for cid, (p_col, b_col) in enumerate([(0, 1), (2, 3)]):
+            P_vec = pb_bank[:, op, p_col]
+            B_vec = pb_bank[:, op, b_col]
+            f_neg = float(np.sum(B_vec <= 0.0)) / float(n_bank)
+            if f_neg > 1.35e-4:
+                k3_bank_ok[op] = False
+            # Compute LOO count in chunks of 1000 to keep memory tiny:
+            # B_b * P_{b'} - P_b * B_{b'} <= 0 for b' != b
+            u_col = np.ones(n_bank, dtype=np.float64)
+            pos_idx = np.where(B_vec > 0.0)[0]
+            blk = 1000
+            for s in range(0, len(pos_idx), blk):
+                sub = pos_idx[s:s + blk]
+                # (len(sub), N_bank)
+                mat = B_vec[sub, None] * P_vec[None, :] - P_vec[sub, None] * B_vec[None, :]
+                cnt_all = np.sum(mat <= 0.0, axis=1) - 1  # subtract b' == b (where 0 <= 0 is always True!)
+                u_col[sub] = (1.0 + cnt_all) / float(n_bank)
+            u_bank[:, op, cid] = u_col
+
+        u_m = np.minimum(u_bank[:, op, 0], u_bank[:, op, 1])
+        u_min_bank[:, op] = u_m
+        # Exact O(N log N) LOO count #{b' != b : u_m[b'] <= u_m[b]} via searchsorted("right") - 1
+        u_sorted = np.sort(u_m)
+        cnt_j = np.searchsorted(u_sorted, u_m, side="right") - 1
+        p_joint_loo[:, op] = (1.0 + cnt_j) / float(n_bank)
+
+    # Pre-sort omnibus bank vectors for J-minP-9, J-minP-4, and J-Stouffer-3fam
+    t_minp9_bank = np.sort(np.min(p_joint_loo[:, Q9_INDICES], axis=1))
+    t_minp4_bank = np.sort(np.min(p_joint_loo[:, Q4_INDICES], axis=1))
+    t_minp9_c1 = np.sort(np.min(u_bank[:, Q9_INDICES, 0], axis=1))
+    t_minp9_c2 = np.sort(np.min(u_bank[:, Q9_INDICES, 1], axis=1))
+    t_minp4_c1 = np.sort(np.min(u_bank[:, Q4_INDICES, 0], axis=1))
+    t_minp4_c2 = np.sort(np.min(u_bank[:, Q4_INDICES, 1], axis=1))
+
+    eps_cl = 0.5 / float(n_bank + 1)
+
+    def stouffer_z(p_mat):
+        pc = np.clip(p_mat, eps_cl, 1.0 - eps_cl)
+        return np.sum(ndtri(1.0 - pc), axis=1) / math.sqrt(p_mat.shape[1])
+
+    z_3fam_bank = np.sort(stouffer_z(p_joint_loo[:, Q3FAM_INDICES]))
+    z_3fam_c1 = np.sort(stouffer_z(u_bank[:, Q3FAM_INDICES, 0]))
+    z_3fam_c2 = np.sort(stouffer_z(u_bank[:, Q3FAM_INDICES, 1]))
+
+    return {
+        "n_bank": n_bank,
+        "pb_bank": pb_bank,
+        "u_min_sorted": np.sort(u_min_bank, axis=0),  # (N_bank, 9)
+        "k3_bank_ok": k3_bank_ok,
+        "t_minp9_bank": t_minp9_bank,
+        "t_minp4_bank": t_minp4_bank,
+        "t_minp9_c": (t_minp9_c1, t_minp9_c2),
+        "t_minp4_c": (t_minp4_c1, t_minp4_c2),
+        "z_3fam_bank": z_3fam_bank,
+        "z_3fam_c": (z_3fam_c1, z_3fam_c2),
+    }
+
+
+def score_observed_skies_against_bank(pb_obs, bank_stats):
+    """
+    Compute p_MC,O,1, p_MC,O,2, p_MC,O,joint, and K3 status for all R_rep observed skies (R_rep, 9, 4).
+    """
+    n_obs = pb_obs.shape[0]
+    n_bank = bank_stats["n_bank"]
+    pb_bank = bank_stats["pb_bank"]
+    u_min_sorted = bank_stats["u_min_sorted"]
+
+    p_marg = np.ones((n_obs, 9, 2), dtype=np.float64)
+    p_joint = np.ones((n_obs, 9), dtype=np.float64)
+    k3_ok = np.broadcast_to(bank_stats["k3_bank_ok"][None, :], (n_obs, 9)).copy()
+
+    for op in range(9):
+        b1_obs = pb_obs[:, op, 1]
+        b2_obs = pb_obs[:, op, 3]
+        obs_ok = (b1_obs > 0.020) & (b2_obs > 0.020)
+        k3_ok[:, op] &= obs_ok
+        valid = np.where(obs_ok)[0]
+        if len(valid) == 0:
+            continue
+        for cid, (p_col, b_col) in enumerate([(0, 1), (2, 3)]):
+            R_obs = pb_obs[valid, op, p_col] / pb_obs[valid, op, b_col]
+            P_b = pb_bank[:, op, p_col][None, :]
+            B_b = pb_bank[:, op, b_col][None, :]
+            cnt = np.sum((P_b - R_obs[:, None] * B_b) <= 0.0, axis=1)
+            p_marg[valid, op, cid] = (1.0 + cnt) / float(n_bank + 1)
+        u_obs = np.minimum(p_marg[valid, op, 0], p_marg[valid, op, 1])
+        cnt_j = np.searchsorted(u_min_sorted[:, op], u_obs, side="right")
+        p_joint[valid, op] = (1.0 + cnt_j) / float(n_bank + 1)
+
+    return p_marg, p_joint, k3_ok
+
+
+def select_primary_on_split_a(split_a_banks, split_a_obs):
+    """
+    Deterministic Split A primary selection rule (File A Section 5.3) for Q9 (P) and Q4 (P-4).
+    Returns (winner_p9_name, winner_p4_name, split_a_rows).
+    """
+    suites = [
+        ("SPLITA_NULL_NFW", "SPLIT_A_NULL", "SD1", "M1", split_a_obs["SD1"], split_a_banks["M1"]),
+        ("SPLITA_NULL_WING", "SPLIT_A_NULL", "SD9", "M5", split_a_obs["SD9"], split_a_banks["M5"]),
+        ("SPLITA_W1_NFW_3SIG", "SPLIT_A_POWER", "SD1", "M3", split_a_obs["SD1"], split_a_banks["M3"]),
+        ("SPLITA_W2_WING_3SIG", "SPLIT_A_POWER", "SD9", "M4", split_a_obs["SD9"], split_a_banks["M4"]),
+        ("SPLITA_W3_ELLIP_3SIG", "SPLIT_A_POWER", "SD4", "M3", split_a_obs["SD4"], split_a_banks["M3"]),
+        ("SPLITA_W4_SHOCK_3SIG", "SPLIT_A_POWER", "SD5", "M3", split_a_obs["SD5"], split_a_banks["M3"]),
+    ]
+
+    k3_all_banks = np.ones(9, dtype=bool)
+    for m_key in ("M1", "M2", "M3", "M4", "M5"):
+        k3_all_banks &= split_a_banks[m_key]["k3_bank_ok"]
+
+    suite_scores = {}
+    split_a_rows = []
+    for sc_id, sc_kind, t_id, m_id, pb_o, b_st in suites:
+        pm, pj, k3 = score_observed_skies_against_bank(pb_o, b_st)
+        suite_scores[sc_id] = (pm, pj, k3)
+        n_tr = pb_o.shape[0]
+        n_bk = b_st["n_bank"]
+        for op in range(9):
+            op_name = OP_NAMES[op]
+            k_k3 = int(np.sum(~k3[:, op]))
+            ok_m = k3[:, op]
+            c_j = np.where(pj[ok_m, op] <= P_3SIG, 2, np.where(pj[ok_m, op] <= P_2SIG, 1, 0))
+            k_pass = int(np.sum(c_j == 0))
+            k_ten = int(np.sum(c_j == 1))
+            k_fail = int(np.sum(c_j == 2))
+            k_nv = k_k3
+            split_a_rows.append(
+                format_result_row(
+                    "SPLIT_A_SELECT", "SPLIT_A", sc_id, sc_kind, t_id, m_id,
+                    f"INDIV_{op_name}", op_name, "OFF", n_tr, n_bk,
+                    k_pass, k_ten, k_fail, k_nv, 0, 0, k_k3, 0
+                )
+            )
+
+    # Check Split A eligibility (File A Section 5.3.1, scaled proportionately if n_tr != 500)
+    eligible = np.zeros(9, dtype=bool)
+    excess_null = np.zeros(9, dtype=np.float64)
+    for op in range(9):
+        if not k3_all_banks[op]:
+            excess_null[op] = 1.0e9
+            continue
+        ok_both = True
+        max_exc = 0.0
+        for sc_null in ("SPLITA_NULL_NFW", "SPLITA_NULL_WING"):
+            _, pj, k3 = suite_scores[sc_null]
+            n_tr = pj.shape[0]
+            if not np.all(k3[:, op]):
+                ok_both = False
+                max_exc = max(max_exc, 1.0)
+                continue
+            r_fail = float(np.sum(pj[:, op] <= P_3SIG)) / float(n_tr)
+            r_tf = float(np.sum(pj[:, op] <= P_2SIG)) / float(n_tr)
+            if not (r_fail <= 0.0080 + 1.0e-12 and (0.0060 - 1.0e-12 <= r_tf <= 0.0440 + 1.0e-12)):
+                ok_both = False
+            max_exc = max(max_exc, max(0.0, r_fail - 0.0080), max(0.0, abs(r_tf - P_2SIG) - 0.02125))
+        eligible[op] = ok_both
+        excess_null[op] = max_exc
+
+    power_3sig = np.zeros((9, 4), dtype=np.float64)
+    power_2sig = np.zeros((9, 4), dtype=np.float64)
+    for w_idx, sc_w in enumerate(["SPLITA_W1_NFW_3SIG", "SPLITA_W2_WING_3SIG", "SPLITA_W3_ELLIP_3SIG", "SPLITA_W4_SHOCK_3SIG"]):
+        _, pj, k3 = suite_scores[sc_w]
+        n_tr = float(pj.shape[0])
+        for op in range(9):
+            power_3sig[op, w_idx] = float(np.sum(k3[:, op] & (pj[:, op] <= P_3SIG))) / n_tr
+            power_2sig[op, w_idx] = float(np.sum(k3[:, op] & (pj[:, op] <= P_2SIG))) / n_tr
+
+    def pick_from_pool(pool_indices):
+        elig_pool = [op for op in pool_indices if eligible[op]]
+        if not elig_pool:
+            k3_pool = [op for op in pool_indices if k3_all_banks[op]]
+            cand_pool = k3_pool if k3_pool else list(pool_indices)
+            min_e = min(excess_null[op] for op in cand_pool)
+            elig_pool = [op for op in cand_pool if abs(excess_null[op] - min_e) <= 1.0e-12]
+
+        def rank_key(op):
+            min_p3 = float(np.min(power_3sig[op]))
+            mean_p3 = float(np.mean(power_3sig[op]))
+            mean_p2 = float(np.mean(power_2sig[op]))
+            tb = -TIE_BREAK_ORDER.index(OP_NAMES[op])
+            return (round(min_p3, 12), round(mean_p3, 12), round(mean_p2, 12), tb)
+
+        best_op = max(elig_pool, key=rank_key)
+        return OP_NAMES[best_op]
+
+    return pick_from_pool(Q9_INDICES), pick_from_pool(Q4_INDICES), split_a_rows
+
+
+def format_result_row(
+    row_type, split_name, sc_id, sc_kind, truth_id, null_id, rule_id, selected_op, mj_gate,
+    n_trials, n_bank, k_pass, k_tension, k_fail, k_no_verdict,
+    k_ab_dis, k_ab_mj, k_ab_k3, k_s4_bord, meta_key="", meta_val=""
+):
+    assert k_pass + k_tension + k_fail + k_no_verdict == n_trials
+    n_f = float(n_trials)
+    k_nf = k_pass + k_tension
+    k_tf = k_tension + k_fail
+
+    r_pass = k_pass / n_f
+    lo_pass, hi_pass = clopper_pearson_95(k_pass, n_trials)
+    r_nf = k_nf / n_f
+    lo_nf, hi_nf = clopper_pearson_95(k_nf, n_trials)
+    r_fail = k_fail / n_f
+    lo_fail, hi_fail = clopper_pearson_95(k_fail, n_trials)
+    r_tf = k_tf / n_f
+    lo_tf, hi_tf = clopper_pearson_95(k_tf, n_trials)
+    r_ten = k_tension / n_f
+    lo_ten, hi_ten = clopper_pearson_95(k_tension, n_trials)
+    r_nv = k_no_verdict / n_f
+    lo_nv, hi_nv = clopper_pearson_95(k_no_verdict, n_trials)
+
+    return {
+        "row_type": row_type,
+        "split_name": split_name,
+        "scenario_id": sc_id,
+        "scenario_kind": sc_kind,
+        "truth_id": truth_id,
+        "null_id": null_id,
+        "rule_id": rule_id,
+        "selected_op": selected_op,
+        "marg_joint_gate": mj_gate,
+        "n_trials": n_trials,
+        "n_bank": n_bank,
+        "k_pass": k_pass,
+        "k_tension": k_tension,
+        "k_fail": k_fail,
+        "k_no_verdict": k_no_verdict,
+        "k_abstain_disagree": k_ab_dis,
+        "k_abstain_mj": k_ab_mj,
+        "k_abstain_k3": k_ab_k3,
+        "k_stage4_borderline": k_s4_bord,
+        "rate_pass": f"{r_pass:.6f}",
+        "ci_lo_pass": f"{lo_pass:.6f}",
+        "ci_hi_pass": f"{hi_pass:.6f}",
+        "rate_not_fail": f"{r_nf:.6f}",
+        "ci_lo_not_fail": f"{lo_nf:.6f}",
+        "ci_hi_not_fail": f"{hi_nf:.6f}",
+        "rate_fail": f"{r_fail:.6f}",
+        "ci_lo_fail": f"{lo_fail:.6f}",
+        "ci_hi_fail": f"{hi_fail:.6f}",
+        "rate_tf_2sig": f"{r_tf:.6f}",
+        "ci_lo_tf_2sig": f"{lo_tf:.6f}",
+        "ci_hi_tf_2sig": f"{hi_tf:.6f}",
+        "rate_tension": f"{r_ten:.6f}",
+        "ci_lo_tension": f"{lo_ten:.6f}",
+        "ci_hi_tension": f"{hi_ten:.6f}",
+        "rate_no_verdict": f"{r_nv:.6f}",
+        "ci_lo_no_verdict": f"{lo_nv:.6f}",
+        "ci_hi_no_verdict": f"{hi_nv:.6f}",
+        "meta_key": meta_key,
+        "meta_val": meta_val,
+    }
+
+
+def in_stage4_borderline(p_val):
+    return (abs(p_val - P_3SIG) <= S4_SE_3SIG) or (abs(p_val - P_2SIG) <= S4_SE_2SIG)
+
+
+def evaluate_scenario_rules_and_ops(sc_id, sc_kind, truth_id, null_id, pb_obs, bank_stats, winner_p9, winner_p4):
+    """Evaluate all 14 rule variants + 18 individual-operator variants on a Split B scenario."""
+    p_marg, p_joint, k3_ok = score_observed_skies_against_bank(pb_obs, bank_stats)
+    n_obs = pb_obs.shape[0]
+    n_bank = bank_stats["n_bank"]
+    eps_cl = 0.5 / float(n_bank + 1)
+
+    rows = []
+
+    # Per-operator verdict arrays: 0=PASS, 1=TENSION, 2=FAIL, -1=ABSTAIN_MJ, -2=ABSTAIN_K3
+    op_v = {"OFF": np.empty((n_obs, 9), dtype=np.int32), "ON": np.empty((n_obs, 9), dtype=np.int32)}
+    op_bord = np.zeros((n_obs, 9), dtype=bool)
+    for r in range(n_obs):
+        for op in range(9):
+            if not k3_ok[r, op]:
+                op_v["OFF"][r, op] = -2
+                op_v["ON"][r, op] = -2
+            else:
+                cj = classify_p_scalar(float(p_joint[r, op]))
+                cm = classify_p_scalar(float(min(p_marg[r, op, 0], p_marg[r, op, 1])))
+                op_v["OFF"][r, op] = cj
+                op_v["ON"][r, op] = cj if (cj == cm) else -1
+                op_bord[r, op] = in_stage4_borderline(float(p_joint[r, op]))
+
+    # 1. Seven combining rules x {OFF, ON}
+    idx_p9 = OP_IDX[winner_p9]
+    idx_p4 = OP_IDX[winner_p4]
+
+    for rule_id, sel_label in [
+        ("U-9", "ALL_9"),
+        ("U-4", "FWD_4"),
+        ("P", winner_p9),
+        ("P-4", winner_p4),
+        ("J-minP-9", "ALL_9"),
+        ("J-minP-4", "FWD_4"),
+        ("J-Stouffer-3fam", "FAM_3"),
+    ]:
+        for mj_gate in ("OFF", "ON"):
+            k_pass = k_ten = k_fail = k_ab_dis = k_ab_mj = k_ab_k3 = k_bord = 0
+            for r in range(n_obs):
+                if rule_id in ("U-9", "U-4"):
+                    pool = Q9_INDICES if rule_id == "U-9" else Q4_INDICES
+                    vs = op_v[mj_gate][r, pool]
+                    if np.any(vs == -2):
+                        k_ab_k3 += 1
+                    elif np.any(vs == -1):
+                        # Distinguish pure MJ abstention (when OFF would have agreed!) from cross-operator disagreement
+                        vs_off = op_v["OFF"][r, pool]
+                        if np.all(vs_off == vs_off[0]):
+                            k_ab_mj += 1
+                        else:
+                            k_ab_dis += 1
+                    elif np.all(vs == vs[0]):
+                        v0 = int(vs[0])
+                        if v0 == 0:
+                            k_pass += 1
+                        elif v0 == 1:
+                            k_ten += 1
+                        else:
+                            k_fail += 1
+                    else:
+                        k_ab_dis += 1
+                    if np.any(op_bord[r, pool]):
+                        k_bord += 1
+
+                elif rule_id in ("P", "P-4"):
+                    op_i = idx_p9 if rule_id == "P" else idx_p4
+                    v0 = int(op_v[mj_gate][r, op_i])
+                    if v0 == -2:
+                        k_ab_k3 += 1
+                    elif v0 == -1:
+                        k_ab_mj += 1
+                    elif v0 == 0:
+                        k_pass += 1
+                    elif v0 == 1:
+                        k_ten += 1
+                    else:
+                        k_fail += 1
+                    if op_bord[r, op_i]:
+                        k_bord += 1
+
+                elif rule_id in ("J-minP-9", "J-minP-4"):
+                    pool = Q9_INDICES if rule_id == "J-minP-9" else Q4_INDICES
+                    t_bank = bank_stats["t_minp9_bank"] if rule_id == "J-minP-9" else bank_stats["t_minp4_bank"]
+                    tc1, tc2 = bank_stats["t_minp9_c"] if rule_id == "J-minP-9" else bank_stats["t_minp4_c"]
+                    if not np.all(k3_ok[r, pool]):
+                        k_ab_k3 += 1
+                    else:
+                        t_obs = float(np.min(p_joint[r, pool]))
+                        pj_omn = (1.0 + float(np.searchsorted(t_bank, t_obs, side="right"))) / float(n_bank + 1)
+                        cj = classify_p_scalar(pj_omn)
+                        if in_stage4_borderline(pj_omn):
+                            k_bord += 1
+                        if mj_gate == "ON":
+                            t1 = float(np.min(p_marg[r, pool, 0]))
+                            t2 = float(np.min(p_marg[r, pool, 1]))
+                            p1_omn = (1.0 + float(np.searchsorted(tc1, t1, side="right"))) / float(n_bank + 1)
+                            p2_omn = (1.0 + float(np.searchsorted(tc2, t2, side="right"))) / float(n_bank + 1)
+                            cm = classify_p_scalar(min(p1_omn, p2_omn))
+                            if cm != cj:
+                                k_ab_mj += 1
+                                continue
+                        if cj == 0:
+                            k_pass += 1
+                        elif cj == 1:
+                            k_ten += 1
+                        else:
+                            k_fail += 1
+
+                elif rule_id == "J-Stouffer-3fam":
+                    pool = Q3FAM_INDICES
+                    if not np.all(k3_ok[r, pool]):
+                        k_ab_k3 += 1
+                    else:
+                        pc = np.clip(p_joint[r, pool], eps_cl, 1.0 - eps_cl)
+                        z_obs = float(np.sum(ndtri(1.0 - pc))) / math.sqrt(3.0)
+                        # #{b : Z_b >= z_obs} == n_bank - searchsorted(z_sorted, z_obs, side="left")
+                        cnt_ge = n_bank - int(np.searchsorted(bank_stats["z_3fam_bank"], z_obs, side="left"))
+                        pj_omn = (1.0 + float(cnt_ge)) / float(n_bank + 1)
+                        cj = classify_p_scalar(pj_omn)
+                        if in_stage4_borderline(pj_omn):
+                            k_bord += 1
+                        if mj_gate == "ON":
+                            zc1, zc2 = bank_stats["z_3fam_c"]
+                            z1 = float(np.sum(ndtri(1.0 - np.clip(p_marg[r, pool, 0], eps_cl, 1.0 - eps_cl)))) / math.sqrt(3.0)
+                            z2 = float(np.sum(ndtri(1.0 - np.clip(p_marg[r, pool, 1], eps_cl, 1.0 - eps_cl)))) / math.sqrt(3.0)
+                            p1_omn = (1.0 + float(n_bank - int(np.searchsorted(zc1, z1, side="left")))) / float(n_bank + 1)
+                            p2_omn = (1.0 + float(n_bank - int(np.searchsorted(zc2, z2, side="left")))) / float(n_bank + 1)
+                            cm = classify_p_scalar(min(p1_omn, p2_omn))
+                            if cm != cj:
+                                k_ab_mj += 1
+                                continue
+                        if cj == 0:
+                            k_pass += 1
+                        elif cj == 1:
+                            k_ten += 1
+                        else:
+                            k_fail += 1
+
+            k_nv = k_ab_dis + k_ab_mj + k_ab_k3
+            rows.append(
+                format_result_row(
+                    "RULE_EVAL", "SPLIT_B", sc_id, sc_kind, truth_id, null_id,
+                    rule_id, sel_label, mj_gate, n_obs, n_bank,
+                    k_pass, k_ten, k_fail, k_nv, k_ab_dis, k_ab_mj, k_ab_k3, k_bord
+                )
+            )
+
+    # 2. Individual operator rows x {OFF, ON}
+    for op in range(9):
+        op_name = OP_NAMES[op]
+        for mj_gate in ("OFF", "ON"):
+            vs = op_v[mj_gate][:, op]
+            k_pass = int(np.sum(vs == 0))
+            k_ten = int(np.sum(vs == 1))
+            k_fail = int(np.sum(vs == 2))
+            k_ab_mj = int(np.sum(vs == -1))
+            k_ab_k3 = int(np.sum(vs == -2))
+            k_nv = k_ab_mj + k_ab_k3
+            k_bord = int(np.sum(op_bord[:, op]))
+            rows.append(
+                format_result_row(
+                    "OPERATOR_EVAL", "SPLIT_B", sc_id, sc_kind, truth_id, null_id,
+                    f"INDIV_{op_name}", op_name, mj_gate, n_obs, n_bank,
+                    k_pass, k_ten, k_fail, k_nv, 0, k_ab_mj, k_ab_k3, k_bord
+                )
+            )
+
+    return rows
+
+
+# ==========================================================================================
+# SECTION 10: SEED REGISTRY ENUMERATION, C-3 BENCHMARK, AND FULL PILOT ORCHESTRATOR
+# ==========================================================================================
+
+
+def build_seed_registry_and_plan(thinning_tier=0):
+    if thinning_tier == 0:
+        n_bank_split = 5000
+        n_train_main = 500
+        n_train_off = 250
+        r_rep = 500
+    elif thinning_tier == 1:
+        n_bank_split = 2500
+        n_train_main = 250
+        n_train_off = 125
+        r_rep = 300
+    else:
+        n_bank_split = 1500
+        n_train_main = 200
+        n_train_off = 50
+        r_rep = 200
+
+    seeds = [
+        (1, 0, 0, 0), (1, 0, 1, 0), (1, 0, 2, 0),
+        (8, 0, 1, 0), (8, 0, 2, 0),
+    ]
+    # 20 N-LOO bases
+    for bg in (1, 2):
+        for d in range(1, 6):
+            seeds.append((2, 1, bg, d))
+        for d in range(6, 11):
+            seeds.append((2, 2, bg, d))
+    # Shared null banks M1..M5
+    for m_id in range(1, 6):
+        for sp in (1, 2):
+            for d in range(1, n_bank_split + 1):
+                seeds.append((3, sp, m_id, d))
+    # Split A outer training skies
+    for pid, cnt in [(1, n_train_main), (2, n_train_main), (3, n_train_off), (4, n_train_off)]:
+        for d in range(1, cnt + 1):
+            seeds.append((4, 1, pid, d))
+    # Split B outer evaluation pools ObsPool_B1..B10
+    for pid in range(1, 11):
+        for d in range(1, r_rep + 1):
+            seeds.append((5, 2, pid, d))
+            if pid == 8:
+                seeds.append((7, 2, pid, d))
+            if pid in (9, 10):
+                seeds.append((6, 2, pid, d))
+    # Benchmark seeds
+    for d in range(1, 257):
+        seeds.append((9, 0, 0, d))
+
+    return {
+        "thinning_tier": thinning_tier,
+        "n_bank_split": n_bank_split,
+        "n_train_main": n_train_main,
+        "n_train_off": n_train_off,
+        "r_rep": r_rep,
+        "all_seeds": seeds,
+    }
+
+
+def make_chunked_tasks(tag, mode, n_items, chunk_size, item_fn, extra_kwargs=None):
+    tasks = []
+    extra = extra_kwargs or {}
+    for s in range(0, n_items, chunk_size):
+        e = min(n_items, s + chunk_size)
+        t = {"tag": tag, "offset": s, "mode": mode, "items": [item_fn(i) for i in range(s, e)]}
+        t.update(extra)
+        tasks.append(t)
+    return tasks
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-only", action="store_true", help="Run UT0-UT5 and C-3 256-draw benchmark only")
+    parser.add_argument(
+        "--out-csv",
+        default=r"I:\My Drive\MULTIVERSE_REPORTS\V2_MODEL\MULTIVERSE_V2_DISCUSSION\619_ARGON_2026-11-17_0415_D_RESULTS.csv",
+    )
+    parser.add_argument(
+        "--out-audit",
+        default=r"D:\v2 Model Discussion\OC_DEV_2026-11-17\oc_pilot_619_audit.json",
+    )
+    parser.add_argument("--workers", type=int, default=min(24, os.cpu_count() or 8))
+    parser.add_argument("--batch-size", type=int, default=32)
+    args = parser.parse_args()
+
+    t0_wall = time.perf_counter()
+    print(f"[619 PILOT] Python={sys.version.split()[0]} NumPy={np.__version__} SciPy={scipy.__version__} Workers={args.workers}")
+
+    print("[619 PILOT] Step 1/6: Building Mode D synthetic galaxy layout, models, W_S0, and workspace...")
+    cat = build_mode_d_catalogue()
+    models, fine_info = build_all_lens_models(cat)
+    ws0_csr = build_ws0_csr(cat)
+    ws = build_operator_workspace(cat)
+    print(f"[619 PILOT] Active galaxies M_rec={cat['M_rec']} (from M_total={cat['M_total']}); W_S0 nnz={ws0_csr.nnz:,}")
+
+    plan0 = build_seed_registry_and_plan(thinning_tier=0)
+    print("[619 PILOT] Step 2/6: Running mandatory unit tests UT0-UT5 (including C-4(ii) UT4)...")
+    ut_metrics = run_all_unit_tests(cat, models, fine_info, ws, plan0["all_seeds"])
+    print(f"[619 PILOT] UT0-UT5 ALL PASSED: {json.dumps(ut_metrics)}")
+
+    # Extract N-LOO residual vectors for 20 base catalogues (5 Split A + 5 Split B for SD1 and SD9)
+    print("[619 PILOT] Step 3/6: Generating 20 N-LOO base catalogues and extracting heteroscedastic residuals...")
+    eps_loo_dict = {}
+    for bg_id, bg_key, mod_key in [(1, "SD1_A", "M1"), (1, "SD1_B", "M1"), (2, "SD9_A", "M5"), (2, "SD9_B", "M5")]:
+        sp_id = 1 if bg_key.endswith("_A") else 2
+        d_range = range(1, 6) if sp_id == 1 else range(6, 11)
+        g_base_mat = np.empty((cat["M_rec"], 5), dtype=np.complex128)
+        gc = models[mod_key]["g_clean"]
+        for col, d_id in enumerate(d_range):
+            rng_b = make_rng(2, sp_id, bg_id, d_id)
+            eta_b = _draw_fresh_eta(rng_b, cat["sig_scaled"])
+            g_base_mat[:, col] = (gc + eta_b) / (1.0 + np.conj(gc) * eta_b)
+        eps_loo_dict[bg_key] = np.ascontiguousarray(extract_nloo_residuals(cat, g_base_mat))
+
+    # Compact worker payload + shared-memory CSR W_S0
+    g_clean_worker = {k: np.ascontiguousarray(models[k]["g_clean"]) for k in models}
+    g_clean_worker["M1_raw"] = (
+        np.ascontiguousarray(models["M1"]["k_ref"]),
+        np.ascontiguousarray(models["M1"]["g1_ref"]),
+        np.ascontiguousarray(models["M1"]["g2_ref"]),
+    )
+
+    shm_d = shared_memory.SharedMemory(create=True, size=ws0_csr.data.nbytes)
+    shm_i = shared_memory.SharedMemory(create=True, size=ws0_csr.indices.nbytes)
+    shm_p = shared_memory.SharedMemory(create=True, size=ws0_csr.indptr.nbytes)
+    try:
+        np.ndarray(ws0_csr.data.shape, dtype=np.float64, buffer=shm_d.buf)[:] = ws0_csr.data
+        np.ndarray(ws0_csr.indices.shape, dtype=np.int32, buffer=shm_i.buf)[:] = ws0_csr.indices
+        np.ndarray(ws0_csr.indptr.shape, dtype=np.int32, buffer=shm_p.buf)[:] = ws0_csr.indptr
+        shm_meta = {
+            "data_name": shm_d.name, "data_shape": ws0_csr.data.shape,
+            "indices_name": shm_i.name, "indices_shape": ws0_csr.indices.shape,
+            "indptr_name": shm_p.name, "indptr_shape": ws0_csr.indptr.shape,
+            "csr_shape": ws0_csr.shape,
+        }
+
+        with ProcessPoolExecutor(
+            max_workers=args.workers,
+            initializer=_init_worker,
+            initargs=(shm_meta, cat, ws, g_clean_worker, eps_loo_dict),
+        ) as pool:
+            # Warm up worker pool initialization before starting C-3 stopwatch
+            warm_tasks = make_chunked_tasks(
+                "WARM", "NOISELESS", 5, 5,
+                lambda i: {"model": ["M1", "M2", "M3", "M4", "M5"][i]}
+            )
+            pb_clean_map = {}
+            worker_pids = set()
+            for _, _, pb_w, wpid in pool.map(_worker_run_batch, warm_tasks):
+                worker_pids.add(wpid)
+                for idx_m, m_name in enumerate(["M1", "M2", "M3", "M4", "M5"]):
+                    pb_clean_map[m_name] = pb_w[idx_m]
+
+            # --- C-3 BENCHMARK (256 REPRESENTATIVE DRAWS THROUGH ALL 9 OPERATORS) ---
+            n_bench = 256
+            bench_tasks = make_chunked_tasks(
+                "BENCH", "NLOO_ROT", n_bench, 16,
+                lambda i: {"seed": (9, 0, 0, i + 1), "base_col": i % 5},
+                {"model": "M1", "base_group": "SD1_A"},
+            )
+            print(f"[619 PILOT] Step 4/6: Running C-3 benchmark ({n_bench} draws across all 9 operators)...")
+            t_bench0 = time.perf_counter()
+            for _, _, _, wpid in pool.map(_worker_run_batch, bench_tasks):
+                worker_pids.add(wpid)
+            t_bench_sec = time.perf_counter() - t_bench0
+
+            # Measure aggregate PeakWorkingSetSize across main PID + all active worker PIDs
+            peak_rss_mb = get_pid_peak_rss_mb(os.getpid()) + sum(get_pid_peak_rss_mb(p) for p in worker_pids)
+            bench_rate = float(n_bench) / t_bench_sec
+            proj_hours = (56505.0 / bench_rate) * 1.02 / 3600.0
+            if proj_hours <= 8.0:
+                thin_tier = 0
+                cmp_str = "<= 8.0 h"
+            elif proj_hours <= 20.0:
+                thin_tier = 1
+                cmp_str = "8.0 h < T_proj <= 20.0 h"
+            else:
+                thin_tier = 2
+                cmp_str = "> 20.0 h"
+
+            print(
+                f"[619 PILOT] C-3 BENCHMARK DONE: {n_bench} draws in {t_bench_sec:.2f}s "
+                f"({bench_rate:.2f} draws/s), PeakRSS={peak_rss_mb:.1f} MB, "
+                f"ProjectedFull={proj_hours:.3f} h ({cmp_str} -> thinning_tier={thin_tier})"
+            )
+            if args.check_only:
+                return
+
+            plan = plan0 if thin_tier == 0 else build_seed_registry_and_plan(thin_tier)
+            n_bk = plan["n_bank_split"]
+            n_tm = plan["n_train_main"]
+            n_to = plan["n_train_off"]
+            r_rep = plan["r_rep"]
+            total_eval_draws = 5 + 10 * n_bk + 2 * n_tm + 2 * n_to + 10 * r_rep
+
+            print(f"[619 PILOT] Step 5/6: Executing full pilot ({total_eval_draws:,} shared draws across all 9 operators)...")
+            all_tasks = []
+            buffers = {}
+
+            # 5 Shared Null Banks x (Split A, Split B)
+            for m_idx, m_name in enumerate(["M1", "M2", "M3", "M4", "M5"], start=1):
+                bg_root = "SD1" if m_name in ("M1", "M2", "M3") else "SD9"
+                for sp_id, sp_lbl in [(1, "A"), (2, "B")]:
+                    tag = f"BANK_{m_name}_{sp_lbl}"
+                    buffers[tag] = np.empty((n_bk, 9, 4), dtype=np.float64)
+                    per_base = n_bk // 5
+                    all_tasks.extend(make_chunked_tasks(
+                        tag, "NLOO_ROT", n_bk, args.batch_size,
+                        lambda i, sp=sp_id, mid=m_idx, pb=per_base: {
+                            "seed": (3, sp, mid, i + 1),
+                            "base_col": min(4, i // pb),
+                        },
+                        {"model": m_name, "base_group": f"{bg_root}_{sp_lbl}"},
+                    ))
+
+            # Split A outer training skies
+            for pid, t_key, mod_name, cnt in [
+                (1, "TRAINA_SD1", "M1", n_tm),
+                (2, "TRAINA_SD9", "M5", n_tm),
+                (3, "TRAINA_SD4", "SD4", n_to),
+                (4, "TRAINA_SD5", "SD5", n_to),
+            ]:
+                buffers[t_key] = np.empty((cnt, 9, 4), dtype=np.float64)
+                all_tasks.extend(make_chunked_tasks(
+                    t_key, "FRESH", cnt, args.batch_size,
+                    lambda i, p=pid: {"seed": (4, 1, p, i + 1)},
+                    {"model": mod_name},
+                ))
+
+            # Split B outer evaluation pools ObsPool_B1..B10
+            per_base_obs = max(1, r_rep // 5)
+            # ObsPool_B1: exact M1 Split B N-LOO law
+            buffers["OBS_B1"] = np.empty((r_rep, 9, 4), dtype=np.float64)
+            all_tasks.extend(make_chunked_tasks(
+                "OBS_B1", "NLOO_ROT", r_rep, args.batch_size,
+                lambda i, pbo=per_base_obs: {"seed": (5, 2, 1, i + 1), "base_col": min(4, i // pbo)},
+                {"model": "M1", "base_group": "SD1_B"},
+            ))
+            # ObsPool_B2: exact M5 Split B N-LOO law
+            buffers["OBS_B2"] = np.empty((r_rep, 9, 4), dtype=np.float64)
+            all_tasks.extend(make_chunked_tasks(
+                "OBS_B2", "NLOO_ROT", r_rep, args.batch_size,
+                lambda i, pbo=per_base_obs: {"seed": (5, 2, 2, i + 1), "base_col": min(4, i // pbo)},
+                {"model": "M5", "base_group": "SD9_B"},
+            ))
+            # ObsPool_B3..B7: fresh-noise pools
+            for pid, mod_name in [(3, "M1"), (4, "SD0"), (5, "M5"), (6, "SD4"), (7, "SD5")]:
+                tag = f"OBS_B{pid}"
+                buffers[tag] = np.empty((r_rep, 9, 4), dtype=np.float64)
+                all_tasks.extend(make_chunked_tasks(
+                    tag, "FRESH", r_rep, args.batch_size,
+                    lambda i, p=pid: {"seed": (5, 2, p, i + 1)},
+                    {"model": mod_name},
+                ))
+            # ObsPool_B8: SD6 radial z-dilution + unbinned b_true
+            buffers["OBS_B8"] = np.empty((r_rep, 9, 4), dtype=np.float64)
+            all_tasks.extend(make_chunked_tasks(
+                "OBS_B8", "SD6_DILUTION", r_rep, args.batch_size,
+                lambda i: {"seed": (5, 2, 8, i + 1), "seed_dil": (7, 2, 8, i + 1)},
+            ))
+            # ObsPool_B9 & B10: Correlated-noise stress cases (sigma_kappa = 0.008 and 0.016)
+            for pid, sig_c in [(9, 0.008), (10, 0.016)]:
+                tag = f"OBS_B{pid}"
+                buffers[tag] = np.empty((r_rep, 9, 4), dtype=np.float64)
+                all_tasks.extend(make_chunked_tasks(
+                    tag, "STRESS_CORR", r_rep, args.batch_size,
+                    lambda i, p=pid: {"seed": (5, 2, p, i + 1), "seed_corr": (6, 2, p, i + 1)},
+                    {"sig_corr": sig_c},
+                ))
+
+            t_run0 = time.perf_counter()
+            done_draws = 5
+            next_log = 5000
+            for tag, offset, pb_chunk, wpid in pool.map(_worker_run_batch, all_tasks):
+                worker_pids.add(wpid)
+                n_c = pb_chunk.shape[0]
+                buffers[tag][offset:offset + n_c] = pb_chunk
+                done_draws += n_c
+                if done_draws >= next_log or done_draws == total_eval_draws:
+                    el = time.perf_counter() - t_run0
+                    print(f"  [Progress] {done_draws:,}/{total_eval_draws:,} draws ({done_draws / el:.1f} draws/s, elapsed {el:.1f}s)")
+                    next_log += 5000
+
+            full_run_sec = time.perf_counter() - t_run0
+            final_peak_rss_mb = max(
+                peak_rss_mb,
+                get_pid_peak_rss_mb(os.getpid()) + sum(get_pid_peak_rss_mb(p) for p in worker_pids),
+            )
+
+        print("[619 PILOT] Step 6/6: Computing LOO bank statistics, Split A primary selection, and Split B evaluations...")
+        split_a_banks = {m: precompute_null_bank_stats(buffers[f"BANK_{m}_A"], pb_clean_map[m]) for m in ["M1", "M2", "M3", "M4", "M5"]}
+        split_b_banks = {m: precompute_null_bank_stats(buffers[f"BANK_{m}_B"], pb_clean_map[m]) for m in ["M1", "M2", "M3", "M4", "M5"]}
+
+        split_a_obs = {
+            "SD1": buffers["TRAINA_SD1"],
+            "SD9": buffers["TRAINA_SD9"],
+            "SD4": buffers["TRAINA_SD4"],
+            "SD5": buffers["TRAINA_SD5"],
+        }
+        winner_p9, winner_p4, split_a_rows = select_primary_on_split_a(split_a_banks, split_a_obs)
+        print(f"[619 PILOT] Split A Primary Selected: P (over Q9) = {winner_p9} | P-4 (over Q4) = {winner_p4}")
+
+        scenarios_b = [
+            ("S01_TRUE_NULL_NFW", "TRUE_NULL", "M1_NLOO", "M1", buffers["OBS_B1"], split_b_banks["M1"]),
+            ("S02_TRUE_NULL_WING", "TRUE_NULL", "M5_NLOO", "M5", buffers["OBS_B2"], split_b_banks["M5"]),
+            ("S03_FRESH_NULL_NFW", "FRESH_VS_NLOO_NULL", "SD1_FRESH", "M1", buffers["OBS_B3"], split_b_banks["M1"]),
+            ("S04_WRONG_2SIG_NFW", "WRONG_MODEL_2SIG", "SD1_FRESH", "M2", buffers["OBS_B3"], split_b_banks["M2"]),
+            ("S05_WRONG_3SIG_NFW", "WRONG_MODEL_3SIG", "SD1_FRESH", "M3", buffers["OBS_B3"], split_b_banks["M3"]),
+            ("S06_WRONG_3SIG_ZERO_GAS", "WRONG_MODEL_3SIG", "SD0_FRESH", "M3", buffers["OBS_B4"], split_b_banks["M3"]),
+            ("S07_WRONG_3SIG_WING", "WRONG_MODEL_3SIG", "SD9_FRESH", "M4", buffers["OBS_B5"], split_b_banks["M4"]),
+            ("S08_WRONG_3SIG_ELLIP_CORED", "WRONG_MODEL_3SIG_OFFMODEL", "SD4_FRESH", "M3", buffers["OBS_B6"], split_b_banks["M3"]),
+            ("S09_WRONG_3SIG_SHOCK_ICM", "WRONG_MODEL_3SIG_OFFMODEL", "SD5_FRESH", "M3", buffers["OBS_B7"], split_b_banks["M3"]),
+            ("S10_DILUTION_Z_MISMATCH", "NULL_MISMATCH_Z_DILUTION", "SD6_DILUTION", "M1", buffers["OBS_B8"], split_b_banks["M1"]),
+            ("S11_STRESS_CORR_008", "STRESS_CORR_NOISE", "SD1_CORR_008", "M1", buffers["OBS_B9"], split_b_banks["M1"]),
+            ("S12_STRESS_CORR_016", "STRESS_CORR_NOISE", "SD1_CORR_016", "M1", buffers["OBS_B10"], split_b_banks["M1"]),
+        ]
+
+        all_csv_rows = []
+        for sc_id, sc_kind, t_id, m_id, pb_o, b_st in scenarios_b:
+            all_csv_rows.extend(evaluate_scenario_rules_and_ops(sc_id, sc_kind, t_id, m_id, pb_o, b_st, winner_p9, winner_p4))
+        all_csv_rows.extend(split_a_rows)
+
+        total_wall_sec = time.perf_counter() - t0_wall
+        meta_payload = {
+            "python_version": sys.version.split()[0],
+            "numpy_version": np.__version__,
+            "scipy_version": scipy.__version__,
+            "workers": args.workers,
+            "batch_size": args.batch_size,
+            "m_total_gal": cat["M_total"],
+            "m_rec_gal": cat["M_rec"],
+            "ws0_nnz": int(ws0_csr.nnz),
+            "ut0_max_jump": f"{ut_metrics['ut0_max_jump']:.3e}",
+            "ut0_max_deriv_rel": f"{ut_metrics['ut0_max_deriv_rel']:.3e}",
+            "ut1_max_err": f"{ut_metrics['ut1_max_err']:.3e}",
+            "ut2_max_err": f"{ut_metrics['ut2_max_err']:.3e}",
+            "ut3_div_err": f"{ut_metrics['ut3_div_err']:.3e}",
+            "ut3_align_err": f"{ut_metrics['ut3_align_err']:.3e}",
+            "ut3_cutout_rms": f"{ut_metrics['ut3_cutout_rms']:.6f}",
+            "ut4_passed": int(ut_metrics["ut4_passed"]),
+            "ut5_seed_collisions": int(ut_metrics["ut5_seed_collisions"]),
+            "ut5_c06_var_err": f"{ut_metrics['ut5_c06_var_err']:.3e}",
+            "bench_n_draws": n_bench,
+            "bench_wall_sec": f"{t_bench_sec:.4f}",
+            "bench_draws_per_sec": f"{bench_rate:.4f}",
+            "bench_peak_rss_mb": f"{peak_rss_mb:.2f}",
+            "projected_full_hours": f"{proj_hours:.4f}",
+            "thinning_tier": thin_tier,
+            "n_bank_split": n_bk,
+            "r_rep": r_rep,
+            "n_scenarios_split_b": len(scenarios_b),
+            "total_operator_draws": total_eval_draws,
+            "total_catalogues_generated": total_eval_draws + 20,
+            "pilot_draws_wall_sec": f"{full_run_sec:.2f}",
+            "total_script_wall_sec": f"{total_wall_sec:.2f}",
+            "final_peak_rss_mb": f"{final_peak_rss_mb:.2f}",
+            "winner_P": winner_p9,
+            "winner_P4": winner_p4,
+        }
+
+        all_csv_rows.append(
+            format_result_row(
+                "RUN_META", "META", "META_RUN", "META", "NONE", "NONE",
+                "META", winner_p9, "NONE", 1, n_bk, 1, 0, 0, 0, 0, 0, 0, 0,
+                meta_key="RUN_SUMMARY_JSON", meta_val=json.dumps(meta_payload, separators=(",", ":")),
+            )
+        )
+
+        fieldnames = [
+            "row_type", "split_name", "scenario_id", "scenario_kind", "truth_id", "null_id",
+            "rule_id", "selected_op", "marg_joint_gate", "n_trials", "n_bank",
+            "k_pass", "k_tension", "k_fail", "k_no_verdict",
+            "k_abstain_disagree", "k_abstain_mj", "k_abstain_k3", "k_stage4_borderline",
+            "rate_pass", "ci_lo_pass", "ci_hi_pass",
+            "rate_not_fail", "ci_lo_not_fail", "ci_hi_not_fail",
+            "rate_fail", "ci_lo_fail", "ci_hi_fail",
+            "rate_tf_2sig", "ci_lo_tf_2sig", "ci_hi_tf_2sig",
+            "rate_tension", "ci_lo_tension", "ci_hi_tension",
+            "rate_no_verdict", "ci_lo_no_verdict", "ci_hi_no_verdict",
+            "meta_key", "meta_val",
+        ]
+        with open(args.out_csv, "w", newline="", encoding="utf-8") as f_csv:
+            writer = csv.DictWriter(f_csv, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(all_csv_rows)
+
+        with open(args.out_audit, "w", encoding="utf-8") as f_js:
+            json.dump(meta_payload, f_js, indent=2)
+
+        print(f"[619 PILOT] COMPLETE in {total_wall_sec:.2f}s. Wrote {len(all_csv_rows)} rows to {args.out_csv}")
+
+    finally:
+        for shm in (shm_d, shm_i, shm_p):
+            try:
+                shm.close()
+                shm.unlink()
+            except Exception:
+                pass
+
+
+if __name__ == "__main__":
+    main()

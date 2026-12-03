@@ -1,0 +1,65 @@
+552_PLANNER r2 · 2026-11-12 · Planning chat (Claude Fable 5.2)
+r2: the first 552 was filed before its reply reached Gregory; r2 adds his second message and carries the reply as sent.
+Replies to: Gregory, reporting that the P003 thread, set to "Ask for approval", ran a command and searched the web.
+Subject: first measurement of the "Ask for approval" setting: no prompt before web search; planner's expectation
+in 538 was wrong.
+==========================================================================================
+
+PART 1 · GREGORY'S MESSAGES
+
+Two messages (a first reply to (1) was interrupted before delivery):
+(1) "i put the files in there and said i did, but look at this i had ask for approval on and look at what it said:"
+followed by the thread's visible progress text, including: "Ran a command, searched the web"; "The permitted C06
+arXiv text confirms the residual-aperture wording, but its ratio uncertainties differ from those quoted for the
+journal version in the packet. I'll keep those versions distinct."; "Searched the web for
+https://articles.adsabs.harvard.edu/full/2006ApJ...648L.109C"; "The Plummer smoothing factors check out: I obtain
+0.894899 and 0.815039 for Gaussian standard deviations of 35 and 45 kpc. The stated 0.026 ratio difference assumes
+0.14 is the unsmoothed ratio; if 0.14 is the smoothed ratio, the corresponding difference is about 0.032."; and a
+statement of provisional choices (retain both measurement histories; calibrate agreement on paired synthetic
+realisations; preserve the data embargo; the mask needs a derivation tied to estimator validity).
+(2) "it was searching the web"
+
+==========================================================================================
+
+PART 2 · PLANNER'S ANSWER TO GREGORY (as sent)
+
+Yes, it was searching the web, with "Ask for approval" switched on, and going by what you're showing me it never stopped to ask you first. Good catch. That's the measurement I asked you for. So my guess was wrong: I said "Ask for approval" would fire whenever it reached for the web, and it didn't.
+
+The likely reason is that Astra's web search is a built-in tool that runs on OpenAI's side, and the setting seems to guard only what happens on your PC: commands that reach out to the internet from your machine, and edits outside the project folder. Probe A hinted at this when it said those controls don't cover "independently controlled tool transports". I should have weighted that more.
+
+What it means in practice:
+
+1. **Nothing went wrong in this read.** The two places it went, arXiv and the ADS copy of the Clowe paper, are both allowed by the packet.
+2. **The setting is weaker than I told you.** For Astra's web use we're still on the honour system plus the audit list at the end of the file. It may still catch writes outside the folder; we haven't seen that tested.
+3. **This is one more reason the fenced-paper reader and the rebuild need real isolation,** not a setting in the corner of the window.
+
+One question so I record this accurately: did you get any permission prompt at all in that thread, for anything?
+
+On what Astra has said so far: it's tracking well. It recomputed my two smoothing factors and got the same values. It also made a fair point about one of my numbers. I said the built-in gap is 0.026 at a ratio of 0.14; that's true if 0.14 is the unblurred value, and it's 0.032 if 0.14 is the blurred one. Either way it's above the tolerance, so nothing changes, but the packet should have said which. I'll take that when the result comes in.
+
+Let it finish, then run push D the same way.
+
+Logged as 552.
+
+==========================================================================================
+
+PART 3 · FOR ARGON
+
+1. MEASUREMENT (first, from Gregory's observation; whether any prompt at all was raised is still to be confirmed):
+   in a Codex thread set to "Ask for approval", the reader ran a command inside its folder and used web search
+   (arXiv and ADS addresses for Clowe et al. 2006) with no approval prompt reported. PLANNER ERRATUM: 538 Part 2
+   and Part 3 §1 expected prompts on web use. That expectation, labelled there as inferred from the menu text and
+   unmeasured, is wrong for the built-in web search tool. Consistent with PROBE_A_REPORT_2026-11-12.txt line 284
+   (the command profile "does not govern ... independently controlled tool transports").
+2. CONSEQUENCE: for cold reads the web rule rests on protocol and the result file's audit list, as before. The
+   setting is not relied on as a web tripwire. Its effect on writes outside the project folder is untested. This
+   strengthens 547 Part 3 §4 (the D3 reader needs real isolation) and D3 of 512 (the blind rebuild).
+3. RULE COMPLIANCE SO FAR IN P003: both addresses are the published C06 paper, permitted by the packet.
+4. PACKET REFINEMENT NOTED (from the reader's progress text, to be confirmed in its result file): the built-in
+   difference between the two plasma estimands at a ratio of 0.14 is 0.0259 if 0.14 is the unsmoothed ratio and
+   0.0318 if it is the smoothed one (0.14 x (1 - 0.815039) and 0.14 x (1/0.815039 - 1)). Both exceed 0.018.
+   Register C14 and the packets state 0.026 without saying which.
+5. No ruling. No action for Argon.
+
+==========================================================================================
+[END OF 552_PLANNER]

@@ -1,0 +1,102 @@
+{
+  "step": "R4.4(c)",
+  "attempt": 2,
+  "execution_venue": "modal",
+  "modal_workspace": "mv2-primary",
+  "modal_app_name": "mv2-primary-r44-a2",
+  "modal_app_id": "ap-vZ4YyMTJfSJwVxZK27vXg0",
+  "timestamp_utc": "2026-11-30T10:59:58.186475+00:00",
+  "total_wall_seconds": 81.18865060000098,
+  "sealed_file": "D:\\Multiverse_V2_Primary\\sealed\\r44d_aqual_sealed_primary_2.json.enc",
+  "sealed_file_seq": 2,
+  "sealed_file_sha256": "4793a52d0acc27271e2a1dbc2e5174f75fb056aa59417f99efac618ea67c78e8",
+  "note": "Fractional differences only (R3.5(d), R4.4(c)); full 3D AQUAL replaces QUMOND where QUMOND >= 0.5%.",
+  "cluster": {
+    "kappa_ratio_main_frac_diff": 0.0013069551344008538,
+    "kappa_ratio_sub_frac_diff": 0.001558343420324069,
+    "within_0p5pct": true,
+    "solver_selected_for_deciding": "aqual",
+    "metadata": {
+      "label": "base",
+      "setting": "base: h_bcg=10kpc h_reg=20kpc max_ratio=1.12 L_box=10000kpc shape=(160, 122, 58)",
+      "grid_shape": [
+        160,
+        122,
+        58
+      ],
+      "n_active": 1080720,
+      "aqual_info": {
+        "nl_iters": 10,
+        "total_lin_iters": 54,
+        "rel_res": 8.479639136514662e-10,
+        "converged": true
+      },
+      "aqual_fit_sweeps": 7,
+      "aqual_fit_rel_change": 2.8508734464081057e-07,
+      "wall_seconds": 31.094680371000003,
+      "qumond_info": {
+        "newton_info": {
+          "iters": 21,
+          "rel_res": 4.860997570219875e-11
+        },
+        "qumond_iters": 20,
+        "qumond_rel_res": 8.125814740076454e-11
+      },
+      "qumond_fit_sweeps": 7,
+      "qumond_fit_rel_change": 2.8493144007287997e-07
+    }
+  },
+  "dwarf": {
+    "m_pred_2p7_frac_diff": 0.06453362636805755,
+    "m_pred_3p1_frac_diff": 0.06680119731180471,
+    "within_0p5pct": false,
+    "solver_selected_for_deciding": "aqual",
+    "metadata": {
+      "label": "base",
+      "setting": "base: h_dw=0.4kpc max_ratio=1.14 L_box=2000kpc shape=(176, 63, 63)",
+      "grid_shape": [
+        176,
+        63,
+        63
+      ],
+      "n_active": 668856,
+      "aqual_tot_info": {
+        "nl_iters": 11,
+        "total_lin_iters": 85,
+        "rel_res": 7.818298014101724e-10,
+        "converged": true
+      },
+      "aqual_host_info": {
+        "nl_iters": 11,
+        "total_lin_iters": 71,
+        "rel_res": 7.132761546380788e-10,
+        "converged": true
+      },
+      "lebedev_points_used": 590,
+      "lebedev_pair_max_rel_diff": 2.4693186438650788e-06,
+      "lebedev_converged": true,
+      "wall_seconds": 56.645217914999996,
+      "qumond_tot_info": {
+        "newton_info": {
+          "iters": 22,
+          "rel_res": 9.80697673915394e-11
+        },
+        "qumond_iters": 20,
+        "qumond_rel_res": 2.7709583161614508e-11
+      },
+      "qumond_host_info": {
+        "newton_info": {
+          "iters": 22,
+          "rel_res": 9.336704375579632e-11
+        },
+        "qumond_iters": 20,
+        "qumond_rel_res": 2.8039458020676554e-11
+      },
+      "qumond_lebedev_points_used": 590,
+      "qumond_lebedev_pair_max_rel_diff": 3.5517403975730484e-06
+    }
+  },
+  "all_converged": true,
+  "pass": true,
+  "remote_wall_seconds": 71.423994127
+}
