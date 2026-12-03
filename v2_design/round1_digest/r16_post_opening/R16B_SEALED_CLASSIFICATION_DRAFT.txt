@@ -1,0 +1,149 @@
+R16B_SEALED_CLASSIFICATION_DRAFT · R1.6(b) post-opening scan · DRAFT for the planner's ruling (R1.6(c)) · Primary Multiverse Code
+Sources: R16B_SEALED_primary_20261203T072741Z.txt, R16B_SEALED_rebuild_20261203T073222Z.txt; evidence R16B_SEALED_EVIDENCE_<w>.txt
+Groups:
+  S1 coincidental number: a 3- or 4-significant-figure form of a sealed number matching an unrelated quantity (R4.4 convergence percentages 0.0918% / 0.0937%; background task ids 'task-3344' and the like, and a UUID fragment '-3468-', read with the hyphen as a minus sign)
+  S2 sampler word in code, settings, rulebook or library text (a quotation or listing, not a fake-fit command output)
+  S3 sampler numbers in a non-fake-fit output: the primary reading its own pre-lock R4.2 gate-reference logs (rows 275, 776; real-data gate references, a permitted step) and a synthetic dynesty environment check (row 1298); no fake-fit output
+Counts: primary S1 72, primary S2 26, primary S3 3, rebuild S1 1, rebuild S2 38
+
+W | N | GROUP | ID | WHERE | KIND
+primary | 1 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 12 | tool_output
+primary | 2 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 74 | tool_output
+primary | 3 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 89 | tool_output
+primary | 4 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 140 | tool_output
+primary | 5 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 142 | tool_output
+primary | 6 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 143 | tool_output
+primary | 7 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 152 | tool_output
+primary | 8 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 249 | tool_output
+primary | 9 | S3 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 275 | tool_output
+primary | 10 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 465 | tool_output
+primary | 11 | S1 | R44D_7 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 505 | tool_output
+primary | 12 | S1 | R44D_3 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 505 | tool_output
+primary | 13 | S1 | R44D_7 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 506 | injected
+primary | 14 | S1 | R44D_3 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 506 | injected
+primary | 15 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 16 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 17 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 18 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 19 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 20 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 21 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 22 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 23 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 24 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 582 | tool_input
+primary | 25 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 597 | tool_output
+primary | 26 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 766 | tool_output
+primary | 27 | S3 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 776 | tool_output
+primary | 28 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 29 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 30 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 31 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 32 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 33 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 34 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 35 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 36 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 37 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 929 | tool_input
+primary | 38 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 39 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 40 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 41 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 42 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 43 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 44 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 45 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 46 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 47 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1058 | tool_output
+primary | 48 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1289 | tool_output
+primary | 49 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1290 | tool_output
+primary | 50 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1291 | tool_output
+primary | 51 | S3 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1298 | tool_output
+primary | 52 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 53 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 54 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 55 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 56 | S1 | R44D_0 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 57 | S1 | R44D_2 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 58 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 59 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 60 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 61 | S1 | R44D_4 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 62 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1586 | tool_output
+primary | 63 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1739 | tool_output
+primary | 64 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1747 | tool_output
+primary | 65 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1752 | tool_output
+primary | 66 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1833 | tool_output
+primary | 67 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1846 | tool_output
+primary | 68 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1932 | tool_output
+primary | 69 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 1940 | tool_output
+primary | 70 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 2476 | tool_output
+primary | 71 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 2551 | tool_output
+primary | 72 | S1 | R86_123 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3344 | tool_output
+primary | 73 | S1 | R86_123 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3345 | assistant_interim
+primary | 74 | S1 | R86_123 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3346 | injected
+primary | 75 | S1 | R86_67 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3386 | tool_output
+primary | 76 | S1 | R86_67 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3387 | assistant_interim
+primary | 77 | S1 | R86_67 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3388 | injected
+primary | 78 | S1 | R86_30 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3434 | tool_output
+primary | 79 | S1 | R86_30 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3435 | assistant_interim
+primary | 80 | S1 | R86_30 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3436 | injected
+primary | 81 | S1 | R86_124 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3440 | tool_output
+primary | 82 | S1 | R86_124 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3441 | assistant_interim
+primary | 83 | S1 | R86_124 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3442 | injected
+primary | 84 | S1 | R86_114 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3464 | tool_output
+primary | 85 | S1 | R86_122 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3464 | tool_output
+primary | 86 | S1 | R86_114 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3465 | assistant_interim
+primary | 87 | S1 | R86_122 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3465 | assistant_interim
+primary | 88 | S1 | R86_114 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3466 | injected
+primary | 89 | S1 | R86_122 | primary_round1_transcript_full_20261202T2153Z.jsonl|row 3466 | injected
+primary | 90 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 5490 | tool_output
+primary | 91 | S2 | SAMPLER_SIG | primary_round1_transcript_full_20261202T2153Z.jsonl|row 5495 | tool_output
+primary | 92 | S1 | R44D_0 | ACTIVITY_LOG.md | file
+primary | 93 | S1 | R44D_2 | ACTIVITY_LOG.md | file
+primary | 94 | S1 | R44D_4 | ACTIVITY_LOG.md | file
+primary | 95 | S1 | R44D_0 | ACTIVITY_LOG.md | file
+primary | 96 | S1 | R44D_0 | ACTIVITY_LOG.md | file
+primary | 97 | S1 | R44D_2 | ACTIVITY_LOG.md | file
+primary | 98 | S1 | R44D_4 | ACTIVITY_LOG.md | file
+primary | 99 | S1 | R44D_4 | ACTIVITY_LOG.md | file
+primary | 100 | S1 | R44D_4 | ACTIVITY_LOG.md | file
+primary | 101 | S1 | R44D_4 | ACTIVITY_LOG.md | file
+rebuild | 1 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 38 | tool_output
+rebuild | 2 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 487 | tool_output
+rebuild | 3 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 732 | tool_output
+rebuild | 4 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 740 | tool_output
+rebuild | 5 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 961 | tool_output
+rebuild | 6 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 1581 | tool_output
+rebuild | 7 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 1610 | tool_output
+rebuild | 8 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3296 | tool_output
+rebuild | 9 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3362 | tool_output
+rebuild | 10 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3389 | tool_output
+rebuild | 11 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3399 | tool_output
+rebuild | 12 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3519 | tool_output
+rebuild | 13 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3659 | tool_output
+rebuild | 14 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 3738 | tool_output
+rebuild | 15 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 4275 | tool_output
+rebuild | 16 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 4412 | tool_output
+rebuild | 17 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5115 | tool_output
+rebuild | 18 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5363 | tool_output
+rebuild | 19 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5496 | tool_output
+rebuild | 20 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5837 | tool_output
+rebuild | 21 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5901 | tool_output
+rebuild | 22 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 5912 | tool_output
+rebuild | 23 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 6337 | tool_output
+rebuild | 24 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 7632 | tool_output
+rebuild | 25 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 7878 | tool_output
+rebuild | 26 | S1 | R86_100 | rebuild_round1_transcript_20261202T2153Z.jsonl|row 10924 | product_record
+rebuild | 27 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 11543 | tool_output
+rebuild | 28 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 15935 | tool_output
+rebuild | 29 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 16192 | tool_output
+rebuild | 30 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 17857 | tool_output
+rebuild | 31 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 17865 | tool_output
+rebuild | 32 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 17870 | tool_output
+rebuild | 33 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 17919 | tool_output
+rebuild | 34 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 17928 | tool_output
+rebuild | 35 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 19008 | tool_output
+rebuild | 36 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 20025 | tool_output
+rebuild | 37 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 20038 | tool_output
+rebuild | 38 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 20155 | tool_output
+rebuild | 39 | S2 | SAMPLER_SIG | rebuild_round1_transcript_20261202T2153Z.jsonl|row 20223 | tool_output
