@@ -1,0 +1,36 @@
+PAPER_FACTS_r2 · MULTIVERSE v2 Round 1 · beside PAPER_FACTS_r1 · Primary Multiverse Code · 2026-12-03 (PLANNER_PUSH_142 items 2 and 4)
+Bookkeeping over frozen files; nothing re-solved. [file@first 8 hex of its SHA-256] after each figure.
+
+A. SECTION 6.4: THE 172,141 OPTION 2 NODES FAILING ONLY V3 (both pipelines identical; r71_v3only_coh0.py [r71_v3only_coh0.json@821bddf4])
+   - with Omega_coh = 0 (i_coh = 0): 5,746. These are not scan-ceiling cases (the spec's "turns around eventually" argument needs
+     Lambda_coh > 0), so they are counted apart. That leaves 166,395 V3-only nodes with Omega_coh > 0.
+   - with gamma_u = 0: 0. The grid's first gamma column, i_gamma = 0, maps to gamma_u = 0 under the locked gamma_from_i_gamma, and no
+     V3-only node lies on it (the V3-only nodes span gamma_u 0.001 to 0.0363, PAPER_FACTS_r1).
+   - turnaround column: NONE. The grid CSVs carry no a_turn or other turnaround column (the r9.1a layout lists pass and margin flags,
+     the evidence pass's ev_f_dm_*, and the original-grid indices), so the a_turn range of these nodes cannot be given from the CSVs.
+     Nothing was re-solved.
+   [P r71_grid_opt2.csv@0d3e4b4f; R r71_grid_opt2_a2.csv@ae5cd3ca]
+
+B. RECORD POINTERS (R11.2; Argon 957 notes 8 and 10)
+1. The rebuild's pre-lock R4.4(e) record (synthetic disc, AQUAL against the algebraic field):
+   D:\Multiverse_V2_Blind\r44e_comparison_a4.json, 793 B, sha256 9d927c96de029aae8281cb4eaedaeb3d7231bdf6e92a4446a3dc64b374d3b90c (byte-identical to its _a2 and _a3
+   copies, written at the gate's repeats on 2026-11-30 at 09:12Z, 16:09Z and 20:37Z).
+     disc1 (r = 1.5 kpc): max fractional difference 0.18824, delta ln a0 0.000491
+     disc2 (r = 3.0 kpc): max fractional difference 0.10095, delta ln a0 0.005680
+     disc3 (r = 5.0 kpc): max fractional difference 0.05925, delta ln a0 0.007806
+   No system is at the edge. The largest fractional difference is 0.188 (disc1); the largest implied delta ln a0 is 0.0078 (disc3).
+   The rebuild's R4.4 report lines are OUTBOX R_19 and R_66, and PUSH_rebuild_64 carried the gate.
+2. R4.6's six cross-pipeline differences: FORMED (R4.6 ran before R7.1) and still SEALED, as R4.6 requires ("kept sealed until
+   R9.1"; CODE_REPORT_023). They are HPKE-encrypted to R8.5's public key, with no plaintext ever written:
+     D:\Multiverse_V2\00_design\r46\r46_differences_log.json.enc           sha256 4ec2505f5d2f084a66f2e1b76c3da156ddc532e25012988b6f6aa0139ce6f758
+     D:\Multiverse_V2\00_design\r46\r46_differences_log_isolated.json.enc  sha256 37b607fd043b8c6768f3a52e3ef3ef29be0c768c6f9dc18812c6595f39312b86  (PLANNER_PUSH_057's isolated rerun)
+   The clear result is r46_result.json, sha256 94d35c916e4114491b8e3b392e9d43aac353a40bc4707275f8febb0a4e89acf8: all six quantities (E, Omega_de, Omega_dm a^3, f_dm_excur, f_dm_gross,
+   ln a_turn) true. The differences themselves are NOT opened: this push asked for pointers, and the log was not among the files
+   PLANNER_PUSH_139/140 opened. Opening it is the planner's word.
+3. Outcomes and their record lines:
+   - R3.2 check: MADE. Both pipelines passed at step 0, round 0, spacing_div 1, with no replacements and no new round
+     (r32_ledger_step_0_r0_a2.json, sha256 49a99fa33646b1f3ee3aea4e604a5fafaf6fe041b28fac1e0dd7733c2a9e3654; in force: r32_in_force_a2.json, sha256 5f0bcc17b97aa1911b1f5f4cc0ffe3bd888f31cdb5643139a99a6355e76ad955). STATUS_LOG 2026-11-30
+     22:23:16Z: "MILESTONE: R3.2 complete for both (spacing_div 1, no replacements)".
+   - R4.6 match: MADE. All six quantities AGREE (r46_result.json above). STATUS_LOG 2026-11-30 22:34:40Z: "R4.6 solver match:
+     all six quantities AGREE; result delivered to both", confirmed by the isolated rerun (STATUS_LOG 22:54:05Z, the same result
+     hash 94d35c91...).
