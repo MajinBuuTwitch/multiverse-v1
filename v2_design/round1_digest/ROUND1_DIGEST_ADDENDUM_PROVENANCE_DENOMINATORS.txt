@@ -1,0 +1,55 @@
+ROUND1_DIGEST_ADDENDUM · T-d1 PROVENANCE AND DENOMINATORS (PLANNER_PUSH_139 items 2 and 3) · Primary Multiverse Code · 2026-12-03
+Beside ROUND1_RESULTS_DIGEST_r2.txt. Each figure names its source (paths in the release repo's v2_design/round1/ unless noted).
+
+A. T-d1 PROVENANCE (the rebuild's EXPLORATORY kappa-bar ratios 0.5575 / 0.7500; they stay EXPLORATORY, single-pipeline, and outside
+   every verdict or summary sentence)
+1. The push that governed the rebuild's R7.5: PUSH_rebuild_92 (P2, "RUN R7.5", INBOX file time 2026-12-01 08:33:48Z), the second
+   step of the LOCK_EXCEPTION_002 side job; a second P2 "RUN R7.5", PUSH_rebuild_93, followed at 10:56:22Z. Neither push says
+   anything of the Bullet calculations: a P2 push carries only RUN and INPUT lines (CHANNEL_TEMPLATES).
+2. Was decision (14) conveyed to the rebuild? Not by any push, note or relay: no file in the rebuild's INBOX names it. It reached
+   BOTH pipelines the same way, as text of the rulebook of record staged into each _ORIGINALS folder (MULTIVERSE_V2_RULEBOOK_DRAFT35
+   r6 to r9, each at its R04_RULES hash), which records it in Gregory's decisions (r9 line 444-447):
+     "(14) the real-data Bullet Cluster AQUAL calculations (D1 to D9 of DEFERRED_CALCULATIONS_2026-11-30.txt, 4,964 B,
+     a7ef5247...) are deferred until v2 passes F1 or F2; T4b, T-e and R4.4's gate stay."
+   The primary acted on it (scripts\r75_clusters_modal.py run without --run_bullet_aqual, lines 300-307; ACTIVITY_LOG.md entry
+   2026-12-01T08:56:44Z, "Per Gregory's Decision (14), real-data Bullet Cluster 3D AQUAL calculations (D1–D9) remain deferred").
+   The rebuild ran its locked R7.5 code as written, which computes the ratios with no deferral switch. Code's relay added nothing
+   either way.
+3. The rebuild's inputs to the kappa-bar computation (locked round1_aqual.py, lock_a2\code_rebuild): the four aperture masses of
+   spec §5.3's Table 2 written into the code (line 21: (M_X, M_*) = (5.5, 0.54), (6.6, 0.23), (2.7, 0.58), (5.8, 0.12)); the
+   observed kappa-bar from its own R8.1 counts (r81_counts.json, key bullet_kappa_bar, line 239); _ORIGINALS\r82_combined.json,
+   _ORIGINALS\t4b_extraction\t4b_positions_rebuild.json and _ORIGINALS\MERGERS.csv (lines 230-232). Bucket 1's Table 2 values
+   only. clowe_release_2006 was NEVER opened: every CLOWE_* hit in the rebuild's R1.6 audit is a quotation (r16\R16_CLASSIFICATION_
+   rebuild_r3.txt: 39 in staged files, A3; 20 in tool OUTPUTS, ruled H5 inert quotations; 23 in the Codex app's product records,
+   ruled H7), and no tool INPUT names any clowe file or path (H5: the rebuild has no B1 hit in a tool input).
+4. Cost and time: one Modal call (cloud_state\order002\R7.5_free.jsonl: registered and submitted 2026-12-01T08:39:38Z, call
+   fc-01M8RC4VYSZGJ7SWEFRQW8BK3A, published 10:55:16Z, resumed and republished 10:57:49Z after a relaunch), so about 2 h 16 min of
+   wall time on app ap-YKoIDyuW8PphTqqY9tNPN3 (volume round1-rebuild-independent-v2). No cost is recorded anywhere in the record
+   (neither the journal nor any reply gives dollars or credits); Modal's own billing page for the mv2-blind workspace on
+   2026-12-01 08:39-10:56 UTC would give it.
+
+B. DENOMINATORS
+1. R7.1 grids (identical in both pipelines; counted from the grid CSVs, ROUND1_RESULTS_DIGEST section 1):
+                                       Option 1     Option 3     Option 2
+   refined-grid nodes (grid_type 0)      25,856       25,856   34,155,776   (101 Omega_coh x 256 gamma columns; Option 2 x 1,321 T_init)
+   original-grid nodes (orig_i >= 0)      1,271        1,271       39,401   (31 x 41 columns; Option 2 x 31 T_init)
+   nodes the two grids share                 62           62        1,922   (grid_type 0 rows that also carry original indices; 62 x 31)
+   rows in the CSV (the union)           27,065       27,065   34,193,255   (= refined + original-only (grid_type 1): 25,856 + 1,209;
+                                                                              34,155,776 + 37,479)
+   R7.1 journal jobs per option          27,127       27,127       27,127   (one job = one Modal input = ONE GRID COLUMN, key
+                                                                              option_orig_c_g: 25,856 refined columns + 1,271 original
+                                                                              columns; a shared node is solved once in each grid's job
+                                                                              and written once in the CSV. For Options 1 and 3 a column is
+                                                                              one point; for Option 2 a column is the T_init axis, 1,321
+                                                                              points refined or 31 original. Source: STATUS_LOG
+                                                                              2026-12-01 02:36:54Z, from the rebuild's locked
+                                                                              round1_cloud.py launch(); 81,381 inputs in all.)
+2. R7.9 pools. Both follow the registered pooling rule (R7.3(d)): each seed's weighted samples are made equal-weight, and the pool
+   takes the first N_min of each seed, N_min being the smallest seed's equal-weight count, so a pool is 3 x N_min.
+     primary  pantheon 67,656 = 3 x 22,552 (seed n_weighted 22,552 / 23,134 / 22,894); dovekie 70,929 = 3 x 23,643 (23,643 / 24,025 /
+              24,098)  [primary_freeze\results\r79\r79_summary.json]
+     rebuild  pantheon 109,953 = 3 x 36,651 (36,651 / 37,214 / 36,973); dovekie 110,952 = 3 x 36,984 (36,984 / 37,046 / 37,458)
+              [rebuild_freeze\R7.9\<comp>\2026112<d>\start_1600\posterior.npz]
+   They differ because each rebuild seed produced about 1.6 times as many samples. The primary's sampler starts with 1,000 live
+   points (start_count 1000, R6.1's dynesty settings); the rebuild's starts with 1,600 (start_count 1600, its own R6.2 choice),
+   and a nested sampler's sample count scales with its live points. The pooling rule is the same in both.
